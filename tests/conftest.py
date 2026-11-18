@@ -11,7 +11,7 @@ def settings(tmp_path):
     media.mkdir()
     work.mkdir()
     s = Settings(
-        media_dir=media, work_dir=work, temp_ttl_hours=24,
+        media_dir=media, work_dir=work, templates_dir=tmp_path / "templates", temp_ttl_hours=24,
         whisper_model="tiny", whisper_compute_type="int8",
         whisper_language="es", api_key="",
     )

@@ -9,6 +9,7 @@ from pathlib import Path
 class Settings:
     media_dir: Path
     work_dir: Path
+    templates_dir: Path
     temp_ttl_hours: float
     whisper_model: str
     whisper_compute_type: str
@@ -22,6 +23,7 @@ def get_settings() -> Settings:
     return Settings(
         media_dir=Path(env("MEDIA_DIR", "/media")),
         work_dir=Path(env("WORK_DIR", "/work")),
+        templates_dir=Path(env("TEMPLATES_DIR", "/srv/templates")),
         temp_ttl_hours=float(env("TEMP_TTL_HOURS", "24")),
         whisper_model=env("WHISPER_MODEL", "small"),
         whisper_compute_type=env("WHISPER_COMPUTE_TYPE", "int8"),

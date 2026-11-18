@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 
-from app.api import health, transcribe
+from app.api import health, templates, transcribe
 from app.cleanup import periodic_sweep
 from app.config import get_settings
 
@@ -18,3 +18,4 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Partner Content - taller de edicion", version="0.1.0", lifespan=lifespan)
 app.include_router(health.router)
 app.include_router(transcribe.router)
+app.include_router(templates.router)
