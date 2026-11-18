@@ -1,0 +1,16 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+media/
+work/
+# Los videos y audios nunca se versionan
+*.mp4
+*.mov
+*.mkv
+*.wav
+*.mp3
+*.m4a
+.DS_Store
+._*
