@@ -3,7 +3,39 @@
 Servicio que transcribe, corta, pone subtitulos, mezcla musica y renderiza video.
 Es codigo determinista, sin IA de pago. Corre en un VPS Linux con Docker.
 
-> Estado: semana 1, en construccion. Hecho: servidor base y transcripcion. Pendiente: render, plantilla y medicion.
+> Estado: semana 1, en construccion. Hecho: servidor base, transcripcion, plantillas y script de
+> medicion. Pendiente: render (`POST /render`), que espera los archivos de Dylan (LUT, musica, fuente,
+> clips.json). Hasta entonces los LUT y la musica de Kenny figuran como `assets_faltantes`.
+
+## Plantillas de estilo
+
+Todo el estilo vive en `templates/<nombre>.yaml`; el codigo no lleva ningun valor de estilo y el
+esquema (`app/templates/schema.py`) no tiene valores por defecto: un campo faltante es un error.
+Cada cliente tiene su propia plantilla con su identidad. `kenny.yaml` es solo una de ellas; el LUT
+(solo para material S-Log3) y la regla de corte son parametros de cada plantilla.
+
+- `GET /templates`: lista las plantillas.
+- `GET /templates/{nombre}`: la plantilla validada y los archivos que aun faltan (`assets_faltantes`).
+
+## Medicion
+
+Con la API levantada y un video en `media/`:
+
+```bash
+python scripts/medir.py --video entrevista-20min.mp4 --salida medicion.json
+# con render por clip (cuando exista /render):
+python scripts/medir.py --video entrevista-20min.mp4 --recetas clips.json --clips C1138 C1140
+```
+
+Informa tiempo de transcripcion (y cuantas veces el tiempo real), tiempo de render por clip, y CPU
+y RAM. Por defecto mide el sistema completo, pensado para correrlo en el propio VPS; con
+`--contenedor NOMBRE` mide solo ese contenedor. Si la API tiene clave, exportala en `PARTNER_API_KEY`.
+
+### Tiempos medidos
+
+Pendiente: el video de 20 min de Kenny en el VPS. Referencia provisional, con un audio de prueba de
+6,8 s en Docker Desktop (Windows, 8 CPU, modelo `small`): 11 a 23 s de transcripcion (1,6x a 3,4x el
+tiempo real), RAM pico del contenedor ~700 MB. No es representativo del VPS.
 
 ## Endpoints
 
