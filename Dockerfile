@@ -10,7 +10,9 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY app ./app
 
-RUN useradd -m appuser && mkdir -p /work /media && chown appuser /work
+RUN useradd -m appuser \
+    && mkdir -p /work /media /home/appuser/.cache/huggingface \
+    && chown -R appuser /work /home/appuser/.cache
 USER appuser
 
 EXPOSE 8000
