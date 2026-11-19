@@ -91,6 +91,8 @@ class ReglaCorte(_Estricto):
     pausa_minima_s: float = Field(gt=0)
     cola_s: float = Field(ge=0)
     cabeza_s: float = Field(ge=0)
+    # 0 = el clip termina pegado a la voz. Mayor que 0 = deja ese tiempo de respiro tras la ultima palabra.
+    final_extra_s: float = Field(ge=0)
 
 
 class Cortes(_Estricto):

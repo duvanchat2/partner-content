@@ -23,13 +23,13 @@ subtitulos:
   activo: true
   fuente: TeX Gyre Heros    # clon libre de Helvetica; Helvetica Neue es de Apple y no se puede distribuir
   carpeta_fuentes: null     # carpeta con el archivo de la fuente, relativa a templates/
-  tamano: 46                # sobre un lienzo de 1440x1080
+  tamano: 57                # lienzo 1440x1080. Equivale a Helvetica Neue 46: TeX Gyre Heros se ve ~20% mas chica al mismo numero
   color_texto: "#FFFFFF"
   color_borde: "#000000"
   grosor_borde: 0
   sombra: 1.2
   color_sombra: "#000000"
-  opacidad_sombra: 0.61
+  opacidad_sombra: 0.6078   # equivale al &H64 de Dylan en ASS
   alineacion: 2             # 2 = abajo al centro (numeracion ASS)
   margen_lateral: 80
   margen_vertical: 170
@@ -59,10 +59,12 @@ cortes:
       pausa_minima_s: 0.40
       cola_s: 0.08
       cabeza_s: 0.08
+      final_extra_s: 0      # 0 = el clip termina pegado a la voz
     respiro:                # solo pausas > 1,5 s, deja ~1 s de respiro al final
       pausa_minima_s: 1.5
       cola_s: 0.75
       cabeza_s: 0.30
+      final_extra_s: 0.9    # el final queda +0,9 s tras la ultima palabra
 
 salida:
   codec_video: libx264

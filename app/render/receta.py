@@ -1,0 +1,48 @@
+"""Receta de un clip: las decisiones (que cortar, que musica). Mismo formato que clips.json de Dylan.
+
+Solo se aceptan los campos que el taller sabe ejecutar. Un campo desconocido o todavia no
+soportado (guion, pausa, seek, rt, cy, cy_kf, noautorotate, grade, subs_aparte...) falla con un
+mensaje claro en vez de ignorarse, para no entregar un clip distinto al pedido.
+"""
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+Tramo = tuple[float, float]
+
+
+class Receta(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    nombre: str | None = None
+    keep: list[Tramo] | None = None      # tramos elegidos; se recortan al silencio real
+    piezas: list[Tramo] | None = None    # cortes verificados a mano; reemplazan el corte automatico
+    cx: float = Field(default=0.5, ge=0, le=1)  # centro horizontal del recorte (0 a 1)
+    reglas: str | None = None            # clave de plantilla.cortes.reglas; vacio = regla_defecto
+    sin_huecos: bool = False             # apaga el corte de pausas (audio con ruido)
+    tope: list[float] = []               # cortes fijados a mano
+    piso: list[float] = []               # inicios fijados a mano
+    musica: str | None = None            # archivo dentro de la carpeta de musica de la plantilla
+    mus_off: float = Field(default=0, ge=0)
+    mus_lufs: float | None = None        # vacio = plantilla.audio.musica.lufs_defecto
+    fix: dict[str, str] = {}             # {regex: reemplazo} sobre el texto de los subtitulos
+    wfix: list[tuple[float, float, str]] = []
+    saltos: list[float] = []
+    minus: bool = False
+    margen_v: int | None = None          # sobreescribe plantilla.subtitulos.margen_vertical
+    fps: str | float | None = None       # "30000/1001" para brutos a 29,97
+    mejorada: str | None = None          # voz mejorada (.wav), ruta dentro de MEDIA_DIR
+    voz_I: float | None = None
+    limitar_voz: bool = False
+    slog: bool = True                    # False = material que no viene en log: solo el ultimo LUT
+
+    @model_validator(mode="after")
+    def _hay_tramos(self):
+        if not (self.keep or self.piezas):
+            raise ValueError("la receta necesita 'keep' o 'piezas'")
+        for a, b in (self.keep or []) + (self.piezas or []):
+            if b <= a:
+                raise ValueError(f"tramo invalido [{a}, {b}]: el final debe ser mayor que el inicio")
+        return self
+
+    @property
+    def tramos(self) -> list[Tramo]:
+        return list(self.keep or self.piezas or [])

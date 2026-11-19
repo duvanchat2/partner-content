@@ -7,6 +7,8 @@ services:
     volumes:
       # Videos de entrada: solo lectura. Nada se guarda aqui.
       - ./media:/media:ro
+      # Plantillas, LUT y musica: solo lectura. Editar un .yaml cambia el resultado sin reconstruir la imagen.
+      - ./templates:/srv/templates:ro
       # Temporales de trabajo (se borran al terminar cada trabajo).
       - work:/work
       # Cache del modelo de Whisper, para no descargarlo en cada arranque.
