@@ -15,6 +15,9 @@ class Settings:
     whisper_compute_type: str
     whisper_language: str
     api_key: str
+    transcriber: str = "whisper"  # "whisper" (CPU, gratis) o "assemblyai" (de pago, API externa)
+    assemblyai_api_key: str = ""
+    assemblyai_timeout_s: float = 600.0
 
 
 @lru_cache
@@ -29,4 +32,7 @@ def get_settings() -> Settings:
         whisper_compute_type=env("WHISPER_COMPUTE_TYPE", "int8"),
         whisper_language=env("WHISPER_LANGUAGE", "es"),
         api_key=env("API_KEY", ""),
+        transcriber=env("TRANSCRIBER", "whisper").strip().lower(),
+        assemblyai_api_key=env("ASSEMBLYAI_API_KEY", ""),
+        assemblyai_timeout_s=float(env("ASSEMBLYAI_TIMEOUT_S", "600")),
     )
