@@ -21,7 +21,7 @@ color:
 
 subtitulos:
   activo: true
-  fuente: Helvetica Neue
+  fuente: TeX Gyre Heros    # clon libre de Helvetica; Helvetica Neue es de Apple y no se puede distribuir
   carpeta_fuentes: null     # carpeta con el archivo de la fuente, relativa a templates/
   tamano: 46                # sobre un lienzo de 1440x1080
   color_texto: "#FFFFFF"
@@ -48,7 +48,7 @@ audio:
     fade_out_s: 2.2
 
 cortes:
-  regla_defecto: v1
+  regla_defecto: respiro
   percentil_ruido: 10       # el umbral de silencio = ruido (percentil) + umbral_sobre_ruido_db
   umbral_sobre_ruido_db: 9
   paso_s: 0.01
