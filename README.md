@@ -33,9 +33,22 @@ y RAM. Por defecto mide el sistema completo, pensado para correrlo en el propio 
 
 ### Tiempos medidos
 
-Pendiente: el video de 20 min de Kenny en el VPS. Referencia provisional, con un audio de prueba de
-6,8 s en Docker Desktop (Windows, 8 CPU, modelo `small`): 11 a 23 s de transcripcion (1,6x a 3,4x el
-tiempo real), RAM pico del contenedor ~700 MB. No es representativo del VPS.
+**Pendiente:** el video de 20 min de Kenny en el VPS. Todo lo de abajo se midio en el PC de Duvan
+(Docker Desktop en Windows, 8 CPU, 15,7 GB), no en el VPS, y con un solo clip real (C1139, 19,5 s,
+4K 29,97 fps H.264 4:2:2 10 bits).
+
+| Medicion (19 nov 2026) | Resultado |
+|---|---|
+| Transcripcion faster-whisper `small` int8 | 19,9 a 21,7 s = 1,02x a 1,11x el tiempo real (modelo ya cargado) |
+| Carga del modelo, primera llamada con el modelo en cache | 8,5 s |
+| CPU / RAM durante la transcripcion | pico 430-456 % de un nucleo, RAM pico 551-590 MB |
+| Render de C1139 (16,84 s de clip) | 93 a 150 s (5,5x a 9x el clip), casi todo en la pasada de video |
+| Pasada de audio del render (3 intentos de volumen) | 7,5 a 11,9 s |
+
+Con faster-whisper, un video de 20 min tardaria mas de 20 min en transcribirse. Para acortarlo, o
+para mejorar la ortografia de los subtitulos (Whisper escribio «enseñan», «un decaerse muerto»,
+«no le parece» donde Dylan tiene «enseñaron», «donde caerse», «no le preste»), usa
+`TRANSCRIBER=assemblyai`. Esa ruta esta probada solo con un servidor simulado, no con la API real.
 
 ## Endpoints
 
@@ -52,8 +65,36 @@ tiempo real), RAM pico del contenedor ~700 MB. No es representativo del VPS.
 `model_load_s` solo es mayor que 0 en la primera llamada (carga el modelo; la primera vez
 tambien lo descarga). Si `API_KEY` esta definida en `.env`, hay que enviar el header `X-API-Key`.
 
-Tiempo de referencia (Docker Desktop en Windows, 8 CPU, modelo `small`, int8): 19 s para 6,8 s de
-audio. No es representativo del VPS; los tiempos reales se anotan aqui con el script de medicion.
+Tiempos medidos: ver «Tiempos medidos» arriba.
+
+Motor: `TRANSCRIBER=whisper` (por defecto, CPU, gratis) o `TRANSCRIBER=assemblyai` (de pago; envia solo
+el audio extraido y borra la transcripcion de sus servidores al terminar; clave en `ASSEMBLYAI_API_KEY`).
+
+- `POST /render`: body `{"video": "C1139.MP4", "receta": {...}, "plantilla": "kenny", "palabras": [...]}`.
+  `receta` es una entrada de `clips.json`; `palabras` es opcional (`[[palabra, inicio, fin], ...]`; si
+  falta, se transcribe con el motor configurado). Devuelve el MP4 (`video/mp4`) y, en el header
+  `X-Render-Info`, la duracion, las piezas, los tiempos por etapa, el volumen final (`lufs_final`) y el
+  pico (`pico_dbtp`). El video no se conserva: los temporales se borran al enviar la respuesta.
+
+Campos de receta soportados: `nombre`, `keep`, `piezas`, `cx`, `reglas` (`respiro` o `v1`),
+`sin_huecos`, `tope`, `piso`, `musica`, `mus_off`, `mus_lufs`, `fix`, `wfix`, `saltos`, `minus`,
+`margen_v`, `fps`, `mejorada` (ruta del .wav dentro de `MEDIA_DIR`), `voz_I`, `limitar_voz`, `slog`.
+Todo lo demas (`guion`, `pausa`, `seek`, `rt`, `cy`, `cy_kf`, `noautorotate`, `grade`, `subs_aparte`,
+`aai_rango`) responde 422: no se ignora en silencio. El `grade` esta prohibido desde el 17 nov.
+
+### Comparacion con C1139 (MP4 del Mac de Dylan)
+
+| | Dylan (Mac) | Taller (Docker) |
+|---|---|---|
+| Duracion | 16,913 s | 16,900 s |
+| Volumen integrado | −15,1 LUFS | −15,2 LUFS |
+| Rango de volumen | 3,8 LU | 3,4 LU (3,9 sin voz mejorada) |
+| Pico | −1,8 dBFS | −1,6 dBFS |
+| Imagen (SSIM, 1.0 = igual) | | 0,98 |
+
+El encuadre, el color y la posicion y el tamano de los subtitulos coinciden a la vista. La
+comparacion no es bit a bit: cambian el codificador y la version de FFmpeg. El taller usa las
+palabras de Dylan en esta prueba para aislar el render de la transcripcion.
 
 ## Correrlo
 
