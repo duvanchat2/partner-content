@@ -53,14 +53,29 @@ para mejorar la ortografia de los subtitulos (Whisper escribio «enseñan», «u
 ## Endpoints
 
 - `GET /health`: estado del servicio (siempre abierto).
-- `POST /transcribe`: body `{"video": "ruta", "language": "es"}`. La ruta es relativa a `MEDIA_DIR`
-  (o absoluta dentro de ella). Devuelve palabras con tiempos y cuanto tardo cada etapa:
+- `POST /transcribe`: body `{"video": "ruta", "language": "es", "formato": "json", "decimales": 1}`. La ruta es
+  relativa a `MEDIA_DIR` (o absoluta dentro de ella). Con `formato: "json"` (por defecto) devuelve las palabras con
+  tiempos, cuanto tardo cada etapa y `texto`, la transcripcion lista para pegar en Claude o ChatGPT:
 
 ```json
 {"language": "es", "duration_s": 6.83,
  "words": [{"word": "Hola,", "start": 0.0, "end": 0.28}],
+ "texto": "[00:00.0-00:00.3] Hola,",
  "timing": {"extract_s": 1.1, "model_load_s": 0.0, "transcribe_s": 19.43, "total_s": 21.63}}
 ```
+
+  Con `formato: "texto"` devuelve solo el texto (`text/plain`), una linea por frase con inicio y fin:
+
+```
+[00:12.4-00:15.8] Esta es la frase que se dijo.
+[00:16.9-00:21.0] Y esta es la siguiente.
+```
+
+  Sin perdida hacia `keep` y `piezas`: el inicio se redondea hacia abajo y el fin hacia arriba (con
+  `decimales: 1`, decimas; con `2`, centesimas, exacto a las palabras), asi que el intervalo impreso siempre
+  contiene a las palabras y nunca recorta una silaba. `keep` y `piezas` salen directo de las marcas de las
+  lineas elegidas (`app/transcribe/texto.py`: `parsear` y `a_tramos`). El fin esta en la linea porque con solo el
+  inicio no se puede reconstruir `keep`.
 
 `model_load_s` solo es mayor que 0 en la primera llamada (carga el modelo; la primera vez
 tambien lo descarga). Si `API_KEY` esta definida en `.env`, hay que enviar el header `X-API-Key`.
