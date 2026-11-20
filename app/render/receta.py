@@ -1,12 +1,14 @@
 """Receta de un clip: las decisiones (que cortar, que musica). Mismo formato que clips.json de Dylan.
 
 Solo se aceptan los campos que el taller sabe ejecutar. Un campo desconocido o todavia no
-soportado (guion, pausa, seek, rt, cy, cy_kf, noautorotate, grade, subs_aparte...) falla con un
+soportado (guion, seek, rt, cy, cy_kf, noautorotate, grade, subs_aparte...) falla con un
 mensaje claro en vez de ignorarse, para no entregar un clip distinto al pedido.
 """
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Tramo = tuple[float, float]
+MAX_PAUSA_S = 10.0
+TOLERANCIA_PAUSA_S = 0.5  # `fin` de una pausa puede quedar hasta esto despues del final de un tramo
 
 
 class Receta(BaseModel):
@@ -18,6 +20,7 @@ class Receta(BaseModel):
     cx: float = Field(default=0.5, ge=0, le=1)  # centro horizontal del recorte (0 a 1)
     reglas: str | None = None            # clave de plantilla.cortes.reglas; vacio = regla_defecto
     sin_huecos: bool = False             # apaga el corte de pausas (audio con ruido)
+    pausa: list[tuple[float, float]] = []  # [fin, segundos]: silencio que se agrega tras el corte que contiene ese tiempo
     tope: list[float] = []               # cortes fijados a mano
     piso: list[float] = []               # inicios fijados a mano
     musica: str | None = None            # archivo dentro de la carpeta de musica de la plantilla
@@ -41,6 +44,9 @@ class Receta(BaseModel):
         for a, b in (self.keep or []) + (self.piezas or []):
             if b <= a:
                 raise ValueError(f"tramo invalido [{a}, {b}]: el final debe ser mayor que el inicio")
+        for fin, seg in self.pausa:
+            if fin < 0 or not 0 < seg <= MAX_PAUSA_S:
+                raise ValueError(f"pausa invalida [{fin}, {seg}]: usa [fin, segundos] con 0 < segundos <= {MAX_PAUSA_S:g}")
         return self
 
     @property

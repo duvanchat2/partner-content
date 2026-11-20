@@ -100,6 +100,9 @@ class Cortes(_Estricto):
     percentil_ruido: float = Field(ge=0, le=100)
     umbral_sobre_ruido_db: float = Field(gt=0)
     paso_s: float = Field(gt=0)
+    radio_valle_s: float = Field(gt=0)          # cada corte se ajusta al valle de energia mas cercano, a +-este tiempo
+    respiro_tolerancia_s: float = Field(gt=0)   # con final_extra_s > 0, el respiro final puede variar +-este tiempo
+    golpe_max_s: float = Field(gt=0)            # un golpe de voz de hasta esta duracion, seguido de un valle y la palabra, es un conteo
     fade_in_pieza_s: float = Field(ge=0)
     fade_out_pieza_s: float = Field(ge=0)
     reglas: dict[str, ReglaCorte]

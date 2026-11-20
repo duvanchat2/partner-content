@@ -38,15 +38,19 @@ def entradas_audio(hay_musica: bool, hay_mejorada: bool) -> dict[str, int]:
 
 
 def construir_audio(pieces, receta: Receta, tpl: Template, dur: float, mus_vol: float | None,
-                    ganancia_mejorada_db: float | None, entradas: dict[str, int], voz_lufs: float) -> str:
+                    ganancia_mejorada_db: float | None, entradas: dict[str, int], voz_lufs: float,
+                    pausas: dict[int, float] | None = None) -> str:
+    """`pausas`: {indice de pieza: segundos de silencio que se agregan tras esa pieza}."""
+    pausas = pausas or {}
     L: list[str] = []
     cortes = tpl.cortes
     for i, (s, e) in enumerate(pieces):
         d = e - s
         fi, fo = min(cortes.fade_in_pieza_s, d / 4), min(cortes.fade_out_pieza_s, d / 4)
+        pad = f",apad=pad_dur={pausas[i]:.3f}" if i in pausas else ""
         L.append(
             f"[0:a]atrim=start={s}:end={e},asetpts=PTS-STARTPTS,afade=t=in:d={fi:.3f},"
-            f"afade=t=out:st={d - fo:.3f}:d={fo:.3f}[a{i}];"
+            f"afade=t=out:st={d - fo:.3f}:d={fo:.3f}{pad}[a{i}];"
         )
     n_p = len(pieces)
     L.append("".join(f"[a{i}]" for i in range(n_p)) + f"concat=n={n_p}:v=0:a=1[ac];")
@@ -80,18 +84,21 @@ def construir_audio(pieces, receta: Receta, tpl: Template, dur: float, mus_vol: 
 
 
 def construir_video(pieces, receta: Receta, tpl: Template, dur: float, luts: list[str],
-                    ass: str | None, fontsdir: str | None) -> str:
+                    ass: str | None, fontsdir: str | None, pausas: dict[int, float] | None = None) -> str:
+    """`pausas`: {indice de pieza: segundos}; en el video, el ultimo cuadro de esa pieza se mantiene."""
+    pausas = pausas or {}
     L: list[str] = []
     F = _fps_float(receta.fps) if receta.fps else None
     for i, (s, e) in enumerate(pieces):
         d = e - s
+        pad = f",tpad=stop_mode=clone:stop_duration={pausas[i]:.3f}" if i in pausas else ""
         if F:  # cuadros enteros del bruto por pieza: sin cuadro repetido en cada corte (29,97)
-            t0 = sum(b - a for a, b in pieces[:i])
+            t0 = sum(b - a + pausas.get(k, 0) for k, (a, b) in enumerate(pieces[:i]))
             fa = round(s * F)
             n = round((t0 + d) * F) - round(t0 * F)
-            L.append(f"[0:v]trim=start_frame={fa}:end_frame={fa + n},setpts=PTS-STARTPTS[v{i}];")
+            L.append(f"[0:v]trim=start_frame={fa}:end_frame={fa + n},setpts=PTS-STARTPTS{pad}[v{i}];")
         else:
-            L.append(f"[0:v]trim=start={s}:end={e},setpts=PTS-STARTPTS[v{i}];")
+            L.append(f"[0:v]trim=start={s}:end={e},setpts=PTS-STARTPTS{pad}[v{i}];")
     n_p = len(pieces)
     L.append("".join(f"[v{i}]" for i in range(n_p)) + f"concat=n={n_p}:v=1:a=0[vc];")
 

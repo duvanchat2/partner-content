@@ -51,7 +51,10 @@ cortes:
   regla_defecto: respiro
   percentil_ruido: 10       # el umbral de silencio = ruido (percentil) + umbral_sobre_ruido_db
   umbral_sobre_ruido_db: 9
-  paso_s: 0.01
+  paso_s: 0.01              # la energia de la voz se mide cada 10 ms
+  radio_valle_s: 0.3        # cada corte se ajusta al valle de energia mas cercano, dentro de +-0,3 s
+  respiro_tolerancia_s: 0.1 # regla con respiro: queda entre 0,8 y 1,0 s tras la ultima palabra (0,9 +- 0,1)
+  golpe_max_s: 0.1          # golpe corto + valle + palabra = conteo en voz baja; se corta en el valle
   fade_in_pieza_s: 0.03
   fade_out_pieza_s: 0.04
   reglas:

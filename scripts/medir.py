@@ -117,6 +117,33 @@ def post_json(url: str, payload: dict, api_key: str = "", timeout: float = 7200)
     return status, body, seg
 
 
+def get_json(url: str, api_key: str = "", timeout: float = 60):
+    headers = {"X-API-Key": api_key} if api_key else {}
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout) as r:
+            return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        try:
+            return e.code, json.loads(e.read())
+        except ValueError:
+            return e.code, None
+
+
+def render_y_esperar(base: str, payload: dict, api_key: str, timeout: float, cada_s: float = 1.0):
+    """POST /render (devuelve el job_id) y consulta GET /jobs/{id} hasta que termina.
+    Devuelve (http_del_post, estado_final_del_trabajo, segundos_desde_el_envio_hasta_terminar)."""
+    t0 = time.perf_counter()
+    status, body, _ = post_json(f"{base}/render", payload, api_key, timeout)
+    if status != 202 or not body:
+        return status, body, time.perf_counter() - t0
+    while time.perf_counter() - t0 < timeout:
+        st, job = get_json(f"{base}{body['estado_url']}", api_key)
+        if st == 200 and job["estado"] in ("listo", "error"):
+            return status, job, time.perf_counter() - t0
+        time.sleep(cada_s)
+    return status, {"estado": "error", "error": f"no termino en {timeout} s"}, time.perf_counter() - t0
+
+
 def _servidor(contenedor):
     info = {"modo_medicion": f"docker stats ({contenedor})" if contenedor else "sistema completo (psutil)"}
     try:
@@ -166,9 +193,8 @@ def run(args) -> dict:
             recetas = json.load(open(args.recetas, encoding="utf-8"))
             for clip in args.clips:
                 a = time.monotonic()
-                status, body, seg = post_json(
-                    f"{base}/render",
-                    {"video": args.video, "receta": recetas[clip], "plantilla": args.plantilla},
+                status, job, seg = render_y_esperar(
+                    base, {"video": args.video, "receta": recetas[clip], "plantilla": args.plantilla},
                     api_key, args.timeout,
                 )
                 b = time.monotonic()
@@ -176,8 +202,10 @@ def run(args) -> dict:
                     render["disponible"] = False
                     render["nota"] = "El endpoint /render todavia no existe en este servidor."
                     break
+                ok = status == 202 and job and job.get("estado") == "listo"
                 render["clips"].append({
-                    "clip": clip, "estado": status, "segundos": round(seg, 2),
+                    "clip": clip, "estado": "listo" if ok else (job or {}).get("error") or f"HTTP {status}",
+                    "segundos": round(seg, 2), "clip_s": (job or {}).get("info", {}) and job["info"].get("duracion_s"),
                     "recursos": summarize(sampler.samples, a, b),
                 })
         else:
@@ -216,10 +244,10 @@ def format_report(res: dict) -> str:
     if r.get("nota"):
         L.append(f"- {r['nota']}")
     if r["clips"]:
-        L += ["", "| clip | HTTP | segundos | CPU pico | RAM pico |", "|---|---|---|---|---|"]
+        L += ["", "| clip | estado | duracion del clip (s) | segundos de render | CPU pico | RAM pico |", "|---|---|---|---|---|---|"]
         for c in r["clips"]:
             rc = c["recursos"]
-            L.append(f"| {c['clip']} | {c['estado']} | {c['segundos']} | {rc['cpu_pico_pct']}% | {rc['ram_pico_mb']} MB |")
+            L.append(f"| {c['clip']} | {c['estado']} | {c.get('clip_s')} | {c['segundos']} | {rc['cpu_pico_pct']}% | {rc['ram_pico_mb']} MB |")
     L += ["", "## Total de la corrida", f"- {_rec(res['recursos_total'])}"]
     return "\n".join(L)
 

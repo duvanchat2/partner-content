@@ -1,7 +1,9 @@
 import asyncio
 from contextlib import asynccontextmanager
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 
 from app.api import health, render, templates, transcribe
 from app.cleanup import periodic_sweep
@@ -15,8 +17,29 @@ async def lifespan(app: FastAPI):
     task.cancel()
 
 
-app = FastAPI(title="Partner Content - taller de edicion", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="Partner Content - taller de edicion", version="0.2.0", lifespan=lifespan)
 app.include_router(health.router)
 app.include_router(transcribe.router)
 app.include_router(templates.router)
 app.include_router(render.router)
+
+
+def mensaje_validacion(errores: list[dict]) -> tuple[list[dict], str]:
+    """Errores de Pydantic -> (detalle limpio, mensaje legible en espanol)."""
+    detalle = []
+    for e in errores:
+        campo = ".".join(str(x) for x in e["loc"] if x != "body")
+        if e["type"] == "missing":
+            msg = "falta este campo"
+        elif e["type"] == "extra_forbidden":
+            msg = "campo no soportado por el taller (no se ignora en silencio)"
+        else:
+            msg = e["msg"].removeprefix("Value error, ")
+        detalle.append({"campo": campo, "mensaje": msg})
+    return detalle, "; ".join(f"{d['campo']}: {d['mensaje']}" for d in detalle)
+
+
+@app.exception_handler(RequestValidationError)
+async def _pedido_invalido(request: Request, exc: RequestValidationError):
+    detalle, texto = mensaje_validacion(exc.errors())
+    return JSONResponse(status_code=422, content={"detail": texto, "errores": detalle})

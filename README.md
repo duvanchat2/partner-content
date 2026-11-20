@@ -3,9 +3,9 @@
 Servicio que transcribe, corta, pone subtitulos, mezcla musica y renderiza video.
 Es codigo determinista, sin IA de pago. Corre en un VPS Linux con Docker.
 
-> Estado: semana 1, en construccion. Hecho: servidor base, transcripcion, plantillas y script de
-> medicion. Pendiente: render (`POST /render`), que espera los archivos de Dylan (LUT, musica, fuente,
-> clips.json). Hasta entonces los LUT y la musica de Kenny figuran como `assets_faltantes`.
+> Estado: herramienta INTERNA del equipo durante las fases del programa; no se entrega al cliente.
+> Lo que se lleva el cliente son sus fichas (`fichas/`), que corren en su Claude o su ChatGPT.
+> Hecho: servidor, transcripcion, plantillas, medicion y render en dos llamadas (`POST /render` + `GET /jobs/{id}`).
 
 ## Plantillas de estilo
 
@@ -23,7 +23,7 @@ Con la API levantada y un video en `media/`:
 
 ```bash
 python scripts/medir.py --video entrevista-20min.mp4 --salida medicion.json
-# con render por clip (cuando exista /render):
+# con render por clip (POST /render y espera a GET /jobs/{id}):
 python scripts/medir.py --video entrevista-20min.mp4 --recetas clips.json --clips C1138 C1140
 ```
 
@@ -71,18 +71,41 @@ Motor: `TRANSCRIBER=whisper` (por defecto, CPU, gratis) o `TRANSCRIBER=assemblya
 el audio extraido y borra la transcripcion de sus servidores al terminar; clave en `ASSEMBLYAI_API_KEY`).
 
 - `POST /render`: body `{"video": "C1139.MP4", "receta": {...}, "plantilla": "kenny", "palabras": [...]}`.
-  `receta` es una entrada de `clips.json`; `palabras` es opcional (`[[palabra, inicio, fin], ...]`; si
-  falta, se transcribe con el motor configurado). Devuelve el MP4 (`video/mp4`) y, en el header
-  `X-Render-Info`, la duracion, las piezas, los tiempos por etapa, el volumen final (`lufs_final`) y el
-  pico (`pico_dbtp`). El video no se conserva: los temporales se borran al enviar la respuesta.
+  `receta` es UNA entrada de `clips.json` (formato de Dylan, sin cambios); `palabras` es opcional
+  (`[[palabra, inicio, fin], ...]`; si falta, se transcribe con el motor configurado). Valida de inmediato
+  (receta, video, plantilla, musica, pausa) y responde **202** con el `job_id`; si algo esta mal, 422 con un
+  mensaje claro (`{"detail": "receta.cx: ...", "errores": [{"campo", "mensaje"}]}`) o 404 si la plantilla no existe.
+- `GET /jobs/{id}`: estado (`en_cola`, `en_marcha`, `listo`, `error`), `info` (duracion, tiempos por etapa,
+  `lufs_final`, `pico_dbtp`), `advertencias` y, si esta listo, `descarga`.
+- `GET /jobs/{id}/download`: el MP4 (`video/mp4`). Los temporales (el MP4 y `job.json`) se borran a las
+  `TEMP_TTL_HOURS` (24 h); despues, 404. Todas piden `X-API-Key` si `API_KEY` esta definida (solo `/health` es abierto).
 
-Campos de receta soportados: `nombre`, `keep`, `piezas`, `cx`, `reglas` (`respiro` o `v1`),
+```bash
+curl -s -H "X-API-Key: $KEY" -X POST localhost:8000/render -H 'Content-Type: application/json'   -d '{"video":"C1139.MP4","plantilla":"kenny","receta":{"nombre":"x","keep":[[1.1,4.3]],"pausa":[[4.3,0.6]]}}'
+curl -s -H "X-API-Key: $KEY" localhost:8000/jobs/<job_id>
+curl -s -H "X-API-Key: $KEY" -o clip.mp4 localhost:8000/jobs/<job_id>/download
+```
+
+**Como corta.** La energia de la voz se mide cada 10 ms (ventana de 30 ms). Cada corte se ajusta al valle de
+energia mas cercano, dentro de ±0,3 s del tiempo de Whisper (`cortes.radio_valle_s` en la plantilla); no corta
+en el tiempo que dice Whisper. Con la regla `respiro` el clip termina 0,8 a 1,0 s despues del final real de la
+voz (`final_extra_s` 0,9 ± `respiro_tolerancia_s` 0,1). Si hay un golpe corto (≤ `golpe_max_s`, 0,1 s), luego un
+valle y despues la palabra, es un conteo en voz baja y el corte cae en ese valle.
+
+**Color.** Se aplica el LUT de la plantilla. Si el archivo no existe, se renderiza sin LUT, la respuesta trae
+una advertencia (`advertencias`) y el trabajo NO falla.
+
+Campos de receta soportados: `nombre`, `keep`, `piezas`, `cx`, `reglas` (`respiro` o `v1`), `pausa`,
 `sin_huecos`, `tope`, `piso`, `musica`, `mus_off`, `mus_lufs`, `fix`, `wfix`, `saltos`, `minus`,
 `margen_v`, `fps`, `mejorada` (ruta del .wav dentro de `MEDIA_DIR`), `voz_I`, `limitar_voz`, `slog`.
-Todo lo demas (`guion`, `pausa`, `seek`, `rt`, `cy`, `cy_kf`, `noautorotate`, `grade`, `subs_aparte`,
+`fix` es `{"mal oido": "correcto"}`; la clave se aplica como expresion regular, asi que evita signos como `?` o `.`.
+`pausa` es `[[fin, segundos]]`: agrega ese silencio (el ultimo cuadro se mantiene) tras el corte que contiene `fin`.
+Todo lo demas (`guion`, `seek`, `rt`, `cy`, `cy_kf`, `noautorotate`, `grade`, `subs_aparte`,
 `aai_rango`) responde 422: no se ignora en silencio. El `grade` esta prohibido desde el 17 nov.
 
 ### Comparacion con C1139 (MP4 del Mac de Dylan)
+
+Medida el 19 nov con el corte anterior (antes del ajuste al valle ±0,3 s); no se repitio con el corte nuevo.
 
 | | Dylan (Mac) | Taller (Docker) |
 |---|---|---|

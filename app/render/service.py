@@ -1,7 +1,7 @@
-"""POST /render: video + receta + plantilla -> MP4.
+"""Render: video + receta + plantilla -> MP4.
 
-Pasos: cortes en el silencio real, subtitulos, color (LUT), mezcla de audio y exportacion.
-Los temporales viven en work_dir/jobs/<id> y los borra quien llama (la API, tras enviar el MP4).
+Pasos: cortes en el valle de energia real, subtitulos, color (LUT), mezcla de audio y exportacion.
+Corre como trabajo en segundo plano (app/jobs.py); los temporales viven en work_dir/jobs/<id>.
 """
 import logging
 import re
@@ -17,7 +17,7 @@ from typing import Callable
 from app.config import Settings
 from app.render import graph, subs
 from app.render.cuts import Cortador, calcular_db
-from app.render.receta import Receta
+from app.render.receta import TOLERANCIA_PAUSA_S, Receta
 from app.templates.loader import load_template, missing_assets
 from app.transcribe.service import extract_audio
 
@@ -38,6 +38,7 @@ class Resultado:
     duracion_s: float
     piezas: int
     segundos: dict
+    advertencias: list[str]
 
 
 def _lufs(args: list[str]) -> float:
@@ -84,19 +85,66 @@ def _bajo(base: Path, rel: str, que: str) -> Path:
     return p
 
 
+def asignar_pausas(receta: Receta, pieces: list[tuple[float, float]]) -> dict[int, float]:
+    """{indice de pieza: segundos}. Cada `pausa` [fin, s] va tras la pieza que contiene `fin`
+    (o la ultima que empieza antes); `fin` no puede quedar mas alla del final de esa pieza + tolerancia."""
+    out: dict[int, float] = {}
+    for fin, seg in receta.pausa:
+        idx = max((i for i, (p, _) in enumerate(pieces) if p <= fin + 0.05), default=None)
+        if idx is None or fin > pieces[idx][1] + TOLERANCIA_PAUSA_S + 1.5:
+            raise RenderError(f"pausa [{fin}, {seg}]: el tiempo {fin} no cae dentro de ningun tramo del clip")
+        out[idx] = out.get(idx, 0.0) + seg
+    return out
+
+
+def _luts(tpl, templates_dir: Path, slog: bool) -> tuple[list[str], list[str]]:
+    """(rutas de LUT a aplicar, advertencias). Si falta algun archivo se renderiza sin LUT: no falla."""
+    lista = tpl.color.lut if slog else tpl.color.lut[-1:]
+    faltan = [p for p in lista if not (templates_dir / p).is_file()]
+    if faltan:
+        return [], ["Sin LUT: no existe " + ", ".join(faltan) + " en la carpeta de plantillas. "
+                    "Se renderizo sin correccion de color."]
+    return [str(templates_dir / p) for p in lista], []
+
+
 class Renderer:
     def __init__(self, settings: Settings, transcribir: Callable[[Path], dict]):
         self._s = settings
         self._transcribir = transcribir
 
-    def render(self, video: Path, receta: Receta, plantilla: str, palabras=None) -> Resultado:
+    def validar(self, receta: Receta, plantilla: str) -> list[str]:
+        """Revisa lo que se puede revisar sin renderizar (plantilla, regla, musica, pausas).
+        Devuelve las advertencias; lanza TemplateNotFound / TemplateError / RenderError si no se puede cumplir."""
+        s = self._s
+        tpl = load_template(plantilla, s.templates_dir)
+        faltan = [x for x in missing_assets(tpl, s.templates_dir) if x not in tpl.color.lut]  # el LUT solo avisa
+        if faltan:
+            raise RenderError("A la plantilla le faltan archivos: " + ", ".join(faltan))
+        regla = receta.reglas or tpl.cortes.regla_defecto
+        if regla not in tpl.cortes.reglas:
+            raise RenderError(
+                f"La regla de corte '{regla}' no existe en la plantilla (disponibles: {', '.join(tpl.cortes.reglas)})")
+        if receta.musica:
+            _bajo(s.templates_dir / tpl.audio.musica.carpeta, receta.musica, "Musica")
+        if receta.mejorada:
+            _bajo(s.media_dir, receta.mejorada, "Voz mejorada")
+        for fin, seg in receta.pausa:
+            if not any(a - 0.05 <= fin <= b + TOLERANCIA_PAUSA_S for a, b in receta.tramos):
+                raise RenderError(f"pausa [{fin}, {seg}]: el tiempo {fin} no cae dentro de ningun tramo de la receta")
+        return _luts(tpl, s.templates_dir, receta.slog)[1]
+
+    def render(self, video: Path, receta: Receta, plantilla: str, palabras=None, job: Path | None = None) -> Resultado:
+        """`job`: carpeta de trabajo (la crea y la borra al fallar el propio Renderer solo si no se pasa)."""
         with _ocupado:
-            job = self._s.work_dir / "jobs" / uuid.uuid4().hex
-            job.mkdir(parents=True)
+            propio = job is None
+            if propio:
+                job = self._s.work_dir / "jobs" / uuid.uuid4().hex
+            job.mkdir(parents=True, exist_ok=True)
             try:
                 return self._render(job, video, receta, plantilla, palabras)
             except BaseException:
-                shutil.rmtree(job, ignore_errors=True)
+                if propio:
+                    shutil.rmtree(job, ignore_errors=True)
                 raise
 
     def _render(self, job: Path, video: Path, receta: Receta, plantilla: str, palabras) -> Resultado:
@@ -104,9 +152,10 @@ class Renderer:
         tiempos: dict[str, float] = {}
         s = self._s
         tpl = load_template(plantilla, s.templates_dir)
-        faltan = missing_assets(tpl, s.templates_dir)
+        faltan = [x for x in missing_assets(tpl, s.templates_dir) if x not in tpl.color.lut]
         if faltan:
             raise RenderError("A la plantilla le faltan archivos: " + ", ".join(faltan))
+        luts, advertencias = _luts(tpl, s.templates_dir, receta.slog)  # LUT ausente: se renderiza sin el y se avisa
 
         regla_nombre = receta.reglas or tpl.cortes.regla_defecto
         if regla_nombre not in tpl.cortes.reglas:
@@ -143,13 +192,14 @@ class Renderer:
                 tramos, receta.tope, receta.piso)
         if not pieces:
             raise RenderError("Los cortes no dejaron ningun tramo")
-        dur = sum(q - p for p, q in pieces)
+        pausas = asignar_pausas(receta, pieces)
+        dur = sum(q - p for p, q in pieces) + sum(pausas.values())
         tiempos["cortes_s"] = round(time.perf_counter() - t0, 2)
 
         # subtitulos
         ass_path = None
         if tpl.subtitulos.activo:
-            items = subs.bloques(words, tramos, pieces, receta, tpl.subtitulos.max_caracteres_bloque)
+            items = subs.bloques(words, tramos, pieces, receta, tpl.subtitulos.max_caracteres_bloque, pausas)
             ass_path = job / "subs.ass"
             ass_path.write_text(
                 subs.generar_ass(items, tpl.subtitulos, tpl.formato.ancho, tpl.formato.alto, receta.margen_v),
@@ -180,7 +230,7 @@ class Renderer:
 
         def pasada(voz_lufs: float) -> tuple[float, float]:
             sc = job / "audio.txt"
-            sc.write_text(graph.construir_audio(pieces, receta, tpl, dur, mus_vol, g_mej, entradas, voz_lufs),
+            sc.write_text(graph.construir_audio(pieces, receta, tpl, dur, mus_vol, g_mej, entradas, voz_lufs, pausas),
                           encoding="utf-8")
             cmd_a = graph.comando_audio(str(video), str(musica) if musica else None,
                                         str(mejorada) if mejorada else None, str(sc), str(wav_audio))
@@ -206,10 +256,9 @@ class Renderer:
         tiempos["intentos_audio"] = len(pruebas)
 
         # pasada de video, con el audio ya terminado
-        luts = [str(s.templates_dir / p) for p in tpl.color.lut]
         sv = job / "video.txt"
         sv.write_text(graph.construir_video(pieces, receta, tpl, dur, luts,
-                                            str(ass_path) if ass_path else None, fontsdir), encoding="utf-8")
+                                            str(ass_path) if ass_path else None, fontsdir, pausas), encoding="utf-8")
         nombre = re.sub(r"[^\w\- ]", "", receta.nombre or video.stem).strip() or "clip"
         out = job / f"{nombre}.mp4"
         t0 = time.perf_counter()
@@ -220,4 +269,4 @@ class Renderer:
             raise RenderError("FFmpeg fallo: " + r.stderr.strip()[-600:])
         tiempos["total_s"] = round(time.perf_counter() - t_total, 2)
         log.info("render %s: %d piezas, %.1fs de clip, %.1fs en total", nombre, len(pieces), dur, tiempos["total_s"])
-        return Resultado(out, job, nombre, round(dur, 2), len(pieces), tiempos)
+        return Resultado(out, job, nombre, round(dur, 2), len(pieces), tiempos, advertencias)

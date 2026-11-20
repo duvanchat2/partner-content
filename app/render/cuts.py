@@ -14,6 +14,8 @@ VENTANA_S = 0.03           # ventana de energia (RMS)
 ARRANQUE_DB = 3            # un arranque de voz sube este margen sobre el umbral de silencio
 MAX_ADELANTO_FIN_S = 0.35  # cuanto se busca el final real de la voz tras la ultima palabra
 MIN_PIEZA_S = 0.06
+VALLE_MIN_S = 0.08         # un valle de al menos esto separa un golpe de conteo de la palabra que sigue
+VENTANA_MIN_LOCAL = 5      # un valle es un minimo local en +-5 cuadros (50 ms con paso de 10 ms)
 
 Palabra = tuple[str, float, float]
 Pieza = tuple[float, float]
@@ -37,6 +39,9 @@ class Cortador:
     def __init__(self, db: np.ndarray, words: list[Palabra], cortes: Cortes, regla: ReglaCorte,
                  sin_huecos: bool = False):
         self.db, self.words, self.regla = db, words, regla
+        self.radio = cortes.radio_valle_s
+        self.tol_respiro = cortes.respiro_tolerancia_s
+        self.golpe_max = cortes.golpe_max_s
         self.step = cortes.paso_s
         self.th = float(np.percentile(db, cortes.percentil_ruido)) + cortes.umbral_sobre_ruido_db
         self.min_gap = 99.0 if sin_huecos else regla.pausa_minima_s
@@ -48,6 +53,54 @@ class Cortador:
             i += 1
         return i * self.step
 
+    def valle(self, t: float, lo: float, hi: float) -> float:
+        """Valle de energia mas cercano a `t`, dentro de [lo, hi] y de +-radio_valle_s.
+
+        Un valle es un minimo local de la energia (en +-50 ms) por debajo del umbral de silencio.
+        Si no hay ninguno, se usa el punto de menor energia de la ventana. Empata el mas cercano a `t`.
+        """
+        db, st = self.db, self.step
+        a, b = max(lo, t - self.radio), min(hi, t + self.radio)
+        if b < a:
+            return min(max(t, lo), hi)
+        i0 = min(int(round(a / st)), len(db) - 1)
+        i1 = min(max(int(round(b / st)), i0), len(db) - 1)
+        cand = [i for i in range(i0, i1 + 1)
+                if db[i] < self.th and db[i] <= db[max(0, i - VENTANA_MIN_LOCAL):i + VENTANA_MIN_LOCAL + 1].min() + 1e-9]
+        if not cand:
+            cand = [i0 + int(np.argmin(db[i0:i1 + 1]))]
+        return min(cand, key=lambda i: (abs(i * st - t), db[i])) * st
+
+    def _dur(self, cuadros: int) -> float:
+        """Duracion real de un tramo de voz que ocupa `cuadros` cuadros activos: la ventana de 30 ms lo ensancha."""
+        return cuadros * self.step - VENTANA_S + self.step
+
+    def _tras_golpe(self, s: float) -> tuple[float, float | None]:
+        """Si en `s` empieza un golpe corto (<= golpe_max_s) seguido de un valle y luego la palabra, es un
+        conteo en voz baja: devuelve (inicio de la palabra, fin del golpe). Si no, (s, None)."""
+        db, st, th = self.db, self.step, self.th
+        i, lim = int(max(0, s - 0.05) / st), min(int((s + self.radio) / st), len(db) - 1)
+        while i < lim and db[i] < th:
+            i += 1
+        if i >= lim:
+            return s, None
+        j = i
+        while j < len(db) and db[j] >= th:
+            j += 1
+        if self._dur(j - i) > self.golpe_max + 1e-9:
+            return s, None                         # es la palabra, no un golpe
+        k = j
+        while k < len(db) and db[k] < th:
+            k += 1
+        if k >= len(db) or (k - j) * st + VENTANA_S - st < VALLE_MIN_S - 1e-9 or k * st > s + self.radio + 0.05:
+            return s, None
+        m = k
+        while m < len(db) and db[m] >= th:
+            m += 1
+        if self._dur(m - k) <= self.golpe_max + 1e-9:
+            return s, None                         # otro golpe corto, no una palabra
+        return k * st, j * st
+
     def _end_snap(self, e: float) -> float:
         db, st = self.db, self.step
         nxt = min([s for _, s, _ in self.words if s >= e + 0.01] or [1e9])
@@ -57,18 +110,25 @@ class Cortador:
         voz = min(i * st, e + MAX_ADELANTO_FIN_S)  # donde de verdad termina la voz
         extra = self.regla.final_extra_s
         if extra == 0:  # final pegado a la voz
-            return min(i * st + 0.05, e + MAX_ADELANTO_FIN_S, max(e, nxt - 0.03))
-        lim2 = self._next_onset(voz + 0.05) - 0.10  # nunca hasta el arranque de la palabra siguiente
-        return max(voz, min(voz + extra, nxt - 0.12, lim2))
+            techo = max(e, nxt - 0.03)
+            t = min(i * st + 0.05, e + MAX_ADELANTO_FIN_S, techo)
+            return self.valle(t, min(max(e, t - self.radio), t), max(t, min(t + self.radio, techo)))
+        techo = min(nxt - 0.12, self._next_onset(voz + 0.05) - 0.10)  # nunca hasta el arranque de la palabra siguiente
+        t = max(voz, min(voz + extra, techo))
+        # respiro: el valle se busca solo en la banda extra +- tolerancia tras el fin de la voz
+        return self.valle(t, min(max(voz, t - self.tol_respiro), t), max(t, min(t + self.tol_respiro, techo)))
 
     def _start_snap(self, s: float) -> float:
+        s, fin_golpe = self._tras_golpe(s)  # tras un conteo en voz baja, el corte cae en el valle antes de la palabra
         # no retroceder hasta la palabra anterior (puede ser justo lo que se quito)
         db, st = self.db, self.step
         prev = max([e for _, _, e in self.words if e <= s - 0.01] or [0])
-        i, lim = int(s / st), int(max(0, s - 0.25, prev + 0.03) / st)
+        piso = max(0, s - 0.25, prev + 0.03, fin_golpe or 0)
+        i, lim = int(s / st), int(piso / st)
         while i > lim and not np.all(db[i - 4:i] < self.th):
             i -= 1
-        return max(0, i * st - 0.04)
+        t = max(0, i * st - 0.04, piso)
+        return self.valle(t, max(piso, t - self.radio), max(t, s - 0.02) if fin_golpe else max(t, s))
 
     def calcular(self, keep: list[Pieza], tope: list[float] = (), piso: list[float] = ()) -> list[Pieza]:
         db, st, r = self.db, self.step, self.regla
