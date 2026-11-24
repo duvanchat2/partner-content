@@ -14,10 +14,13 @@ MIN_BLOQUE_S = 0.3
 FIN_FRASE = re.compile(r"[.?!]$")
 
 
-def a_salida(t: float, pieces: list[tuple[float, float]]) -> float:
-    """Tiempo del video original a tiempo del clip final."""
+def a_salida(t: float, pieces: list[tuple[float, float]], pausas: dict[int, float] | None = None) -> float:
+    """Tiempo del video original a tiempo del clip final. `pausas` = {indice de pieza: segundos agregados tras ella}."""
+    pausas = pausas or {}
     acc = 0.0
-    for p, q in pieces:
+    for k, (p, q) in enumerate(pieces):
+        if k and k - 1 in pausas:
+            acc += pausas[k - 1]
         if t < p:
             return acc
         if t <= q:
@@ -30,7 +33,8 @@ def _ts(t: float) -> str:
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
-def bloques(words, tramos, pieces, receta: Receta, max_caracteres: int) -> list[tuple[str, float, float]]:
+def bloques(words, tramos, pieces, receta: Receta, max_caracteres: int,
+            pausas: dict[int, float] | None = None) -> list[tuple[str, float, float]]:
     """Devuelve [(texto, inicio_salida, fin_salida)]."""
     ws = [(wd, s, e) for wd, s, e in words if any(a - 0.05 <= s <= b + 0.05 for a, b in tramos)]
     for t0, t1, txt in receta.wfix:
@@ -74,10 +78,10 @@ def bloques(words, tramos, pieces, receta: Receta, max_caracteres: int) -> list[
 
     out = []
     for i, c in enumerate(chunks):
-        t0 = a_salida(c[0][1], pieces)
-        t1 = a_salida(c[-1][2], pieces) + COLA_BLOQUE_S
+        t0 = a_salida(c[0][1], pieces, pausas)
+        t1 = a_salida(c[-1][2], pieces, pausas) + COLA_BLOQUE_S
         if i + 1 < len(chunks):
-            t1 = min(t1 + EXTRA_ENTRE_BLOQUES_S, a_salida(chunks[i + 1][0][1], pieces))
+            t1 = min(t1 + EXTRA_ENTRE_BLOQUES_S, a_salida(chunks[i + 1][0][1], pieces, pausas))
         text = " ".join(x[0] for x in c).strip()
         text = re.sub(r"\b(\w+)( \1\b)+", r"\1", text, flags=re.I)  # "del del" -> "del"
         for old, new in receta.fix.items():  # palabras mal oidas

@@ -41,13 +41,20 @@ class _Stub(BaseHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self):
-        self._json(200, {"status": "ok"})
+        if self.path == "/jobs/abc":
+            n = self.server.consultas = getattr(self.server, "consultas", 0) + 1
+            self._json(200, {"job_id": "abc", "estado": "listo" if n >= 2 else "en_marcha",
+                             "info": {"duracion_s": 16.9}})
+        else:
+            self._json(200, {"status": "ok"})
 
     def do_POST(self):
         self.rfile.read(int(self.headers.get("Content-Length", 0)))
         if self.path == "/transcribe":
             self._json(200, {"language": "es", "duration_s": 100.0, "words": [{"word": "a", "start": 0, "end": 1}],
                              "timing": {"extract_s": 1.0, "model_load_s": 0.0, "transcribe_s": 250.0, "total_s": 251.0}})
+        elif self.path == "/render" and getattr(self.server, "con_render", False):
+            self._json(202, {"job_id": "abc", "estado": "en_cola", "estado_url": "/jobs/abc"})
         else:
             self._json(404, {"detail": "Not Found"})
 
@@ -71,3 +78,20 @@ def test_run_mide_transcripcion_y_avisa_que_render_no_existe(servidor, tmp_path)
     texto = medir.format_report(res)
     assert "2.5x el tiempo real" in texto
     assert "/render todavia no existe" in texto
+
+
+def test_run_mide_el_render_en_dos_llamadas(tmp_path):
+    srv = HTTPServer(("127.0.0.1", 0), _Stub)
+    srv.con_render = True
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        recetas = tmp_path / "clips.json"
+        recetas.write_text(json.dumps({"C1": {"nombre": "x", "piezas": [[0, 1]]}}))
+        args = Namespace(url=f"http://127.0.0.1:{srv.server_port}", video="v.mp4", recetas=str(recetas), clips=["C1"],
+                         plantilla="kenny", contenedor=None, intervalo=0.05, timeout=30, salida=None)
+        res = medir.run(args)
+        clip = res["render"]["clips"][0]
+        assert res["render"]["disponible"] is True and clip["estado"] == "listo" and clip["clip_s"] == 16.9
+        assert "| C1 | listo | 16.9 |" in medir.format_report(res)
+    finally:
+        srv.shutdown()

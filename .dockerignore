@@ -1,0 +1,14 @@
+# Nada de esto entra al contexto de build ni a la imagen: secretos, videos y datos locales.
+.env
+.git
+.venv
+.pytest_cache
+__pycache__
+*.pyc
+media
+work
+tests
+*.mp4
+*.mov
+*.wav
+*.mp3
