@@ -15,6 +15,7 @@ Si una sección está vacía, el agente lo dice y trabaja con lo que hay. Las se
 | Guionista | 1.3, 1.8, 4 En su voz, 5.4, 5.5 |
 | Experto en historias | 5.3 Historias, 6 Oferta y testimonios, 1.8 |
 | Editor de video | 7 Estilo visual (✂) |
+| Diseñador | 1.8 Reglas de marca, 4 En su voz, 7 El estilo visual (colores, tipografía, logo) |
 | Diseño de carruseles | 1.8, 4, 5.1, 5.4, 7 Colores y tipografías |
 | Gerente de redes | 5.1 Pesos, 5.3, (horarios: datos del Analizador) |
 | Community manager | 1.8, 4, 6 Oferta y dudas frecuentes |
