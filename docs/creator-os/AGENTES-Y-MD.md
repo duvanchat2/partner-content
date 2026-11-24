@@ -10,6 +10,7 @@ Si una sección está vacía, el agente lo dice y trabaja con lo que hay. Las se
 | Jefe de Calidad | 1.3, 1.8, 4 En su voz, 5.1, 5.4 |
 | Banco de ideas | 1.3, 5.1, 5.2 Temas por pilar, 5.4 |
 | Referenciador | 1.6 Creadores del nicho y competencia directa, 5.1 |
+| Viralidad | 1.8 Reglas de marca, 4 En su voz, 5.1 Pilares, Formatos, 7 El estilo visual |
 | Estratega digital | 5 Objetivo, 1.2, 6 Oferta, 5.4 |
 | Actualizaciones | 5 Canal principal, 5.1 |
 | Guionista | 1.3, 1.8, 4 En su voz, 5.4, 5.5 |
