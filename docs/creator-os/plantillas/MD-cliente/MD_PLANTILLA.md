@@ -63,6 +63,8 @@ Fuentes: **[B]** brief · **[E]** entrevista de inicio · **[IG]** análisis de 
 - **Referentes analizados:** [cuenta 1, cuenta 2, cuenta 3] [fuente]
 - **El hueco que dejan:** [lo que ninguno hace bien] [fuente]
 - **Por qué esta marca lo llena:** [fuente]
+- **Creadores del nicho que sirven de referencia** (los usa el Referenciador; no son competencia directa): [cuenta 1, cuenta 2, cuenta 3] [fuente]
+- **Competencia directa** (no se copia de aquí): [cuentas] [fuente]
 
 ### 1.7 El producto, en resumen
 [Lo que vende, en 2 o 3 líneas. El detalle va en la sección 6.] [fuente]
@@ -130,6 +132,7 @@ Fuentes: **[B]** brief · **[E]** entrevista de inicio · **[IG]** análisis de 
 ## 5. LA ESTRUCTURA DE CONTENIDO
 
 - **Canal principal:** [Instagram / TikTok / YouTube / otro]
+- **Cuentas:** [@instagram, @tiktok, canal de YouTube]
 - **Objetivo:** [__ % crecer / posicionar] · [__ % convertir a ___] [fuente]
 - **Cómo se tiene que sentir** (2 o 3 fuerzas en equilibrio): [fuente]
 - **Norte emocional:** [fuente]
@@ -184,6 +187,10 @@ Fuentes: **[B]** brief · **[E]** entrevista de inicio · **[IG]** análisis de 
 
 *(Repetir el bloque por cada producto o servicio.)*
 
+### Testimonios y casos que se pueden usar
+(Solo los que el cliente aprobó. Los agentes nunca inventan testimonios.)
+- [nombre o inicial] · [resultado en sus palabras] · [se puede mostrar la cara: sí / no] [fuente]
+
 ---
 
 ## 7. EL ESTILO VISUAL
@@ -202,6 +209,7 @@ Fuentes: **[B]** brief · **[E]** entrevista de inicio · **[IG]** análisis de 
 - **Duración ideal de los clips:** [de __ a __ segundos]
 - **Cómo cierran los clips:** [frase de valor / llamado a la acción / ninguno]
 - **Lo que nunca se hace:** [lista]
+- **Quién aprueba el contenido antes de publicar:** [nombre y cómo se le avisa] [fuente]
 - **Archivos:** [dónde están el LUT, las fuentes, el logo y la música]
 
 ---
