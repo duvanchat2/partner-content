@@ -56,7 +56,8 @@ def separar_recetas(datos) -> dict[str, object]:
 
 
 def duracion(receta: Receta) -> float:
-    return round(sum(b - a for a, b in receta.tramos), 2)
+    """Lo que dura el clip: los cortes (`piezas`) si vienen; si no, los tramos de `keep`."""
+    return round(sum(b - a for a, b in (receta.piezas or receta.keep or [])), 2)
 
 
 def _se_cruzan(a: tuple[float, float], b: tuple[float, float]) -> bool:
