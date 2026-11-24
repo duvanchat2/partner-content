@@ -137,13 +137,14 @@ palabras de Dylan en esta prueba para aislar el render de la transcripcion.
 ## Correrlo
 
 ```bash
-cp .env.example .env        # ajusta valores; el .env no se sube al repo
+cp .env.example .env        # pon una API_KEY larga (openssl rand -hex 32): docker compose no arranca sin ella
 mkdir -p media              # pon aqui los videos a procesar (se montan en solo lectura)
 docker compose up --build
 curl http://127.0.0.1:8000/health
 ```
 
-Respuesta esperada: `{"status":"ok","ffmpeg":true}`.
+Respuesta esperada: `{"status":"ok","ffmpeg":true}`. Todo lo demas exige el header `X-API-Key`; con clave definida,
+`/docs` y `/openapi.json` quedan apagados. Para subirlo al VPS de Hostinger: ver [DEPLOY.md](DEPLOY.md).
 
 ## Desarrollo local (sin Docker)
 
@@ -159,4 +160,4 @@ uvicorn app.main:app --reload
 - Sin secretos en el codigo: claves y rutas van en `.env`.
 - Los videos no se quedan en el servidor: los temporales se borran al terminar cada trabajo,
   con un borrado de respaldo a las 24 h.
-- Esta semana no hay IA ni conexion con Drive. Solo el taller.
+- El taller es interno: no se le entrega al cliente. No hay IA de pago por defecto ni conexion con Drive.

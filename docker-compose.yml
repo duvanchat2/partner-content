@@ -2,18 +2,29 @@ services:
   api:
     build: .
     env_file: .env
+    environment:
+      # La clave es obligatoria: sin API_KEY en el .env, `docker compose up` se detiene en vez de
+      # arrancar una API abierta. Todo exige X-API-Key menos /health.
+      API_KEY: "${API_KEY:?Define API_KEY en el archivo .env (genera una con openssl rand -hex 32)}"
     ports:
+      # Por defecto solo la propia maquina; para usarlo desde fuera, tunel SSH o proxy con HTTPS (ver DEPLOY.md).
       - "${BIND:-127.0.0.1}:8000:8000"
     volumes:
       # Videos de entrada: solo lectura. Nada se guarda aqui.
       - ./media:/media:ro
       # Plantillas, LUT y musica: solo lectura. Editar un .yaml cambia el resultado sin reconstruir la imagen.
       - ./templates:/srv/templates:ro
-      # Temporales de trabajo (se borran al terminar cada trabajo).
+      # Temporales de trabajo (se borran a las 24 h).
       - work:/work
       # Cache del modelo de Whisper, para no descargarlo en cada arranque.
       - hf_cache:/home/appuser/.cache/huggingface
+    init: true
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
 
 volumes:
   work:
