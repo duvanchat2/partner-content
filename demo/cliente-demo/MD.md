@@ -21,12 +21,15 @@ Mujeres y hombres de 25 a 45 años a los que les da pena sonreír en fotos.
 - **Cifras:** no se muestran cifras de resultados.
 - **Emojis:** pocos y suaves (🤍 ✨). Nada de emojis de dientes ni de fuego.
 - **Hashtags:** máximo 3, en español: #sonrisa #blanqueamientodental #odontologia.
+- **Quién habla en comentarios y mensajes:** la Dra. Laura, en primera persona («te reviso», «te cuento»).
 
 ## 4. Dra. Laura en su voz
 "Tu sonrisa no tiene que ser perfecta, tiene que ser tuya."
 
 ## 5. La estructura de contenido
 - **Canal principal:** Instagram (@dralaura.demo).
+- **Ciudad y zona horaria:** Medellín, Colombia · UTC-5.
+- **Ritmo de publicación por semana:** 3 reels y 2 carruseles · historias: 3 al día.
 - **Objetivo:** 60 % crecer y 40 % convertir a consultas de valoración. Meta del mes: 150 seguidores nuevos y 20 mensajes con la palabra SONRISA.
 
 ### Los pilares de contenido
@@ -67,4 +70,6 @@ Mujeres y hombres de 25 a 45 años a los que les da pena sonreír en fotos.
 - **Texto en pantalla:** frases cortas, sin signos de exclamación.
 - **Música:** suave, sin letra.
 - **Colores de marca:** verde agua #2bb6a3, fondo oscuro #0b0f14, texto claro #eef2f6.
+- **Tipografía de marca:** Inter (títulos en negrita, textos en regular).
+- **Logo:** «Dra. Laura» en texto, verde agua; va solo en la última lámina de los carruseles, no en los videos.
 - **Quién aprueba el contenido antes de publicar:** la Dra. Laura.

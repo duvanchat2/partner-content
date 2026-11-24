@@ -20,4 +20,6 @@ Si una sección está vacía, el agente lo dice y trabaja con lo que hay. Las se
 | Community manager | 1.8, 4, 6 Oferta y dudas frecuentes |
 | Analizador | 5 Objetivo, 5.1 (y las métricas que se le pasen) |
 
+**Datos que evitan suposiciones:** quién habla en comentarios (Community, Historias), ritmo de publicación (Director, Gerente de redes), ciudad y zona horaria (Gerente de redes), tipografía y logo (Director creativo, Carruseles).
+
 **Mínimo para que la oficina arranque** (lo revisa `/instalar`): 1.2 Qué vendemos, 1.3 A quién le hablamos, 1.8 Reglas de marca, 4 En su voz y 5.1 Pilares.
