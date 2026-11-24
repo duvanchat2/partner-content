@@ -75,6 +75,8 @@ Fuentes: **[B]** brief · **[E]** entrevista de inicio · **[IG]** análisis de 
 - **Palabras prohibidas:** [lista] [fuente]
 - **Palabras propias** (cómo se nombra a sí misma, a su cliente y a su método): [lista] [fuente]
 - **Cifras:** [se muestran / no se muestran / solo estas] [fuente]
+- **Emojis:** [no / pocos y suaves / libres] · cuáles sí: [lista] [fuente]
+- **Hashtags:** [no / cuántos y cuáles] [fuente]
 - **Temas que no se tocan:** [lista] [fuente]
 - **Otras reglas:** [fuente]
 
