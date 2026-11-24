@@ -155,6 +155,39 @@ def test_editar_receta_que_no_es_json(entorno, capsys):
     assert "no es un JSON valido" in capsys.readouterr().err
 
 
+def test_editar_con_la_plantilla_demo_da_un_vertical_a_menos_15_lufs(tmp_path, monkeypatch, capsys):
+    """La plantilla real de templates/ (no una copia): 1080x1920, sin LUT, con subtitulos y sin avisos."""
+    monkeypatch.delenv("TEMPLATES_DIR", raising=False)
+    monkeypatch.setenv("WORK_DIR", str(tmp_path / "work"))
+    v = _video(tmp_path / "v.mp4", size="1920x1080")  # horizontal, como sale de una camara
+    r = _receta(tmp_path, {"nombre": "demo", "keep": [[0.6, 1.4]], "piezas": [[0.5, 3.0]], "cx": 0.5})
+    out = tmp_path / "demo.mp4"
+    code = cli.main(["editar", "--video", str(v), "--receta", str(r), "--plantilla", "demo",
+                     "--salida", str(out), "--transcripcion", str(_transcripcion(tmp_path))])
+    texto = capsys.readouterr().out
+    assert code == 0, texto
+    p = _sonda(out)
+    assert (p["ancho"], p["alto"]) == (1080, 1920) and abs(p["dur"] - 2.5) < 0.1
+    assert "Sin LUT" not in texto  # sin LUT a proposito: no hay advertencia de LUT faltante
+    lufs = float(texto.split(" LUFS")[0].rsplit(" ", 1)[-1])
+    assert abs(lufs - -15) <= 1.0
+
+
+def test_los_subtitulos_de_demo_usan_la_fuente_de_la_plantilla_y_no_otra(tmp_path):
+    """libass reemplaza en silencio una fuente que no encuentra (por Arial en Windows): se mira su eleccion."""
+    from app.render import subs
+    from app.templates.loader import load_template
+    tpl = load_template("demo", RAIZ / "templates")
+    ass = tmp_path / "s.ass"
+    ass.write_text(subs.generar_ass([("Hola", 0, 1)], tpl.subtitulos, 1080, 1920), encoding="utf-8")
+    fuentes = str(RAIZ / "templates" / tpl.subtitulos.carpeta_fuentes).replace("\\", "/").replace(":", "\\:")
+    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "debug", "-y", "-f", "lavfi", "-i", "color=s=1080x1920:d=1",
+                        "-vf", f"subtitles=s.ass:fontsdir='{fuentes}'", "-frames:v", "1", "f.png"],
+                       capture_output=True, text=True, cwd=tmp_path)
+    eleccion = [ln for ln in r.stderr.splitlines() if "fontselect:" in ln]
+    assert eleccion and all("-> TeXGyreHeros" in ln for ln in eleccion), eleccion
+
+
 # ---------- vista previa ----------
 def test_vista_previa_baja_a_720_de_ancho_y_mantiene_la_proporcion(entorno):
     v = _video(entorno / "v.mp4", dur=3, size="1080x1920")
