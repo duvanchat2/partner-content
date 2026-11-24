@@ -77,6 +77,7 @@ Fuentes: **[B]** brief · **[E]** entrevista de inicio · **[IG]** análisis de 
 - **Cifras:** [se muestran / no se muestran / solo estas] [fuente]
 - **Emojis:** [no / pocos y suaves / libres] · cuáles sí: [lista] [fuente]
 - **Hashtags:** [no / cuántos y cuáles] [fuente]
+- **Quién habla en comentarios y mensajes:** [la persona en primera persona («te reviso») / el equipo («la Dra. te explica»)] [fuente]
 - **Temas que no se tocan:** [lista] [fuente]
 - **Otras reglas:** [fuente]
 
@@ -135,6 +136,8 @@ Fuentes: **[B]** brief · **[E]** entrevista de inicio · **[IG]** análisis de 
 
 - **Canal principal:** [Instagram / TikTok / YouTube / otro]
 - **Cuentas:** [@instagram, @tiktok, canal de YouTube]
+- **Ciudad y zona horaria:** [ciudad, país · UTC-5]
+- **Ritmo de publicación por semana:** [__ reels · __ carruseles · __ estáticas · historias: __ al día] [fuente]
 - **Objetivo:** [__ % crecer / posicionar] · [__ % convertir a ___] [fuente]
 - **Cómo se tiene que sentir** (2 o 3 fuerzas en equilibrio): [fuente]
 - **Norte emocional:** [fuente]
