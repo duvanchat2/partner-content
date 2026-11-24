@@ -25,6 +25,9 @@ Si el archivo no existe, para y di que primero hay que correr `/instalar`.
    - en `clientes/{cid}/vivo/estado`, `items.<agente> = {tarea, hecho: 0, total: 1, at}` (`at` en milisegundos).
 3. **Repartir** según el `agente` del pedido:
    - `editor` → sección **Pedidos al Editor** (abajo);
+   - `referentes` con `destino: "oficina"` → subagente `referenciador` (navega Instagram, solo lectura);
+   - `analista` con `destino: "oficina"` → subagente `analizador` (lee métricas reales, solo lectura);
+   - `comunidad` con `destino: "oficina"` → subagente `community` (programa solo lo aprobado);
    - cualquier otro → lo resuelves tú con las instrucciones de ese agente en `equipo/equipo.json`, el `cerebro` y el `md` del cliente (`clientes/{cid}`).
 
    Lanza en un solo mensaje los pedidos que no dependen entre sí.
@@ -33,7 +36,9 @@ Si el archivo no existe, para y di que primero hay que correr `/instalar`.
    - una línea en `clientes/{cid}/vivo/actividad`: se reescribe `items[]` completo, con las líneas que ya había más `{id, texto, agente, at}`;
    - el agente libre en `vivo/estado`: `{tarea: "Listo", hecho: 1, total: 1, at}`.
 5. **Si algo falla** en cualquier paso: el pedido queda en `estado: "error"` con el motivo en `respuesta` (qué falló y qué hace falta), y el agente se libera igual. **Nunca dejes un pedido en "curso"** al terminar la ronda.
-6. **Respuestas del cliente:** lee `clientes/{cid}/respuestas` con `sync == false`, tenlas en cuenta y ponles `sync: true`.
+6. **Lo aprobado:** si hay piezas en `clientes/{cid}/piezas` o pedidos del Editor con `aprobacion: "aprobado"` que todavía no están en `vivo/calendario` como `programado`, lanza `community` para programarlas.
+7. **Rutinas:** lee `clientes/{cid}.rutinas`. Para cada rutina con `activa: true` cuya hora (`cuando`, en palabras y en la zona horaria del MD) ya pasó desde su `ultima` ejecución, lanza su `agente` (`analista` → `analizador`, `referentes` → `referenciador`, `director` → resúmelo tú en `vivo/actividad`). Al terminar, actualiza `ultima` (ISO 8601) y `resultado` (`"ok"` o el motivo del error) con `if_version`.
+8. **Respuestas del cliente:** lee `clientes/{cid}/respuestas` con `sync == false`, tenlas en cuenta y ponles `sync: true`.
 
 ## Pedidos al Editor
 El trabajo local (pasos a–e) lo puede hacer el subagente `editor`, que te devuelve las rutas. La subida y las escrituras en la base de datos (f–g) las haces tú: el subagente no tiene `Artifact` ni `ArtifactData`.
