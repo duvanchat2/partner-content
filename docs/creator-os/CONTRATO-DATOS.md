@@ -109,8 +109,8 @@ El color de acento de la plataforma sale de `cerebro.c3` si no hay `tema`.
 `titulo`, `formato` ("reel", "carrusel", "estatica" o "historia"), `etapa` ("idea", "guion", "edicion", "listo" o "publicado"), `fecha`, `hora`, `texto`, `aprobacion` ("pendiente", "aprobado" o "cambios"), `nota`, `origen` (por ejemplo "ideas") y `creado`. Las que vienen de la oficina traen además `red`, `caption` y `url`.
 
 ### `pedidos/{id}`: el buzón (P escribe, O procesa)
-`agente`, `texto` (y `pedido`, que repite el mismo texto), `resumen`, `estado` ("nuevo", "curso", "en cola" o "hecho"), `destino` ("oficina" o vacío), `respuesta`, `json`, `creado` y `oficinaId`.
-→ **La oficina toma los pedidos con `estado: "nuevo"`**, los pasa a "curso" y, al terminar, a "hecho" con su `respuesta`.
+`agente`, `texto` (y `pedido`, que repite el mismo texto), `resumen`, `estado` ("nuevo", "curso", "en cola", "hecho" o "error"), `destino` ("oficina" o vacío), `respuesta`, `json`, `preview` (la vista previa del clip, `/_blob/<id>` del almacén de la plataforma), `creado` y `oficinaId`.
+→ **La oficina toma los pedidos con `estado: "nuevo"`**, los pasa a "curso" y, al terminar, a "hecho" con su `respuesta` (y `preview` si es un clip), o a "error" con el motivo en `respuesta`. Nunca quedan en "curso" al terminar una ronda.
 
 ### `respuestas/{ofId}` (P escribe, O consume)
 `respuesta`, `at` (milisegundos) y `sync: false`. La oficina la lee y pone `sync: true`.
