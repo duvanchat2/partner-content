@@ -30,6 +30,17 @@ def extract_audio(video: Path, dest: Path) -> None:
         raise AudioExtractionError(r.stderr.strip()[-500:] or "ffmpeg no produjo audio")
 
 
+def crear_transcriber(settings: Settings):
+    """El motor que pide TRANSCRIBER (por defecto faster-whisper). Lo usan la API y el CLI."""
+    if settings.transcriber == "assemblyai":
+        from app.transcribe.assemblyai import AssemblyAITranscriber  # import tardio: evita el ciclo
+
+        return AssemblyAITranscriber(settings)
+    if settings.transcriber != "whisper":
+        raise ValueError(f"TRANSCRIBER debe ser 'whisper' o 'assemblyai', no '{settings.transcriber}'")
+    return Transcriber(settings)
+
+
 class Transcriber:
     def __init__(self, settings: Settings):
         self._s = settings

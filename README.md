@@ -155,6 +155,23 @@ pytest
 uvicorn app.main:app --reload
 ```
 
+## Motor por comandos (sin servidor)
+
+Lo usa la ronda de la oficina en el PC del cliente. Mismo codigo que la API (`app/render/*`, `app/transcribe/*`).
+
+```bash
+python -m app.cli transcribir  --video V.mp4 --salida T.json --texto T.txt   # palabras con tiempos + texto pegable
+python -m app.cli editar       --video V.mp4 --receta R.json --plantilla demo --salida OUT.mp4 --transcripcion T.json
+python -m app.cli vista-previa --video OUT.mp4 --salida PREV.mp4             # <= 20 MB, <= 720 px de ancho
+```
+
+- `editar` valida la receta antes de renderizar (el mismo validador que `scripts/validar_recetas.py`) y no
+  renderiza nada si alguna falla. Con varias recetas por clave: `--clave C1` edita una; una carpeta en
+  `--salida` las edita todas (`<clave>.mp4`). Sin `--transcripcion`, transcribe el video otra vez.
+- Las rutas son locales (no se limita a `MEDIA_DIR`). Plantillas: `TEMPLATES_DIR` o `templates/` del repo.
+  Temporales: `WORK_DIR` o la carpeta temporal del sistema; se borran al terminar.
+- Sale con 0 si salio bien, 1 si el pedido no se pudo cumplir (con el motivo) y 2 si faltan argumentos.
+
 ## Reglas del proyecto
 
 - Sin secretos en el codigo: claves y rutas van en `.env`.

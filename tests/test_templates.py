@@ -33,6 +33,17 @@ def test_kenny_yaml_real_es_valida():
     assert tpl.cortes.reglas["respiro"].pausa_minima_s == 1.5
 
 
+def test_demo_yaml_real_es_valida_vertical_sin_lut_ni_musica():
+    tpl = load_template("demo", REAL.parent)
+    assert (tpl.formato.ancho, tpl.formato.alto) == (1080, 1920)          # 9:16
+    assert tpl.color.lut == []                                            # sin LUT
+    assert tpl.subtitulos.fuente == "TeXGyreHeros" and tpl.subtitulos.activo  # nombre de familia del .otf
+    assert tpl.cortes.regla_defecto == "respiro" and tpl.audio.objetivo_lufs == -15
+    # la fuente va con la plantilla (en Windows no viene instalada) y no le falta ningun archivo
+    assert (REAL.parent / tpl.subtitulos.carpeta_fuentes / "texgyreheros-regular.otf").is_file()
+    assert missing_assets(tpl, REAL.parent) == []
+
+
 def test_al_cambiar_el_yaml_cambia_el_resultado_sin_tocar_codigo(tdir):
     assert load_template("kenny", tdir).salida.crf == 17
     _editar(tdir, lambda d: d["salida"].__setitem__("crf", 23))

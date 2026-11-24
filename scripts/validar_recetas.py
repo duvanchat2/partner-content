@@ -13,7 +13,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
-from app.render.validar import resumen, validar_recetas  # noqa: E402
+from app.render.validar import lineas_reporte, resumen, validar_recetas  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -43,15 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     except ValueError as e:
         print(f"JSON invalido: {e}")
         return 1
-    for c in out["clips"]:
-        marca = "OK " if c["valida"] else "MAL"
-        dur = f"{c['duracion_s']:g} s" if c["duracion_s"] is not None else "-"
-        print(f"[{marca}] {c['clave']} ({dur})")
-        for e in c["errores"]:
-            print(f"      error: {e}")
-        for w in c["advertencias"]:
-            print(f"      aviso: {w}")
-    print("Todas validas." if out["valida"] else "Hay recetas con errores.")
+    print("\n".join(lineas_reporte(out)))
     return 0 if out["valida"] else 1
 
 

@@ -56,7 +56,8 @@ def separar_recetas(datos) -> dict[str, object]:
 
 
 def duracion(receta: Receta) -> float:
-    return round(sum(b - a for a, b in receta.tramos), 2)
+    """Lo que dura el clip: los cortes (`piezas`) si vienen; si no, los tramos de `keep`."""
+    return round(sum(b - a for a, b in (receta.piezas or receta.keep or [])), 2)
 
 
 def _se_cruzan(a: tuple[float, float], b: tuple[float, float]) -> bool:
@@ -104,3 +105,16 @@ def validar_recetas(datos, validar_plantilla=None) -> list[ResultadoClip]:
 def resumen(resultados: list[ResultadoClip]) -> dict:
     return {"valida": bool(resultados) and all(r.valida for r in resultados),
             "clips": [r.publico() for r in resultados]}
+
+
+def lineas_reporte(out: dict) -> list[str]:
+    """El resumen como texto para la consola (lo usan scripts/validar_recetas.py y app/cli.py)."""
+    lineas = []
+    for c in out["clips"]:
+        marca = "OK " if c["valida"] else "MAL"
+        dur = f"{c['duracion_s']:g} s" if c["duracion_s"] is not None else "-"
+        lineas.append(f"[{marca}] {c['clave']} ({dur})")
+        lineas += [f"      error: {e}" for e in c["errores"]]
+        lineas += [f"      aviso: {w}" for w in c["advertencias"]]
+    lineas.append("Todas validas." if out["valida"] else "Hay recetas con errores.")
+    return lineas

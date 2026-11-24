@@ -90,3 +90,8 @@ def test_script_codigo_de_salida(tmp_path, capsys):
     tpl = _plantillas(tmp_path / "templates")
     assert script([str(bien), "--plantilla", "kenny", "--templates-dir", str(tpl)]) == 0
     assert "Todas validas." in capsys.readouterr().out
+
+
+def test_duracion_usa_piezas_si_vienen():
+    (r,) = validar_recetas({"keep": [[0, 60]], "piezas": [[0, 10], [20, 30]]})
+    assert r.duracion_s == 20.0
