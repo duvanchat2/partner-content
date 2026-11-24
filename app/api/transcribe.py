@@ -13,7 +13,7 @@ from app.transcribe.assemblyai import (
     TranscriberConfigError,
     TranscriberUpstreamError,
 )
-from app.transcribe.service import AudioExtractionError, Transcriber
+from app.transcribe.service import AudioExtractionError, Transcriber, crear_transcriber
 from app.transcribe.texto import formatear
 
 router = APIRouter()
@@ -22,12 +22,7 @@ router = APIRouter()
 @lru_cache
 def get_transcriber() -> Transcriber | AssemblyAITranscriber:
     """Elige el motor segun TRANSCRIBER en el .env (por defecto faster-whisper)."""
-    s = get_settings()
-    if s.transcriber == "assemblyai":
-        return AssemblyAITranscriber(s)
-    if s.transcriber != "whisper":
-        raise ValueError(f"TRANSCRIBER debe ser 'whisper' o 'assemblyai', no '{s.transcriber}'")
-    return Transcriber(s)
+    return crear_transcriber(get_settings())
 
 
 class TranscribeRequest(BaseModel):

@@ -1,0 +1,192 @@
+"""CLI (python -m app.cli): transcribir, editar y vista-previa con un video sintetico, sin servidor."""
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+import yaml
+
+from app import cli
+from app.transcribe.service import Transcriber
+
+RAIZ = Path(__file__).resolve().parent.parent
+
+
+def _ffmpeg_ok() -> bool:
+    if not shutil.which("ffmpeg"):
+        return False
+    f = subprocess.run(["ffmpeg", "-hide_banner", "-filters"], capture_output=True, text=True).stdout
+    return all(x in f for x in (" subtitles ", " loudnorm ", " alimiter "))
+
+
+pytestmark = pytest.mark.skipif(not _ffmpeg_ok(), reason="requiere FFmpeg con subtitles/loudnorm/alimiter")
+
+
+def _video(path: Path, dur: float = 4, size: str = "640x480"):
+    """El mismo video sintetico de tests/test_render.py: testsrc con un tono continuo."""
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i",
+                    f"testsrc=size={size}:rate=30:duration={dur}", "-f", "lavfi", "-i", f"sine=f=220:d={dur}",
+                    "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-c:a", "aac", str(path)], check=True)
+    return path
+
+
+def _sonda(mp4: Path) -> dict:
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "stream=width,height,codec_type:format=duration",
+                          "-of", "json", str(mp4)], capture_output=True, text=True).stdout
+    d = json.loads(out)
+    v = next(s for s in d["streams"] if s["codec_type"] == "video")
+    return {"ancho": v["width"], "alto": v["height"], "dur": float(d["format"]["duration"])}
+
+
+@pytest.fixture
+def entorno(tmp_path, monkeypatch):
+    """Plantillas con kenny sin LUT (los .cube no estan en todas las copias) y WORK_DIR temporal."""
+    tdir = tmp_path / "templates"
+    (tdir / "musica").mkdir(parents=True)
+    d = yaml.safe_load((RAIZ / "templates" / "kenny.yaml").read_text(encoding="utf-8"))
+    d["color"]["lut"] = []
+    (tdir / "kenny.yaml").write_text(yaml.safe_dump(d, allow_unicode=True), encoding="utf-8")
+    monkeypatch.setenv("TEMPLATES_DIR", str(tdir))
+    monkeypatch.setenv("WORK_DIR", str(tmp_path / "work"))
+    return tmp_path
+
+
+PALABRAS = [{"word": "Hola", "start": 0.6, "end": 0.9}, {"word": "mundo.", "start": 1.0, "end": 1.4}]
+
+
+def _transcripcion(tmp: Path) -> Path:
+    p = tmp / "t.json"
+    p.write_text(json.dumps({"words": PALABRAS}), encoding="utf-8")
+    return p
+
+
+def _receta(tmp: Path, datos) -> Path:
+    p = tmp / "r.json"
+    p.write_text(json.dumps(datos), encoding="utf-8")
+    return p
+
+
+# ---------- transcribir ----------
+class FakeModel:
+    def transcribe(self, audio, **kw):
+        ws = [SimpleNamespace(word=f" {w['word']} ", start=w["start"], end=w["end"]) for w in PALABRAS]
+        return [SimpleNamespace(words=ws)], SimpleNamespace(language="es", duration=4.0)
+
+
+def test_transcribir_escribe_palabras_con_tiempos_y_texto_pegable(entorno, monkeypatch, capsys):
+    def fake(s):
+        t = Transcriber(s)
+        t._model = FakeModel()  # el audio se extrae de verdad; solo el modelo es falso
+        return t
+    monkeypatch.setattr(cli, "_transcriber", fake)
+    v = _video(entorno / "v.mp4")
+    out, txt = entorno / "t.json", entorno / "t.txt"
+    assert cli.main(["transcribir", "--video", str(v), "--salida", str(out), "--texto", str(txt)]) == 0
+    d = json.loads(out.read_text(encoding="utf-8"))
+    assert d["words"] == PALABRAS and d["duration_s"] == 4.0
+    assert d["texto"] == "[00:00.6-00:01.4] Hola mundo." == txt.read_text(encoding="utf-8").strip()
+    assert "2 palabras" in capsys.readouterr().out
+
+
+def test_transcribir_video_inexistente_sale_con_1_y_mensaje(entorno, capsys):
+    assert cli.main(["transcribir", "--video", str(entorno / "no.mp4"), "--salida", str(entorno / "t.json")]) == 1
+    assert "Video no encontrado" in capsys.readouterr().err
+
+
+# ---------- editar ----------
+def test_editar_una_receta_da_el_mp4_con_el_formato_y_la_duracion(entorno, capsys):
+    v = _video(entorno / "v.mp4")
+    r = _receta(entorno, {"nombre": "prueba", "piezas": [[0.5, 3.0]]})
+    out = entorno / "salida" / "clip.mp4"
+    code = cli.main(["editar", "--video", str(v), "--receta", str(r), "--plantilla", "kenny",
+                     "--salida", str(out), "--transcripcion", str(_transcripcion(entorno))])
+    texto = capsys.readouterr().out
+    assert code == 0, texto
+    p = _sonda(out)
+    assert (p["ancho"], p["alto"]) == (1440, 1080) and abs(p["dur"] - 2.5) < 0.1
+    assert "[OK ] clip" in texto and "Editado clip" in texto
+    assert list((entorno / "work").iterdir()) == []  # la carpeta de trabajo queda limpia
+
+
+def test_editar_valida_antes_y_no_renderiza_una_receta_mala(entorno, capsys):
+    v = _video(entorno / "v.mp4")
+    r = _receta(entorno, {"piezas": [[0.5, 3.0]], "grade": "eq=1"})
+    out = entorno / "clip.mp4"
+    assert cli.main(["editar", "--video", str(v), "--receta", str(r), "--plantilla", "kenny", "--salida", str(out)]) == 1
+    texto = capsys.readouterr().out
+    assert "[MAL]" in texto and "grade: campo no soportado" in texto
+    assert not out.exists()
+
+
+def test_editar_regla_inexistente_en_la_plantilla_se_rechaza_al_validar(entorno, capsys):
+    v = _video(entorno / "v.mp4")
+    r = _receta(entorno, {"piezas": [[0.5, 3.0]], "reglas": "inventada"})
+    assert cli.main(["editar", "--video", str(v), "--receta", str(r), "--plantilla", "kenny",
+                     "--salida", str(entorno / "c.mp4")]) == 1
+    assert "inventada" in capsys.readouterr().out
+
+
+def test_editar_varias_recetas_por_clave(entorno, capsys):
+    v = _video(entorno / "v.mp4")
+    r = _receta(entorno, {"C1": {"piezas": [[0.2, 1.4]]}, "C2": {"piezas": [[2.0, 3.6]]}})
+    base = ["editar", "--video", str(v), "--receta", str(r), "--plantilla", "kenny",
+            "--transcripcion", str(_transcripcion(entorno))]
+    # con varias y un .mp4 de salida hay que elegir
+    assert cli.main(base + ["--salida", str(entorno / "x.mp4")]) == 1
+    assert "--clave" in capsys.readouterr().err
+    # --clave edita solo esa
+    assert cli.main(base + ["--salida", str(entorno / "c2.mp4"), "--clave", "C2"]) == 0
+    assert abs(_sonda(entorno / "c2.mp4")["dur"] - 1.6) < 0.1
+    # una carpeta de salida edita todas
+    assert cli.main(base + ["--salida", str(entorno / "todos")]) == 0
+    assert sorted(x.name for x in (entorno / "todos").iterdir()) == ["C1.mp4", "C2.mp4"]
+    assert cli.main(base + ["--salida", str(entorno / "y.mp4"), "--clave", "C9"]) == 1
+
+
+def test_editar_receta_que_no_es_json(entorno, capsys):
+    v = _video(entorno / "v.mp4")
+    r = entorno / "r.json"
+    r.write_text("{no es json", encoding="utf-8")
+    assert cli.main(["editar", "--video", str(v), "--receta", str(r), "--plantilla", "kenny",
+                     "--salida", str(entorno / "c.mp4")]) == 1
+    assert "no es un JSON valido" in capsys.readouterr().err
+
+
+# ---------- vista previa ----------
+def test_vista_previa_baja_a_720_de_ancho_y_mantiene_la_proporcion(entorno):
+    v = _video(entorno / "v.mp4", dur=3, size="1080x1920")
+    out = entorno / "prev.mp4"
+    assert cli.main(["vista-previa", "--video", str(v), "--salida", str(out)]) == 0
+    p = _sonda(out)
+    assert (p["ancho"], p["alto"]) == (720, 1280) and abs(p["dur"] - 3) < 0.15
+    assert out.stat().st_size <= 20 * 1024 * 1024
+
+
+def test_vista_previa_respeta_el_peso_maximo(entorno):
+    v = _video(entorno / "v.mp4", dur=6, size="1080x1920")
+    out = entorno / "prev.mp4"
+    assert cli.main(["vista-previa", "--video", str(v), "--salida", str(out), "--max-mb", "0.4"]) == 0
+    assert out.stat().st_size <= 0.4 * 1024 * 1024
+
+
+def test_vista_previa_no_agranda_un_video_chico(entorno):
+    v = _video(entorno / "v.mp4", dur=2, size="320x240")
+    out = entorno / "prev.mp4"
+    assert cli.main(["vista-previa", "--video", str(v), "--salida", str(out)]) == 0
+    p = _sonda(out)
+    assert (p["ancho"], p["alto"]) == (320, 240)
+
+
+def test_vista_previa_que_no_cabe_en_el_peso_falla_y_no_deja_archivo(entorno, capsys):
+    v = _video(entorno / "v.mp4", dur=6, size="320x240")
+    out = entorno / "prev.mp4"
+    assert cli.main(["vista-previa", "--video", str(v), "--salida", str(out), "--max-mb", "0.01"]) == 1
+    assert "no cabe" in capsys.readouterr().err and not out.exists()
+
+
+def test_se_corre_como_modulo():
+    r = subprocess.run([sys.executable, "-m", "app.cli", "--help"], capture_output=True, text=True, cwd=RAIZ)
+    assert r.returncode == 0 and all(c in r.stdout for c in ("transcribir", "editar", "vista-previa"))
