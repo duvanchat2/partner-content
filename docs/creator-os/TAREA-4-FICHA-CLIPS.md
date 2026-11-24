@@ -1,6 +1,6 @@
 # Tarea 4: ficha Clips, validador de recetas y `POST /recetas/validar`
 
-Estado: **pendiente**. Va en un PR propio, después del #3.
+Estado: **hecha** (ficha, validador, script y pruebas). Falta la prueba de punta a punta en un Proyecto de Claude.
 
 Esta es la especificación que se le dio al taller en la sesión del 20-11-2026. Está copiada sin cambios,
 con el contexto y el formato de receta que la Tarea 4 cita ("el formato de receta de arriba").
