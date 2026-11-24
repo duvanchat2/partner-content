@@ -5,7 +5,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
-from app.api import health, render, templates, transcribe
+from app.api import health, recetas, render, templates, transcribe
 from app.cleanup import periodic_sweep
 from app.config import get_settings
 
@@ -29,6 +29,7 @@ def crear_app() -> FastAPI:
     app.include_router(transcribe.router)
     app.include_router(templates.router)
     app.include_router(render.router)
+    app.include_router(recetas.router)
     app.add_exception_handler(RequestValidationError, _pedido_invalido)
     return app
 
