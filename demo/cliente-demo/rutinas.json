@@ -1,0 +1,7 @@
+{
+  "reporte_diario": {
+    "agente": "director",
+    "cuando": "todos los días 7:00",
+    "activa": true
+  }
+}
