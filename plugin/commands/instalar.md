@@ -22,7 +22,8 @@ La oficina solo funciona si estas tres cosas ya están. Revísalas en este orden
    - Si `marca.json` trae `agentes`, todos esos ids existen en `equipo.json`. Si no trae, se cargan todos.
 3. **El motor de edición local.**
    - Responden `ffmpeg -version` y `python --version` (o `python3`).
-   - El motor está instalado: `python scripts/validar_recetas.py --help` responde desde la carpeta del motor.
+   - **Carpeta del motor** (el repo `partner-content`): la que indique el equipo; si no la indica, la carpeta padre de la carpeta de este plugin (la que tiene `plugin/`) cuando ahí existen `app/cli.py` y `scripts/validar_recetas.py`. Si no la encuentras, pregúntala: no la adivines. Usa la ruta absoluta.
+   - El motor está instalado: desde esa carpeta, `python scripts/validar_recetas.py --help` responde (código de salida 0). Muestra la ruta en la lista ✅/❌.
    - Existen `CONTENIDO/Crudos` y `CONTENIDO/Listos` en la carpeta del cliente (créalas si faltan).
    - Si falta algo, el instalador de doble clic es el que lo pone: dilo y para.
 
@@ -38,6 +39,6 @@ La oficina solo funciona si estas tres cosas ya están. Revísalas en este orden
 6. **Cargar el cliente** en la base de datos de la plataforma, en un solo `batch`:
    - `clientes/<id>`: `nombre`, `handle`, `programa`, `semana: 1`, `tema` (de `marca.json`), `cerebro`, `md` (el texto completo), `equipo` (de `equipo.json`), `rutinas` (las de `marca.json`, o `{}`), `kit: {}`, `vistos: {}`, `version: 1` y `creado`;
    - `clientes/<id>/vivo/estado` y `vivo/calendario` vacíos, y `vivo/actividad` con la actividad "Oficina instalada".
-7. **Guardar la instalación** en `<carpeta>/creator-os.local.json`: `{url, cid, carpeta, instalado}`. Sin claves ni contraseñas.
+7. **Guardar la instalación** en `<carpeta>/creator-os.local.json`: `{url, cid, carpeta, motor, instalado}`, donde `motor` es la carpeta del motor que pasó la Parte 1 (ruta absoluta). Sin claves ni contraseñas. Escríbelo con una herramienta que produzca JSON válido (en Windows las barras de las rutas van escapadas: `"D:\\CreatorOS\\demo"`).
 8. **Prueba:** corre una ronda (`/ronda`) para confirmar que lee la base de datos sin errores.
 9. **Ronda automática:** propón crear la tarea programada que corre la ronda cada 15 a 30 minutos. Créala solo si el equipo dice que sí.

@@ -12,7 +12,7 @@ Lee `creator-os.local.json` en la carpeta del cliente. Lo escribe `/instalar` y 
 - `url`: el link de la plataforma del cliente;
 - `cid`: el id del cliente en la base de datos;
 - `carpeta`: la carpeta del cliente en este computador;
-- `motor` (opcional): la carpeta del motor de edición (este repo, `partner-content`). Si falta, usa la raíz de este repo.
+- `motor`: la carpeta del motor de edición (el repo `partner-content`; `/instalar` comprueba que responde). Si falta (instalaciones anteriores), usa la carpeta que contiene a este plugin si ahí está `app/cli.py`; si tampoco, para y pide correr `/instalar` otra vez.
 
 Si el archivo no existe, para y di que primero hay que correr `/instalar`.
 
