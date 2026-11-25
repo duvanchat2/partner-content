@@ -16,7 +16,9 @@ Creator OS ya funciona con un cliente de prueba (la Dra. Laura, una odontóloga 
 | **Su cerebro de marca** | Sale de su documento de marca (MD) y lo leen todos sus agentes | ✅ |
 | **Sus 17 agentes** | Director creativo, Project manager, Calidad, Estratega, Referenciador, Viralidad, Analizador, Actualizaciones, Banco de ideas, Guionista, Historias, Editor, Carruseles, Diseñador, Gerente de redes, Community y Director, más el Guía de la plataforma | ✅ Los 17 aparecen en su edificio. 14 se probaron contestando con la marca del cliente |
 | **Edición de videos** | El cliente pone su video en una carpeta, lo pide en la plataforma y su editor le devuelve el clip cortado y con subtítulos, para aprobar o pedir cambios | ✅ En el computador de Duvan (Windows) |
-| **Taller de video, "Antes de empezar" y recorrido guiado** | El cliente ve qué le falta para arrancar y tiene un recorrido de 8 pasos que puede saltar | *[por completar: prueba del 25-11]* |
+| **"Antes de empezar"** | En Inicio, el cliente ve qué le falta para arrancar y qué funciona sin cada pieza | ✅ 25-11, visto en la app |
+| **Taller de video** | El cliente pide sus videos editados y los aprueba en la misma pantalla | ✅ La pantalla se ve bien (25-11). *[por completar: enviar un pedido y que llegue a su editor]* |
+| **Recorrido guiado** | 8 pasos que muestran la plataforma, con botón para saltarlo | *[por completar]* |
 | **Rutinas** | Lo que la oficina hace sola (por ejemplo, el reporte diario), que el cliente prende, apaga y cambia de hora | ✅ En la plataforma |
 | **Mejoras sin reinstalar** | Las versiones nuevas le llegan al cliente con un solo paso. Hoy va la versión 0.2.0 | *[por completar: se prueba en la cuenta limpia]* |
 
