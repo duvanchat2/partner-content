@@ -36,7 +36,7 @@ MD DEL CLIENTE = su cerebro de marca (plantilla en docs/creator-os/plantillas/MD
 | Cliente demo inventado | `demo/cliente-demo/` (Dra. Laura, odontóloga) | ✅ |
 | Diseño de la Fase 2 (VPS) | `FASE-2-DISENO.md` | ✅ (entrega 2) |
 | App de escritorio | `INSTALAR-COMO-APP.md` | 📄 Documentado, **por probar** |
-| `/creator-os:actualizar` | PR #20 | ⏳ Por fusionar |
+| `/creator-os:actualizar` | `plugin/commands/actualizar.md` | ✅ En main, **sin probar** (se prueba en la cuenta limpia) |
 
 **Plataforma de prueba:** https://claude.ai/artifact/RgQ3RtvSrj1T3SfvNV4JLS (cliente `demo`, publicada desde la sesión de desarrollo de Duvan).
 **Carpeta del cliente demo en el PC de Duvan:** `D:\CreatorOS\demo` (Windows).
