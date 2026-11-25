@@ -52,7 +52,7 @@ d. **Validar:** `python scripts/validar_recetas.py <carpeta>/trabajo/R.json --pl
 e. **Editar y vista previa:**
    - `python -m app.cli editar --video <video> --receta <R.json> --plantilla demo --salida <carpeta>/CONTENIDO/Listos/<nombre>.mp4 --transcripcion <T.json>`;
    - `python -m app.cli vista-previa --video <clip> --salida <carpeta>/trabajo/prev-<nombre>.mp4` (≤ 20 MB, ≤ 720 px de ancho).
-f. **Subir la vista previa** al almacén de la plataforma: `Artifact` → `publish` con `url` (la de la plataforma), `file_path` (la vista previa) y `asset: true`. La plataforma debe declarar el permiso `assets`. Usa **tal cual** la ruta que devuelve (`/_blob/<id>`).
+f. **Subir la vista previa** al almacén de la plataforma: con la herramienta `Artifact`, subida de archivo a la plataforma: según la versión, `action: "upload_asset"` o `publish` con `url` (la de la plataforma), `file_path` (la vista previa) y `asset: true`. Usa la que exista en tu herramienta. La plataforma debe declarar el permiso `assets`. Usa **tal cual** la ruta que devuelve (`/_blob/<id>`).
 g. **Escribir el resultado** (en el `batch` del paso 4, más):
    - en el pedido, `preview: "/_blob/<id>"`;
    - en `vivo/calendario`, un ítem `{id, titulo, formato: "reel", fecha, hora, estado: "idea", red, caption, nota, url: "/_blob/<id>"}` (se reescribe `items[]` completo).

@@ -17,7 +17,7 @@ Mujeres y hombres de 25 a 45 años a los que les da pena sonreír en fotos.
 
 ### Reglas de marca
 - **Trato:** de tú, cercana y tranquila. Explica sin palabras técnicas. Voseo: no.
-- **Palabras prohibidas y temas que no se tocan:** prometer resultados exactos (ni «garantizado», ni «perfecto», ni tiempos), mostrar sangre, hablar mal de otros odontólogos, precios en videos y comentarios públicos.
+- **Palabras prohibidas y temas que no se tocan:** prometer resultados exactos (ni «garantizado», ni prometer un resultado «perfecto», ni tiempos; la frase de marca «Tu sonrisa no tiene que ser perfecta» sí se usa, porque dice lo contrario), mostrar sangre, hablar mal de otros odontólogos, precios en videos y comentarios públicos.
 - **Cifras:** no se muestran cifras de resultados.
 - **Emojis:** pocos y suaves (🤍 ✨). Nada de emojis de dientes ni de fuego.
 - **Hashtags:** máximo 3, en español: #sonrisa #blanqueamientodental #odontologia.
