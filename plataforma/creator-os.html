@@ -1043,6 +1043,8 @@ function previewNode(p){if(!okUrl(p.preview))return el("div",{class:"msg err",te
  if(p.nota)box.appendChild(el("span",{class:"small",style:"color:var(--bad)",text:"Cambios pedidos: "+p.nota}));return box}
 function vRutinas(c){var R=Object.assign({},c.rutinas||{});var keys=Object.keys(R);var w=el("div",{class:"grid",style:"gap:16px"});
  w.appendChild(head("Mi marca › Rutinas","Rutinas","Lo que tu oficina hace sola. Prende, apaga o cambia la hora."));
+ var at=((S.vivo||{}).resumen||{}).at,viva=!!oficinaViva();
+ w.appendChild(el("div",{class:"card row between",style:"border-color:"+(viva?"rgba(52,211,153,.35)":"rgba(248,113,113,.35)")},[el("div",{class:"row"},[sico(viva?"check":"clock",viva?"var(--ok)":"var(--bad)",20),el("div",{class:"grid",style:"gap:2px"},[el("b",{text:viva?"Tu oficina está encendida: tus rutinas se están ejecutando":"Tu oficina está apagada: tus rutinas no se están ejecutando"}),el("span",{class:"muted small",text:(at?"Última ronda "+ago(at):"Todavía no ha hecho ninguna ronda")+". Tu oficina revisa tus rutinas cada 15 a 30 minutos, con tu computador prendido y la app de Claude abierta."})])]),viva?pill("Encendida","ok"):el("button",{class:"btn sm",type:"button",text:"Cómo la enciendo",onclick:function(){S.drawer={tipo:"guia",id:"ronda"};render()}})]));
  if(!keys.length){w.appendChild(el("div",{class:"empty",text:"Todavía no tienes rutinas. Las configura tu equipo al instalar."}));return w}
  var box=el("div",{class:"card grid",style:"gap:4px"});
  keys.forEach(function(k){var r=R[k]||{};var an=agentsOf(c).filter(function(a){return a.id===r.agente})[0];var hid="rt_"+k;
@@ -1050,8 +1052,8 @@ function vRutinas(c){var R=Object.assign({},c.rutinas||{});var keys=Object.keys(
   var inp=el("input",{class:"i",id:hid,value:r.cuando||"",style:"flex:1 1 200px","aria-label":"Cuándo corre "+k});
   box.appendChild(el("div",{class:"todo",style:"grid-template-columns:auto minmax(0,1fr) auto"},[
    el("button",{type:"button",class:"bigchk"+(r.activa?" on":""),"aria-label":(r.activa?"Apagar ":"Prender ")+k,onclick:function(){save({activa:!r.activa},(r.activa?"Apagó":"Prendió")+" la rutina "+k)}},[sico("check")]),
-   el("div",{class:"grid",style:"gap:6px;min-width:0"},[el("b",{text:k.replace(/_/g," ")}),el("span",{class:"muted small",text:(an?an.n:(r.agente||"Oficina"))+(r.ultima?" · última vez "+fmtD(String(r.ultima).slice(0,10))+(r.resultado?" ("+r.resultado+")":""):" · todavía no ha corrido")}),el("div",{class:"row"},[inp,el("button",{class:"btn sm",type:"button",text:"Guardar hora",onclick:function(){var v=(drafts[hid]||inp.value||"").trim();if(!v){toast("Escribe cuándo corre");return}save({cuando:v.slice(0,80)},"Cambió la hora de "+k+": "+v)}})])]),
-   pill(r.activa?"Activa":"Apagada",r.activa?"ok":"")]))});
+   el("div",{class:"grid",style:"gap:6px;min-width:0"},[el("b",{text:k.replace(/_/g," ")}),el("span",{class:"muted small",text:(an?an.n:(r.agente||"Oficina"))+(r.ultima?" · corrió "+ago(Date.parse(r.ultima))+(r.resultado&&r.resultado!=="ok"?" · error: "+r.resultado:" · bien"):" · todavía no ha corrido")}),el("div",{class:"row"},[inp,el("button",{class:"btn sm",type:"button",text:"Guardar hora",onclick:function(){var v=(drafts[hid]||inp.value||"").trim();if(!v){toast("Escribe cuándo corre");return}save({cuando:v.slice(0,80)},"Cambió la hora de "+k+": "+v)}})])]),
+   pill(!r.activa?"Apagada":r.resultado&&r.resultado!=="ok"?"Con error":viva?"Activa":"En espera",!r.activa?"":r.resultado&&r.resultado!=="ok"?"bad":viva?"ok":"warn")]))});
  w.appendChild(box);w.appendChild(el("p",{class:"muted small",text:"Escríbelo en palabras, por ejemplo «todos los días 7:00» o «lunes y jueves 18:00». Tu oficina lo lee en su próxima ronda."}));return w}
 /* ---------- arranque: lo que tiene que estar listo ---------- */
 function oficinaViva(){var R=(S.vivo||{}).resumen||{};return R.at&&(Date.now()-R.at)<3*3600*1000}
