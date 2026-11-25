@@ -518,14 +518,14 @@ $("teamClient").addEventListener("change",function(e){S.cid=e.target.value;sSet(
 
 var NAV=[
  {g:"Campus",items:[["inicio","Inicio","home"],["resultados","Mis resultados","chart"],["tareas","Pendientes","check"],["entregables","Entregables","box"],["sesiones","Sesiones","video"]]},
- {g:"Contenido",items:[["calendario","Calendario","cal"]]},
+ {g:"Contenido",items:[["taller","Taller de video","video"],["calendario","Calendario","cal"]]},
  {g:"Mi marca",items:[["cerebro","Cerebro de marca","brain"],["edificio","Mi edificio","bld"],["rutinas","Rutinas","cal"]]},
  {g:"Ayuda",items:[["ayuda","Cómo se usa","help"]]},
 ];
 function myTasks(){return S.tareas.filter(function(t){return team()||t.quien==="cliente"})}
 function badge(v){var n=0;if(v==="tareas")n=myTasks().filter(function(t){return t.estado!=="hecho"}).length;if(v==="entregables")n=S.entregables.filter(function(e){return e.estado==="revision"}).length;if(v==="calendario")n=S.piezas.filter(function(p){return p.aprobacion==="pendiente"}).length;return n}
 function renderNav(){var box=$("navBox");box.innerHTML="";NAV.forEach(function(g){if(g.team&&!team())return;var grp=el("div",{class:"sgroup"},[el("div",{class:"sys",text:g.g})]);
- g.items.forEach(function(it){var b=el("button",{type:"button",class:"nav","aria-current":S.view===it[0]?"page":null,onclick:function(){S.view=it[0];S.drawer=null;render();scrollTo(0,0)}},[svg(it[2]),el("span",{text:it[1]})]);var n=badge(it[0]);if(n)b.appendChild(el("span",{class:"badge",text:String(n)}));grp.appendChild(b)});box.appendChild(grp)});
+ g.items.forEach(function(it){var b=el("button",{type:"button",class:"nav","data-v":it[0],"aria-current":S.view===it[0]?"page":null,onclick:function(){S.view=it[0];S.drawer=null;render();scrollTo(0,0)}},[svg(it[2]),el("span",{text:it[1]})]);var n=badge(it[0]);if(n)b.appendChild(el("span",{class:"badge",text:String(n)}));grp.appendChild(b)});box.appendChild(grp)});
  var c=C();$("sName").textContent="KENNY&CO";$("sSub").textContent=c?(team()?"Equipo · "+c.nombre:"Campus · "+c.nombre):"Creator OS";$("sLogo").textContent="K&";
  document.querySelectorAll("[data-team]").forEach(function(x){x.hidden=!team()});$("btnOut").hidden=true;
  var tc=$("teamClient");tc.innerHTML="";S.clients.forEach(function(x){tc.appendChild(el("option",{value:x.id,text:x.nombre}))});tc.value=S.cid||""}
@@ -542,7 +542,7 @@ function doRender(){
  v.innerHTML="";
  if(S.banner)v.appendChild(el("div",{class:"banner",text:S.banner}));
  if(!C()&&S.view!=="clientes"){v.appendChild(el("div",{class:"empty",text:S.loaded?"Tu plataforma se está instalando. Vuelve en un rato.":"Cargando…"}));return}
- var fn={inicio:vInicio,resultados:vResultados,ayuda:vAyuda,ruta:vRuta,sesiones:vSesiones,tareas:vTareas,entregables:vEntregables,calendario:vCal,cerebro:vCerebro,edificio:vEdificio,rutinas:vRutinas,clientes:vClientes,instalacion:vInstal}[S.view]||vInicio;
+ var fn={inicio:vInicio,resultados:vResultados,ayuda:vAyuda,ruta:vRuta,sesiones:vSesiones,tareas:vTareas,entregables:vEntregables,calendario:vCal,cerebro:vCerebro,edificio:vEdificio,rutinas:vRutinas,taller:vTaller,clientes:vClientes,instalacion:vInstal}[S.view]||vInicio;
  v.appendChild(fn(C()));
  var vk=S.view+"|"+S.cid;if(vk!==S.lastVK){S.lastVK=vk;var mw=document.querySelector("main.work");if(mw){mw.classList.remove("enter");void mw.offsetWidth;mw.classList.add("enter");clearTimeout(S.enterT);S.enterT=setTimeout(function(){mw.classList.remove("enter")},900)}}
  restoreDrafts(v);
@@ -550,6 +550,7 @@ function doRender(){
  var ch=v.querySelector(".chat");if(ch){ch.scrollTop=(chatY==null||S.stickChat)?ch.scrollHeight:chatY;S.stickChat=false}
  scrollTo(0,y);
  if(S.view==="edificio")G3.update();
+ if(!S.tourChecked&&C()){S.tourChecked=true;setTimeout(function(){startTour(false)},400)}
 }
 function head(crumb,title,sub,right){return el("div",{class:"grid",style:"gap:10px"},[el("div",{class:"sys",text:crumb}),el("div",{class:"pagehead"},[el("div",{class:"grid",style:"gap:6px"},[el("h1",{text:title}),sub?el("p",{class:"soft",text:sub}):null]),right||null])])}
 
@@ -642,6 +643,7 @@ function vAyuda(c){var w=el("div",{class:"grid",style:"gap:16px"});
   g.appendChild(ok?el("a",{class:"card tcard",href:t.url,target:"_blank",rel:"noopener"},kids):el("div",{class:"card tcard soon"},kids))});
  w.appendChild(g);
  var bot=el("div",{class:"grid g2"});S.agent="guia";bot.appendChild(agentPanel(c,GUIA));
+ w.insertBefore(el("button",{class:"btn",type:"button",style:"justify-self:start",text:"Ver el recorrido guiado",onclick:function(){startTour(true)}}),g);
  bot.appendChild(el("div",{class:"card grid",style:"gap:10px;align-content:start"},[el("h2",{text:"Soporte"}),el("p",{class:"soft",text:"Tienes 30 días de soporte en el grupo de WhatsApp desde que te entregamos la plataforma."}),el("p",{class:"soft",text:"Si el guía no te resuelve algo, escríbenos allá y lo vemos."})]));
  w.appendChild(bot);return w}
 function notasCard(c){var N=Array.isArray(c.cerebroNotas)?c.cerebroNotas:[];
@@ -658,6 +660,7 @@ function vInicio(c){
  var p=prog(c),tot=p.modulos.length,sem=Math.min(c.semana||1,tot),pct=Math.round(100*(Math.min(c.semana||1,tot+1)-1)/tot);
  var w=el("div",{class:"grid",style:"gap:16px"});
  var ring=el("div",{class:"ring",style:"--p:"+pct},[el("div",{},[el("b",{text:pct+"%"}),el("span",{text:"de tu ruta"})])]);
+ var ob=onboardCard(c);if(ob)w.appendChild(ob);
  w.appendChild(el("div",{class:"hero"},[el("div",{class:"grid",style:"gap:10px"},[el("div",{class:"row",style:"gap:14px;align-items:center"},[clientMark(c,52),el("div",{class:"grid",style:"gap:2px"},[el("h1",{},[team()?"":"Hola, ",el("span",{class:"holo",text:team()?c.nombre:saludo(c)})]),el("span",{class:"sys",text:c.nombre+(c.handle?" · "+c.handle:"")})])]),((c.semana||1)>tot?el("div",{class:"row"},[pill("Programa terminado","ok"),el("b",{text:"Tu edificio está operando"})]):el("div",{class:"row"},[pill("Semana "+sem+" de "+tot,"acc"),el("b",{text:p.modulos[sem-1].t})])),el("div",{class:"row"},[el("button",{class:"btn primary",type:"button",text:"Ver mi ruta",onclick:function(){S.view="ruta";render()}}),el("button",{class:"btn ghost",type:"button",text:"Mi edificio",onclick:function(){S.view="edificio";render()}})])]),ring]));
  if(c.oficina)w.appendChild(vivoPanel(c));
  var tc=myTasks().filter(function(t){return t.estado!=="hecho"&&t.quien==="cliente"}).sort(function(a,b){return String(a.fecha||"9").localeCompare(String(b.fecha||"9"))});
@@ -1049,6 +1052,45 @@ function vRutinas(c){var R=Object.assign({},c.rutinas||{});var keys=Object.keys(
    el("div",{class:"grid",style:"gap:6px;min-width:0"},[el("b",{text:k.replace(/_/g," ")}),el("span",{class:"muted small",text:(an?an.n:(r.agente||"Oficina"))+(r.ultima?" · última vez "+fmtD(String(r.ultima).slice(0,10))+(r.resultado?" ("+r.resultado+")":""):" · todavía no ha corrido")}),el("div",{class:"row"},[inp,el("button",{class:"btn sm",type:"button",text:"Guardar hora",onclick:function(){var v=(drafts[hid]||inp.value||"").trim();if(!v){toast("Escribe cuándo corre");return}save({cuando:v.slice(0,80)},"Cambió la hora de "+k+": "+v)}})])]),
    pill(r.activa?"Activa":"Apagada",r.activa?"ok":"")]))});
  w.appendChild(box);w.appendChild(el("p",{class:"muted small",text:"Escríbelo en palabras, por ejemplo «todos los días 7:00» o «lunes y jueves 18:00». Tu oficina lo lee en su próxima ronda."}));return w}
+/* ---------- arranque: lo que tiene que estar listo ---------- */
+function oficinaViva(){var R=(S.vivo||{}).resumen||{};return R.at&&(Date.now()-R.at)<3*3600*1000}
+function checks(c){var I=c.instalacion||{};return [
+ {k:"md",ok:!!String(c.md||"").trim()&&cerPct(c)>=50,t:"Tu documento de marca (MD)",si:"Cargado: tus agentes ya conocen tu marca.",no:"Falta: tu equipo KENNY&CO lo carga en la instalación."},
+ {k:"plugin",ok:!!I.plugin,t:"Tu oficina (agentes instalados en tu computador)",si:"Instalada.",no:"Falta instalar el plugin Creator OS en tu computador."},
+ {k:"motor",ok:!!I.motor,t:"Tu taller de video (editor en tu computador)",si:"Instalado.",no:"Falta instalar el paquete de edición en tu computador."},
+ {k:"ronda",ok:!!oficinaViva(),t:"Tu oficina está encendida",si:"Trabajando.",no:"Abre tu computador y deja la oficina encendida para que edite tus videos."}]}
+function onboardCard(c){var L=checks(c);var listos=L.filter(function(x){return x.ok}).length;if(listos===L.length)return null;
+ var box=el("div",{class:"card grid",style:"gap:10px;border-color:var(--warn)"},[el("div",{class:"row between"},[el("h2",{text:"Antes de empezar"}),pill(listos+" de "+L.length+" listos","warn")]),el("p",{class:"muted small",text:"Para que tu Creator OS funcione completo, estas cuatro cosas tienen que estar listas. Tu equipo KENNY&CO las deja instaladas."})]);
+ L.forEach(function(x){box.appendChild(el("div",{class:"listrow"},[sico(x.ok?"check":"alert",x.ok?"var(--ok)":"var(--warn)",18),el("div",{class:"grow"},[el("b",{text:x.t}),el("div",{class:"muted small",text:x.ok?x.si:x.no})])]))});
+ return box}
+/* ---------- taller de video ---------- */
+function vTaller(c){var w=el("div",{class:"grid",style:"gap:16px"});var ed=agentsOf(c).filter(function(a){return a.modo==="cola"})[0];
+ w.appendChild(head("Contenido › Taller de video","Taller de video","Tú grabas, tu editor corta, subtitula y te lo deja listo para aprobar."));
+ var L=checks(c);var listo=L.filter(function(x){return x.k!=="md"}).every(function(x){return x.ok});
+ if(!listo)w.appendChild(el("div",{class:"banner",text:"Tu taller todavía no está listo en tu computador. Mira «Antes de empezar» en Inicio."}));
+ w.appendChild(el("div",{class:"steps"},[["1","Pon tu video en la carpeta CONTENIDO / Crudos de tu computador"],["2","Escribe aquí qué quieres y envíalo"],["3","Tu editor lo prepara en tu computador"],["4","Mira el clip aquí y apruébalo o pide cambios"]].map(function(s){return el("div",{class:"step"},[el("span",{class:"snum",text:s[0]}),el("span",{class:"stxt",text:s[1]})])})));
+ if(!ed){w.appendChild(el("div",{class:"empty",text:"Tu editor se está instalando."}));return w}
+ var f=el("form",{class:"card grid",style:"gap:8px",autocomplete:"off"},[el("label",{class:"f",for:"tl_q"},["¿Qué quieres que haga tu editor?",el("textarea",{class:"i",id:"tl_q",style:"min-height:70px",placeholder:"Edita mi último video: un clip de 30 a 60 s con la mejor idea"})]),el("button",{class:"btn primary",type:"submit",style:"width:max-content",text:"Enviar a mi editor"})]);
+ f.addEventListener("submit",function(e){e.preventDefault();var q=(drafts.tl_q||$("tl_q").value||"").trim();if(!q){toast("Escribe qué quieres");return}clearDrafts(["tl_q"]);$("tl_q").value="";askAgent(c,ed,q)});w.appendChild(f);
+ var P=S.pedidos.filter(function(p){return p.agente===ed.id}).sort(function(x,y){return String(y.creado).localeCompare(String(x.creado))});
+ var lst=el("div",{class:"grid",style:"gap:10px"},[el("h2",{text:"Tus videos"})]);
+ if(!P.length)lst.appendChild(el("div",{class:"empty",text:"Todavía no le has pedido nada a tu editor."}));
+ var EP={nuevo:["En cola","warn"],curso:["Editando","acc"],"en cola":["En cola","warn"],hecho:["Listo","ok"],error:["No se pudo","bad"]};
+ P.forEach(function(p){var e=EP[p.estado]||[p.estado||"",""];var card=el("div",{class:"card grid",style:"gap:8px"},[el("div",{class:"row between"},[el("b",{text:p.pedido||p.texto||""}),pill(e[0],e[1])]),el("span",{class:"muted small",text:fmtD(String(p.creado||"").slice(0,10))})]);
+  if(p.respuesta)card.appendChild(el("p",{class:"soft small prose",text:p.respuesta}));if(p.preview)card.appendChild(previewNode(p));lst.appendChild(card)});
+ w.appendChild(lst);return w}
+/* ---------- recorrido guiado ---------- */
+var TOUR=[["inicio","Inicio","Lo que te toca hoy, tu próxima sesión y lo que tienes por aprobar."],["taller","Taller de video","Pides tus videos editados y los apruebas aquí."],["calendario","Calendario","Qué sale y cuándo: tus piezas, sesiones y pendientes."],["resultados","Mis resultados","Cómo le va a tu contenido y qué funcionó mejor."],["cerebro","Cerebro de marca","Todo lo que tus agentes saben de tu marca. Puedes agregarle notas."],["edificio","Mi edificio","Tu equipo de agentes. Toca uno y pídele algo."],["rutinas","Rutinas","Lo que tu oficina hace sola, y a qué hora."],["ayuda","Cómo se usa","Videos cortos y un guía al que le preguntas lo que sea."]];
+function tourKey(){return "cos-tour-"+(S.cid||"")}
+function startTour(force){if(!force){try{if(localStorage.getItem(tourKey()))return}catch(e){}}S.tour=0;showTour()}
+function endTour(){S.tour=null;try{localStorage.setItem(tourKey(),"1")}catch(e){}document.querySelectorAll(".tourbox,.tourring").forEach(function(x){x.remove()});render()}
+function showTour(){document.querySelectorAll(".tourbox,.tourring").forEach(function(x){x.remove()});if(S.tour==null)return;var s=TOUR[S.tour];if(!s){endTour();return}
+ S.view=s[0];render();setTimeout(function(){var b=document.querySelector('.nav[data-v="'+s[0]+'"]');var r=b?b.getBoundingClientRect():{left:20,top:80,right:240,bottom:120,width:220,height:40};
+  var ring=el("div",{class:"tourring"});ring.setAttribute("style","position:fixed;z-index:70;pointer-events:none;border:2px solid var(--accent);border-radius:10px;box-shadow:0 0 0 9999px rgba(3,4,7,.55);left:"+(r.left-4)+"px;top:"+(r.top-4)+"px;width:"+(r.width+8)+"px;height:"+(r.height+8)+"px");
+  var small=innerWidth<900;var box=el("div",{class:"tourbox card grid",role:"dialog","aria-label":"Recorrido guiado",style:"position:fixed;z-index:71;width:min(340px,calc(100vw - 32px));gap:10px;background:var(--panel);"+(small?"left:16px;bottom:16px":"left:"+Math.min(r.right+16,innerWidth-356)+"px;top:"+Math.max(16,Math.min(r.top-10,innerHeight-220))+"px")},[
+   el("span",{class:"sys",text:"Paso "+(S.tour+1)+" de "+TOUR.length}),el("h2",{text:s[1]}),el("p",{class:"soft",text:s[2]}),
+   el("div",{class:"row between"},[el("button",{class:"btn ghost sm",type:"button",text:"Saltar recorrido",onclick:endTour}),el("div",{class:"row"},[S.tour>0?el("button",{class:"btn sm",type:"button",text:"Atrás",onclick:function(){S.tour--;showTour()}}):null,el("button",{class:"btn primary sm",type:"button",text:S.tour<TOUR.length-1?"Siguiente":"Terminar",onclick:function(){S.tour++;if(S.tour>=TOUR.length)endTour();else showTour()}})])])]);
+  document.body.appendChild(ring);document.body.appendChild(box)},60)}
 function askAgent(c,a,q){delete S.agentErr[a.id];
  if(a.modo==="cola"||a.modo==="oficina"){setDoc(cp()+"/pedidos/"+newId(),{agente:a.id,texto:q,pedido:q,resumen:q.slice(0,140),estado:"nuevo",destino:a.modo==="oficina"?"oficina":"",creado:new Date().toISOString()}).then(function(){log("Pedido a "+a.n+": "+q.slice(0,80));toast(a.modo==="oficina"?"Va para tu oficina":"Pedido en cola");S.stickChat=true;render()}).catch(function(){});return}
  if(!sample){S.agentErr[a.id]="La IA no está disponible en esta vista.";render();return}
