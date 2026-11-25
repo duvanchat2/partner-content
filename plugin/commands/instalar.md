@@ -37,8 +37,8 @@ La oficina solo funciona si estas tres cosas ya están. Revísalas en este orden
    Guarda el link que devuelve.
 5. **Convertir el MD en el cerebro:** los 17 campos. Qué sección del MD llena cada campo está en `docs/creator-os/CONTRATO-DATOS.md`, sección 5. Si una sección del MD está vacía, deja el campo vacío: no inventes.
 6. **Cargar el cliente** en la base de datos de la plataforma, en un solo `batch`:
-   - `clientes/<id>`: `nombre`, `handle`, `programa`, `semana: 1`, `tema` (de `marca.json`), `cerebro`, `md` (el texto completo), `equipo` (de `equipo.json`), `rutinas` (las de `marca.json`, o `{}`), `kit: {}`, `vistos: {}`, `version: 1` y `creado`;
+   - `clientes/<id>`: `nombre`, `handle`, `programa`, `semana: 1`, `tema` (de `marca.json`), `cerebro`, `md` (el texto completo), `equipo` (de `equipo.json`), `rutinas` (las de `marca.json`, o `{}`), `kit: {}`, `vistos: {}`, `version: 1`, `plantilla_version` (la `version` de `plugin/.claude-plugin/plugin.json`) y `creado`;
    - `clientes/<id>/vivo/estado` y `vivo/calendario` vacíos, y `vivo/actividad` con la actividad "Oficina instalada".
-7. **Guardar la instalación** en `<carpeta>/creator-os.local.json`: `{url, cid, carpeta, motor, instalado}`, donde `motor` es la carpeta del motor que pasó la Parte 1 (ruta absoluta). Sin claves ni contraseñas. Escríbelo con una herramienta que produzca JSON válido (en Windows las barras de las rutas van escapadas: `"D:\\CreatorOS\\demo"`).
+7. **Guardar la instalación** en `<carpeta>/creator-os.local.json`: `{url, cid, carpeta, motor, instalado, plantilla_version}`, donde `motor` es la carpeta del motor que pasó la Parte 1 (ruta absoluta). Sin claves ni contraseñas. Escríbelo con una herramienta que produzca JSON válido (en Windows las barras de las rutas van escapadas: `"D:\\CreatorOS\\demo"`).
 8. **Prueba:** corre una ronda (`/ronda`) para confirmar que lee la base de datos sin errores.
 9. **Ronda automática:** propón crear la tarea programada que corre la ronda cada 15 a 30 minutos. Créala solo si el equipo dice que sí.
