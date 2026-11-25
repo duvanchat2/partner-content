@@ -320,7 +320,7 @@ details.more{display:grid;gap:8px}
 .step.now .snum{background:var(--blue);color:var(--on-accent);border-color:var(--blue);box-shadow:0 0 14px color-mix(in srgb,var(--blue) 60%,transparent)}
 .step.lock{opacity:.55}
 .step.sel{border-color:var(--blue);background:var(--blue-soft)}
-.stxt{font-size:12.5px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.stxt{font-size:12.5px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 .stepcard.now{border-color:var(--blue-line)}
 .goal{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--blue-soft);border:1px solid var(--blue-line)}
 .goal .ico{width:30px;height:30px;border-radius:9px}
@@ -1055,20 +1055,21 @@ function vRutinas(c){var R=Object.assign({},c.rutinas||{});var keys=Object.keys(
 /* ---------- arranque: lo que tiene que estar listo ---------- */
 function oficinaViva(){var R=(S.vivo||{}).resumen||{};return R.at&&(Date.now()-R.at)<3*3600*1000}
 function checks(c){var I=c.instalacion||{};return [
- {k:"md",ok:!!String(c.md||"").trim()&&cerPct(c)>=50,t:"Tu documento de marca (MD)",si:"Cargado: tus agentes ya conocen tu marca.",no:"Falta: tu equipo KENNY&CO lo carga en la instalación."},
- {k:"plugin",ok:!!I.plugin,t:"Tu oficina (agentes instalados en tu computador)",si:"Instalada.",no:"Falta instalar el plugin Creator OS en tu computador."},
- {k:"motor",ok:!!I.motor,t:"Tu taller de video (editor en tu computador)",si:"Instalado.",no:"Falta instalar el paquete de edición en tu computador."},
- {k:"ronda",ok:!!oficinaViva(),t:"Tu oficina está encendida",si:"Trabajando.",no:"Abre tu computador y deja la oficina encendida para que edite tus videos."}]}
+ {k:"md",ok:!!String(c.md||"").trim()&&cerPct(c)>=50,t:"Tu documento de marca (MD)",si:"Cargado: tus agentes ya conocen tu marca.",no:"Falta: tu equipo KENNY&CO lo carga en la instalación.",sin:"Sin esto tus agentes no conocen tu marca."},
+ {k:"plugin",ok:!!I.plugin,t:"Tu oficina (agentes instalados en tu computador)",si:"Instalada.",no:"Falta instalar el plugin Creator OS en tu computador.",sin:"Sin esto tus agentes responden aquí, pero no editan videos, no corren tus rutinas ni revisan tu Instagram."},
+ {k:"motor",ok:!!I.motor,t:"Tu taller de video (editor en tu computador)",si:"Instalado.",no:"Falta instalar el paquete de edición en tu computador.",sin:"Sin esto el Taller de video no puede editar. Todo lo demás funciona."},
+ {k:"ronda",ok:!!oficinaViva(),t:"Tu oficina está encendida",si:"Trabajando.",no:"Abre tu computador y deja la oficina encendida para que edite tus videos.",sin:"Mientras esté apagada, tus pedidos quedan en cola y se hacen cuando la enciendas."}]}
 function onboardCard(c){var L=checks(c);var listos=L.filter(function(x){return x.ok}).length;if(listos===L.length)return null;
  var box=el("div",{class:"card grid",style:"gap:10px;border-color:var(--warn)"},[el("div",{class:"row between"},[el("h2",{text:"Antes de empezar"}),pill(listos+" de "+L.length+" listos","warn")]),el("p",{class:"muted small",text:"Para que tu Creator OS funcione completo, estas cuatro cosas tienen que estar listas. Tu equipo KENNY&CO las deja instaladas."})]);
- L.forEach(function(x){box.appendChild(el("div",{class:"listrow"},[sico(x.ok?"check":"alert",x.ok?"var(--ok)":"var(--warn)",18),el("div",{class:"grow"},[el("b",{text:x.t}),el("div",{class:"muted small",text:x.ok?x.si:x.no})])]))});
+ L.forEach(function(x){box.appendChild(el("div",{class:"listrow"},[sico(x.ok?"check":"alert",x.ok?"var(--ok)":"var(--warn)",18),el("div",{class:"grow"},[el("b",{text:x.t}),el("div",{class:"muted small",text:x.ok?x.si:x.no}),!x.ok&&x.sin?el("div",{class:"small",style:"color:var(--warn)",text:x.sin}):null])]))});
+ box.appendChild(el("p",{class:"muted small",text:"Con tu documento de marca ya puedes usar tus agentes. El taller de video, las rutinas e Instagram necesitan lo demás."}));
  return box}
 /* ---------- taller de video ---------- */
 function vTaller(c){var w=el("div",{class:"grid",style:"gap:16px"});var ed=agentsOf(c).filter(function(a){return a.modo==="cola"})[0];
  w.appendChild(head("Contenido › Taller de video","Taller de video","Tú grabas, tu editor corta, subtitula y te lo deja listo para aprobar."));
  var L=checks(c);var listo=L.filter(function(x){return x.k!=="md"}).every(function(x){return x.ok});
  if(!listo)w.appendChild(el("div",{class:"banner",text:"Tu taller todavía no está listo en tu computador. Mira «Antes de empezar» en Inicio."}));
- w.appendChild(el("div",{class:"steps"},[["1","Pon tu video en la carpeta CONTENIDO / Crudos de tu computador"],["2","Escribe aquí qué quieres y envíalo"],["3","Tu editor lo prepara en tu computador"],["4","Mira el clip aquí y apruébalo o pide cambios"]].map(function(s){return el("div",{class:"step"},[el("span",{class:"snum",text:s[0]}),el("span",{class:"stxt",text:s[1]})])})));
+ w.appendChild(el("div",{class:"steps"},[["1","Pon tu video en CONTENIDO / Crudos"],["2","Escribe aquí qué quieres y envíalo"],["3","Tu editor lo prepara en tu computador"],["4","Mira el clip aquí y apruébalo o pide cambios"]].map(function(s){return el("div",{class:"step"},[el("span",{class:"snum",text:s[0]}),el("span",{class:"stxt",text:s[1]})])})));
  if(!ed){w.appendChild(el("div",{class:"empty",text:"Tu editor se está instalando."}));return w}
  var f=el("form",{class:"card grid",style:"gap:8px",autocomplete:"off"},[el("label",{class:"f",for:"tl_q"},["¿Qué quieres que haga tu editor?",el("textarea",{class:"i",id:"tl_q",style:"min-height:70px",placeholder:"Edita mi último video: un clip de 30 a 60 s con la mejor idea"})]),el("button",{class:"btn primary",type:"submit",style:"width:max-content",text:"Enviar a mi editor"})]);
  f.addEventListener("submit",function(e){e.preventDefault();var q=(drafts.tl_q||$("tl_q").value||"").trim();if(!q){toast("Escribe qué quieres");return}clearDrafts(["tl_q"]);$("tl_q").value="";askAgent(c,ed,q)});w.appendChild(f);
