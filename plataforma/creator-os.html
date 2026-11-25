@@ -490,7 +490,9 @@ function remix(){var V=S.vivo||{},R=S.resp||{},raw=S.raw;
  S.pedidos=raw.pedidos.filter(function(p){return !(p.oficinaId&&pl.some(function(q){return q.id==="of:"+p.oficinaId}))}).concat(pl);
  S.estado=(V.estado||{}).items||{}}
 function respond(ofId,txt){return setDoc(cp()+"/respuestas/"+ofId,{respuesta:txt,at:Date.now(),sync:false}).then(function(){log("Respuesta a la oficina: "+txt);toast("Enviado a tu oficina")}).catch(function(){})}
-function agentsOf(c){var L=(c&&Array.isArray(c.equipo)&&c.equipo.length)?c.equipo:AGENTES;L.forEach(function(a,i){if(a.k==null)a.k=i;if(!a.quick)a.quick=[]});return L}
+/* Los datos de la base llegan bloqueados (solo lectura): se trabaja sobre copias, una por lista, para que el 3D y los paneles reconozcan al mismo agente. */
+var _agCopias=new WeakMap();
+function agentsOf(c){var src=(c&&Array.isArray(c.equipo)&&c.equipo.length)?c.equipo:AGENTES;var L=_agCopias.get(src);if(!L){L=src.map(function(a,i){return Object.assign({},a,{k:a.k!=null?a.k:i,quick:Array.isArray(a.quick)?a.quick.slice():[]})});_agCopias.set(src,L)}return L}
 function pisosOf(c){var o=[];agentsOf(c).forEach(function(a){if(o.indexOf(a.piso)<0)o.push(a.piso)});return o}
 function ago(ms){if(!ms)return "sin datos";var m=Math.round((Date.now()-ms)/60000);if(m<1)return "hace un momento";if(m<60)return "hace "+m+" min";var h=Math.round(m/60);if(h<24)return "hace "+h+" h";return "hace "+Math.round(h/24)+" días"}
 function mini(i,col,v,l,go){return el(go?"button":"div",{type:go?"button":null,class:"card tile",style:"padding:12px",onclick:go?function(){S.view=go;render()}:null},[sico(i,col,20),el("b",{class:"tile-v",text:v}),el("span",{class:"muted small",text:l})])}
