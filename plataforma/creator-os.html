@@ -722,7 +722,7 @@ function vRuta(c){var p=prog(c),sem=c.semana||1,vistos=c.vistos||{};var tot=p.mo
 
 function vSesiones(c){var w=el("div",{class:"grid",style:"gap:16px"});
  w.appendChild(head("Campus › Sesiones","Sesiones","El enlace para entrar, el resumen de cada reunión y lo que salió de ella."));
- if(team()){var g=el("div",{class:"grid g2"});
+ {var g=el("div",{class:"grid g2"});
   var ag=el("form",{class:"card grid",style:"gap:10px",autocomplete:"off"},[el("h2",{text:"Agendar sesión"}),
    el("div",{class:"grid g3",style:"gap:8px"},[el("label",{class:"f",for:"ag_t"},["Título",el("input",{class:"i",id:"ag_t",placeholder:"Sesión semana "+(c.semana||1)})]),el("label",{class:"f",for:"ag_f"},["Fecha",el("input",{class:"i",id:"ag_f",type:"date",value:today()})]),el("label",{class:"f",for:"ag_h"},["Hora",el("input",{class:"i",id:"ag_h",type:"time",value:"10:00"})])]),
    el("label",{class:"f",for:"ag_l"},["Enlace de Meet o Zoom",el("input",{class:"i",id:"ag_l",type:"url",placeholder:"https://meet.google.com/..."})]),
@@ -742,14 +742,14 @@ function vSesiones(c){var w=el("div",{class:"grid",style:"gap:16px"});
  var past=S.sesiones.filter(function(s){return s.estado!=="agendada"}).sort(function(a,b){return String(b.fecha).localeCompare(String(a.fecha))});
  var list=el("div",{class:"grid",style:"gap:10px"},[el("h2",{text:"Próximas"})]);
  if(!up2.length)list.appendChild(el("div",{class:"empty",text:"No hay sesiones agendadas."}));
- up2.forEach(function(s){list.appendChild(el("div",{class:"card row between",style:"border-color:rgba(185,167,255,.3)"},[el("div",{class:"row"},[el("div",{class:"modnum",style:"width:58px;height:54px;background:var(--vio-soft);color:var(--vio);border-color:transparent;text-align:center",text:fmtD(s.fecha)}),el("div",{class:"grid",style:"gap:3px"},[el("b",{text:s.titulo}),el("span",{class:"muted small",text:fmtDW(s.fecha)+(s.hora?" · "+s.hora:"")+(s.nota?" · "+s.nota:"")})])]),el("div",{class:"row"},[s.link&&/^https:\/\//.test(s.link)?el("a",{class:"btn primary",href:s.link,target:"_blank",rel:"noopener",text:"Entrar ↗"}):pill("Enlace por confirmar"),team()?el("button",{class:"btn sm ghost",type:"button",text:"Quitar",onclick:function(){delDoc(cp()+"/sesiones/"+s.id)}}):null])]))});
+ up2.forEach(function(s){list.appendChild(el("div",{class:"card row between",style:"border-color:rgba(185,167,255,.3)"},[el("div",{class:"row"},[el("div",{class:"modnum",style:"width:58px;height:54px;background:var(--vio-soft);color:var(--vio);border-color:transparent;text-align:center",text:fmtD(s.fecha)}),el("div",{class:"grid",style:"gap:3px"},[el("b",{text:s.titulo}),el("span",{class:"muted small",text:fmtDW(s.fecha)+(s.hora?" · "+s.hora:"")+(s.nota?" · "+s.nota:"")})])]),el("div",{class:"row"},[s.link&&/^https:\/\//.test(s.link)?el("a",{class:"btn primary",href:s.link,target:"_blank",rel:"noopener",text:"Entrar ↗"}):pill("Enlace por confirmar"),el("button",{class:"btn sm ghost",type:"button",text:"Quitar",onclick:function(){delDoc(cp()+"/sesiones/"+s.id)}})])]))});
  list.appendChild(el("h2",{text:"Anteriores",style:"margin-top:8px"}));
  if(!past.length)list.appendChild(el("div",{class:"empty",text:"Cuando termine una sesión, aquí verás el resumen y lo que salió."}));
  past.forEach(function(s){var it=el("div",{class:"card grid",style:"gap:8px"},[el("div",{class:"row between"},[el("b",{text:s.titulo}),el("div",{class:"row"},[s.ia?pill("Resumen con IA","acc"):null,el("span",{class:"sys",text:fmtD(s.fecha)})])])]);
   if(s.resumen)it.appendChild(el("p",{class:"prose soft",text:s.resumen}));
   if(s.decisiones&&s.decisiones.length){var ul=el("ul",{style:"margin:0;padding-left:18px"});s.decisiones.forEach(function(d){ul.appendChild(el("li",{text:d}))});it.appendChild(ul)}
   var nT=S.tareas.filter(function(t){return t.origen===s.id}).length;if(nT)it.appendChild(el("span",{class:"sys",text:nT+" pendientes salieron de esta sesión"}));
-  if(team())it.appendChild(el("div",{class:"row"},[el("button",{class:"btn sm ghost",type:"button",text:"Borrar",onclick:function(){delDoc(cp()+"/sesiones/"+s.id)}})]));
+  it.appendChild(el("div",{class:"row"},[el("button",{class:"btn sm ghost",type:"button",text:"Borrar",onclick:function(){delDoc(cp()+"/sesiones/"+s.id)}})]));
   list.appendChild(it)});
  w.appendChild(list);return w}
 function meetingPrompt(c,txt){var p=prog(c),sem=Math.min(c.semana||1,p.modulos.length);var cb=c.cerebro||{};
