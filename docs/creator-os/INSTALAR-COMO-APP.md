@@ -67,6 +67,14 @@ empaquetarla, firmarla ni usar clave de API: usa la cuenta de Claude del usuario
 - La app igual se instala: ventana propia, ícono, notificaciones y actualización automática.
 - La edición sigue con **la ronda**, como funciona hoy. No se pierde nada de lo construido.
 
+## 3b. Plantilla nuestra, Creator OS de cada cliente
+
+- **La plantilla es nuestra y una sola** (repo privado: plataforma, agentes, plugin y motor).
+- **Lo de cada cliente** (nombre, colores, logo, MD, cerebro y rutinas) se carga con `/creator-os:instalar` en **su** plataforma, publicada desde **su** cuenta. Por eso su app se ve con su marca.
+- **Ojo:** la app del cliente se actualiza sola cuando cambia **su** plataforma, no cuando cambiamos la plantilla.
+- **Cómo le llegan las mejoras:** se actualiza el plugin y se corre **`/creator-os:actualizar`**. Vuelve a publicar la plantilla nueva en el **mismo link** del cliente y renueva las instrucciones de sus agentes, sin tocar su marca, su MD ni su contenido. Su app se actualiza sola y le pide aprobar los permisos otra vez.
+- **Por probar:** si se puede poner el ícono de la marca del cliente en su app.
+
 ## 4. Riesgos y cuidados
 - **Es beta:** puede cambiar. No depender solo de esto para la demo del viernes; la ronda sigue como respaldo.
 - **Acceso completo es mucho poder:** la app puede borrar archivos. La plataforma solo debe ejecutar comandos fijos del
