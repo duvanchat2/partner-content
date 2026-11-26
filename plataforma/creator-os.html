@@ -51,7 +51,21 @@ aside.side{background:var(--panel2);border-right:1px solid var(--line);position:
 .pxo{position:relative}.pxlinks{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:3}.pxl{fill:none;stroke:#ffd75e;stroke-width:3;stroke-dasharray:6 6;opacity:.55;animation:pxdash 1s linear infinite}.pxl.vivo{stroke:#5fe0cf;opacity:.95;stroke-width:4}@keyframes pxdash{to{stroke-dashoffset:-12}}@media (prefers-reduced-motion:reduce){.pxl{animation:none}.pxdoc{display:none}}
 .pxr-d{display:flex;flex-wrap:wrap;gap:6px 4px;justify-content:center}
 .pxa{position:relative;display:grid;justify-items:center;gap:2px;width:88px;padding:20px 2px 6px;border:2px solid transparent;border-radius:4px;background:rgba(233,225,207,.10);box-shadow:inset 0 3px 0 #d9cfba,inset 3px 0 0 #d9cfba,inset -3px 0 0 #d9cfba;cursor:pointer;color:inherit}.pxa:hover,.pxa.on{border-color:#f3ead8;background:rgba(0,0,0,.12)}
-.pxs{width:58px;height:67px;image-rendering:pixelated}.pxa.busy .pxp{animation:pxbob .9s steps(2) infinite}@keyframes pxbob{50%{transform:translateY(-1px)}}
+.pxs{width:58px;height:85px;image-rendering:pixelated;overflow:visible}
+.pxp{animation:pxbreath 1.6s steps(2) infinite;animation-delay:var(--d,0s)}@keyframes pxbreath{50%{transform:translateY(-.6px)}}
+.pxa.busy .pxp{animation:pxbob .5s steps(2) infinite}@keyframes pxbob{50%{transform:translateY(-1px)}}
+.pxa.busy .pxarm.l{animation:pxtype .28s steps(2) infinite}.pxa.busy .pxarm.r{animation:pxtype .28s steps(2) infinite reverse}@keyframes pxtype{50%{transform:translateY(-1px)}}
+.pxa.busy .pxglow{animation:pxflick 1.1s steps(3) infinite}@keyframes pxflick{33%{opacity:.1}66%{opacity:.35}}
+.pxa.free .pxeye{animation:pxlook 5s steps(1) infinite;animation-delay:var(--d,0s)}@keyframes pxlook{0%,60%{transform:none}65%,80%{transform:translateX(-1px)}85%,95%{transform:translateX(1px)}}
+.pxbang{animation:pxbang .7s ease-in-out infinite alternate}@keyframes pxbang{to{transform:translateY(-2px)}}
+.pxb.need{animation:pxpulse 1.2s ease-in-out infinite}@keyframes pxpulse{50%{transform:translateX(-50%) scale(1.08)}}
+/* 3D: piso inclinado, paredes con altura, personajes de pie */
+.pxr{background-image:none;background-color:#3e5f59;padding-top:34px;box-shadow:inset 0 22px 0 #cfc4ad,inset 0 25px 0 #a89c84,0 8px 0 #1c1824}
+.pxr::before{content:"";position:absolute;inset:25px 0 0;background-color:#5f8f86;background-image:linear-gradient(45deg,rgba(255,255,255,.07) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.07) 75%),linear-gradient(45deg,rgba(255,255,255,.07) 25%,transparent 25%,transparent 75%,rgba(255,255,255,.07) 75%);background-size:28px 28px;background-position:0 0,14px 14px;clip-path:polygon(5% 0,95% 0,100% 100%,0 100%);z-index:0;box-shadow:inset 0 30px 30px -10px rgba(0,0,0,.35)}
+.pxr-t{z-index:2;color:#3a3344;top:6px}.pxr-d{position:relative;z-index:1}
+.pxa{box-shadow:inset 0 4px 0 #efe6d2,inset 4px 0 0 #d9cfba,inset -4px 0 0 #c8bea9,0 4px 0 rgba(0,0,0,.18);background:linear-gradient(180deg,rgba(233,225,207,.18),rgba(233,225,207,.05))}
+.pxa:hover{transform:translateY(-2px)}.pxa{transition:transform .15s}
+@media (prefers-reduced-motion:reduce){.pxp,.pxarm,.pxglow,.pxeye,.pxbang,.pxb.need{animation:none!important}}
 .pxn{font:500 11px/1.15 "Pixelify Sans",var(--f-body);color:#fff;text-align:center;text-shadow:0 1px 0 #000}
 .pxb{position:absolute;top:0;left:50%;transform:translateX(-50%);white-space:nowrap;font:500 10px/1 "Pixelify Sans",var(--f-mono,monospace);padding:3px 6px;border-radius:4px;background:#fffaf0;color:#2a2433;border:2px solid #2a2433}.pxb.need{background:#ffd75e}.pxb.busy{background:#bff3ea}
 .pxst{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.pxc{flex:0 0 220px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;text-align:left;padding:8px 10px;border-radius:10px;border:2px solid var(--line,rgba(255,255,255,.12));background:var(--panel,rgba(255,255,255,.03));color:inherit;cursor:pointer;font:inherit}.pxc.on{border-color:var(--accent)}
@@ -517,16 +531,17 @@ function alertas(){var A=[];
  return A}
 var PX_SKIN=["#f1c7a0","#d9a27a","#b97a52","#8d5a3b","#f5d4b8"],PX_HAIR=["#2b1d14","#5a3a22","#c9a15a","#1a1a1a","#8a4b2a","#d8d8d8"];
 function pxRects(r){return r.map(function(x){return '<rect x="'+x[0]+'" y="'+x[1]+'" width="'+x[2]+'" height="'+x[3]+'" fill="'+x[4]+'"/>'}).join("")}
-function pxPerson(i,col){var sk=PX_SKIN[i%PX_SKIN.length],hr=PX_HAIR[(i*3)%PX_HAIR.length],long=i%3===1;
- return pxRects([[3,1,6,2,hr],[2,2,8,2,hr],[3,3,6,5,sk],long?[2,3,1,6,hr]:[0,0,0,0,hr],long?[9,3,1,6,hr]:[0,0,0,0,hr],[4,5,1,1,"#1b1b1b"],[7,5,1,1,"#1b1b1b"],[5,7,2,1,"#c0675a"],[2,8,8,5,col],[1,9,1,4,col],[10,9,1,4,col],[1,13,1,1,sk],[10,13,1,1,sk],[3,13,6,1,"#2b3040"]])}
-function pxDesk(busy){return pxRects([[0,8,26,4,"#a0703f"],[0,12,26,1,"#7a5230"],[1,13,2,4,"#7a5230"],[23,13,2,4,"#7a5230"],[8,1,10,7,"#3a3f4b"],[9,2,8,5,busy?"#5fe0cf":"#1f2a33"],[12,8,2,1,"#3a3f4b"],[19,7,4,1,"#d7d7d7"]])}
+function pxPerson(i,col){var sk=PX_SKIN[i%PX_SKIN.length],hr=PX_HAIR[(i*3)%PX_HAIR.length],long=i%3===1,dk="#1b1b1b";
+ var body=pxRects([[3,1,6,2,hr],[2,2,8,2,hr],[3,3,6,5,sk],[5,7,2,1,"#c0675a"],[2,8,8,5,col],[3,13,2,3,"#2b3040"],[7,13,2,3,"#2b3040"],[3,16,2,1,"#151820"],[7,16,2,1,"#151820"]].concat(long?[[2,3,1,6,hr],[9,3,1,6,hr]]:[]));
+ return '<g class="pxbody">'+body+'<g class="pxeye">'+pxRects([[4,5,1,1,dk],[7,5,1,1,dk]])+'</g><g class="pxarm l">'+pxRects([[1,9,1,4,col],[1,13,1,1,sk]])+'</g><g class="pxarm r">'+pxRects([[10,9,1,4,col],[10,13,1,1,sk]])+'</g></g>'}
+function pxDesk(busy){return '<ellipse cx="13" cy="17.5" rx="13" ry="2" fill="rgba(0,0,0,.28)"/>'+(busy?'<rect class="pxglow" x="7" y="0" width="12" height="9" fill="#5fe0cf" opacity=".25"/>':'')+pxRects([[0,7,26,1,"#c48a52"],[0,8,26,4,"#a0703f"],[0,12,26,1,"#7a5230"],[1,13,2,4,"#7a5230"],[23,13,2,4,"#7a5230"],[8,1,10,7,"#3a3f4b"],[9,2,8,5,busy?"#5fe0cf":"#1f2a33"],[12,8,2,1,"#3a3f4b"],[19,7,4,1,"#d7d7d7"]])}
 function pxOffice(c,ord,sel,pick){pick=pick||function(a){S.ofAg=a.id;render()};var rooms={};ord.forEach(function(o){var k=o.a.piso||"Oficina";(rooms[k]=rooms[k]||[]).push(o)});
  var m=el("div",{class:"pxo",role:"group","aria-label":"Mapa de tu oficina"});
  pisosOf(c).forEach(function(pk){var R=rooms[pk];if(!R)return;var room=el("div",{class:"pxr"},[el("span",{class:"pxr-t",text:pk})]);var d=el("div",{class:"pxr-d"});
   R.slice().sort(function(x,y){return x.i-y.i}).forEach(function(o){var a=o.a,L=o.L;var hand=S.pedidos.filter(function(p){return p.origen&&p.estado==="nuevo"&&S.pedidos.some(function(q){return q.id===p.origen&&q.agente===a.id})})[0];var bub=hand?"→ "+agentName(hand.agente):L.st==="need"?"¡te necesita!":L.st==="busy"?(L.es.total?"trabajando "+(L.es.hecho||0)+"/"+L.es.total:"trabajando"):(L.P[0]&&L.P[0].estado==="nuevo"?"en cola":"libre");
    var b=el("button",{type:"button",class:"pxa "+L.st+(a.id===sel?" on":""),"aria-label":a.n+": "+bub,"data-ag":a.id,onclick:function(){pick(a)}},[el("span",{class:"pxb "+L.st,text:bub})]);
-   var sv=document.createElementNS("http://www.w3.org/2000/svg","svg");sv.setAttribute("viewBox","0 0 26 30");sv.setAttribute("class","pxs");sv.setAttribute("shape-rendering","crispEdges");sv.setAttribute("aria-hidden","true");
-   sv.innerHTML='<g transform="translate(7,0)"><g class="pxp">'+pxPerson(o.i,agColor(o.i))+'</g></g><g transform="translate(0,13)">'+pxDesk(L.st==="busy")+'</g>';
+   var sv=document.createElementNS("http://www.w3.org/2000/svg","svg");sv.setAttribute("viewBox","0 -8 26 38");sv.setAttribute("class","pxs");sv.setAttribute("shape-rendering","crispEdges");sv.setAttribute("aria-hidden","true");
+   sv.setAttribute("style","--d:"+((o.i*0.37)%1.6).toFixed(2)+"s");sv.innerHTML=(L.st==="need"?'<g class="pxbang"><rect x="12" y="-7" width="2" height="4" fill="#ffd75e"/><rect x="12" y="-2" width="2" height="1.5" fill="#ffd75e"/></g>':'')+'<g transform="translate(7,0)"><g class="pxp">'+pxPerson(o.i,agColor(o.i))+'</g></g><g transform="translate(0,13)">'+pxDesk(L.st==="busy")+'</g>';
    b.appendChild(sv);b.appendChild(el("span",{class:"pxn",text:a.n}));d.appendChild(b)});
   room.appendChild(d);m.appendChild(room)});return m}
 function chainLinks(){var out=[];S.pedidos.forEach(function(p){if(p.estado==="hecho"||p.estado==="error"||p.estado==="archivado")return;
