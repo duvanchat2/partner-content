@@ -62,6 +62,7 @@ aside.side{background:var(--panel2);border-right:1px solid var(--line);position:
 .ofi-av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#0b0f14;font:700 12px/1 var(--f-body)}.ofi-av.lg{width:46px;height:46px;font-size:14px}.clamp1{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ofi-dot{width:10px;height:10px;border-radius:50%;background:var(--mute)}.ofi-dot.busy{background:var(--accent);box-shadow:0 0 0 3px rgba(43,182,163,.25);animation:pop 1.6s ease-in-out infinite}.ofi-dot.need{background:var(--warn)}
 .ofi-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}.ofi-bar span{display:block;height:100%;background:var(--accent)}.ofi-step{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13px;padding:2px 4px}
+.nav.sub{padding-left:30px;font-size:.95em;opacity:.92}.navsub-dot{opacity:.5;font-family:var(--f-mono,monospace)}.navcar{margin-left:auto;opacity:.6;font-size:12px}.nav .badge+.navcar{margin-left:6px}
 .nav .badge{margin-left:auto;background:var(--blue);color:var(--on-accent);border-radius:999px;padding:0 7px;font:600 11px/18px var(--f-body)}
 .sfoot{margin-top:auto;display:grid;gap:8px;padding:8px}
 .sfoot select,.sfoot button{background:var(--raise);border:1px solid var(--line2);border-radius:8px;padding:8px;color:var(--soft);width:100%;cursor:pointer}
@@ -606,13 +607,16 @@ $("teamClient").addEventListener("change",function(e){S.cid=e.target.value;sSet(
 var NAV=[
  {g:"Campus",items:[["inicio","Inicio","home"],["resultados","Mis resultados","chart"],["tareas","Pendientes","check"],["entregables","Entregables","box"],["sesiones","Sesiones","video"]]},
  {g:"Contenido",items:[["taller","Taller de video","video"],["calendario","Calendario","cal"]]},
- {g:"Mi marca",items:[["cerebro","Cerebro de marca","brain"],["edificio","Mi edificio","bld"],["rutinas","Rutinas","cal"]]},
+ {g:"Mi marca",items:[["cerebro","Cerebro de marca","brain"],["edificio","Mi oficina","bld",[["equipo","Mi equipo","users"]]],["rutinas","Rutinas","cal"]]},
  {g:"Ayuda",items:[["ayuda","Cómo se usa","help"]]},
 ];
 function myTasks(){return S.tareas.filter(function(t){return team()||t.quien==="cliente"})}
 function badge(v){var n=0;if(v==="edificio")n=alertas().length;if(v==="tareas")n=myTasks().filter(function(t){return t.estado!=="hecho"}).length;if(v==="entregables")n=S.entregables.filter(function(e){return e.estado==="revision"}).length;if(v==="calendario")n=S.piezas.filter(function(p){return p.aprobacion==="pendiente"}).length;return n}
 function renderNav(){var box=$("navBox");box.innerHTML="";NAV.forEach(function(g){if(g.team&&!team())return;var grp=el("div",{class:"sgroup"},[el("div",{class:"sys",text:g.g})]);
- g.items.forEach(function(it){var b=el("button",{type:"button",class:"nav","data-v":it[0],"aria-current":S.view===it[0]?"page":null,onclick:function(){S.view=it[0];S.drawer=null;render();scrollTo(0,0)}},[svg(it[2]),el("span",{text:it[1]})]);var n=badge(it[0]);if(n)b.appendChild(el("span",{class:"badge",text:String(n)}));grp.appendChild(b)});box.appendChild(grp)});
+ g.items.forEach(function(it){var b=el("button",{type:"button",class:"nav","data-v":it[0],"aria-current":S.view===it[0]?"page":null,onclick:function(){S.view=it[0];S.drawer=null;render();scrollTo(0,0)}},[svg(it[2]),el("span",{text:it[1]})]);var n=badge(it[0]);if(n)b.appendChild(el("span",{class:"badge",text:String(n)}));
+  if(it[3]){var open=S.view===it[0]||it[3].some(function(x){return x[0]===S.view});b.setAttribute("aria-expanded",open?"true":"false");b.appendChild(el("span",{class:"navcar",text:open?"▾":"▸"}));grp.appendChild(b);
+   if(open)it[3].forEach(function(sb){grp.appendChild(el("button",{type:"button",class:"nav sub","data-v":sb[0],"aria-current":S.view===sb[0]?"page":null,onclick:function(){S.view=sb[0];S.drawer=null;render();scrollTo(0,0)}},[el("span",{class:"navsub-dot",text:"└"}),el("span",{text:sb[1]})]))});return}
+  grp.appendChild(b)});box.appendChild(grp)});
  var c=C();$("sName").textContent="KENNY&CO";$("sSub").textContent=c?(team()?"Equipo · "+c.nombre:"Campus · "+c.nombre):"Creator OS";$("sLogo").textContent="K&";
  document.querySelectorAll("[data-team]").forEach(function(x){x.hidden=!team()});$("btnOut").hidden=true;
  var tc=$("teamClient");tc.innerHTML="";S.clients.forEach(function(x){tc.appendChild(el("option",{value:x.id,text:x.nombre}))});tc.value=S.cid||""}
@@ -634,7 +638,7 @@ function doRender(){
  if(S.banner)v.appendChild(el("div",{class:"banner",text:S.banner}));
  if(S.permDb)v.appendChild(el("div",{class:"banner row between"},[el("span",{text:S.permDb==="timeout"?"Tus cambios no se están guardando: tu app puede estar esperando que permitas que esta página guarde datos.":"Esta página no tiene permiso para guardar tus cambios."}),el("button",{class:"btn sm primary",type:"button",text:"Dar permiso",onclick:askDbPerm})]));
  if(!C()&&S.view!=="clientes"){v.appendChild(el("div",{class:"empty",text:S.loaded?"Tu plataforma se está instalando. Vuelve en un rato.":"Cargando…"}));return}
- var fn={oficina:vEdificio,inicio:vInicio,resultados:vResultados,ayuda:vAyuda,ruta:vRuta,sesiones:vSesiones,tareas:vTareas,entregables:vEntregables,calendario:vCal,cerebro:vCerebro,edificio:vEdificio,rutinas:vRutinas,taller:vTaller,clientes:vClientes,instalacion:vInstal}[S.view]||vInicio;
+ var fn={equipo:vEquipo,oficina:vEdificio,inicio:vInicio,resultados:vResultados,ayuda:vAyuda,ruta:vRuta,sesiones:vSesiones,tareas:vTareas,entregables:vEntregables,calendario:vCal,cerebro:vCerebro,edificio:vEdificio,rutinas:vRutinas,taller:vTaller,clientes:vClientes,instalacion:vInstal}[S.view]||vInicio;
  v.appendChild(fn(C()));
  var vk=S.view+"|"+S.cid;if(vk!==S.lastVK){S.lastVK=vk;var mw=document.querySelector("main.work");if(mw){mw.classList.remove("enter");void mw.offsetWidth;mw.classList.add("enter");clearTimeout(S.enterT);S.enterT=setTimeout(function(){mw.classList.remove("enter")},900)}}
  restoreDrafts(v);
@@ -1096,9 +1100,10 @@ function build3D(c){
   renderer.render(scene,cam);placeTags()})();
  return box}
 function selectAgent(a){S.agent=a.id;S.stickChat=true;render()}
+function vEquipo(c){S.ofMode="lista";var V=vOficina(c);V.removeChild(V.children[1]);V.replaceChild(head("Mi marca › Mi oficina › Mi equipo","Mi equipo","Cada agente con lo que está haciendo, sus pasos y lo que necesita de ti."),V.children[0]);return V}
 function vEdificio(c){var w=el("div",{class:"grid",style:"gap:14px"});var A=agentsOf(c);
  if(!A.length){w.appendChild(head("Mi marca › Mi edificio","Mi edificio","Tu equipo de agentes."));w.appendChild(el("div",{class:"empty",text:"Tu equipo se está instalando."}));return w}
- w.appendChild(head("Mi marca › Mi edificio","Mi edificio","Tu oficina en vivo: mira a tu equipo trabajar, toca un agente para hablarle y sigue cómo se pasan el trabajo.",c.oficina?el("a",{class:"btn ghost",href:c.oficina,target:"_blank",rel:"noopener",text:"Abrir mi oficina 3D ↗"}):null));
+ w.appendChild(head("Mi marca › Mi oficina","Mi oficina","Tu oficina en vivo: mira a tu equipo trabajar, toca un agente para hablarle y sigue cómo se pasan el trabajo.",c.oficina?el("a",{class:"btn ghost",href:c.oficina,target:"_blank",rel:"noopener",text:"Abrir mi oficina 3D ↗"}):null));
  var al=alertas();if(al.length){var ab=el("div",{class:"card row",style:"flex-wrap:wrap;gap:8px;border-color:rgba(251,191,36,.45)"},[el("b",{text:"Te necesitan ("+al.length+"):"})]);
   al.slice(0,4).forEach(function(x){ab.appendChild(el("button",{type:"button",class:"btn sm",text:x.t.slice(0,48),onclick:function(){if(x.v==="oficina"){S.agent=x.a;render()}else{S.view=x.v;render()}}}))});w.appendChild(ab)}
  var ord=A.map(function(a,i){return {a:a,i:i,L:agLive(a)}});var sel=S.agent&&A.some(function(a){return a.id===S.agent})?S.agent:A[0].id;
