@@ -444,10 +444,12 @@ var store={mode:"mem",db:null,mem:{},subs:{}};
 function memCol(p){var o=[],pre=p+"/";Object.keys(store.mem).forEach(function(k){if(k.indexOf(pre)===0&&k.slice(pre.length).indexOf("/")<0)o.push(Object.assign({id:k.slice(pre.length)},store.mem[k]))});return o}
 function memNotify(p){var c=p.split("/").slice(0,-1).join("/");(store.subs[c]||[]).forEach(function(cb){cb(memCol(c))})}
 function listen(col,cb){if(store.mode==="db")return store.db.collection(col).onSnapshot(function(s){cb(s.docs.map(function(d){return Object.assign({id:d.id},d.data())}))},function(e){S.banner="No se pudieron leer los datos ("+e.code+").";render()});(store.subs[col]=store.subs[col]||[]).push(cb);setTimeout(function(){cb(memCol(col))},0);return function(){store.subs[col]=(store.subs[col]||[]).filter(function(x){return x!==cb})}}
-function werr(e){var c=e&&e.code;toast(c==="invalid_argument"?"No tienes permiso para cambiar esto":c==="quota_exceeded"?"La base de datos está llena":"No se pudo guardar. Intenta otra vez.");throw e}
-function setDoc(p,d){if(store.mode==="db")return store.db.doc(p).set(d).catch(werr);store.mem[p]=JSON.parse(JSON.stringify(d));memNotify(p);return Promise.resolve()}
-function updDoc(p,d){if(store.mode==="db")return store.db.doc(p).update(d).catch(werr);store.mem[p]=Object.assign({},store.mem[p]||{},JSON.parse(JSON.stringify(d)));memNotify(p);return Promise.resolve()}
-function delDoc(p){if(store.mode==="db")return store.db.doc(p).delete().catch(werr);delete store.mem[p];memNotify(p);return Promise.resolve()}
+function werr(e){var c=e&&e.code;if(c==="timeout"||c==="not_granted"||c==="permission_denied"){S.permDb=c;render()}toast(c==="timeout"?"Tu app no confirmó el guardado. Revisa si te está pidiendo un permiso.":c==="not_granted"?"Falta darle permiso a la página para guardar.":c==="invalid_argument"||c==="permission_denied"?"No tienes permiso para cambiar esto":c==="quota_exceeded"?"La base de datos está llena":"No se pudo guardar ("+(c||"error")+"). Intenta otra vez.");throw e}
+async function askDbPerm(){var pm=S.pm;if(!pm){toast("Abre el menú de la página › Permisos y permite guardar datos.");return}try{var r=await pm.request(["db"]);if(r&&r.db==="granted"){S.permDb=null;toast("Listo: ya se puede guardar");render();return}}catch(e){}try{await pm.manage()}catch(e){toast("Abre el menú de la página › Permisos y permite guardar datos.")}var st2=null;try{st2=await pm.state("db")}catch(e){}if(st2==="granted"){S.permDb=null;render()}}
+function wto(pr){var t;return Promise.race([pr,new Promise(function(_,rej){t=setTimeout(function(){rej({code:"timeout"})},20000)})]).then(function(v){clearTimeout(t);return v},function(e){clearTimeout(t);throw e})}
+function setDoc(p,d){if(store.mode==="db")return wto(store.db.doc(p).set(d)).catch(werr);store.mem[p]=JSON.parse(JSON.stringify(d));memNotify(p);return Promise.resolve()}
+function updDoc(p,d){if(store.mode==="db")return wto(store.db.doc(p).update(d)).catch(werr);store.mem[p]=Object.assign({},store.mem[p]||{},JSON.parse(JSON.stringify(d)));memNotify(p);return Promise.resolve()}
+function delDoc(p){if(store.mode==="db")return wto(store.db.doc(p).delete()).catch(werr);delete store.mem[p];memNotify(p);return Promise.resolve()}
 var sample=null,sampleReady=false;
 
 var CID=((document.querySelector('meta[name="creator-os:cid"]')||{}).content||"demo").trim();
@@ -541,6 +543,7 @@ function doRender(){
  if(G3.stage&&G3.stage.parentNode)G3.stage.parentNode.removeChild(G3.stage);
  v.innerHTML="";
  if(S.banner)v.appendChild(el("div",{class:"banner",text:S.banner}));
+ if(S.permDb)v.appendChild(el("div",{class:"banner row between"},[el("span",{text:S.permDb==="timeout"?"Tus cambios no se están guardando: tu app puede estar esperando que permitas que esta página guarde datos.":"Esta página no tiene permiso para guardar tus cambios."}),el("button",{class:"btn sm primary",type:"button",text:"Dar permiso",onclick:askDbPerm})]));
  if(!C()&&S.view!=="clientes"){v.appendChild(el("div",{class:"empty",text:S.loaded?"Tu plataforma se está instalando. Vuelve en un rato.":"Cargando…"}));return}
  var fn={inicio:vInicio,resultados:vResultados,ayuda:vAyuda,ruta:vRuta,sesiones:vSesiones,tareas:vTareas,entregables:vEntregables,calendario:vCal,cerebro:vCerebro,edificio:vEdificio,rutinas:vRutinas,taller:vTaller,clientes:vClientes,instalacion:vInstal}[S.view]||vInicio;
  v.appendChild(fn(C()));
@@ -1188,6 +1191,7 @@ render();
 (async function(){var Cl=window.claude;
  if(Cl&&Cl.use){try{var db=await Cl.use("db");if(db){store.mode="db";store.db=db}}catch(e){}try{sample=await Cl.use("sample")}catch(e){sample=null}}
  sampleReady=true;
+ if(store.mode==="db"){try{var pm=await Cl.use("permissions");if(pm){S.pm=pm;var st=await pm.state("db");if(st==="prompt"||st==="denied"){S.permDb=st;render()}}}catch(e){}}
  if(store.mode==="mem")S.banner="Modo de prueba: los datos viven solo en esta pestaña.";
  var to=setTimeout(function(){if(!S.loaded){S.loaded=true;S.banner="Los datos tardan en llegar. Revisa tu conexión.";render()}},10000);
  listen("clientes",function(r){clearTimeout(to);S.loaded=true;S.clients=r.sort(function(a,b){return String(a.creado||"").localeCompare(String(b.creado||""))});
