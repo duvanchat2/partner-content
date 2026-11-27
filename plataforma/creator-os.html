@@ -542,6 +542,14 @@ function alertas(){var A=[];
  S.pedidos.filter(function(p){return p.preview&&(!p.aprobacion||p.aprobacion==="pendiente")}).forEach(function(p){A.push({k:"clip",t:"Aprueba el clip: "+(p.resumen||p.texto||"").slice(0,70),a:p.agente||"editor",v:"taller",at:p.creado})});
  S.pedidos.filter(function(p){return p.estado==="error"}).forEach(function(p){A.push({k:"err",t:"Se trabó: "+(p.respuesta||p.texto||"").slice(0,80),a:p.agente,v:"oficina",ag:p.agente,at:p.creado})});
  myTasks().filter(function(t){return t.vivo&&t.estado!=="hecho"}).forEach(function(t){A.push({k:"blq",t:"Te necesita: "+t.titulo,a:"director",v:"tareas"})});
+ var now=Date.now(),hb=((S.vivo||{}).resumen||{}).at||0,sinRonda=!hb||now-hb>20*60000;
+ var ofi=S.pedidos.filter(function(p){return p.estado==="nuevo"&&(p.destino==="oficina"||p.agente==="editor")});
+ if(sinRonda&&ofi.length)A.push({k:"ofi",t:"Tu oficina no está revisando ("+(hb?"última ronda "+ago(hb):"nunca ha corrido")+") y hay "+ofi.length+" pedido"+(ofi.length>1?"s":"")+" esperando. Puede estar pidiendo un permiso en la app de Claude o el computador está apagado.",a:"director",v:"rutinas",at:new Date(hb||now).toISOString()});
+ else ofi.filter(function(p){return now-(Date.parse(p.creado)||now)>15*60000}).forEach(function(p){A.push({k:"cola",t:"Lleva "+ago(Date.parse(p.creado)).replace("hace ","")+" en cola: "+String(p.resumen||p.texto||"").slice(0,60),a:p.agente,v:"oficina",at:p.creado})});
+ S.pedidos.filter(function(p){return p.estado==="curso"&&now-(Date.parse(p.creado)||now)>30*60000}).forEach(function(p){A.push({k:"trabado",t:"Puede estar trabado ("+ago(Date.parse(p.creado))+" trabajando): "+String(p.resumen||p.texto||"").slice(0,60),a:p.agente,v:"oficina",at:p.creado})});
+ var PER={hora:90*60000,diario:26*3600000,semana:74*3600000,semanal:8*86400000,mensual:32*86400000};var c0=C()||{};
+ Object.keys(c0.rutinas||{}).forEach(function(k){var r=c0.rutinas[k];if(!r||!r.activa||!r.prog||!PER[r.prog.f])return;var ref=Date.parse(r.ultima||r.creada||"")||0;if(ref&&now-ref>PER[r.prog.f])A.push({k:"rut",t:"La rutina «"+(r.cadena?[r.agente].concat(r.cadena).map(agentName).join(" → "):k.replace(/_/g," "))+"» no ha corrido ("+(r.ultima?"última vez "+ago(Date.parse(r.ultima)):"nunca")+").",a:r.agente||"director",v:"rutinas"})});
+ if(S.permDb)A.push({k:"perm",t:"Tus cambios no se están guardando: falta darle permiso a esta página.",a:"director",v:S.view||"inicio"});
  return A}
 var PX_SKIN=["#f1c7a0","#d9a27a","#b97a52","#8d5a3b","#f5d4b8"],PX_HAIR=["#2b1d14","#5a3a22","#c9a15a","#1a1a1a","#8a4b2a","#d8d8d8"];
 function pxRects(r){return r.map(function(x){return '<rect x="'+x[0]+'" y="'+x[1]+'" width="'+x[2]+'" height="'+x[3]+'" fill="'+x[4]+'"/>'}).join("")}
