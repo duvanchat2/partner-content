@@ -146,6 +146,14 @@ curl http://127.0.0.1:8000/health
 Respuesta esperada: `{"status":"ok","ffmpeg":true}`. Todo lo demas exige el header `X-API-Key`; con clave definida,
 `/docs` y `/openapi.json` quedan apagados. Para subirlo al VPS de Hostinger: ver [DEPLOY.md](DEPLOY.md).
 
+## Instalar en Windows con doble clic
+
+En el PC del cliente, abre `instalar-windows.bat` (en la raiz del repo). Busca Python 3.10+, crea `.venv`,
+instala `requirements.txt` dentro de esa carpeta, revisa `ffmpeg`/`ffprobe` (pregunta antes de instalarlos
+con winget) y comprueba que el motor responde. Al final muestra una lista con lo que quedo bien y lo que
+falta, y deja el registro en `instalar.log`. Para solo revisar, sin crear ni instalar nada:
+`instalar-windows.bat -Revisar`.
+
 ## Desarrollo local (sin Docker)
 
 ```bash
