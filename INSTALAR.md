@@ -9,7 +9,7 @@ Tiempo: 20–30 minutos (la mayor parte es esperar descargas).
 3. Pegar este mensaje (cambiando el link y el nombre):
 
 ```
-Instala Creator OS siguiendo INSTALAR.md del repositorio <LINK DEL REPO>.
+Instala Creator OS siguiendo INSTALAR.md de https://github.com/duvanchat2/creator-os
 Mi nombre de marca es <NOMBRE>. Mi MD está en <ruta del MD.md, o "pídemelo">.
 ```
 
@@ -22,7 +22,7 @@ No pidas ni muestres claves en el chat. Mide el tiempo de cada paso.
 1. **Programas base.** Comprueba `git`, Python 3.10+ y `ffmpeg`.
    - Windows: lo que falte, instálalo con `winget` (`Git.Git`, `Python.Python.3.12`, `Gyan.FFmpeg`) y abre una terminal nueva.
    - Mac: con `brew` (`git python ffmpeg`); si no hay brew, pide permiso para instalarlo.
-2. **Descargar.** Clona el repo en `Documentos/CreatorOS` (si ya existe, `git pull`).
+2. **Descargar.** `git clone https://github.com/duvanchat2/creator-os` en `Documentos/CreatorOS` (si ya existe, `git pull`).
 3. **Motor.** Ejecuta el instalador:
    - Windows: `powershell -ExecutionPolicy Bypass -File instalador/instalar.ps1`
    - Mac: `bash "instalador/Instalar Creator OS.command"`
