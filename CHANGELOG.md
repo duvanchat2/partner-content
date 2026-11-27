@@ -7,6 +7,14 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 (0.2.0 → 0.3.0 si hay algo nuevo; 0.2.0 → 0.2.1 si solo es un arreglo); 3) se anota aquí en lenguaje simple;
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
+
+## 0.3.1 · 27-11-2026
+- **Chat con @menciones:** en un grupo, `@guion` hace que responda solo ese agente; `@todos` o sin @ responde todo el grupo.
+- **Menú /** para llamar a un agente o a una plantilla, y **Enter para enviar** (Shift+Enter, salto de línea).
+- **Mi equipo:** archivar, recuperar y borrar conversaciones; quitar grupos.
+- **Campana:** avisa cuando hay una actualización.
+- **Instalación en una sola sesión** con Claude Code desde el repo público, y **Claude de soporte** en la carpeta `CreatorOS`.
+
 ## 0.3.0 · 27-11-2026
 **Nuevo en la plataforma**
 - **Mi oficina**: oficina pixel-art con cubículos por piso, personajes animados según su estado y vista **3D** que se gira (isométrica, desde arriba, de frente). Tocar un agente abre su chat.
