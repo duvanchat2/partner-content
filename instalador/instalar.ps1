@@ -101,7 +101,7 @@ if (-not $preguntar) {
   else { Set-Content -Path $envf -Encoding UTF8 -Value @("TRANSCRIBER=whisper", "WHISPER_MODEL=small"); Ok "Transcripción en tu computador (Whisper small)" }
   Fin-Paso "OK"
 } else {
-  Write-Host "   1) En tu computador (gratis, más lento: unas 6 veces la duración del video sin tarjeta gráfica)"
+  Write-Host "   1) En tu computador (gratis; tarda más o menos lo que dura el video en este PC)"
   Write-Host "   2) AssemblyAI (de pago, mucho más rápido; envía solo el AUDIO a AssemblyAI)"
   $op = Read-Host "   Elige 1 o 2 [1]"
   if ($op -eq "2") {
