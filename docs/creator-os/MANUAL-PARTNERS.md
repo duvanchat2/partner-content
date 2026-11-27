@@ -20,7 +20,7 @@ Para quien instala Creator OS a sus propios clientes. Tiempo total: **unos 30–
 | 6 | Instalar la plataforma como app: menú Compartir → **Install as app**. | 1 min |
 | 7 | Aceptar la ronda automática (cada 5 min) cuando `/instalar` la proponga y **lanzarla una vez**: aprobar cada permiso con **«Permitir siempre»** (si no, las rondas se quedan esperando). | 2 min |
 | 8 | Prueba con el cliente: un pedido al Guionista y un video corto en el Taller. | 10 min |
-| 9 | Respaldo inicial: `/creator-os:respaldo <carpeta>`. | 1 min |
+| 9 | Respaldos: instalar Google Drive u OneDrive en el PC del cliente si no lo tiene; `/instalar` guarda los respaldos ahí y hace el primero. Después la ronda respalda sola una vez al día (los últimos 30, con los archivos subidos). | 3 min |
 | 10 | Agregar la fila del cliente a `docs/creator-os/CLIENTES.md` (te la da `/instalar`). | 1 min |
 
 ## Lo que el cliente necesita saber (5 minutos)
