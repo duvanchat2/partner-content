@@ -18,7 +18,7 @@ Para quien instala Creator OS a sus propios clientes. Tiempo total: **unos 30–
 | 4 | Crear la carpeta del cliente con su `MD.md` y escribir `/creator-os:instalar <carpeta>`. Revisar la lista ✅/❌. | 3–5 min |
 | 5 | Aceptar los permisos de la plataforma (datos, IA y archivos). Si sale «Dar permiso», tocarlo. | 1 min |
 | 6 | Instalar la plataforma como app: menú Compartir → **Install as app**. | 1 min |
-| 7 | Aceptar la ronda automática (cada 15–30 min) cuando `/instalar` la proponga. | 1 min |
+| 7 | Aceptar la ronda automática (cada 5 min) cuando `/instalar` la proponga. | 1 min |
 | 8 | Prueba con el cliente: un pedido al Guionista y un video corto en el Taller. | 10 min |
 | 9 | Respaldo inicial: `/creator-os:respaldo <carpeta>`. | 1 min |
 | 10 | Agregar la fila del cliente a `docs/creator-os/CLIENTES.md` (te la da `/instalar`). | 1 min |
