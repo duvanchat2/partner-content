@@ -549,6 +549,7 @@ function alertas(){var A=[];
  S.pedidos.filter(function(p){return p.estado==="curso"&&now-(Date.parse(p.creado)||now)>30*60000}).forEach(function(p){A.push({k:"trabado",t:"Puede estar trabado ("+ago(Date.parse(p.creado))+" trabajando): "+String(p.resumen||p.texto||"").slice(0,60),a:p.agente,v:"oficina",at:p.creado})});
  var PER={hora:90*60000,diario:26*3600000,semana:74*3600000,semanal:8*86400000,mensual:32*86400000};var c0=C()||{};
  Object.keys(c0.rutinas||{}).forEach(function(k){var r=c0.rutinas[k];if(!r||!r.activa||!r.prog||!PER[r.prog.f])return;var ref=Date.parse(r.ultima||r.creada||"")||0;if(ref&&now-ref>PER[r.prog.f])A.push({k:"rut",t:"La rutina «"+(r.cadena?[r.agente].concat(r.cadena).map(agentName).join(" → "):k.replace(/_/g," "))+"» no ha corrido ("+(r.ultima?"última vez "+ago(Date.parse(r.ultima)):"nunca")+").",a:r.agente||"director",v:"rutinas"})});
+ var UP=((S.vivo||{}).resumen||{}).actualizacion;if(UP&&UP.version&&UP.version!==((C()||{}).plantilla_version||""))A.push({k:"upd",t:"Hay una actualización de Creator OS (versión "+UP.version+"). Pídele a tu equipo que la instale.",a:"director",v:"inicio",at:UP.at?new Date(UP.at).toISOString():undefined});
  var RS=((S.vivo||{}).resumen||{}).respaldo;if(RS&&RS.at&&now-RS.at>48*3600000)A.push({k:"resp",t:"Tu último respaldo fue "+ago(RS.at)+". Tu oficina respalda una vez al día: revisa que esté encendida.",a:"director",v:"rutinas"});
  if(S.permDb)A.push({k:"perm",t:"Tus cambios no se están guardando: falta darle permiso a esta página.",a:"director",v:S.view||"inicio"});
  return A}
