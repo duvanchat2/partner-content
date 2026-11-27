@@ -55,3 +55,19 @@ Acumulado del 26 y 27-11 en la plataforma `8BzF…` (cliente `demo`) y el PC de 
 | Cadena programada «Único» | ❌ / ⏸ | — | 26-11 (plataforma v5): la cadena no llegó a la base de datos; `rutinas` solo tenía `reporte_diario`. 26-11 (v6, con #56): se vigiló de 22:55 a 23:15 y no llegó ninguna; no se confirmó si se envió. Sin repetir. |
 
 **Lo que hubo que hacer a mano:** aprobar permisos en las ejecuciones de la tarea (no quedaron guardados de forma que la siguiente corriera sola), cambiar la carpeta de la tarea (no tuvo efecto en las ejecuciones), borrar `C:\CreatorOS-prueba-instalador` (la herramienta no deja borrar carpetas en la raíz de `C:\`). **Pendiente:** la clave de AssemblyAI sigue en texto plano en 3 reglas de permisos de `keny_proyectos\.claude\settings.local.json` (revisado el 27-11): hay que quitarla y rotarla.
+
+## Instalación nueva de la Dra. Laura (27-11-2026, tarde)
+
+Instalación desde `github.com/duvanchat2/creator-os` (fafad2d) en `C:\Users\duvan\OneDrive\Documentos\CreatorOS`. Cliente `clientes\Dra. Laura` (cid `dra-laura`), plataforma nueva `A51i…`, plugin `creator-os@kennyco` 0.3.0, tarea «Ronda Creator OS · Dra. Laura» cada 5 min. Horas de Colombia. ✅ funcionó · ❌ falló · ⏸ no se probó.
+
+| Qué | Resultado | Tiempo | Detalle |
+|---|---|---|---|
+| Instalador | ✅ | 6 min 41 s (11:24:16 a 11:30:57) | De eso, 6 min 32 s en crear `.venv` e instalar librerías. Transcripción: Whisper `small`. |
+| Ronda automática | ✅ termina sola | Ronda vacía: 2 min 23 s y 3 min 12 s (las dos que se leyeron completas) | 12 ejecuciones desde las 11:57, todas «succeeded». Las 4 primeras duraron más (6 min 19 s, 10 min 15 s, 5 min 33 s y 2 min 50 s) y no se leyeron, así que no sabemos si esperaron un permiso. GateGuard todavía se activa dentro de la ronda (pide «Facts» antes del primer comando) y le suma tiempo. Una ronda escribió primero una hora 8 min adelantada y la corrigió. |
+| Cadena programada «Único» | ✅ | Programada a las 12:50. Ronda 12:52:08 a 12:58:06 (5 min 58 s). Pedido creado 12:55:25; Banco de ideas listo 12:56:30; Guionista listo 12:57:40 | La ronda la lanzó sola: `rutinas.cadena_mwz9rd0kdfmt` quedó con `ultima` 12:55:25 y `resultado: "ok"`. El Guionista recibió «Tu parte: …» con su instrucción. Pasos en vivo en `vivo/estado` y 2 líneas en `vivo/actividad`. El chat del grupo en Mi equipo ⏸: Chrome no pudo capturar la plataforma (la página se quedaba ocupada). |
+| Cadena inmediata (corre en la plataforma) | ✅ corre · ⚠️ instrucciones por revisar | Primera: 12:44:01 → Guionista 12:44:17 (16 s) → Calidad 12:44:25 (9 s) | Cada paso recibió «Tu parte: …» y el resultado anterior. Pero las 3 cadenas inmediatas (12:44, 12:55 y 12:56) llevaron **las mismas instrucciones** aunque el pedido cambió: al Guionista «Revisa el carrusel contra el MD…» y a Calidad «Hazme un clip de 30 segundos… con subtítulos». Calidad respondió que no tenía video. Falta confirmar si se escribieron así o si la plataforma reutiliza las instrucciones de antes. Las cadenas inmediatas no dejan línea en `vivo/actividad` ni pasos en `vivo/estado`. |
+| Editor de video (Taller) | ❌ | — | El video subido no llegó: no hay pedido al Editor en `pedidos`, el almacén de archivos de la plataforma tiene 0 archivos y `CONTENIDO\Crudos` está vacío. Sin pedido no se pudo comprobar el motor ni medir las etapas. |
+| Mi equipo: archivar, recuperar, borrar, quitar grupo | ⏸ | — | Pendiente. |
+| Campana | ✅ en datos y código · ⏸ en pantalla | — | `vivo/resumen` no tiene `actualizacion`, así que no hay aviso. La página publicada trae completos #58, #61 («null»), #62 y #63. No se vio en pantalla (Chrome). |
+
+**A mano:** borrar `C:\CreatorOS-limpia` (la herramienta no deja borrar carpetas en la raíz de `C:\`).
