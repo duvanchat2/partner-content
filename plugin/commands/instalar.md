@@ -44,4 +44,4 @@ La oficina solo funciona si estas tres cosas ya están. Revísalas en este orden
 7. **Guardar la instalación** en `<carpeta>/creator-os.local.json`: `{url, cid, carpeta, motor, instalado, plantilla_version}`, donde `motor` es la carpeta del motor que pasó la Parte 1 (ruta absoluta). Sin claves ni contraseñas. Escríbelo con una herramienta que produzca JSON válido (en Windows las barras de las rutas van escapadas: `"D:\\CreatorOS\\demo"`).
 8. **Prueba:** corre una ronda (`/ronda`) para confirmar que lee la base de datos sin errores.
 9. **Registro del equipo:** al final, da la fila para `docs/creator-os/CLIENTES.md` del repo (cliente, id, link de la plataforma, versión, fecha de instalación) para que el equipo la agregue.
-10. **Ronda automática:** propón crear la tarea programada que corre la ronda cada 15 a 30 minutos. Créala solo si el equipo dice que sí.
+10. **Ronda automática:** propón crear la tarea programada que corre la ronda **cada 5 minutos** (si no hay nada nuevo, la ronda termina en segundos: solo actualiza la señal de oficina encendida). Créala solo si el equipo dice que sí.
