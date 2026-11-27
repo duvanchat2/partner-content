@@ -7,6 +7,12 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 (0.2.0 → 0.3.0 si hay algo nuevo; 0.2.0 → 0.2.1 si solo es un arreglo); 3) se anota aquí en lenguaje simple;
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
+## Sin publicar
+- Instalador de doble clic: `instalador/Instalar Creator OS.bat` (Windows) y `.command` (Mac/Linux). Revisa Python y ffmpeg, crea `.venv`, instala y elige la transcripción (Whisper o AssemblyAI) en `creator-os.env`.
+- El motor (`app.cli`) lee `creator-os.env` sin pisar variables ya definidas.
+- `/creator-os:respaldo`: respalda y restaura los datos de un cliente en JSON.
+- Documentos: `MANUAL-PARTNERS.md` y `PRUEBAS-RONDA.md`.
+
 ## 0.2.0 · 25-11-2026 (primera versión para clientes)
 **Nuevo**
 - Plataforma con la marca de cada cliente: un solo cliente, colores y agentes desde su base de datos.

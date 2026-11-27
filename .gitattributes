@@ -1,1 +1,4 @@
 * text=auto eol=lf
+instalador/*.ps1 text eol=crlf
+instalador/*.bat text eol=crlf
+instalador/*.command text eol=lf

@@ -223,3 +223,26 @@ def test_vista_previa_que_no_cabe_en_el_peso_falla_y_no_deja_archivo(entorno, ca
 def test_se_corre_como_modulo():
     r = subprocess.run([sys.executable, "-m", "app.cli", "--help"], capture_output=True, text=True, cwd=RAIZ)
     assert r.returncode == 0 and all(c in r.stdout for c in ("transcribir", "editar", "vista-previa"))
+
+
+def test_cargar_env_local_no_pisa_y_limpia_cache(tmp_path, monkeypatch):
+    from app import cli
+    f = tmp_path / "creator-os.env"
+    f.write_text("# comentario\nTRANSCRIBER=assemblyai\nWHISPER_MODEL='base'\nYA_DEFINIDA=nuevo\nlinea sin igual\n", encoding="utf-8")
+    monkeypatch.delenv("TRANSCRIBER", raising=False)
+    monkeypatch.delenv("WHISPER_MODEL", raising=False)
+    monkeypatch.setenv("YA_DEFINIDA", "viejo")
+    cargadas = cli.cargar_env_local(f)
+    assert set(cargadas) == {"TRANSCRIBER", "WHISPER_MODEL"}
+    import os
+    assert os.environ["TRANSCRIBER"] == "assemblyai" and os.environ["WHISPER_MODEL"] == "base"
+    assert os.environ["YA_DEFINIDA"] == "viejo"
+    assert cli.get_settings().transcriber == "assemblyai"
+    os.environ.pop("TRANSCRIBER", None)
+    os.environ.pop("WHISPER_MODEL", None)
+    cli.get_settings.cache_clear()
+
+
+def test_cargar_env_local_sin_archivo(tmp_path):
+    from app import cli
+    assert cli.cargar_env_local(tmp_path / "no-existe.env") == []

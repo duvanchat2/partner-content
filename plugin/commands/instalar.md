@@ -26,7 +26,8 @@ La oficina solo funciona si estas tres cosas ya están. Revísalas en este orden
    - **Carpeta del motor** (el repo `partner-content`): la que indique el equipo; si no la indica, la carpeta padre de la carpeta de este plugin (la que tiene `plugin/`) cuando ahí existen `app/cli.py` y `scripts/validar_recetas.py`. Si no la encuentras, pregúntala: no la adivines. Usa la ruta absoluta.
    - El motor está instalado: desde esa carpeta, `python scripts/validar_recetas.py --help` responde (código de salida 0). Muestra la ruta en la lista ✅/❌.
    - Existen `CONTENIDO/Crudos` y `CONTENIDO/Listos` en la carpeta del cliente (créalas si faltan).
-   - Si falta algo, el instalador de doble clic es el que lo pone: dilo y para.
+   - **Python del motor:** si existe `<motor>/.venv` (lo crea el instalador), usa ese Python en todos los comandos: `.venv\Scripts\python.exe` en Windows, `.venv/bin/python` en Mac. La transcripción (Whisper o AssemblyAI) la elige el instalador en `<motor>/creator-os.env`; no la cambies aquí ni muestres su clave.
+   - Si falta algo, el instalador de doble clic lo pone: `instalador/Instalar Creator OS.bat` (Windows) o `instalador/Instalar Creator OS.command` (Mac). Dilo y para.
 
 ## Parte 2. Instalar la oficina (solo con todo en ✅)
 

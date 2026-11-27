@@ -38,6 +38,33 @@ class Falla(Exception):
     """Error esperado: se muestra el mensaje, sin traza."""
 
 
+ENV_LOCAL = "creator-os.env"
+
+
+def cargar_env_local(ruta: Path | None = None) -> list[str]:
+    """Lee creator-os.env (lo escribe el instalador) sin pisar variables ya definidas.
+
+    Formato KEY=VALOR por linea; ignora vacias y comentarios. Devuelve las claves cargadas.
+    No se usa el .env de Docker para no mezclar rutas del contenedor con las del PC.
+    """
+    ruta = ruta or RAIZ / ENV_LOCAL
+    if not ruta.is_file():
+        return []
+    cargadas = []
+    for linea in ruta.read_text(encoding="utf-8-sig").splitlines():
+        linea = linea.strip()
+        if not linea or linea.startswith("#") or "=" not in linea:
+            continue
+        k, v = linea.split("=", 1)
+        k, v = k.strip(), v.strip().strip('"').strip("'")
+        if k and k not in os.environ:
+            os.environ[k] = v
+            cargadas.append(k)
+    if cargadas:
+        get_settings.cache_clear()
+    return cargadas
+
+
 def ajustes() -> Settings:
     env = os.environ.get
     return dataclasses.replace(
@@ -177,6 +204,7 @@ def _parser() -> argparse.ArgumentParser:
 def main(argv: list[str] | None = None) -> int:
     logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
     a = _parser().parse_args(argv)
+    cargar_env_local()
     t0 = time.perf_counter()
     try:
         code = a.fn(a, ajustes())
