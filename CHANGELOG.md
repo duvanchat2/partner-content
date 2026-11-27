@@ -8,6 +8,12 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+
+## 0.3.2 · 27-11-2026
+- **📎 Adjuntar archivos** en el chat (video, imagen, PDF, texto; hasta 20 MB). Un video llega al Editor por la oficina.
+- **Modo de aprobación** como en Claude: Pedir aprobación, Aprobar ediciones o Aprobar por mí.
+- **Aviso de actualización** que revisa el repo público cada 6 horas.
+
 ## 0.3.1 · 27-11-2026
 - **Chat con @menciones:** en un grupo, `@guion` hace que responda solo ese agente; `@todos` o sin @ responde todo el grupo.
 - **Menú /** para llamar a un agente o a una plantilla, y **Enter para enviar** (Shift+Enter, salto de línea).
