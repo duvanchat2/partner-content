@@ -8,4 +8,4 @@ La versión más nueva de la plantilla está en `CHANGELOG.md`; quien tenga una 
 
 | Cliente | id | Plataforma (link) | Versión | Instalado | Última actualización | Responsable | Notas |
 |---|---|---|---|---|---|---|---|
-| Dra. Laura (demo, inventado) | demo | https://claude.ai/artifact/RgQ3RtvSrj1T3SfvNV4JLS | 0.2.0 | 2026-11-24 | 2026-11-25 | Duvan | Plataforma de prueba de la sesión de desarrollo |
+| Dra. Laura (demo, inventado) | demo | https://claude.ai/artifact/RgQ3RtvSrj1T3SfvNV4JLS | 0.3.0 | 2026-11-24 | 2026-11-27 | Duvan | Plataforma de prueba de la sesión de desarrollo |
