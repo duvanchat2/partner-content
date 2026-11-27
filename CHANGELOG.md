@@ -7,11 +7,27 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 (0.2.0 → 0.3.0 si hay algo nuevo; 0.2.0 → 0.2.1 si solo es un arreglo); 3) se anota aquí en lenguaje simple;
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
-## Sin publicar
-- Instalador de doble clic: `instalador/Instalar Creator OS.bat` (Windows) y `.command` (Mac/Linux). Revisa Python y ffmpeg, crea `.venv`, instala y elige la transcripción (Whisper o AssemblyAI) en `creator-os.env`.
-- El motor (`app.cli`) lee `creator-os.env` sin pisar variables ya definidas.
-- `/creator-os:respaldo`: respalda y restaura los datos de un cliente en JSON.
+## 0.3.0 · 27-11-2026
+**Nuevo en la plataforma**
+- **Mi oficina**: oficina pixel-art con cubículos por piso, personajes animados según su estado y vista **3D** que se gira (isométrica, desde arriba, de frente). Tocar un agente abre su chat.
+- **Mi equipo**: lista estilo bandeja con lo que hace cada agente, sus pasos en vivo y **chats de grupo** por cadena y por plantilla activa.
+- **Cadenas de agentes**: se arman tocando agentes (hasta 6), con una **instrucción por agente**, se terminan con clic derecho, doble clic, botón o Esc, y se ven animadas (el trabajo viaja de un agente a otro).
+- **Plantillas de cadena**: ver en el mapa, usar, activar/desactivar y borrar.
+- **Programar** cadenas y rutinas con selectores (cada hora, diario, entre semana, semanal, mensual, único, personalizado).
+- **Pantalla del agente**: la última captura de lo que está navegando. **Ícono de herramienta** en uso sobre cada agente.
+- **Campana de notificaciones** y avisos cuando un agente te necesita.
+- Pendientes en tablero o lista, Entregables y Sesiones completos para el cliente, estado de la oficina en Rutinas.
+- Aviso y botón «Dar permiso» si la app no confirma un guardado.
+
+**Nuevo en la instalación**
+- Instalador de doble clic: `instalador/Instalar Creator OS.bat` (Windows) y `.command` (Mac/Linux); elige transcribir en el computador o con AssemblyAI (`creator-os.env`).
+- `/creator-os:respaldo`: respaldar y restaurar los datos del cliente.
 - Documentos: `MANUAL-PARTNERS.md` y `PRUEBAS-RONDA.md`.
+
+**Arreglos**
+- La instalación limpia transcribe (versión de `av` fijada).
+
+**Por probar con ronda real** (ver `PRUEBAS-RONDA.md`): cadenas con instrucciones, cadenas programadas, pantalla del agente, respaldo e instalador de Windows.
 
 ## 0.2.0 · 25-11-2026 (primera versión para clientes)
 **Nuevo**
