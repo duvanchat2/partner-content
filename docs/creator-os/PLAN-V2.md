@@ -53,6 +53,7 @@ Menú: 5 íconos grandes (Edificio, Bandeja, Por hacer, Calendario, Métricas) y
 - **Todo sigue igual en lo demás:** misma base de datos, oficina, instalador, actualizaciones y respaldos.
 
 ## Diseño
+- Guía completa y prompt: [`DISENO-V2.md`](DISENO-V2.md).
 - **Se diseña primero en Claude Design** (pantallas 1, 2, 3 y 5) y lo aprueba el equipo. Después se programa.
 - Referencias: los bocetos de Dilan (edificio Kenny, Métricas, Ganadores). Fondo oscuro, dorado de acento, números grandes en serif y tarjetas con imagen.
 - **Animaciones livianas:**
