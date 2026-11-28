@@ -47,6 +47,7 @@ Menú: 5 íconos grandes (Edificio, Bandeja, Por hacer, Calendario, Métricas) y
   - «edita este video» → Editor (con referencias del tablero) → Bandeja;
   - «programa / sube» → Gerente de redes → Calendario;
   - pieza ganadora → Estratega → Carruseles/Guion → Bandeja.
+- **Así arma el Director las cadenas (ya programado, 0.3.3):** al recibir un mensaje, el Director decide un plan en JSON (`{plan:[{agente,instruccion}], aviso}`) con recetas fijas o, si no encaja ninguna, la cadena más corta (máx. 5 agentes). La plataforma lo ejecuta con el motor de cadenas, y el último paso siempre es el Director resumiendo al cliente en 2–3 frases. Si es un saludo o una duda simple, responde él mismo. Los pasos que necesitan el PC (Editor) siguen en la oficina con la ronda. Recetas en `RECETAS` (plataforma).
 - **Rutinas fijas para todos:** Director revisa la bandeja cada 10 min; métricas a diario; analítica y ganadores a diario; referencias cada semana.
 - **Agente de aprendizaje:** escucha las correcciones del cliente y las guarda en `cerebro.aprendido` (lista corta, con fecha). Todos los agentes lo leen.
 - **Respuestas limpias:** formato corto y sin markdown en todo lo que ve el cliente.
