@@ -38,8 +38,9 @@ Lo tiene que entender un niño de 5 a 8 años: sin textos largos, sin configurar
 6. **Ganadores.** Las tarjetas «Ganador» y lo que se está replicando.
 7. **Mi cerebro.** Animación del cerebro que «aprende», con un contador de cosas aprendidas y sin texto del MD.
 8. **Ayuda.** Videos de Kenny + chat de dudas.
+9. **Mis redes** (en «Más»). Instagram, TikTok y YouTube, cada una con su estado: ✅ Conectada · ⚠️ Hay que volver a entrar · «Conectar». Es el único lugar para conectar o reconectar; el Director avisa en la campana cuando una red se desconecta, con un toque que lleva aquí.
 
-Menú: 5 íconos grandes (Edificio, Bandeja, Por hacer, Calendario, Métricas) y «Más» (Ganadores, Cerebro, Ayuda).
+Menú: 5 íconos grandes (Edificio, Bandeja, Por hacer, Calendario, Métricas) y «Más» (Ganadores, Cerebro, Mis redes, Ayuda).
 
 ## Lo que cambia por detrás
 - **Director como única puerta:** todo pedido del chat va al Director. Él decide qué agentes usar con cadenas fijas, por ejemplo:
