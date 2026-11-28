@@ -9,6 +9,12 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 
 
 
+
+## 0.3.3 · 28-11-2026
+- **El Director arma las cadenas solo:** le escribes a él y decide qué agentes trabajan y en qué orden; al final te resume en 2–3 frases.
+- **Cerebro animado:** toca cada parte para ver lo que sabe tu equipo de tu marca.
+- **Agente de aprendizaje:** cuando corriges algo («no uses…», «prefiero…»), lo aprende y todo el equipo lo tiene en cuenta.
+
 ## 0.3.2 · 27-11-2026
 - **📎 Adjuntar archivos** en el chat (video, imagen, PDF, texto; hasta 20 MB). Un video llega al Editor por la oficina.
 - **Modo de aprobación** como en Claude: Pedir aprobación, Aprobar ediciones o Aprobar por mí.
