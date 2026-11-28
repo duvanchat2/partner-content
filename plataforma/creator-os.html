@@ -1495,7 +1495,21 @@ async function runChainNow(c,a0,q,cadena,instr,org){var A=agentsOf(c);var seq=[a
   delete S.busy[ag.id];var res=String(r.text||"").slice(0,20000);await updDoc(cp()+"/pedidos/"+id,{estado:"hecho",respuesta:res+(rest.length?"\n\nPasó a "+agentName(rest[0])+".":""),resumen:res.slice(0,140)});
   log((rest.length?ag.n+" le pasó el trabajo a "+agentName(rest[0]):ag.n+" terminó la cadena"));prevId=id;prevRes=res;prevName=ag.n;render()}
  toast("Cadena terminada")}
-function askAgent(c,a,q){delete S.agentErr[a.id];
+var RECETAS="- Ideas, referencias o «quiero subir más contenido»: analista → estratega → guion\n- Editar un video (trae video o pide edición): editor\n- Carrusel o pieza gráfica: carruseles (o disenador) → calidad\n- Guion de un video: guion → calidad\n- Historias de la semana: historias\n- Programar o publicar: redes\n- Responder comentarios o mensajes: comunidad\n- Cómo me fue / métricas: analista → estratega\n- Repetir lo que pegó (ganador): estratega → carruseles → calidad";
+async function directorRoute(c,dir,q){var A=agentsOf(c).filter(function(x){return x.id!=="director"});
+ S.busy[dir.id]=true;S.pending[dir.id]={q:q,txt:"Pensando a quién le toca…"};S.stickChat=true;render();
+ var cat=A.map(function(x){return "- "+x.id+": "+x.n+" · "+(x.hace||"")}).join("\n");
+ var pr="Eres el Director del equipo de contenido de "+c.nombre+". El cliente solo habla contigo; tú decides qué agentes hacen el trabajo y en qué orden.\n\nAgentes:\n"+cat+"\n\nRecetas habituales:\n"+RECETAS+"\n\nReglas: usa una receta si encaja; si no, arma la cadena más corta posible (máximo 5 agentes). Si el mensaje es un saludo, una duda simple o algo que puedes contestar tú, devuelve plan vacío. Cada instrucción es una frase concreta para ese agente.\n\nMensaje del cliente: "+q+"\n\nResponde SOLO JSON: {\"plan\":[{\"agente\":\"id\",\"instruccion\":\"...\"}],\"aviso\":\"frase corta y cercana para el cliente sobre lo que vas a hacer, con un emoji\"}";
+ var P=null;try{var r=await sample(pr,{modelTier:"quick",cache:false});var t=String(r.text||"");var m=t.match(/\{[\s\S]*\}/);P=m?JSON.parse(m[0]):null}catch(e){P=null}
+ delete S.busy[dir.id];delete S.pending[dir.id];
+ var ids=A.map(function(x){return x.id});var plan=(P&&Array.isArray(P.plan)?P.plan:[]).filter(function(s){return s&&ids.indexOf(s.agente)>=0}).slice(0,5);
+ if(!plan.length){askAgent(c,dir,q,true);return}
+ var aviso=String((P&&P.aviso)||"Tu equipo ya está en eso").slice(0,140);toast(aviso);log("Director: "+aviso+" ("+plan.map(function(s){return agentName(s.agente)}).join(" → ")+")");
+ var first=agentsOf(c).filter(function(x){return x.id===plan[0].agente})[0];var rest=plan.slice(1).map(function(s){return s.agente}).concat(["director"]);
+ var ins=plan.slice(1).map(function(s){return String(s.instruccion||"")}).concat(["Cuéntale al cliente en 2 o 3 frases cortas, sin asteriscos ni listas largas, qué hizo el equipo y qué sigue. Si hay algo para aprobar, dile que está en su Bandeja."]);
+ var q0=(plan[0].instruccion?"Tu parte: "+plan[0].instruccion+"\n\n":"")+"Pedido del cliente: "+q;
+ runChainNow(c,first,q0,rest,ins,null).catch(function(){toast("Tu equipo se detuvo: inténtalo de nuevo")})}
+function askAgent(c,a,q,directo){delete S.agentErr[a.id];if(a.id==="director"&&!directo&&sample){directorRoute(c,a,q);return}
  if(a.modo==="cola"||a.modo==="oficina"){setDoc(cp()+"/pedidos/"+newId(),{agente:a.id,texto:q,pedido:q,resumen:q.slice(0,140),estado:"nuevo",destino:a.modo==="oficina"?"oficina":"",creado:new Date().toISOString()}).then(function(){log("Pedido a "+a.n+": "+q.slice(0,80));toast(a.modo==="oficina"?"Va para tu oficina":"Pedido en cola");S.stickChat=true;render()}).catch(function(){});return}
  if(!sample){S.agentErr[a.id]="La IA no está disponible en esta vista.";render();return}
  var prompt=agentPrompt(c,a,q);
