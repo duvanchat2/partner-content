@@ -54,6 +54,15 @@ Menú: 5 íconos grandes (Edificio, Bandeja, Por hacer, Calendario, Métricas) y
 - **Respuestas limpias:** formato corto y sin markdown en todo lo que ve el cliente.
 - **Todo sigue igual en lo demás:** misma base de datos, oficina, instalador, actualizaciones y respaldos.
 
+## Redes sociales: cómo se conectan
+- **Ahora (Fase 1): todo por el navegador.** Conectar las cuentas, leer métricas, analizar, programar y publicar se hace con el navegador del PC del cliente (Claude in Chrome / navegador de la app), con su sesión iniciada. «Conectar» en *Mis redes* abre la red para que el cliente entre una vez; si la sesión se cierra, el estado pasa a ⚠️ y el Director avisa.
+- **Fase 2: apps propias** registradas por KENNY&CO, con acceso oficial (OAuth) y servidas desde el VPS:
+  - ✅ Instagram y Facebook (Meta): ya las tenemos.
+  - ⏳ TikTok: falta crear y aprobar la app (TikTok for Developers: Login Kit + Content Posting API + Display API).
+  - ⏳ YouTube: falta crear el proyecto en Google Cloud con YouTube Data API v3 + YouTube Analytics API y pasar la verificación de OAuth.
+  - Cuando estén aprobadas, *Mis redes* cambia «Conectar» por el permiso oficial y la oficina deja de depender del navegador para publicar y medir. El navegador queda solo para investigar cuentas ajenas (referencias, virales).
+- Zernio se descartó como base: su API es cerrada y se paga por cuenta. Postiz (open source) queda como opción si conviene no mantener la integración propia.
+
 ## Diseño
 - Guía completa y prompt: [`DISENO-V2.md`](DISENO-V2.md).
 - **Se diseña primero en Claude Design** (pantallas 1, 2, 3 y 5) y lo aprueba el equipo. Después se programa.
