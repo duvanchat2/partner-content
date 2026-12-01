@@ -1,6 +1,6 @@
 # Creator OS v2 · Estado del rediseño visual (léeme primero)
 
-Última actualización: **01-12-2026** (6B en tandas). Rama: `diseno/creator-os-visual`. Nunca se trabaja en `main`.
+Última actualización: **01-12-2026** (6B revisado). Rama: `diseno/creator-os-visual`. Nunca se trabaja en `main`.
 
 Este archivo es el traspaso: cualquier cuenta de Claude Design, o cualquier Claude que haga de supervisor, retoma desde aquí sin necesitar la conversación anterior.
 
@@ -29,9 +29,10 @@ Reglas de trabajo:
 | 4 | Animaciones con sentido + A5 («escribiendo…» del Director) | ✅ Aprobada |
 | 5 | Bandeja clara (A6), vista previa, Métricas y «menos clics» | ⚠️ **Incompleta**: llegó con el bloque viejo |
 | 6A | Estilo Screen Movie en el marco general, Bandeja, Avisos y Vista previa | ✅ Estilo aprobado |
-| **6B + lo que falta de la 5** | **SIGUIENTE, en tandas** (ver §4) | ⏳ Hecha solo C |
+| 6B + lo que faltaba de la 5 | Estilo en toda la app, 3 botones, Métricas y 5B | ✅ Aprobado con 5 correcciones (`revisiones/REVISION-PC6B-CREATOR-OS.md`) |
+| **Correcciones del 6B** | **SIGUIENTE** (ver §4) | ⏳ |
 
-El contenido actual de `archivos/` es el paquete del 6A (`handoff_creator_os_pc6a`, 01-12-2026), con `demo.mp4` como video de prueba.
+El contenido actual de `archivos/` es el paquete del 6B (`handoff_creator_os_pc6b`, 01-12-2026, 14:56), con `demo.mp4` como video de prueba y `posters/` (imágenes fijas del video que dejó el supervisor para las miniaturas).
 
 ## 3. Decisiones vigentes (no se discuten de nuevo)
 
@@ -57,32 +58,22 @@ El contenido actual de `archivos/` es el paquete del 6A (`handoff_creator_os_pc6
   - quedan «Estudio de video» y el chat con cada agente;
   - se quitan el dorado y los números en serif.
 
-## 4. Lo siguiente: ronda 6B + lo que falta de la 5, EN TANDAS CHICAS
+## 4. Lo siguiente: correcciones del 6B (una tanda chica)
 
-La pasada completa no cabe en el límite de uso de una cuenta de Claude Design: el 01-12 se detuvo al 90 % habiendo hecho solo C. Por eso va **en tandas**. Cada tanda deja todo terminado (sin cambios a medias), se anota en NOTAS-DISENO.md y se **exporta al terminar**, para que la siguiente tanda, con la misma cuenta o con otra, parta de ahí.
-
-Adjuntos para todas las tandas: `direccion/RONDA-5-BANDEJA-UX-CREATOR-OS.md` y `direccion/RONDA-6-AZUL-CREATOR-OS.md`.
-
-| Tanda | Qué | Estado |
-|---|---|---|
-| C | Los dos `<video preload="auto">` pasan a `metadata` | Hecha en la cuenta 1 (01-12), **no subida al repo**: si otra cuenta parte del repo, rehacerla (son 2 atributos) |
-| **1** | Ronda 5: los 3 botones visibles (tarjeta y vista previa) con la confirmación de Rechazar · Métricas: quitar los enlaces a instagram.com, burbuja «¿Cuál fue mi mejor video?» y la fila del top 5 que abre la Vista previa en modo solo mirar | ⏳ Siguiente |
-| 2 | Ronda 5 · «5B · menos clics» completo | ⏳ |
-| 3 | 6B en Calendario y Métricas | ⏳ |
-| 4 | 6B en Estudio de video y Ganadores | ⏳ |
-| 5 | 6B en Mi cerebro, Mis redes y Chat Agente | ⏳ |
-| 6 | Mi edificio (cintas de espectro, marco de vidrio y A7 en un cambio «ux:» aparte) + portadas lisas en todas (incluidas las tarjetas M de la Bandeja) + recolor | ⏳ |
-| 6B | El supervisor revisa todo junto | ⏳ |
-
-Prompt base de cada tanda (cambiar N y el «qué» según la tabla):
+Detalle y motivos en `revisiones/REVISION-PC6B-CREATOR-OS.md`. Prompt para Claude Design:
 
 ```
-TANDA N de la ronda 6B (lee primero design/creator-os/ESTADO.md). Haz SOLO esto: [qué, según la tabla].
-Reglas: no toques nada más; nada a medias (si no alcanzas, deja terminado lo que empezaste y anota qué falta). Anota cada cambio en NOTAS-DISENO.md bajo «6B · tanda N». Al terminar, exporta el handoff (archivos/, NOTAS-DISENO.md y README.md) y detente.
+Supervisor · 6B: APROBADO CON CAMBIOS. Muy buen trabajo: el estilo quedó en toda la app y la lógica es la autorizada. Haz SOLO estas 5 correcciones (detalle en design/creator-os/revisiones/REVISION-PC6B-CREATOR-OS.md):
+1. GUÍA DE PRIMERA VISITA: hoy nunca aparece, porque la condición !props.screen siempre es falsa (screen viene por defecto «edificio»). Usa una prop propia (por ejemplo guia, con valor por defecto true y en false en los lienzos). Usa los 3 pasos aprobados, cada uno señalando su zona con un anillo de luz: «Este es tu edificio: tu equipo trabajando» (el 3D) · «Aquí le pides todo a tu Director» (la barra) · «Aquí apruebas lo que está listo» (la Bandeja). Botones «Siguiente» y «Saltar»; al terminar se guarda en localStorage.
+2. QUITA EL ANILLO detrás del edificio (el conic-gradient circular de 760 px). Se quedan las cintas de espectro (pliegues curvos: cobalto con borde cian a un lado, brasa o el color de la marca al otro) y el marco de vidrio.
+3. ATAJOS: Calendario agrega «¿Qué sale hoy?» (puede quedar con «Arma mi calendario del mes») · Mi cerebro quita «No digas «partner»» · Métricas deja solo «¿Cuántos seguidores gané?» (la burbuja ya pregunta por el mejor video).
+4. CARGA: en archivos/posters/ hay imágenes fijas del video (demo-1_5.jpg, demo-1.jpg, demo-6.jpg, demo-11.jpg, demo-16.jpg, demo-21.jpg y demo-26.jpg, en los mismos segundos que usan las miniaturas). TODAS las miniaturas pasan a <img> con esas imágenes. El <video> queda solo en la Vista previa, la vista «solo mirar» de Métricas, el panel del Calendario y la referencia de Por hacer, con preload="none" y poster=la imagen; se carga al tocar play. Hoy, al abrir Mi edificio, se descargan unos 4 MB de video sin mostrarlo.
+5. LIENZOS: actualiza los * Lienzo.dc.html al estilo nuevo, o márcalos como «obsoleto» en el título.
+Anota todo en NOTAS-DISENO.md bajo «6B · correcciones». Al terminar, exporta el handoff y detente.
 ```
 
 ## 5. Después de la 6B (pendientes conocidos)
-- **Mi edificio:** flechas de movimiento y zoom (+/−) transparentes a un costado. Necesitan métodos nuevos en la API de `edificio3d.js` (cambio de lógica, con su propia autorización).
+- ~~Mi edificio: flechas y zoom~~ → **hechos en el 6A** (pedidos por el dueño en comentarios; `h3d.nav()` en `edificio3d.js`). Funcionan.
 - **Versión celular** (por ejemplo, el aviso de entrada que tapa el encabezado a 390 px).
 - **Al programar en la plataforma real:**
   - cargar el 3D después de mostrar la pantalla (meta del equipo: menos de 2 s);

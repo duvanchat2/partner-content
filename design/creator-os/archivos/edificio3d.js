@@ -443,9 +443,9 @@ class Edificio extends Base {
   }
   applySky() {
     const n = !!this.o.night; if (this.skyN === n) return; this.skyN = n;
-    const [a, b, f] = n ? ['#050912', '#1B2745', '#0B0D12'] : ['#2E4466', '#E7C49A', '#0B0D12'];
+    const [a, b, f] = n ? ['#000000', '#05070d', '#000000'] : ['#2E4466', '#E7C49A', '#000000'];
     if (this.scene.background) this.scene.background.dispose();
-    this.scene.background = this.tex(4, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#0B0D12'); g.addColorStop(.22, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, w, h); });
+    this.scene.background = this.tex(4, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#000000'); g.addColorStop(.22, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, w, h); });
     this.scene.fog = new T.Fog(f, n ? 90 : 150, n ? 300 : 380);
     this.hemi.color.set(n ? '#9FB4E0' : '#FFE2BF'); this.hemi.groundColor.set(n ? '#0B0D12' : '#3B3340');
     this.hemi.intensity = n ? .3 : 1.05; this.sun.intensity = n ? .3 : 2.3;
@@ -460,7 +460,7 @@ class Edificio extends Base {
     (this.o.floors || []).forEach(f => on[f.k] = f);
     const lampOn = this.B('#FFF4D6'), lampOff = this.B('#2A2F3A'), dotOn = this.B('#7EC8F0');
     Object.keys(this.lamps).forEach(k => { const f = on[k] || { on: true }; this.lamps[k].forEach(l => l.material = f.on ? (l.geometry.type === 'CircleGeometry' ? dotOn : lampOn) : lampOff); });
-    Object.keys(this.walls).forEach(k => { const f = on[k] || { on: true }; const dc = (DEPTS[k] && DEPTS[k].color) || '#E1306C'; this.walls[k].forEach(w => w.material.color.set(f.on ? (n ? new T.Color(dc).lerp(new T.Color('#FFF1DA'), .62) : '#FFF8EE') : '#2A2F3A')); });
+    Object.keys(this.walls).forEach(k => { const f = on[k] || { on: true }; const dc = (DEPTS[k] && DEPTS[k].color) || '#E1306C'; this.walls[k].forEach(w => w.material.color.set(f.on ? (n ? new T.Color(dc).lerp(new T.Color('#FFFFFF'), .55) : '#FFF8EE') : '#2A2F3A')); });
     Object.keys(this.lights).forEach(k => { const f = on[k] || { on: true }; this.lights[k].forEach(l => l.intensity = n && f.on ? 22 : 0); });
     this.sideWins.forEach(w => { const f = on[w.userData.dept] || { on: true }; const dc = (DEPTS[w.userData.dept] && DEPTS[w.userData.dept].color) || '#FFD27A'; w.material = f.on ? this.B(n ? dc : '#FFD27A') : this.B('#2A2F3A'); });
     Object.keys(this.bubbles).forEach(k => {

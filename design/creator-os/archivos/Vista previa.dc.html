@@ -60,9 +60,17 @@ html,body{font-family:'Inter',system-ui,sans-serif}
           </sc-for>
         </div>
       </div>
+      <sc-if value="{{ rejAsk }}">
+        <div role="alertdialog" aria-label="Confirmar rechazo" style="display:flex; align-items:center; gap:8px; margin:0 20px 12px; padding:8px 8px 8px 12px; border-radius:12px; background:rgba(242,84,91,.10); box-shadow:inset 0 0 0 1px rgba(255,138,144,.3)">
+          <span style="flex:1; min-width:0; font-size:14px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">¿Rechazar «{{ title }}»?</span>
+          <button onClick="{{ reject }}" style="height:36px; padding:0 12px; border:0; border-radius:8px; background:#F2545B; color:#FFFFFF; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff">Sí, rechazar</button>
+          <button onClick="{{ noReject }}" style="height:36px; padding:0 12px; border:0; border-radius:8px; background:rgba(255,255,255,.10); color:#FFFFFF; font-weight:700; font-size:14px; cursor:pointer" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff">No</button>
+        </div>
+      </sc-if>
       <div style="position:relative; display:flex; gap:8px; padding:16px 20px 20px; border-top:1px solid #262626">
         <button onClick="{{ approve }}" style="flex:1; height:44px; border:0; border-radius:20px; background:#3DD9A8; color:#000000; font-weight:700; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; transition:transform 150ms cubic-bezier(.2,.8,.2,1)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1">check</span>Aprobar</button>
         <button onClick="{{ changes }}" style="flex:1; height:44px; border:0; border-radius:20px; background:rgba(255,255,255,.10); font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.16)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff">Pedir cambios</button>
+        <button onClick="{{ askReject }}" style="flex:1; height:44px; border:0; border-radius:20px; background:rgba(255,255,255,.10); color:#FF8A90; font-weight:700; font-size:14px; cursor:pointer; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.16)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff">Rechazar</button>
         <button onClick="{{ toggleMenu }}" aria-label="Más acciones" aria-expanded="{{ menuOpen }}" style="width:44px; height:44px; flex:none; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.16); border-radius:50%; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1">more_horiz</span></button>
         <sc-if value="{{ menuOpen }}">
           <div role="menu" style="position:absolute; right:20px; bottom:72px; width:200px; padding:6px; border-radius:12px; background:#141414; border:0; display:flex; flex-direction:column; gap:2px; transform-origin:100% 100%; animation:vp-in 160ms cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">
@@ -113,7 +121,8 @@ class Component extends DCLogic {
       steps: (d.steps || []).map(t => ({ t })),
       approve: () => emit('approve', d.id), changes: () => emit('changes', d.id), close: () => emit('close', d.id),
       menuOpen: s.menu, toggleMenu: () => this.setState(st => ({ menu: !st.menu })),
-      menu: [['close', 'Rechazar', 'reject', '#FF8A90'], ['archive', 'Archivar', 'archive', '#FFFFFF'], ['delete', 'Eliminar', 'delete', '#FF8A90']].map(([icon, label, a, fg]) => ({ icon, label, fg, onClick: () => { this.setState({ menu: false }); emit(a, d.id); } })),
+      rejAsk: !!s.rejAsk, askReject: () => this.setState({ rejAsk: true, menu: false }), noReject: () => this.setState({ rejAsk: false }), reject: () => { this.setState({ rejAsk: false }); emit('reject', d.id); },
+      menu: [['archive', 'Archivar', 'archive', '#FFFFFF'], ['delete', 'Eliminar', 'delete', '#FF8A90']].map(([icon, label, a, fg]) => ({ icon, label, fg, onClick: () => { this.setState({ menu: false }); emit(a, d.id); } })),
       panelRef: this.panelRef, playerRef: this.playerRef,
       stop: (e) => e.stopPropagation(), onBackdrop: () => emit('close', d.id),
       _k: (this.keyHandler = (e) => {

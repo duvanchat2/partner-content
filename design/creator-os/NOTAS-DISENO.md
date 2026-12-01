@@ -320,3 +320,29 @@ La ronda 5 ya salió en su propio export (handoff_creator_os_pc5). Este paquete 
   - Espacios del mini editor.
   - Barra de etapas fija, sin scroll.
 - **Mezcla esperada:** Estudio de video, Calendario, Métricas, Ganadores, Mi cerebro, Mis redes y Chat Agente siguen con el sistema de la ronda 5 (DM Serif, Plus Jakarta, JetBrains Mono y dorado). Se unifican completos en la ronda 6B, con fuente, tokens, portadas, Mi edificio y recolor, no solo la letra.
+
+## Punto de control 6B · avance
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Shell (referencia de Por hacer) y Métricas | `<video>` | preload="auto" → preload="metadata" | Pedido del supervisor (C): el video solo se carga al tocar play |
+
+| Estudio, Calendario, Métricas, Ganadores, Mi cerebro, Mis redes y Chat Agente | Sistema | DM Serif, Plus Jakarta, JetBrains Mono y dorado → Inter (títulos y números en 700, -0.04em), tokens del escenario negro (#000, #141414, hilo interior .12, textos #fff/#a6a6a6/#8a8a8a), píldora blanca de radio 20, secundario .10, foco blanco. Mismo transformador \`_r6b.js\` del 6A | A · 6B, sin mezclas |
+| Todas, incluidas las tarjetas M de la Bandeja | Portadas | grano feTurbulence al .12 y tinte del color de la red (radiales al 55 % y 30 %) → sin grano (la capa queda en opacity 0, sin imagen) y radiales neutros blancos de 5,5 % y 3 %. Donde hay fotograma real de demo.mp4, se ve la imagen | Portadas lisas |
+| Mi edificio | Escena | radio 16 → marco de vidrio (radio 30, hilo interior .20 + resplandor interior); fondo de noche #050912→#1B2745 → #000; anillo de espectro (conic ember → oxide → cobalt → cyan, en máscara de anillo, blur 6) detrás de la torre; cinta de espectro desenfocada abajo; luz central blanca al 6 % | Escena de la referencia |
+| Mi edificio · ux A7 | Cielo por defecto | p.cielo ?? 'dia' → p.cielo ?? 'noche' (también el default del Tweak); cielo y niebla 3D a #000; los pisos se iluminan del color del departamento mezclado con blanco al 55 % | A7 aprobado por el dueño |
+| Mi cerebro · recolor | Sinapsis | cometas dorados → cian #00bfff; los dorados que quedaban → blanco | Blanco con cian |
+| Métricas · recolor | Barras | el acento ya es blanco: el pico queda en #fff y el resto en gris (blanco al 62 % sobre #141414) | Spec |
+| Bandeja · Para aprobar (tarjeta M) | Acciones | Aprobar · Pedir cambios · ⋯ → Aprobar · Pedir cambios · Rechazar (secundario, texto #FF8A90) · ⋯. Rechazar abre una confirmación de una línea «¿Rechazar «título»?» [Sí, rechazar] [No] | R5 · 1 |
+| Vista previa | Acciones | Rechazar solo en «⋯» → botón visible igual que en la tarjeta, con la misma confirmación; en «⋯» quedan Archivar y Eliminar | R5 · 1 |
+| Métricas | Filas del top 5 y de la lista | window.open al post en instagram.com, tiktok.com o youtube.com → abren la vista previa de Métricas en modo solo mirar, con video, «fecha · tipo · solo mirar» y 3 números al lado (vistas, guardados o favoritos, compartidos) | R5 · 2: sin salir de la app |
+| Métricas | Burbuja | — → «¿Cuál fue mi mejor video?» bajo el título; envía esa pregunta al chat del Director (evento co-ask-director → send) | R5 · 2 |
+| Shell · 5B | Atajos del Director | solo en Edificio y Mi cerebro → por pantalla: Bandeja «¿Qué me falta aprobar?» · Por hacer «Quiero ideas», «Dame un guion» · Calendario «Arma mi calendario del mes» · Métricas «¿Mi mejor video?», «¿Cuántos seguidores gané?» · Estudio «Edita mi video» · Ganadores «Haz uno parecido al mejor» | 5B |
+| Shell · 5B | Avisos de la campana | abrían Bandeja › Avisos (la pestaña ya no existe tras A6) → cada aviso va a su lugar (red desconectada → Mis redes; video → Estudio; idea → Por hacer; números → Métricas; ganador → Ganadores; programado → Calendario; si no aplica, Bandeja), o a \`a.go\` si el aviso lo trae | 5B |
+| Shell · 5B | Contadores del encabezado | ya llevaban a la pestaña exacta (Aprobar → Para aprobar; Proceso → En camino) | Verificado, sin cambios |
+| Shell · 5B | Aprobar | ya tenía Deshacer en el toast (approveUndo) | Verificado, sin cambios |
+| Shell · 5B | Guía de 3 pasos | — → en la primera visita, una tarjeta de vidrio sobre la barra del Director: «Háblale al Director aquí abajo · Aprueba lo que te mandan en la Bandeja · Mira cómo te va en Métricas» [Entendido]. Se guarda en localStorage (co-guia-v1); no sale en los lienzos (prop screen) | 5B · textos propuestos |
+| Shell · 5B | Esc | solo en la vista previa y la referencia → Esc global cierra, en orden: guía, chat del agente, tarjeta del agente, campana o Más, nota y chat del Director | 5B |
+
+**Propuestas:**
+- Que Métricas abra la MISMA \`Vista previa.dc.html\` en lugar de su vista solo mirar propia. Hoy es una vista local con el mismo lenguaje, porque la Vista previa vive en el shell y depende de la lista de aprobar.
+- Los textos de los atajos y de la guía son propuestos y los aprueba el equipo.
