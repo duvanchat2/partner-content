@@ -24,11 +24,12 @@ Exportada el 01-12-2026 desde la memoria local del supervisor (Claude Code, en e
 
 1. Comparar `archivos/` contra la versión anterior (commit previo o «Base…» del zip).
 2. **Ojo:** el script de `Component` está en `<script type="text/x-dc" data-dc-script …>`. Búscalo con una expresión regular que encuentre `data-dc-script`, no con el prefijo literal `<script data-dc-script`, porque así no encuentra nada y el diff da 0 líneas en falso. Ese error pasó una vez.
-3. En `Component` solo pueden cambiar valores de estilo y animación, salvo lo autorizado (A2, A4–A7). Contar `on*`, `<sc-if>` y `<sc-for>` en la plantilla.
-4. Medir en el código: fuentes, tamaños, pesos, mayúsculas y tracking, `style-focus-visible` en todos los botones, `transition: all` y colores fuera de los tokens.
+3. En `Component` solo pueden cambiar valores de estilo y animación, salvo lo autorizado (A2, A4–A6, A8–A11). Contar `on*`, `<sc-if>` y `<sc-for>` en la plantilla.
+4. Medir en el código: fuentes, tamaños, pesos, mayúsculas y tracking (ojo: también las MAYÚSCULAS escritas en el texto, no solo `text-transform`; medirlas en el navegador recorriendo los nodos de texto visibles), `style-focus-visible` en todos los botones, `transition: all` y colores fuera de los tokens.
 5. Servir la carpeta (`python -m http.server`) y probar en navegador a 1440 y 1280: desbordes (`scrollWidth`), foco con Tab, tareas reales y carga (`performance` / recursos).
    - Las capturas tomadas durante la animación de entrada se ven atenuadas: espera unos 3 s.
    - El lienzo WebGL no se puede leer por píxeles: compáralo con capturas.
+   - Si un `.click()` de Playwright «corre» un bloque (por ejemplo, la `<section>` del 3D con `scrollLeft`), probablemente algo tapa el botón y Playwright desplazó el contenedor para esquivarlo. Confirma con `elementFromPoint` y con un clic de mouse puro.
 6. `support.js` convierte cualquier `style-<pseudo>` en la pseudoclase (por ejemplo, `style-focus-visible` funciona).
 7. Veredicto: aprobado / aprobado con cambios / rehacer, con el bloque listo para pegar.
 
@@ -54,7 +55,8 @@ Exportada el 01-12-2026 desde la memoria local del supervisor (Claude Code, en e
   - **A4:** 18.420 seguidores en Instagram.
   - **A5:** «escribiendo…» del Director, 1,2 s, con el hilo de luz.
   - **A6:** Bandeja con las pestañas Para aprobar, Te preguntan y En camino; avisos informativos solo en la campana; vista previa con reproductor.
-  - **A7:** noche por defecto en Mi edificio.
+  - ~~A7: noche por defecto~~ → **A8** (01-12): selector Mañana · Tarde · Noche, con **Mañana** por defecto.
+  - **A9:** Facebook en su propia tarjeta (no «Meta») y en los filtros. **A10:** Ganadores con logos, miniaturas y enlaces. **A11:** Bandeja: miniaturas en Te preguntan; En camino abre Estudio.
 - **Bandeja:** los **3 botones visibles**, Aprobar · Pedir cambios · Rechazar (con confirmación); Archivar y Eliminar en «⋯».
 - **Se respetan de PLAN-V2:**
   - el menú de 5 íconos + «Más»;

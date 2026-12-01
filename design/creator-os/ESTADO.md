@@ -19,7 +19,7 @@ Reglas de trabajo:
 2. Cada ronda termina en un **punto de control**: el ejecutor se detiene y el supervisor revisa. Sin visto bueno no se sigue.
 3. **Documentar todo es obligatorio:** cada cambio va en `NOTAS-DISENO.md` (pantalla · elemento · antes → después · por qué), y cada sesión de trabajo deja su entrada en la **Bitácora de sesiones** al final de este archivo (formato en `ARRANQUE.md`, regla 5). Si algo no está documentado, para el supervisor no existe.
 4. **Solo escritorio** (1440, revisar también 1280). El celular queda para después.
-5. Lógica: dentro de `Component` solo se cambian **valores de estilo y animación**, salvo las autorizaciones listadas abajo (A2, A4–A7). Nada de `{{ }}`, `onClick`, `<sc-if>` ni `<sc-for>` nuevos sin autorización. `support.js` no se toca.
+5. Lógica: dentro de `Component` solo se cambian **valores de estilo y animación**, salvo las autorizaciones listadas abajo (A2, A4–A6, A8–A11). Nada de `{{ }}`, `onClick`, `<sc-if>` ni `<sc-for>` nuevos sin autorización. `support.js` no se toca.
 6. Claude Design independiente (claude.ai/design) cierra el 14-12-2026 y pasa a vivir dentro de Claude. Por eso el repo es la fuente de verdad.
 
 ## 2. Dónde estamos
@@ -31,9 +31,9 @@ Reglas de trabajo:
 | 4 | Animaciones con sentido + A5 («escribiendo…» del Director) | ✅ Aprobada |
 | 5 | Bandeja clara (A6), vista previa, Métricas y «menos clics» | ⚠️ **Incompleta**: llegó con el bloque viejo |
 | 6A | Estilo Screen Movie en el marco general, Bandeja, Avisos y Vista previa | ✅ Estilo aprobado |
-| 6B + lo que faltaba de la 5 | Estilo en toda la app, 3 botones, Métricas y 5B | ✅ Aprobado con 5 correcciones (`revisiones/REVISION-PC6B-CREATOR-OS.md`) |
-| Correcciones del 6B + cambios del dueño | Guía, carga liviana, tipografía, cielo Mañana/Tarde/Noche y Facebook | ✅ Aprobado con 3 correcciones en Mis redes (`revisiones/REVISION-PC6C-CREATOR-OS.md`) |
-| **Correcciones de Mis redes** | **SIGUIENTE** (ver §4) | ⏳ |
+| 6B + lo que faltaba de la 5 | Estilo en toda la app, 3 botones, Métricas y 5B | ✅ Aprobado con 6 correcciones (`revisiones/REVISION-PC6B-CREATOR-OS.md`) |
+| Correcciones del 6B + cambios del dueño | Guía, carga liviana, tipografía, cielo Mañana/Tarde/Noche y Facebook | ✅ Aprobado con 3 correcciones en Mis redes (`revisiones/REVISION-PC6C-CREATOR-OS.md`) + 5 más del complemento (`revisiones/REVISION-PC6C-COMPLEMENTO-CREATOR-OS.md`) |
+| **6C · correcciones** (Mis redes + complemento) | **SIGUIENTE** (ver §4) | ⏳ |
 
 El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 15:55): el 6B con sus correcciones y los cambios del dueño. Incluye `demo.mp4` y `posters/`.
 
@@ -55,6 +55,11 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
 - **Bandeja:** los **3 botones visibles**, Aprobar · Pedir cambios · Rechazar (PLAN-V2). Archivar y Eliminar en «⋯».
 - ~~A7: noche por defecto~~ → **reemplazada (01-12, decisión del dueño):** Mi edificio tiene selector **Mañana · Tarde · Noche** y abre en **Mañana**.
 - **Facebook** se suma a Instagram, TikTok y YouTube en Mis redes, Métricas, Ganadores y Calendario.
+- Autorizaciones de lógica de estos cambios (dueño, 01-12-2026; confirmadas de nuevo en la sesión del supervisor en la nube):
+  - **A8:** selector de cielo (`radiogroup`, `skyModes`), `sky` en `applySky` y Mañana por defecto.
+  - **A9:** Facebook en **su propia tarjeta**: no se agrupa como «Meta». Está en `__coNets` y en los filtros de Métricas, Ganadores y Calendario.
+  - **A10:** Ganadores con pestañas con logo, miniatura con play, «Ver detalles» y la portada que abre la publicación (`onSocial`).
+  - **A11:** Bandeja › Te preguntan siempre con miniatura; En camino abre ese video en Estudio (`onEdit`).
 - **Se respetan del plan del equipo (PLAN-V2):**
   - el menú de 5 íconos + «Más»;
   - los textos «Se desconectaron los discos, Mauricio» y «Subí tu reel… ✅».
@@ -62,17 +67,31 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - quedan «Estudio de video» y el chat con cada agente;
   - se quitan el dorado y los números en serif.
 
-## 4. Lo siguiente: correcciones de Mis redes (tanda chica)
+## 4. Lo siguiente: 6C · correcciones (Mis redes + complemento, tanda chica)
 
-Detalle en `revisiones/REVISION-PC6C-CREATOR-OS.md`. Prompt para Claude Design:
+Detalle en `revisiones/REVISION-PC6C-CREATOR-OS.md` (puntos 1–3) y `revisiones/REVISION-PC6C-COMPLEMENTO-CREATOR-OS.md` (puntos 4–8). **Si ya le pegaste a Claude Design el prompt del 6C (1–3), pégale solo los puntos 4–8.** Prompt completo:
 
 ```
-Supervisor · 6C: APROBADO CON CAMBIOS. Las 6 correcciones del 6B quedaron muy bien: la guía aparece y la carga bajó de unos 4 MB a 293 KB. Haz SOLO esto en Mis redes:
-1. «Todavía no está conectada» sale en las 4 tarjetas, incluso en las conectadas (TikTok y Facebook) y en la que hay que volver a entrar (Instagram). Debe salir SOLO en la tarjeta sin conectar (YouTube). Parece que el <span> quedó fuera de su <sc-if> al mover la etiqueta de estado.
+Supervisor · 6C: APROBADO CON CAMBIOS. Las 6 correcciones del 6B quedaron muy bien: la guía aparece y ya no se descarga video al abrir. El dueño confirmó Mañana por defecto y Facebook en su propia tarjeta (A8–A11 en ESTADO.md). Haz SOLO esto:
+MIS REDES
+1. «Todavía no está conectada» sale en las 4 tarjetas, incluso en las conectadas (TikTok y Facebook) y en Instagram, a la que hay que volver a entrar. Debe salir SOLO en la tarjeta sin conectar (YouTube). Causa: dentro de <sc-if value="{{ c.noAccount }}"> hay un </div> de más justo después del ícono «person»; quítalo.
 2. A 1280 el nombre «YouTube» se corta («YouT…») por el ícono de persona de la derecha. El nombre de la red nunca se corta: achica o quita ese ícono.
-3. «Volver a entrar» es un botón ámbar relleno. Pásalo al botón principal blanco del sistema (#fff, texto #000, radio 20). El aviso «Tu sesión se cerró…» y la etiqueta de estado se quedan en ámbar.
-Detalle menor: corrige el tsType de la prop cielo a 'manana'|'tarde'|'noche'.
-Verifica a 1440 y 1280. Anota todo en NOTAS-DISENO.md bajo «6C · Mis redes» y agrega tu entrada en la Bitácora de sesiones de ESTADO.md. Al terminar, exporta el handoff y detente.
+3. «Volver a entrar» es un botón ámbar relleno. Pásalo al botón principal blanco del sistema (#fff, texto #000, radio 20). El aviso «Tu sesión se cerró…» se queda en ámbar.
+COMPLEMENTO
+4. SELECTOR DE CIELO: el aviso de entrada «Se desconectaron los discos, Mauricio» queda encima de Mañana · Tarde · Noche entre los 2,5 y los 7 s, y en ese rato el clic no funciona. Mueve el selector a la esquina SUPERIOR IZQUIERDA del marco del 3D. El aviso se queda donde está.
+5. EN CAMINO: hoy toda portada abre Estudio en v2. Busca el video por título («Caso real: la sonrisa de Ana» → v3). Si la pieza no tiene video en Estudio (por ejemplo «¿Duele el blanqueamiento?»), abre la lista «Tus videos».
+6. MAYÚSCULAS ESCRITAS EN EL TEXTO → minúscula inicial:
+   - Ganadores: «Medidas», «Ganadores», «No pegaron», «Ganadores · 6», y la métrica de cada tarjeta «me gusta», «vistas» y «reacciones».
+   - Estudio: «Video 02», «Línea de tiempo», «En vivo», «Editando».
+   - Avisos: «Qué hizo tu equipo» (con tilde).
+   - Chat Agente: «Lista de tareas».
+   - Calendario: «Lun» … «Dom».
+7. ETIQUETAS DE ESTADO que todavía tienen el texto de color: Calendario («Aprobar», «Publicado», «Listo»), Mis redes («Conectada», «Vuelve a entrar», «Sin conectar») y el editor de Estudio («Editando»). Todas pasan a píldora de humo rgba(255,255,255,.10), punto de 6 px del color del estado y TEXTO BLANCO 12/600.
+8. MENORES:
+   - tsType de la prop cielo: 'manana'|'tarde'|'noche'.
+   - Mi cerebro: el «85 %» (44 px) con letter-spacing -0.05em.
+   - Métricas, pestaña Instagram: la tarjeta «Seguidores Facebook» dice −162; cámbialo a +285, para que coincida con la pestaña Facebook (380 − 95).
+Verifica a 1440 y 1280 (sin desbordes, teclado y «reducir movimiento»). Anota todo en NOTAS-DISENO.md bajo «6C · correcciones» y agrega tu entrada en la Bitácora de sesiones de ESTADO.md. Al terminar, exporta el handoff y detente.
 ```
 
 Pendiente de decisión del dueño: los **enlaces de ejemplo** a publicaciones inventadas (Ganadores, Te preguntan y Métricas). Recomendación: en la demo, un aviso en lugar de salir de la app.
@@ -81,7 +100,7 @@ Pendiente de decisión del dueño: los **enlaces de ejemplo** a publicaciones in
 
 ### Pendientes pedidos por el dueño (01-12-2026), para después de cerrar el 6B
 
-**P1 · Rediseño de Mis redes + Facebook** · *avance 01-12: Facebook ya está en las 4 pantallas; falta agrupar Instagram y Facebook como «Meta» y el resto del rediseño*
+**P1 · Rediseño de Mis redes + Facebook** · *avance 01-12: Facebook ya está en las 4 pantallas. **El dueño decidió NO agrupar como «Meta»**: Facebook va en su propia tarjeta (A9). Del rediseño falta la línea «qué hace tu equipo con ella», reconectar con un toque, y los vacíos y errores claros*
 - Agregar **Facebook** junto a Instagram, TikTok y YouTube. Métricas ya muestra «Seguidores Facebook» y, según PLAN-V2 (Fase 2), la app de Meta ya cubre Instagram y Facebook.
 - Dirección inicial:
   - Instagram y Facebook se agrupan como **«Meta»**: una sola conexión con dos cuentas, cada una con su estado.
@@ -104,6 +123,7 @@ Pendiente de decisión del dueño: los **enlaces de ejemplo** a publicaciones in
 - **Versión celular** (por ejemplo, el aviso de entrada que tapa el encabezado a 390 px).
 - **Al programar en la plataforma real:**
   - cargar el 3D después de mostrar la pantalla (meta del equipo: menos de 2 s);
+  - la fuente Material Symbols con todos los ejes pesa **5,4 MB** desde Google Fonts y es lo más pesado de la carga real: usar SVG o pedir solo los íconos que se usan (`&icon_names=`);
   - las miniaturas como imágenes, no como `<video>`;
   - el reproductor conectado a los videos reales.
 - Avisar al equipo de las diferencias con PLAN-V2 (§3).
@@ -146,3 +166,14 @@ Cada sesión de trabajo, de cualquier cuenta, agrega su entrada aquí, la más r
 - Decisiones o propuestas nuevas: A7 reemplazada por Mañana/Tarde/Noche (Mañana por defecto), por decisión del dueño; Facebook sumado.
 - Archivos tocados: `archivos/` (todo el paquete), `NOTAS-DISENO.md`, `README-HANDOFF.md`, `ESTADO.md`, `revisiones/REVISION-PC6C-CREATOR-OS.md`.
 - Siguiente paso exacto: Claude Design hace las 3 correcciones de Mis redes (prompt en §4) y exporta; el supervisor revisa.
+
+### 2026-12-01 · Supervisor (Claude Code, nube) · complemento de la revisión 6C
+- Hecho:
+  - Revisé el mismo paquete en paralelo, sin saber que la 6C ya estaba subida. Al subir lo vi; mantuve la 6C y agregué `revisiones/REVISION-PC6C-COMPLEMENTO-CREATOR-OS.md` con lo que la 6C no tenía.
+  - Lo nuevo: el aviso de entrada tapa el selector de cielo; En camino abre el video equivocado; MAYÚSCULAS escritas en el texto (la 6C solo midió el CSS); estados con texto de color en Calendario y Mis redes; «−162»; el 85 %. También la causa exacta de la corrección 1: un `</div>` de más.
+  - El dueño confirmó Mañana por defecto y **Facebook en su propia tarjeta, sin «Meta»**. Quedaron registradas A8–A11.
+  - El prompt del §4 une las 3 correcciones de la 6C con las 5 del complemento.
+- A medias o pendiente: las 8 correcciones del §4 y la decisión sobre los enlaces de ejemplo (sigue abierta).
+- Decisiones o propuestas nuevas: A8–A11 (§3). Para la plataforma: la fuente de íconos de 5,4 MB.
+- Archivos tocados: `ESTADO.md`, `MEMORIA-SUPERVISOR.md`, `revisiones/REVISION-PC6C-COMPLEMENTO-CREATOR-OS.md`.
+- Siguiente paso exacto: Duvan le pega a Claude Design el prompt del §4 (o solo los puntos 4–8 si ya mandó el del 6C). **Que un solo supervisor revise el próximo handoff**, para no duplicar.
