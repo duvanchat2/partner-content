@@ -74,6 +74,28 @@ Anota todo en NOTAS-DISENO.md bajo «6B · correcciones». Al terminar, exporta 
 ```
 
 ## 5. Después de la 6B (pendientes conocidos)
+
+### Pendientes pedidos por el dueño (01-12-2026), para después de cerrar el 6B
+
+**P1 · Rediseño de Mis redes + Facebook**
+- Agregar **Facebook** junto a Instagram, TikTok y YouTube. Métricas ya muestra «Seguidores Facebook» y, según PLAN-V2 (Fase 2), la app de Meta ya cubre Instagram y Facebook.
+- Dirección inicial:
+  - Instagram y Facebook se agrupan como **«Meta»**: una sola conexión con dos cuentas, cada una con su estado.
+  - Cada red muestra su estado (Conectada · Hay que volver a entrar · Conectar) y, en una línea, **qué hace tu equipo con ella** («publicamos y medimos», «solo medimos»).
+  - **Reconectar con un toque.**
+  - Vacío y error claros.
+  - Estilo Screen Movie, con los logos oficiales en SVG (mismo componente que Ganadores y Calendario).
+- Toca lógica (una red nueva en los datos de la demo) → autorización aparte, como «ux:».
+
+**P2 · Mi cerebro: animación más realista con Higgsfield**
+- Idea: un **video en bucle de un cerebro realista** generado con Higgsfield: luminoso, en la paleta de Screen Movie (fondo negro, luz cobalto/cian de un lado y brasa del otro). Encima, **la información como interfaz HTML**: las 6 zonas (Identidad, Contenido, Voz, Video, Kit visual y Lo que aprendí) como puntos tocables sobre el cerebro, el «85 % completo» y «Aprendió 23 cosas de ti».
+- Reglas:
+  - La información **nunca va dentro del video**: queda en HTML, para que se pueda leer, tocar, traducir y actualizar.
+  - El video es solo fondo: liviano (≤ 1,5 MB, webm o mp4 de 6–10 s en bucle perfecto), se carga solo en Mi cerebro y trae su imagen fija.
+  - Con «reducir movimiento», solo la imagen fija.
+  - Los puntos se alinean con zonas reales del cerebro del video (marcar coordenadas por zona).
+  - Mejorar UI/UX: al tocar una zona se abre un panel lateral con qué sabe el equipo de esa zona y qué falta, en una línea cada cosa.
+- **Generar con Higgsfield consume créditos de tu cuenta:** el supervisor prepara el prompt y el costo estimado, y genera solo con tu visto bueno. Después se pasa el video a Claude Design, junto con el diseño de la capa de información.
 - ~~Mi edificio: flechas y zoom~~ → **hechos en el 6A** (pedidos por el dueño en comentarios; `h3d.nav()` en `edificio3d.js`). Funcionan.
 - **Versión celular** (por ejemplo, el aviso de entrada que tapa el encabezado a 390 px).
 - **Al programar en la plataforma real:**
