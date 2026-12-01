@@ -4,6 +4,8 @@
 
 Este archivo es el traspaso: cualquier cuenta de Claude Design, o cualquier Claude que haga de supervisor, retoma desde aquí sin necesitar la conversación anterior.
 
+**¿Cuenta nueva o conversación nueva?** Empieza con el prompt de `ARRANQUE.md`.
+
 ## 1. Roles y forma de trabajo
 
 | Quién | Qué hace |
@@ -15,7 +17,7 @@ Este archivo es el traspaso: cualquier cuenta de Claude Design, o cualquier Clau
 Reglas de trabajo:
 1. **Un solo editor a la vez.** Si hay dos cuentas de Claude Design, trabajan por turnos y nunca al mismo tiempo. Cuando una se queda sin uso, deja su avance aquí (commit en esta rama o export) y la otra sigue desde el repo.
 2. Cada ronda termina en un **punto de control**: el ejecutor se detiene y el supervisor revisa. Sin visto bueno no se sigue.
-3. Todo cambio se anota en `NOTAS-DISENO.md`: pantalla · elemento · antes → después · por qué.
+3. **Documentar todo es obligatorio:** cada cambio va en `NOTAS-DISENO.md` (pantalla · elemento · antes → después · por qué), y cada sesión de trabajo deja su entrada en la **Bitácora de sesiones** al final de este archivo (formato en `ARRANQUE.md`, regla 5). Si algo no está documentado, para el supervisor no existe.
 4. **Solo escritorio** (1440, revisar también 1280). El celular queda para después.
 5. Lógica: dentro de `Component` solo se cambian **valores de estilo y animación**, salvo las autorizaciones listadas abajo (A2, A4–A7). Nada de `{{ }}`, `onClick`, `<sc-if>` ni `<sc-for>` nuevos sin autorización. `support.js` no se toca.
 6. Claude Design independiente (claude.ai/design) cierra el 14-12-2026 y pasa a vivir dentro de Claude. Por eso el repo es la fuente de verdad.
@@ -112,7 +114,8 @@ Anota todo en NOTAS-DISENO.md bajo «6B · correcciones». Al terminar, exporta 
 | `NOTAS-DISENO.md` | Bitácora de Claude Design: todos los cambios por ronda |
 | `README-HANDOFF.md` | El README original del paquete de Claude Design (tokens viejos y mapa de pantallas) |
 | `direccion/` | Brief v2 (`SUPERVISION-…`), auditoría, dirección de la ronda 3 (`REFERO-…`), rondas 4, 5 y 6, prompt base y las dos referencias de estilo |
-| `revisiones/` | Veredictos del supervisor por punto de control (PC1 → 6A) |
+| `revisiones/` | Veredictos del supervisor por punto de control (PC1 → 6B) |
+| `ARRANQUE.md` | Prompt para que otra cuenta o conversación retome, con la regla de documentación y cómo usar la skill MOUSTRO |
 
 ## 7. Cómo revisa el supervisor (para quien lo reemplace)
 1. Comparar `archivos/` contra el commit anterior.
@@ -121,3 +124,15 @@ Anota todo en NOTAS-DISENO.md bajo «6B · correcciones». Al terminar, exporta 
 4. Medir en el código: tamaños de letra, radios, fuentes, `style-focus-visible` en todos los botones, `transition: all`, colores fuera de los tokens.
 5. Servir la carpeta y probar a 1440 y 1280: desbordes, foco con teclado, «reducir movimiento» y las tareas principales (aprobar, pedir ideas, ver el calendario).
 6. Dejar el veredicto en `revisiones/` (aprobado / con cambios / rehacer) y el bloque para pegarle a Claude Design.
+
+
+## Bitácora de sesiones
+
+Cada sesión de trabajo, de cualquier cuenta, agrega su entrada aquí, la más reciente abajo. Formato en `ARRANQUE.md`, regla 5.
+
+### 2026-12-01 · Supervisor (Claude Code) · 6B revisado
+- Hecho: revisión del 6B (aprobado con 6 correcciones, incluida la tipografía fiel a Screen Movie); imágenes fijas del video en `archivos/posters/`; pendientes P1 (Mis redes + Facebook) y P2 (Mi cerebro con Higgsfield); `ARRANQUE.md`.
+- A medias o pendiente: las 6 correcciones del 6B (prompt en §4).
+- Decisiones o propuestas nuevas: ninguna fuera de la revisión.
+- Archivos tocados: `ESTADO.md`, `ARRANQUE.md`, `revisiones/REVISION-PC6B-CREATOR-OS.md`, `archivos/posters/`.
+- Siguiente paso exacto: Claude Design hace las 6 correcciones del §4 y exporta; el supervisor revisa.
