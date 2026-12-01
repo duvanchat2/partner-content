@@ -115,6 +115,7 @@ Anota todo en NOTAS-DISENO.md bajo «6B · correcciones». Al terminar, exporta 
 | `README-HANDOFF.md` | El README original del paquete de Claude Design (tokens viejos y mapa de pantallas) |
 | `direccion/` | Brief v2 (`SUPERVISION-…`), auditoría, dirección de la ronda 3 (`REFERO-…`), rondas 4, 5 y 6, prompt base y las dos referencias de estilo |
 | `revisiones/` | Veredictos del supervisor por punto de control (PC1 → 6B) |
+| `MEMORIA-SUPERVISOR.md` | Memoria consolidada del supervisor (quién es quién, cómo revisar, historia de decisiones). Para quien retome como supervisor |
 | `ARRANQUE.md` | Prompt para que otra cuenta o conversación retome, con la regla de documentación y cómo usar la skill MOUSTRO |
 
 ## 7. Cómo revisa el supervisor (para quien lo reemplace)
