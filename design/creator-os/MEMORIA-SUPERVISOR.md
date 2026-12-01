@@ -11,6 +11,7 @@ Exportada el 01-12-2026 desde la memoria local del supervisor (Claude Code, en e
   - **Supervisor** (Claude Code): analiza, decide la dirección con Duvan, escribe los briefs por ronda y revisa cada punto de control.
   - **Ejecutor** (Claude Design; desde el 14-12-2026 vive dentro de Claude): edita los `.dc.html`.
   - Duvan lleva las entregas entre los dos. **Nunca hay dos editores a la vez.**
+  - **Un solo supervisor a la vez** (PC o nube). El 01-12 dos supervisores revisaron el mismo paquete por separado (6C y su complemento). Antes de revisar: `git fetch` de la rama y lee la bitácora, por si ya hay una revisión de ese paquete.
 
 ## 2. Repo y flujo
 
