@@ -346,3 +346,39 @@ La ronda 5 ya salió en su propio export (handoff_creator_os_pc5). Este paquete 
 **Propuestas:**
 - Que Métricas abra la MISMA \`Vista previa.dc.html\` en lugar de su vista solo mirar propia. Hoy es una vista local con el mismo lenguaje, porque la Vista previa vive en el shell y depende de la lista de aprobar.
 - Los textos de los atajos y de la guía son propuestos y los aprueba el equipo.
+
+## 6B · correcciones
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Shell | Guía de primera visita | nunca aparecía (`!props.screen` siempre era falso) → prop propia `guia` (true por defecto; los lienzos pasan guia="no"). Son 3 pasos en una tarjeta de vidrio con «Paso n de 3»: «Este es tu edificio: tu equipo trabajando» (anillo de luz cian en el marco del 3D), «Aquí le pides todo a tu Director» (outline cian en la barra) y «Aquí apruebas lo que está listo» (outline cian en el botón Bandeja del menú). Botones [Saltar] y [Siguiente]/[Listo]; Esc también la termina. Al terminar o saltar se guarda co-guia-v1 en localStorage; mientras dura, la app abre en Mi edificio | Corrección 1 |
+| Mi edificio | Anillo | conic-gradient circular de 760 px detrás de la torre → quitado. La cinta inferior desenfocada se reemplaza por 2 pliegues curvos: cobalto con borde cian a la izquierda y brasa (o el color de la marca, prop accent) a la derecha. El marco de vidrio se queda | Corrección 2 |
+| Shell | Atajos | Calendario: + «¿Qué sale hoy?» (se queda «Arma mi calendario del mes») · Mi cerebro: sin atajos (se quitó «No digas «partner»») · Métricas: solo «¿Cuántos seguidores gané?» | Corrección 3 |
+| Todas | Carga | miniaturas como `<video src="demo.mp4#t=N">` (unos 4 MB al abrir) → `<img loading="lazy">` con `posters/demo-1_5.jpg` y `posters/demo-{1,6,11,16,21,26}.jpg` (270×480, unos 15–24 KB cada una, sacadas del mismo demo.mp4, en los mismos segundos). Solo quedan `<video>` en la Vista previa, la vista solo mirar de Métricas, el panel del Calendario, la referencia de Por hacer y el mini editor de Estudio, con preload="none" y poster = su imagen. Se cargan al tocar play | Corrección 4 |
+| Lienzos | * Lienzo.dc.html | estilos de rondas anteriores → marcados «[Obsoleto]» en el título, con una franja «Obsoleto · lienzo de rondas anteriores»; la fuente de verdad es Creator OS v2.dc.html | Corrección 5 |
+| Mi cerebro | Monospace | ui-monospace/Menlo → Inter 600 12px #8a8a8a | 6a |
+| Shell (5), Mi cerebro (10), Chat Agente (1), Mis redes (1) | Etiquetas en MAYÚSCULAS con tracking | uppercase con .08/.1em → tal como está en el texto, Inter 600 12px, tracking normal y #8a8a8a | 6b |
+| Ganadores (3), Estudio (1), Shell (1) | Peso 800 | → 700 | 6c |
+| Estudio, Mi cerebro | Números de 40 px | → letter-spacing -.05em | 6d |
+| Shell, Ganadores, Estudio | Etiquetas de estado | fondo del color al 14 % y texto de color → píldora de humo rgba(255,255,255,.10), punto de 6 px del color y texto blanco 12/600 | 6e |
+| Vista previa | Fuente | sin link propio → el mismo `<link>` de Inter que el resto | 6f |
+
+**Notas:**
+- **Posters:** no venían en el proyecto, así que los saqué del mismo `demo.mp4` (fotogramas en 1,5 / 1 / 6 / 11 / 16 / 21 / 26 s). Están en `archivos/posters/`; si el supervisor tiene los suyos, se reemplazan con el mismo nombre.
+- **Referencia de Por hacer:** usaba los segundos 1–11; ahora rota entre los 6 posters disponibles.
+
+
+## Cambios pedidos por el dueño después del 6B (01-12-2026)
+_Los pasó el supervisor desde el README del paquete `handoff_creator_os_actual`, porque el ejecutor no alcanzó a anotarlos aquí._
+
+1. **Mi edificio:**
+     - selector «Mañana · Tarde · Noche» arriba a la derecha. Mañana es azul claro, tarde azul oscuro y noche azul marino; el 3D usa la opción `sky` en applySky;
+     - por defecto: **Mañana** (reemplaza A7).
+  2. **Mis redes:** tarjeta de **Facebook** (conectada, 6.240 seguidores); logos SVG reales en todas las tarjetas; la etiqueta de estado va en una línea propia, debajo del nombre.
+  3. **Facebook en los filtros por red:** Métricas (datos propios), Ganadores y Calendario. `__coNets` ahora incluye `facebook: 'ok'`.
+  4. **Ganadores:**
+     - las pestañas de red con su logo;
+     - los reels muestran la miniatura (poster) con el botón de play;
+     - al tocar la portada se abre la publicación en su red (enlaces de ejemplo);
+     - «Ver detalles» despliega los números.
+  5. **Bandeja › Te preguntan:** miniatura siempre. Si la pieza está por aprobar, abre la vista previa; si ya está publicada, abre Instagram (↗).
+  6. **Bandeja › En camino:** al tocar la portada se abre Estudio de video en el editor del video que se está editando (v2).

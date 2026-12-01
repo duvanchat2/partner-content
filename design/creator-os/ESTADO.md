@@ -1,6 +1,6 @@
 # Creator OS v2 · Estado del rediseño visual (léeme primero)
 
-Última actualización: **01-12-2026** (6B revisado). Rama: `diseno/creator-os-visual`. Nunca se trabaja en `main`.
+Última actualización: **01-12-2026** (6C revisado). Rama: `diseno/creator-os-visual`. Nunca se trabaja en `main`.
 
 Este archivo es el traspaso: cualquier cuenta de Claude Design, o cualquier Claude que haga de supervisor, retoma desde aquí sin necesitar la conversación anterior.
 
@@ -32,9 +32,10 @@ Reglas de trabajo:
 | 5 | Bandeja clara (A6), vista previa, Métricas y «menos clics» | ⚠️ **Incompleta**: llegó con el bloque viejo |
 | 6A | Estilo Screen Movie en el marco general, Bandeja, Avisos y Vista previa | ✅ Estilo aprobado |
 | 6B + lo que faltaba de la 5 | Estilo en toda la app, 3 botones, Métricas y 5B | ✅ Aprobado con 5 correcciones (`revisiones/REVISION-PC6B-CREATOR-OS.md`) |
-| **Correcciones del 6B** | **SIGUIENTE** (ver §4) | ⏳ |
+| Correcciones del 6B + cambios del dueño | Guía, carga liviana, tipografía, cielo Mañana/Tarde/Noche y Facebook | ✅ Aprobado con 3 correcciones en Mis redes (`revisiones/REVISION-PC6C-CREATOR-OS.md`) |
+| **Correcciones de Mis redes** | **SIGUIENTE** (ver §4) | ⏳ |
 
-El contenido actual de `archivos/` es el paquete del 6B (`handoff_creator_os_pc6b`, 01-12-2026, 14:56), con `demo.mp4` como video de prueba y `posters/` (imágenes fijas del video que dejó el supervisor para las miniaturas).
+El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 15:55): el 6B con sus correcciones y los cambios del dueño. Incluye `demo.mp4` y `posters/`.
 
 ## 3. Decisiones vigentes (no se discuten de nuevo)
 
@@ -52,7 +53,8 @@ El contenido actual de `archivos/` es el paquete del 6B (`handoff_creator_os_pc6
 - **A5:** el Director muestra «escribiendo…» 1,2 s antes de responder; mientras tanto corre el hilo de luz en la barra.
 - **A6:** la Bandeja tiene las pestañas **Para aprobar · Te preguntan · En camino**, y los avisos informativos van solo en la campana. Hay vista previa con reproductor.
 - **Bandeja:** los **3 botones visibles**, Aprobar · Pedir cambios · Rechazar (PLAN-V2). Archivar y Eliminar en «⋯».
-- **A7:** el cielo de Mi edificio es de **noche por defecto**.
+- ~~A7: noche por defecto~~ → **reemplazada (01-12, decisión del dueño):** Mi edificio tiene selector **Mañana · Tarde · Noche** y abre en **Mañana**.
+- **Facebook** se suma a Instagram, TikTok y YouTube en Mis redes, Métricas, Ganadores y Calendario.
 - **Se respetan del plan del equipo (PLAN-V2):**
   - el menú de 5 íconos + «Más»;
   - los textos «Se desconectaron los discos, Mauricio» y «Subí tu reel… ✅».
@@ -60,26 +62,26 @@ El contenido actual de `archivos/` es el paquete del 6B (`handoff_creator_os_pc6
   - quedan «Estudio de video» y el chat con cada agente;
   - se quitan el dorado y los números en serif.
 
-## 4. Lo siguiente: correcciones del 6B (una tanda chica)
+## 4. Lo siguiente: correcciones de Mis redes (tanda chica)
 
-Detalle y motivos en `revisiones/REVISION-PC6B-CREATOR-OS.md`. Prompt para Claude Design:
+Detalle en `revisiones/REVISION-PC6C-CREATOR-OS.md`. Prompt para Claude Design:
 
 ```
-Supervisor · 6B: APROBADO CON CAMBIOS. Muy buen trabajo: el estilo quedó en toda la app y la lógica es la autorizada. Haz SOLO estas 6 correcciones (detalle en design/creator-os/revisiones/REVISION-PC6B-CREATOR-OS.md):
-1. GUÍA DE PRIMERA VISITA: hoy nunca aparece, porque la condición !props.screen siempre es falsa (screen viene por defecto «edificio»). Usa una prop propia (por ejemplo guia, con valor por defecto true y en false en los lienzos). Usa los 3 pasos aprobados, cada uno señalando su zona con un anillo de luz: «Este es tu edificio: tu equipo trabajando» (el 3D) · «Aquí le pides todo a tu Director» (la barra) · «Aquí apruebas lo que está listo» (la Bandeja). Botones «Siguiente» y «Saltar»; al terminar se guarda en localStorage.
-2. QUITA EL ANILLO detrás del edificio (el conic-gradient circular de 760 px). Se quedan las cintas de espectro (pliegues curvos: cobalto con borde cian a un lado, brasa o el color de la marca al otro) y el marco de vidrio.
-3. ATAJOS: Calendario agrega «¿Qué sale hoy?» (puede quedar con «Arma mi calendario del mes») · Mi cerebro quita «No digas «partner»» · Métricas deja solo «¿Cuántos seguidores gané?» (la burbuja ya pregunta por el mejor video).
-4. CARGA: en archivos/posters/ hay imágenes fijas del video (demo-1_5.jpg, demo-1.jpg, demo-6.jpg, demo-11.jpg, demo-16.jpg, demo-21.jpg y demo-26.jpg, en los mismos segundos que usan las miniaturas). TODAS las miniaturas pasan a <img> con esas imágenes. El <video> queda solo en la Vista previa, la vista «solo mirar» de Métricas, el panel del Calendario y la referencia de Por hacer, con preload="none" y poster=la imagen; se carga al tocar play. Hoy, al abrir Mi edificio, se descargan unos 4 MB de video sin mostrarlo.
-5. LIENZOS: actualiza los * Lienzo.dc.html al estilo nuevo, o márcalos como «obsoleto» en el título.
-6. TIPOGRAFÍA FIEL A SCREEN MOVIE (pedido del dueño): (a) Mi cerebro: quita los 8 ui-monospace/Menlo/monospace → Inter 600 12px #8a8a8a. (b) Quita TODAS las etiquetas en mayúsculas con espaciado positivo (.08em/.1em): 10 en Mi cerebro, 5 en el shell (ej. «DRA. LAURA · K&CO», departamento del agente), 1 en Chat Agente y 1 en Mis redes → minúscula inicial, Inter 600 12px, tracking normal, #8a8a8a. (c) Peso 800 → 700 (3 en Ganadores, 1 en Estudio y 1 en el shell). (d) Números de 40px con letter-spacing -0.05em. (e) Etiquetas de estado: píldora de humo rgba(255,255,255,.10) + punto de color de 6px + TEXTO BLANCO 12/600 (hoy el texto va en el color del estado). (f) Vista previa.dc.html: agrega el mismo <link> de Inter que las demás pantallas.
-Anota todo en NOTAS-DISENO.md bajo «6B · correcciones». Al terminar, exporta el handoff y detente.
+Supervisor · 6C: APROBADO CON CAMBIOS. Las 6 correcciones del 6B quedaron muy bien: la guía aparece y la carga bajó de unos 4 MB a 293 KB. Haz SOLO esto en Mis redes:
+1. «Todavía no está conectada» sale en las 4 tarjetas, incluso en las conectadas (TikTok y Facebook) y en la que hay que volver a entrar (Instagram). Debe salir SOLO en la tarjeta sin conectar (YouTube). Parece que el <span> quedó fuera de su <sc-if> al mover la etiqueta de estado.
+2. A 1280 el nombre «YouTube» se corta («YouT…») por el ícono de persona de la derecha. El nombre de la red nunca se corta: achica o quita ese ícono.
+3. «Volver a entrar» es un botón ámbar relleno. Pásalo al botón principal blanco del sistema (#fff, texto #000, radio 20). El aviso «Tu sesión se cerró…» y la etiqueta de estado se quedan en ámbar.
+Detalle menor: corrige el tsType de la prop cielo a 'manana'|'tarde'|'noche'.
+Verifica a 1440 y 1280. Anota todo en NOTAS-DISENO.md bajo «6C · Mis redes» y agrega tu entrada en la Bitácora de sesiones de ESTADO.md. Al terminar, exporta el handoff y detente.
 ```
+
+Pendiente de decisión del dueño: los **enlaces de ejemplo** a publicaciones inventadas (Ganadores, Te preguntan y Métricas). Recomendación: en la demo, un aviso en lugar de salir de la app.
 
 ## 5. Después de la 6B (pendientes conocidos)
 
 ### Pendientes pedidos por el dueño (01-12-2026), para después de cerrar el 6B
 
-**P1 · Rediseño de Mis redes + Facebook**
+**P1 · Rediseño de Mis redes + Facebook** · *avance 01-12: Facebook ya está en las 4 pantallas; falta agrupar Instagram y Facebook como «Meta» y el resto del rediseño*
 - Agregar **Facebook** junto a Instagram, TikTok y YouTube. Métricas ya muestra «Seguidores Facebook» y, según PLAN-V2 (Fase 2), la app de Meta ya cubre Instagram y Facebook.
 - Dirección inicial:
   - Instagram y Facebook se agrupan como **«Meta»**: una sola conexión con dos cuentas, cada una con su estado.
@@ -137,3 +139,10 @@ Cada sesión de trabajo, de cualquier cuenta, agrega su entrada aquí, la más r
 - Decisiones o propuestas nuevas: ninguna fuera de la revisión.
 - Archivos tocados: `ESTADO.md`, `ARRANQUE.md`, `revisiones/REVISION-PC6B-CREATOR-OS.md`, `archivos/posters/`.
 - Siguiente paso exacto: Claude Design hace las 6 correcciones del §4 y exporta; el supervisor revisa.
+
+### 2026-12-01 16:30 · Supervisor (Claude Code) · revisión 6C
+- Hecho: revisión del paquete `handoff_creator_os_actual` (correcciones del 6B + 6 cambios del dueño). Las 6 correcciones del 6B se cumplieron (guía visible, 293 KB al abrir, sin anillo, atajos, lienzos y tipografía). Se pasaron a `NOTAS-DISENO.md` los cambios del dueño que faltaban. Paquete subido.
+- A medias o pendiente: 3 correcciones en Mis redes (§4); decisión sobre los enlaces de ejemplo.
+- Decisiones o propuestas nuevas: A7 reemplazada por Mañana/Tarde/Noche (Mañana por defecto), por decisión del dueño; Facebook sumado.
+- Archivos tocados: `archivos/` (todo el paquete), `NOTAS-DISENO.md`, `README-HANDOFF.md`, `ESTADO.md`, `revisiones/REVISION-PC6C-CREATOR-OS.md`.
+- Siguiente paso exacto: Claude Design hace las 3 correcciones de Mis redes (prompt en §4) y exporta; el supervisor revisa.

@@ -442,14 +442,17 @@ class Edificio extends Base {
     else { this.signMesh = new T.Mesh(new T.PlaneGeometry(14, 4.4), new T.MeshBasicMaterial({ map: t, transparent: true })); this.signMesh.position.set(0, this.roofY + 3.9, -4.1); this.scene.add(this.signMesh); }
   }
   applySky() {
-    const n = !!this.o.night; if (this.skyN === n) return; this.skyN = n;
-    const [a, b, f] = n ? ['#000000', '#05070d', '#000000'] : ['#2E4466', '#E7C49A', '#000000'];
+    const k = this.o.sky || (this.o.night ? 'noche' : 'manana'); if (this.skyK === k) return; this.skyK = k; const n = k === 'noche';
+    const P = {
+      manana: { a: '#5FA8E8', b: '#CFE8FA', fog: '#9CC9EE', fn: 170, ff: 420, hc: '#EAF3FF', hg: '#3B4A5C', hi: 1.15, si: 2.2, sc: '#FFF4E0', sp: [40, 60, 50] },
+      tarde: { a: '#1E3A6E', b: '#3E5E96', fog: '#2A4475', fn: 150, ff: 380, hc: '#C9D8F5', hg: '#2A3045', hi: .9, si: 1.9, sc: '#FFB878', sp: [70, 22, 30] },
+      noche: { a: '#0A1430', b: '#1A2A55', fog: '#0E1A3A', fn: 120, ff: 340, hc: '#B4C6F0', hg: '#1A2236', hi: .7, si: .75, sc: '#9FB4E0', sp: [30, 55, 45] }
+    }[k] || {};
     if (this.scene.background) this.scene.background.dispose();
-    this.scene.background = this.tex(4, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#000000'); g.addColorStop(.22, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, w, h); });
-    this.scene.fog = new T.Fog(f, n ? 90 : 150, n ? 300 : 380);
-    this.hemi.color.set(n ? '#9FB4E0' : '#FFE2BF'); this.hemi.groundColor.set(n ? '#0B0D12' : '#3B3340');
-    this.hemi.intensity = n ? .3 : 1.05; this.sun.intensity = n ? .3 : 2.3;
-    this.sun.color.set(n ? '#9FB4E0' : '#FFD3A1'); this.sun.position.set(n ? 30 : 62, n ? 55 : 30, n ? 45 : 36);
+    this.scene.background = this.tex(4, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, k === 'manana' ? P.a : '#000000'); g.addColorStop(.22, P.a); g.addColorStop(1, P.b); x.fillStyle = g; x.fillRect(0, 0, w, h); });
+    this.scene.fog = new T.Fog(P.fog, P.fn, P.ff);
+    this.hemi.color.set(P.hc); this.hemi.groundColor.set(P.hg); this.hemi.intensity = P.hi; this.sun.intensity = P.si;
+    this.sun.color.set(P.sc); this.sun.position.set(P.sp[0], P.sp[1], P.sp[2]);
     if (this.r && this.r.shadowMap) this.r.shadowMap.needsUpdate = true;
     this.clouds && this.clouds.forEach(c => c.visible = !n);
     this.applied = null;

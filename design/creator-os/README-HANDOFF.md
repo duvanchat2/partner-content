@@ -1,20 +1,39 @@
-# Handoff de diseño: Creator OS (KENNY&CO) · Punto de control 6B
+# Handoff · Creator OS v2 (KENNY&CO) · estado actual (01-12-2026)
 
-**Estado:** ronda 6 completa (escenario negro). Solo escritorio.
-- A · 6B en los 7 módulos (Estudio de video, Calendario, Métricas, Ganadores, Mi cerebro, Mis redes y Chat Agente): Inter, tokens nuevos y sin dorado.
-- Portadas lisas en toda la app, sin grano ni tinte (también en las tarjetas M de la Bandeja).
-- Mi edificio: marco de vidrio, anillo y cinta de espectro, y A7 (cielo de noche por defecto).
-- Recolor: Mi cerebro en cian y blanco; Métricas en gris con el pico blanco.
-- B · Ronda 5:
-  - Los 3 botones visibles (Aprobar, Pedir cambios y Rechazar, este con confirmación). En la tarjeta M, Rechazar va en una segunda fila para que no se desborde.
-  - Métricas sin enlaces externos: cada fila abre la vista solo mirar con sus números. Se agrega la burbuja «¿Cuál fue mi mejor video?».
-  - 5B: atajos del Director por pantalla, avisos de la campana que van a su lugar, guía de 3 pasos en la primera visita y Esc en todos los paneles.
-- C · Videos con preload="metadata".
+Paquete para continuar con otra cuenta de Claude Design. Solo escritorio (1440 px; revisar también 1280).
 
 ## Contenido
-- `archivos/`: estado actual. `demo.mp4` va al lado de los .dc.html y lo usan la Vista previa, Por hacer, el Calendario, Métricas y Estudio.
-- `Base ronda 6/`: la ronda 5 aprobada; es la base del diff de esta ronda.
-- `NOTAS-DISENO.md`: el detalle de cada cambio está en «Punto de control 6B · avance», junto con las propuestas.
+- `archivos/`: todas las pantallas (.dc.html), `edificio3d.js`, `avisos-store.js`, `support.js` (runtime, no se toca), `demo.mp4` (video de prueba) y `posters/` (fotogramas de demo.mp4 que se usan como miniaturas).
+- `Base ronda 6/`: la ronda 5 aprobada; es la base del diff de la ronda 6.
+- `NOTAS-DISENO.md`: bitácora completa, por ronda y por punto de control.
 
-## Cómo verlo
-Sirve la carpeta `archivos/` con cualquier servidor estático y abre `Creator OS v2.dc.html` a 1440 px. La guía de 3 pasos sale una sola vez por navegador; para verla de nuevo, borra `co-guia-v1` de localStorage.
+Para empezar, abre `archivos/Creator OS v2.dc.html`: es la app completa. Los `* Lienzo.dc.html` están marcados como obsoletos.
+
+## Dónde quedó
+- **Rondas 1–6B:** aprobadas. El estilo es «escenario negro»: Inter, sin dorado y con la píldora blanca.
+- **Correcciones del 6B (supervisor):** aplicadas y anotadas en NOTAS-DISENO.md › «6B · correcciones».
+  - guía de primera visita con la prop `guia`;
+  - sin el anillo detrás del edificio, con cintas de espectro;
+  - atajos por pantalla;
+  - miniaturas como `<img>` con posters y `<video preload="none">` solo en los reproductores;
+  - lienzos marcados como obsoletos;
+  - tipografía fiel a Screen Movie.
+- **Cambios pedidos por el dueño después del 6B** (TODAVÍA NO están en NOTAS-DISENO.md; anotarlos):
+  1. **Mi edificio:**
+     - selector «Mañana · Tarde · Noche» arriba a la derecha. Mañana es azul claro, tarde azul oscuro y noche azul marino; el 3D usa la opción `sky` en applySky;
+     - por defecto: **Mañana** (reemplaza A7).
+  2. **Mis redes:** tarjeta de **Facebook** (conectada, 6.240 seguidores); logos SVG reales en todas las tarjetas; la etiqueta de estado va en una línea propia, debajo del nombre.
+  3. **Facebook en los filtros por red:** Métricas (datos propios), Ganadores y Calendario. `__coNets` ahora incluye `facebook: 'ok'`.
+  4. **Ganadores:**
+     - las pestañas de red con su logo;
+     - los reels muestran la miniatura (poster) con el botón de play;
+     - al tocar la portada se abre la publicación en su red (enlaces de ejemplo);
+     - «Ver detalles» despliega los números.
+  5. **Bandeja › Te preguntan:** miniatura siempre. Si la pieza está por aprobar, abre la vista previa; si ya está publicada, abre Instagram (↗).
+  6. **Bandeja › En camino:** al tocar la portada se abre Estudio de video en el editor del video que se está editando (v2).
+
+## Pendientes conocidos
+- Exportar y revisar con el supervisor los cambios 1–6 de arriba.
+- Avisar al supervisor que Mañana por defecto reemplaza A7.
+- Versión celular.
+- Al programar: enlaces reales a las publicaciones, el reproductor conectado a los videos reales y el 3D cargado después de mostrar la pantalla.
