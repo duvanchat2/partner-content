@@ -1,6 +1,6 @@
 # Creator OS v2 · Estado del rediseño visual (léeme primero)
 
-Última actualización: **01-12-2026**. Rama: `diseno/creator-os-visual`. Nunca se trabaja en `main`.
+Última actualización: **01-12-2026** (6B en tandas). Rama: `diseno/creator-os-visual`. Nunca se trabaja en `main`.
 
 Este archivo es el traspaso: cualquier cuenta de Claude Design, o cualquier Claude que haga de supervisor, retoma desde aquí sin necesitar la conversación anterior.
 
@@ -29,7 +29,7 @@ Reglas de trabajo:
 | 4 | Animaciones con sentido + A5 («escribiendo…» del Director) | ✅ Aprobada |
 | 5 | Bandeja clara (A6), vista previa, Métricas y «menos clics» | ⚠️ **Incompleta**: llegó con el bloque viejo |
 | 6A | Estilo Screen Movie en el marco general, Bandeja, Avisos y Vista previa | ✅ Estilo aprobado |
-| **6B + lo que falta de la 5** | **SIGUIENTE** (ver §4) | ⏳ Pendiente |
+| **6B + lo que falta de la 5** | **SIGUIENTE, en tandas** (ver §4) | ⏳ Hecha solo C |
 
 El contenido actual de `archivos/` es el paquete del 6A (`handoff_creator_os_pc6a`, 01-12-2026), con `demo.mp4` como video de prueba.
 
@@ -57,22 +57,29 @@ El contenido actual de `archivos/` es el paquete del 6A (`handoff_creator_os_pc6
   - quedan «Estudio de video» y el chat con cada agente;
   - se quitan el dorado y los números en serif.
 
-## 4. Lo siguiente: ronda 6B + lo que falta de la 5 (una sola pasada)
+## 4. Lo siguiente: ronda 6B + lo que falta de la 5, EN TANDAS CHICAS
 
-Prompt para Claude Design (adjuntar `direccion/RONDA-5-BANDEJA-UX-CREATOR-OS.md` y `direccion/RONDA-6-AZUL-CREATOR-OS.md`):
+La pasada completa no cabe en el límite de uso de una cuenta de Claude Design: el 01-12 se detuvo al 90 % habiendo hecho solo C. Por eso va **en tandas**. Cada tanda deja todo terminado (sin cambios a medias), se anota en NOTAS-DISENO.md y se **exporta al terminar**, para que la siguiente tanda, con la misma cuenta o con otra, parta de ahí.
+
+Adjuntos para todas las tandas: `direccion/RONDA-5-BANDEJA-UX-CREATOR-OS.md` y `direccion/RONDA-6-AZUL-CREATOR-OS.md`.
+
+| Tanda | Qué | Estado |
+|---|---|---|
+| C | Los dos `<video preload="auto">` pasan a `metadata` | Hecha en la cuenta 1 (01-12), **no subida al repo**: si otra cuenta parte del repo, rehacerla (son 2 atributos) |
+| **1** | Ronda 5: los 3 botones visibles (tarjeta y vista previa) con la confirmación de Rechazar · Métricas: quitar los enlaces a instagram.com, burbuja «¿Cuál fue mi mejor video?» y la fila del top 5 que abre la Vista previa en modo solo mirar | ⏳ Siguiente |
+| 2 | Ronda 5 · «5B · menos clics» completo | ⏳ |
+| 3 | 6B en Calendario y Métricas | ⏳ |
+| 4 | 6B en Estudio de video y Ganadores | ⏳ |
+| 5 | 6B en Mi cerebro, Mis redes y Chat Agente | ⏳ |
+| 6 | Mi edificio (cintas de espectro, marco de vidrio y A7 en un cambio «ux:» aparte) + portadas lisas en todas (incluidas las tarjetas M de la Bandeja) + recolor | ⏳ |
+| 6B | El supervisor revisa todo junto | ⏳ |
+
+Prompt base de cada tanda (cambiar N y el «qué» según la tabla):
 
 ```
-Supervisor · 6A: APROBADO el estilo. Pero a la ronda 5 te llegó una versión vieja del bloque. En UNA pasada, haz:
-A) RONDA 6B completa en Estudio de video, Calendario, Métricas, Ganadores, Mi cerebro, Mis redes y Chat Agente: Inter, sin dorado, tokens nuevos, portadas lisas (quita el grano y el tinte también de las tarjetas M de la Bandeja), Mi edificio (cintas de espectro, marco de vidrio y A7) y recolor, según RONDA-6-AZUL-CREATOR-OS.md, sección 8.
-B) Lo que falta de la ronda 5 (bloque actualizado en RONDA-5-BANDEJA-UX-CREATOR-OS.md, sección 4):
- 1. LOS 3 BOTONES VISIBLES en la tarjeta y en la vista previa: Aprobar · Pedir cambios · Rechazar (secundario con texto #FF8A90 y confirmación de una línea «¿Rechazar «título»?» [Sí, rechazar] [No]). Archivar y Eliminar se quedan en «⋯».
- 2. MÉTRICAS: burbuja «¿Cuál fue mi mejor video?» (abre el chat del Director con esa pregunta enviada). QUITA los enlaces a instagram.com de las filas: tocar una fila del top 5 abre la MISMA Vista previa en modo solo mirar, con sus números al lado.
- 3. TODO el bloque «5B · MENOS CLICS»: contadores a la pestaña exacta, avisos de la campana con go a su lugar, Aprobar con Deshacer, atajos del Director según la pantalla, guía de 3 pasos en la primera visita y Esc en todos los paneles.
-C) Los dos <video preload="auto"> (shell y Métricas) pasan a preload="metadata".
-Anota todo en NOTAS-DISENO.md. PUNTO DE CONTROL 6B: espera a que acabe la revisión automática, detente y exporta.
+TANDA N de la ronda 6B (lee primero design/creator-os/ESTADO.md). Haz SOLO esto: [qué, según la tabla].
+Reglas: no toques nada más; nada a medias (si no alcanzas, deja terminado lo que empezaste y anota qué falta). Anota cada cambio en NOTAS-DISENO.md bajo «6B · tanda N». Al terminar, exporta el handoff (archivos/, NOTAS-DISENO.md y README.md) y detente.
 ```
-
-Al terminar: dejar el resultado en esta rama (o exportar el zip) y avisar al supervisor.
 
 ## 5. Después de la 6B (pendientes conocidos)
 - **Mi edificio:** flechas de movimiento y zoom (+/−) transparentes a un costado. Necesitan métodos nuevos en la API de `edificio3d.js` (cambio de lógica, con su propia autorización).
