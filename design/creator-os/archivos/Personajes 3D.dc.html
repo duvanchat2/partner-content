@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>html,body{margin:0;background:#0B0D12}a{color:var(--acc,#E8B84A)}a:hover{color:#F4F1EA}::selection{background:color-mix(in srgb, var(--acc,#E8B84A) 32%, transparent);color:#F4F1EA}
+*{caret-color:var(--acc,#E8B84A);scrollbar-width:thin;scrollbar-color:#2E3647 transparent}
+</style>
+</helmet>
+<div style="width:100%; background:#0B0D12; color:#F4F1EA; font-family:'Plus Jakarta Sans',system-ui,sans-serif; display:flex; flex-direction:column; gap:32px; padding:40px; box-sizing:border-box">
+  <div style="display:flex; flex-direction:column; gap:8px">
+    <span style="font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#E8B84A">KENNY&amp;CO · Creator OS</span>
+    <h2 style="margin:0; font-family:'DM Serif Display',serif; font-weight:400; font-size:40px">Tu equipo: 18 personajes</h2>
+    <div style="display:flex; gap:16px; flex-wrap:wrap; font-size:14px; color:#9AA3B2">
+      <sc-for list="{{ depts }}" as="d" hint-placeholder-count="8">
+        <span style="display:flex; align-items:center; gap:6px"><span style="width:12px; height:12px; border-radius:8px; background:{{ d.color }}"></span>{{ d.name }}</span>
+      </sc-for>
+    </div>
+  </div>
+  <div style="position:relative; height:860px; border-radius:16px; overflow:hidden; border:1px solid #232A38">
+    <div ref="{{ sheetRef }}" style="position:absolute; inset:0"></div>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:8px">
+    <h2 style="margin:0; font-family:'DM Serif Display',serif; font-weight:400; font-size:40px">Estados de animación</h2>
+    <span style="font-size:16px; color:#9AA3B2">Ejemplo con el Director. Todos usan los mismos 5 estados.</span>
+  </div>
+  <div style="position:relative; height:440px; border-radius:16px; overflow:hidden; border:1px solid #232A38">
+    <div ref="{{ statesRef }}" style="position:absolute; inset:0"></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:1700}}">
+class Component extends DCLogic {
+  sheetRef = React.createRef(); statesRef = React.createRef();
+  componentDidMount() {
+    import(new URL('edificio3d.js', document.baseURI).href).then(async (m) => {
+      if (this.dead) return;
+      this.a = await m.mountSheet(this.sheetRef.current, { mode: 'sheet' });
+      this.b = await m.mountSheet(this.statesRef.current, { mode: 'states', agent: 'director' });
+      if (this.dead) { this.a.destroy(); this.b.destroy(); }
+    }).catch(e => console.error('3D', e));
+  }
+  componentWillUnmount() { this.dead = true; this.a && this.a.destroy(); this.b && this.b.destroy(); }
+  renderVals() {
+    return {
+      sheetRef: this.sheetRef, statesRef: this.statesRef,
+      depts: [['Dirección', '#E8B84A'], ['Estrategia', '#5B8CFF'], ['Ideas y guiones', '#A47BFF'], ['Producción', '#F2545B'], ['Calidad', '#3DD9A8'], ['Instagram', '#E1306C'], ['TikTok', '#22D3E6'], ['YouTube', '#FF4A3D']].map(([name, color]) => ({ name, color }))
+    };
+  }
+}
+</script>
+</body>
+</html>

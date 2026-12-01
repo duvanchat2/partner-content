@@ -1,0 +1,322 @@
+# Notas de diseño · Creator OS (rediseño visual, escritorio)
+
+Base guardada en `Base sin cambios/`: es la copia exacta, antes de cualquier cambio.
+Alcance: escritorio, 1440 px. El celular no se tocó a propósito, aunque hereda los estilos compartidos sin romperse.
+
+## Diagnóstico (por impacto)
+1. **Sin profundidad.** Todo es panel #12161F con borde de 1 px sobre #0B0D12. No hay luz superior ni niveles: se ve plano.
+2. **Sin respuesta al foco ni al clic.** Había 0 estados de foco y 0 de presión. Con teclado no se sabe dónde se está.
+3. **Tipografía sin escala.** Conviven 10, 11, 13, 15, 17, 18, 22, 24, 26… La jerarquía queda pareja.
+4. **Radios sin escala.** Hay 15 valores; por eso las tarjetas no se ven de una misma familia.
+5. **Sombras y elevación arbitrarias.** Cada flotante tiene su propia sombra, y algunas tarjetas tienen sombra y otras no.
+6. **Movimiento sin sistema.** Hay rebotes a 1.03–1.2, duraciones de .2 a .5 s, y «reducir movimiento» lo apaga todo, incluso los fundidos.
+7. **Listas demasiado anchas a 1440.** En la Bandeja el título y la etiqueta quedan lejos.
+8. **La barra del Director parece una tarjeta más.** Debería verse como lo que es: lo que flota sobre todo.
+
+## Cómo se aplica el sistema
+- **Letra (6 pasos):** 12 · 14 · 16 · 20 · 28 · 40. Mapeo: 10/11→12, 13→14, 15/17→16, 18/22/24→20, 26/30/34→28, 32/36/44+→40. Los íconos conservan su tamaño.
+- **Radios:** 999 en pastillas y botones · 16 en tarjetas y paneles · 12 en elementos internos · 8 en chips (3–10→8, 13–14→12, 18–24→16).
+- **Elevación:**
+  - N0: fondo #0B0D12 + luz ambiental del acento arriba (radial al 7 %).
+  - N1: panel #12161F + borde #232A38 + `inset 0 1px 0 rgba(255,255,255,.04)`.
+  - N2 (hover de tarjetas): #1A2030 + `0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.28)`.
+  - Flotante: `0 24px 60px rgba(0,0,0,.5)`.
+- **Botones:**
+  - Transición de 140–160 ms con cubic-bezier(.2,.8,.2,1). Sin «transition: all».
+  - Al presionar: `scale(.97)`.
+  - Foco: anillo `0 0 0 2px #0B0D12, 0 0 0 4px acento` con `:focus-visible` (solo con teclado, no al hacer clic).
+  - Campos de texto: anillo interior del acento en lugar de `outline:none`.
+- **Movimiento:**
+  - Entradas: opacidad + translateY(8px) en 220 ms.
+  - Pop: desde scale(.96), sin rebote.
+  - «Reducir movimiento»: todo dura 120 ms, una sola vez y sin bucles; los cambios se notan, pero sin desplazamientos largos.
+- **Token info = #7EC8F0:** solo para «En proceso» y «Programado». Contraste: 9,8:1 sobre el panel y 8,8:1 sobre N2.
+- **Acento siempre por variable:** `a`, `::selection` (color-mix 32 %) y caret usan `var(--acc,#E8B84A)`.
+- **Reducir movimiento:** dentro del media query, las entradas (*-in, *-pop, *-open) se redefinen para animar solo la opacidad; los bucles se detienen.
+- **Detalles del navegador:** selección de texto con el acento, caret dorado y barras de scroll finas #2E3646.
+
+## Punto de control 1: cambios
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Shell | Fondo de la app | #0B0D12 plano → #0B0D12 + luz radial del acento al 7 % arriba | Nivel N0: da atmósfera sin ruido |
+| Shell | Barra lateral | rgba(11,13,18,.7) con borde #232A38 → degradado #12161F→#0B0D12 con borde #1A2030 | Se separa del contenido sin marcar una línea dura |
+| Shell | Botones del menú, contadores, campana, Más | sin foco ni presión → anillo :focus-visible + scale(.97) + transición de 140 ms | Estados vivos y accesibles con teclado |
+| Shell | Píldora de contadores | sombra 0 8px 24px → N1 (solo luz superior); números 22→20 px | Pesa menos que el título de la pantalla (U7) |
+| Shell | Barra del Director | panel con sombra 0 12px 32px → superficie translúcida con desenfoque 14 px, borde #2E3646 y sombra flotante | Es lo único que flota sobre el contenido; ahora se lee así |
+| Shell | Campo del Director | outline:none → anillo interior del acento al enfocar | Foco visible (antes no se veía) |
+| Shell | Menú Más, campana, chat, toasts | sombras distintas → una sola sombra flotante; el toast con aria-live="polite" | Un solo nivel flotante; los toasts se anuncian al lector de pantalla |
+| Shell | Animaciones co-in y co-pop | translateY(12px) y rebote a 1.03 → translateY(8px) y desde .96 sin rebote; 220 ms | Más calma y premium |
+| Shell | Reducir movimiento | apagaba todo → 120 ms, una vez, sin bucles | Se entiende qué cambió sin moverse |
+| Bandeja | Contenedor | ancho completo → máx. 1120 px centrado; separación entre bloques 16→24 | El ojo no viaja 1.000 px entre título y etiqueta (U5) |
+| Bandeja · Tu contenido | Tarjetas | sombra suelta o ninguna → N1; hover a N2 | Profundidad consistente |
+| Bandeja · Tu contenido | Aprobar / Cambios / Rechazar | sin estados → foco y presión | Mismo patrón en todos los botones |
+| Bandeja · Tu contenido | Títulos de columna | DM Serif 24 → 20 | Escala de 6 pasos |
+| Bandeja · Avisos | Filas, chips, botones y campo de respuesta | escala, radios, foco y presión del sistema; av-pop sin rebote | Igual que el shell |
+
+## Correcciones del supervisor al punto de control 1
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Shell | Toast en escritorio | centrado arriba (left:50%) → arriba a la derecha, debajo de la campana (right:24px, top:84px); el celular no cambia | No tapa el título ni la navegación del Calendario |
+| Todas | Acento en <helmet> | #E8B84A escrito a mano → var(--acc) y color-mix | Funciona con cualquier marca |
+| Todas | Reducir movimiento | acortaba a 120 ms → las entradas solo animan la opacidad | Sin desplazamiento ni escala |
+| Calendario | «Programado» | #8FB8FF → info #7EC8F0 (también el resumen y la leyenda) | Un solo azul, el de estado |
+
+## Punto de control 2: cambios
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| A2 · Shell + Avisos | Fuente de avisos | dos listas (la campana con 4, Avisos con 7) → una sola fuente (`avisos-store.js`) que leen la campana y Avisos | Un solo número que coincide en todas partes (U1) |
+| A2 · Shell | Contadores | campana = acumulado del toast; pestaña Avisos = sin leer o por responder; Bandeja = piezas por aprobar → los tres cuentan los avisos sin leer | Igual que arriba |
+| A2 · Shell | Campana | 4 avisos propios → los 5 más recientes, los no leídos en negrita con fondo del acento al 7 %, y el enlace «Ver todos en la Bandeja» (antes vivía en «Más») | La campana es la vista rápida de la Bandeja |
+| A2 · Shell | Toque en un aviso de la campana | solo cerraba → lo marca leído y lo abre en Bandeja › Avisos | Mismo destino que en la lista |
+| Avisos | Conversación | sin anuncio → role="log" aria-live="polite" | Los mensajes nuevos se leen con lector de pantalla |
+| A4 · Métricas | Instagram | 309.900 seguidores, 5.126 ganados, 1,25 M vistas, Facebook 98.500 → 18.420, 1.240 ganados, 410 se fueron, 286.400 vistas, Facebook 6.240; escala de la gráfica 4,4 | Cuadra con Mis redes y las proporciones son creíbles |
+| Edificio 3D · día | Cielo, niebla y luz | celeste y gris, sol alto blanco → cielo azul profundo con horizonte cálido (#2E4466→#E7C49A), niebla cálida #B79F84 y sol rasante #FFD3A1 | Luz de tarde que combina con la app |
+| Edificio 3D · noche | Pisos y ventanas | solo bajaba la luz → paredes iluminadas con el color de cada departamento, ventanas laterales del color del depto. y niebla #0C1324 | Se ve qué departamento trabaja |
+| Edificio 3D | Etiquetas flotantes | pastillas blancas que flotaban en bucle → superficie N2 #1A2030, borde #2E3646, chip del color del depto. y sin bucle | Mismo lenguaje que la app; un pulso menos |
+| Shell | Cielo CSS detrás del 3D | #7EC8F0→#CFE9F7 → los colores del nuevo cielo | Sin salto mientras carga |
+| Todas | Miniaturas | rayas diagonales → degradado de 165° del color de la pieza con una luz suave arriba (se conservan el ícono y la etiqueta del tipo) | Se ven terminadas (V3) |
+| Calendario, Métricas, Ganadores, Mi cerebro, Mis redes, Estudio, Chat Agente | Sistema | letra, radios, N1/N2, foco, presión y transiciones (mismo transformador que el shell) | Una sola familia visual |
+| Todas | Rebotes | cal-pop 1.12, ev-drop 1.12, ca-check 1.2, rd-pop 1.05, gn/ev/cb-pop 1.03 → entradas desde .96 sin rebote; solo al celebrar (aprobar, conectar, tarea lista) hasta 1.06–1.08 | Calma (M3) |
+| Todas | Pulsos infinitos | rd-warn, gn-shine y cal-pulse (avisos y llamados de atención) en bucle → 3 veces. Siguen en bucle lo que está EN VIVO: punto «trabajando ahora», «en vivo», línea de la hora actual, la etapa actual de Estudio (ev-glow) y los spinners. Con «reducir movimiento» todo se detiene | M2 · decisión del supervisor |
+| Mi cerebro | Brillo | halo con blur de 6 px al 50 %, cometas con drop-shadow y flash de 60 px → halo de 4 px al 30 %, cometas sin sombra y flash de 16 px | Brilla menos y destaca más (V7) |
+| Por hacer | «Ya lo grabé» | dorado en todas las tarjetas → principal solo en la primera pendiente; el resto en secundario con borde | Una acción principal por zona (U4) |
+| Mis redes | Botón principal | «Conectar» dorado al lado de «Volver a entrar» ámbar → si hay una red por reconectar, «Conectar» pasa a secundario | Una acción principal visible |
+| Calendario | Panel de la pieza | acciones al final del scroll → barra de acciones fija abajo del panel, con borde superior | Siempre visibles (U8) |
+| Métricas | Gráfica | barras doradas fijas → color del acento al 62 % y el pico al 100 %; línea de promedio punteada con «Promedio X al día»; hover con brillo y aria-label con el valor | V8 |
+| Bandeja · Tu contenido | Entrada de tarjetas | sin animación → co-in de 220 ms con escalonado de 40 ms (máx. 6) | M4 |
+| Estudio | Barra de progreso | width .45s linear → width 360 ms con la curva del sistema | Sin linear en movimiento |
+| Chat Agente | Área del chat | mensajes pegados arriba → empiezan desde abajo, con luz sutil y role="log" aria-live | Más presencia y accesible (V10) |
+
+| Shell | Encabezado a 1280 | se desbordaba unos 114 px y la campana quedaba cortada → el título y la campana ya no tienen ancho mínimo fijo, la píldora se puede encoger y, por debajo de 1360 px, los contadores muestran solo ícono y número (la etiqueta queda en aria-label y title) | Nada se monta a 1280 |
+
+### Propuestas (no aplicadas)
+- **Barra de progreso de Estudio con transform: scaleX:** queda como propuesta. Por ahora anima width con la curva del sistema (sin linear).
+- **Tooltip propio en la gráfica:** queda como propuesta para después. Por ahora usa el title nativo más aria-label.
+- **Latido del cerebro:** se mantiene, más suave (DISENO-V2: «pulso de luz 2–3 s por ciclo»), y se detiene con «reducir movimiento». Aprobado por el supervisor.
+- **Cielo por defecto.** Sigue siendo «día» (vive en la lógica). Se propone «noche» o una «hora dorada» como valor por defecto para la demo.
+- **Menú sin «Más» en escritorio.** Queda como propuesta (A1 retirada).
+
+### Pendiente del punto de control 1 (ya resuelto)
+- **Miniaturas con dirección de arte.** Hoy son rayas. Se usará el color del tipo de pieza, que ya está en los datos.
+- **«En proceso» usa el azul #7EC8F0**, fuera de la paleta de estados. Hay que decidir entre un token `info` y un neutro.
+- **Escalonado de 40 ms en las listas.** Hoy la animación de entrada se asigna desde la lógica; se ajustará solo el valor del delay.
+- **A2 (campana = misma lista que Avisos):** hoy el enlace «Ver todos en la Bandeja» aparece en el menú «Más» en lugar de en la campana. Se corrige en el commit ux de A2.
+- **A4 (18.420 seguidores en todas partes).**
+- **El resto de pantallas**, en el orden del brief.
+
+## Resumen final (punto de control 2)
+- **Sistema aplicado:** letra en 6 pasos; radios 999/16/12/8; elevación N0/N1/N2 más flotante; botones con foco (:focus-visible), presión y transiciones de 140–160 ms; curva cubic-bezier(.2,.8,.2,1); token info #7EC8F0.
+- **Pantallas tocadas:** shell, Bandeja (Avisos y Tu contenido), Por hacer, Edificio 3D (día y noche), Calendario, Métricas, Ganadores, Mi cerebro, Mis redes, Estudio de video, Chat Agente y Personajes 3D.
+- **Lógica cambiada solo en:** A2 (`avisos-store.js`, la campana y Avisos) y A4 (datos de Instagram en Métricas). El resto son valores de estilo y animación.
+- **Verificación:** la revisión automática solo midió a 1280 px (encabezado corregido) y confirmó A2. Las pruebas a 1440 y 1280 en el navegador, con teclado y con «reducir movimiento», las hace el supervisor en la revisión del export.
+
+## Ajustes del supervisor al punto de control 2
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Shell | Contadores a menos de 1360 px | etiquetas ocultas («3 3 2 2 9») → etiquetas cortas del celular (Aprobar · Esperan · Proceso · Listos · Semana) y padding de 8 px | Los números siguen teniendo explicación |
+| Por hacer | «24 k compartidos» | se partía en dos líneas a 1280 → white-space:nowrap | Una línea por elemento |
+| Estudio | Luz de fondo | inset:-8px con azul de Estrategia y violeta → inset:0 con la luz del acento al 8 % | Sin scroll horizontal y con la luz N0 del sistema |
+| Métricas | Etiqueta del promedio | a la derecha, sobre las últimas barras → al extremo izquierdo, encima de la línea, con fondo N1 y borde | No tapa datos |
+
+## Ronda 3 · Punto de control 3A
+Base guardada en `Base ronda 3/`, con el estado aprobado en el punto de control 2 más sus 4 ajustes.
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Todas | Tokens | #7B8494 → #9AA3B2 en todo; #2E3646 → --line-strong #2E3647 | Contraste sobre N2 y un solo borde fuerte |
+| Todas | Botón fantasma | borde #232A38 → #2E3647 (en botones con fondo transparente) | Botón fantasma del sistema |
+| Todas | Carga de Material Symbols | wght 400–600 y GRAD 0 → wght 300–600 y GRAD -25..0 | Sin eso, GRAD -25 y wght 300 no funcionan |
+| Todas | Íconos | 14, 18, 22, 26, 28 y 32 px con FILL 1 en casi todos → solo 16, 20, 24 y 40 (14→16, 18/22→20, 26–32→24, más de 36→40); FILL 0 por defecto, FILL 1 solo en el ítem activo del menú (n.fill) y en los checks de «hecho»; wght 400 (300 a 40 px), GRAD -25 y opsz igual al tamaño (mínimo 20) | Un solo set con grosor parejo |
+| Shell | Fondo N0 | dos orbes redondos de 720–800 px que viajaban 8vw/6vh (50 s y 60 s), uno en azul info → capa 1: luz del acento al 8 % anclada arriba a la izquierda, deriva de ±2 %/±1,5 % en 48 s (alternate). Capa 2: contraluz fría rgba(72,96,150,.10) abajo a la derecha, quieta. Capa 3: grano SVG feTurbulence estático de 160 px, soft-light al 5 %. Todo dentro del contenedor de fondo, sin body ni ::before | Fondo con vida, sin blobs y con menos de 1 KB de recursos |
+| Ganadores | Tarjeta | 3 vistas (texto tipo tuit, foto y lámina) en 4:5 → tarjeta de video L: portada inventada con 2 radiales del color de la red de la pestaña (Instagram #E1306C, TikTok #22D3E6, YouTube #FF3B30) cuya posición y ángulo varían por pieza, grano al 12 %, gancho con el título en caja #F4F1EA (máximo 2 líneas), estado con punto arriba a la izquierda, logo de la red arriba a la derecha, velo con el número en DM Serif 28 y la etiqueta «TIPO · MÉTRICA» en mono 500 | Un solo componente y una portada que se ve terminada |
+| Ganadores | Proporción | todas 4:5 → la real: reel 9:16, carrusel 4:5, estática 1:1 | Proporción real |
+| Ganadores | Debajo de la tarjeta | título + «Por qué pegó» en 2 líneas → solo «Por qué pegó» en una línea de 14 #C9CFDA (el título vive en el gancho y no se repite); «Replicar…» / «Replicando…» como etiqueta de estado | Una línea por elemento |
+| Ganadores | Cuadrícula | 4 columnas → 5 columnas desde 1100 px; columnas pares 32 px más abajo y 32 px extra al final; entrada por columna, 40 ms por columna (máx. 200) | Desfase de Spyglass sin cambiar el orden de lectura |
+| Estudio | Tarjeta de video L | rayas, círculo blanco de 56 px y título sobre el velo → portada inventada (los tonos por pieza que ya existían, como radiales) + grano + gancho con el título + chip «VIDEO 01» con ícono + logo + círculo N2 de 40 px con el ícono del estado + velo con estado, barra y «REEL · INSTAGRAM» | El mismo componente que Ganadores |
+
+| Ganadores | Etiqueta «Replicar…» | 20 px más ancha que la tarjeta (sin box-sizing) → box-sizing:border-box | No invade la columna vecina |
+| Shell | Contadores entre 760 y 1100 px | se cortaba el último → solo ícono y número (aria-label y title con el nombre) | Fuera del alcance de 1280–1440, pero sin cortes |
+
+**Excepciones (anotadas):**
+- **Logos de red:** la app no tenía SVG de marcas (los botones de red usan Material Symbols sobre un cuadro de color). Se usan los trazados oficiales de Simple Icons (CC0), servidos desde cdn.simpleicons.org con el color de la red, como `<img>` de 14 px en un círculo #F4F1EA de 24 px. Es una sola forma de pintarlos, la misma en Ganadores y en Estudio, y no hay logos dibujados a mano.
+- **Desfase en Ganadores:** se hizo con margin-top por tarjeta en vez de transform, porque la animación de entrada ya usa transform y se lo comería. Las columnas siguen alineadas y el orden del código sigue siendo fila por fila.
+- **Estudio:** el estado (En edición · Por aprobar…) va en la línea 1 del velo y el chip «VIDEO 01» arriba a la izquierda. La red siempre es Instagram porque el dato no existe en Estudio. La duración no aparece porque tampoco existe. Ambos huecos se dejaron sin inventar datos.
+- **Hover:** solo escala 1.02. El círculo con play al pasar el mouse no se hizo, porque mostrar un hijo con el hover del padre no se puede con estilos en línea sin lógica. Queda como propuesta.
+- **tabular-nums en DM Serif Display:** está declarado, pero DM Serif Display no trae la función tnum, así que no tiene efecto. Los números de Ganadores no van en fila comparable; en los KPI de Métricas se revisará en la ronda 3B.
+
+## Correcciones del supervisor al punto de control 3A
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Ganadores | Logos de red | `<img>` desde cdn.simpleicons.org → `<svg viewBox="0 0 24 24">` en línea con el `<path>` oficial de Simple Icons (CC0) por marca, fill del color de la red, en el círculo #F4F1EA de 24 px (una sola forma de pintarlo) | Sin terceros ni dependencia de red |
+| Estudio | Red inventada | logo de Instagram y «REEL · INSTAGRAM» en todas → sin logo ni etiqueta de red; solo el chip «VIDEO 0n», que es lo que se sabe | No inventar datos |
+| Estudio | Carrusel horizontal | flex con overflow-x (la fila de 1044 px no cabía en 955) → grid auto-fill minmax(180px, 1fr), sin scroll horizontal | Cuadrícula de la v2.2 |
+| Ganadores | Portada real | todas con portada inventada → se restituyen las vistas reales: tuit para las estáticas y lámina para los carruseles, dentro del nuevo marco (estado, logo, velo con número y etiqueta). La portada inventada con gancho y grano queda solo para los reels | El texto que funcionó es la portada real |
+| Ganadores | Proporción | 1:1, 4:5 y 9:16 mezcladas → todas en 4:5, con el desfase de 32 px | Sin huecos |
+| Ganadores | «Por qué pegó» | 1 línea cortada → EXCEPCIÓN: hasta 2 líneas (line-clamp 2), 14 px | Es lo más valioso de la pantalla |
+| Ganadores | «Replicar…» | cortado sin puntos suspensivos → elipsis en un span interno | Se nota que sigue |
+| Ganadores | Tinte de la portada inventada | 42 % y 22 % → 55 % y 30 % | Cada pieza con color propio |
+
+## Ronda 3 · Punto de control 3B
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Bandeja · Por aprobar | Tarjeta M | franja de 220 px con el ícono de play y el título debajo → portada M de 180 px en su proporción real (reel 9:16, carrusel 4:5) centrada sobre un fondo con el mismo tinte; grano al 12 %, borde interior ámbar al 40 % («por aprobar»), estado «Por aprobar» con punto, círculo N2 de 40 px con play y velo con el título (16 600, una línea) más «TIPO · DURACIÓN» en mono 500. El título ya no se repite debajo | Tarjeta M del sistema con proporción real |
+| Shell · En proceso, Listo y Por hacer | Miniaturas | degradado lineal → dos radiales con los tonos por pieza (HUES), base #151A24 y grano al 12 % | Mismo material que la tarjeta de video |
+| Calendario, Métricas y Mis redes | Miniaturas creadas en la lógica | degradado lineal → dos radiales con los tonos por pieza (solo valores de estilo; sin capa de grano, porque la crea la lógica) | Mismo material |
+| Mi edificio | Cielo y niebla | el cielo empezaba en azul, la niebla de día era cálida → el cielo nace en #0B0D12 arriba (22 %) y la niebla termina en #0B0D12 en día y en noche (de día, más lejos: 150–380) | El 3D se funde con N0 |
+| Mi edificio | Luz del edificio | no había → capa CSS sobre el canvas: radial del acento al 16 % centrada en la torre, en modo screen, más grano al 4 % (pointer-events:none) | «La luz sale del edificio» |
+| Shell | Estados vacíos (Bandeja › Por aprobar, Por hacer, pantallas vacías) | círculo con borde punteado que latía → 3 miniaturas vacías apiladas de 96×120 (base + grano + luz del acento al 10 %, a −4°, −1° y +3°), ícono de 40 en wght 300 #C9CFDA y entrada escalonada de 40 ms, sin bucle. Se cambia solo el helper visual emptyArt (mismo nombre y uso) | Ilustración del sistema |
+| Ganadores | Estado vacío | círculo dorado con el trofeo → las mismas 3 miniaturas apiladas con el trofeo | Igual |
+
+### Pendiente y propuestas de la ronda 3B (no hechas, con el motivo)
+- **Calendario S (logo de la red en las celdas):** las celdas ya tienen el material nuevo en el cuadrito, pero el logo de 16 px no se agregó todavía.
+- **Chat del Director, tarjeta M:** hoy el chat no muestra piezas (solo tarjetas-enlace con ícono y texto), así que según la condición 5 no corresponde agregarla.
+- **Bandeja · En proceso:** sigue con su miniatura (ya con el material nuevo) y el título debajo. Se propone pasarla a tarjeta M igual que «Por aprobar».
+- **Estados vacíos de Avisos, día vacío del Calendario y Chat Agente:** no se hicieron. Los textos propuestos son «Estás al día», «Este día está libre» y los atajos como fichas; no se pusieron en pantalla, como pide el brief.
+- **KPI de Métricas con ancho mínimo** (DM Serif no trae tnum): pendiente.
+- **Círculo con play al pasar el mouse en la tarjeta L:** sigue como propuesta, porque necesita lógica.
+
+## Punto de control 3C (cierre de la ronda 3)
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Calendario | Celdas (tarjeta S) | cuadro de color con ícono Material de la red → círculo #F4F1EA de 16 px con el logo oficial en SVG en línea (el mismo trazado y color que Ganadores; logoPath y logoFill en pv). La hora, el tipo y el estado de la celda se quedan | Un solo componente de logo |
+| Bandeja | Portada M | ancho de 180 px (unos 320 px de alto en 9:16) → alto máximo de 240 px y ancho según la proporción real, en Por aprobar y En proceso | Ver al menos 2 piezas por columna |
+| Bandeja · En proceso | Tarjeta | miniatura de 160 px con el título debajo → tarjeta M igual que Por aprobar, con borde interior info al 35 %, estado «En proceso» y velo con título + tipo. Debajo se quedan el estado del equipo y la barra | Las tres columnas hablan igual |
+| Bandeja | Título en la tarjeta M | 1 línea cortada → EXCEPCIÓN: hasta 2 líneas (line-clamp 2) | Es lo que se aprueba |
+| Avisos | Vacío | ícono check y «Todo al día. No tienes nada por responder» → 3 miniaturas apiladas con la campana y «Estás al día» (texto aprobado) | Sistema de vacíos |
+| Campana | Vacío | no existía → mismas miniaturas y «Estás al día» cuando no hay avisos (bellEmpty, valor de visibilidad) | Igual |
+| Calendario | Día vacío | «Tu equipo está preparando contenido para este día» → «Este día está libre» (texto aprobado). Se mantiene el ícono de 24, porque la celda de 76 px no tiene espacio para las 3 miniaturas | Cabe en la celda |
+| Chat Agente | Vacío | área vacía → 3 miniaturas apiladas con el ícono forum y las fichas «Quiero ideas», «Edita mi video» y «¿Mi mejor video?» mientras hay 2 mensajes o menos (fewMsgs). Las fichas usan el send() que ya existe. **EXCEPCIÓN de lógica:** se agregan la lista starters y fewMsgs | Aprobado por el supervisor |
+| Métricas | KPI | los números cambiaban de ancho al contar → min-width por número según la longitud del valor final (0,62 em por carácter) | DM Serif no trae tnum |
+
+## Ronda 4 · Animaciones con sentido (punto de control 4)
+Base guardada en `Base ronda 4/` (ronda 3 aprobada).
+| # | Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|---|
+| 1 | Shell, todas las pantallas | Entrada de sección | co-in (opacidad + 8 px, 220 ms) → co-screen: opacidad + 8 px + blur(6px→0), 260 ms, solo en el contenedor `<section data-screen-label>` de cada pantalla. **EXCEPCIÓN:** filter blur, un elemento a la vez | «Cambiaste de lugar» |
+| 7 | Mi edificio | Cargando | solo la pastilla «Cargando tu edificio…» → detrás, la forma real (ala + torre, rectángulos #151A24 de radio 12) con un barrido rgba(255,255,255,.05) por translateX en 1,6 s (en vivo) | «Ya viene», con su forma |
+| 2 | Barra del Director | Hilo de luz | **No se aplicó:** el shell no tiene un estado «el Director está respondiendo» (no hay puntitos de escritura en la barra; responde al instante). Queda como propuesta: hace falta un estado `dirTyping` en la lógica | Regla: no inventar estados |
+| 3 | Bandeja › En proceso | Estado («Editando tu video», «Escribiendo el guion») | color info → brillo con linear-gradient #C9CFDA/#F4F1EA recortado al texto (2,4 s, en vivo). **EXCEPCIÓN:** texto con degradado, solo en estados en vivo | «Esto avanza ahora» |
+| 3 | Chat Agente | «Trabajando ahora» | gris fijo → mismo brillo mientras trabaja; fijo en #9AA3B2 en pausa o al terminar | Igual |
+| 4 | Ganadores (L), Estudio (L), Bandeja (M, en las 2 columnas) | Reflejo al pasar el mouse | sin reflejo → capa propia con linear-gradient(115deg…) de 250 % que pasa de 120 % a -20 % con style-hover (700 ms). Es una capa hija con hover propio (no pointer-events:none), y el clic sigue llegando al botón por burbujeo. **EXCEPCIÓN:** transición de background-position | La portada se siente física |
+| 5 | Campana y Bandeja › Avisos | Aviso nuevo | aparecía de golpe → la fila entra con grid-template-rows 0fr→1fr + opacidad en 300 ms, solo en el aviso con tiempo «Ahora» (el que acaba de entrar). **EXCEPCIÓN:** anima grid-template-rows, un solo elemento y una vez | «Llegó algo nuevo» sin saltos |
+| 6 | Toast de aprobado (Bandeja y Avisos) y check de aprobada (Calendario) | Chispa | solo el check → 8 rayitas de 2×8 px como hijos del check, rotadas cada 45°, en verde y acento alternados, de -6 a -18 px, 420 ms y una sola vez (al aparecer el check) | Celebra aprobar |
+| — | Todas | Reducir movimiento | co-screen, av-rows y co-rows: solo opacidad · brillo: fijo (sin desplazar) · barrido: quieto en opacidad .7 · chispas: no aparecen · reflejo: transición de 120 ms (prácticamente sin reflejo) | Accesibilidad |
+
+**Pendiente y propuestas de la ronda 4:**
+- **Hilo de luz en la barra del Director:** falta el estado de «respondiendo», como dice la tabla.
+- **Skeleton en las miniaturas cargando y en Métricas antes de los datos:** no existe ese estado de carga en la demo (los datos están al instante). Se aplicó solo al edificio, que sí carga.
+- **Brillo en «Subiendo 63 %» de Estudio:** no se aplicó en esta ronda. Esa etiqueta vive en la lógica de las tarjetas de estado.
+- **Spotlight que sigue al cursor, Text Generate y toasts apilados:** se quedan como propuestas, según el documento.
+
+## Ajustes del supervisor al punto de control 4
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Estudio | «Subiendo …%» y «En edición …%» | color fijo → mismo brillo en vivo que Chat Agente (liveTxt/liveAnim en cardVals, solo valores de estilo); fijo en «reducir movimiento» | Comunica «avanza ahora» |
+| Shell, Ganadores, Estudio | Reflejo con «reducir movimiento» | destello de 120 ms → `body{--glare:1}` en el reset de body y `body{--glare:0}` dentro del media query; la capa del reflejo lleva `opacity:var(--glare,1)` | Apagado del todo |
+
+## A5 · ux («escribiendo…» del Director, cambio de lógica autorizado)
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Shell · lógica | Respuesta del Director | llegaba a los 650 ms → estado `dirTyping`: al enviar pasa a true; a los 1200 ms pasa a false y llega la misma respuesta de siempre. Si llega otro mensaje se reinicia el tiempo, y el temporizador se limpia al desmontar. No cambia qué responde | Aprobado por el dueño del producto |
+| Shell · chat | Burbuja | sin indicador → 3 puntitos en una burbuja N2 (co-dots, el patrón de los chats de la app) mientras dirTyping, con role="status" | «Tu Director está escribiendo» |
+| Shell · barra del Director | Hilo de luz (Border Beam) | sin indicador → la barra con position:relative, overflow:hidden e isolation; adentro, una capa conic-gradient (inset:-150%) que gira en 2,8 s, linear, infinite, y encima una máscara #12161F con inset:1px (solo se ve 1 px de luz). Se desvanece en 220 ms y el borde pasa al acento al 60 % mientras escribe | El momento vivo de la app |
+| Shell | Reducir movimiento | — → sin giro (la capa queda en opacidad 0), puntitos fijos y borde en el acento al 60 % mientras escribe | Accesibilidad |
+
+## Ronda 5 · Bandeja clara y vista previa (punto de control 5)
+Base guardada en `Base ronda 5/` (ronda 4 aprobada, con sus 2 ajustes y A5).
+
+### A6 · ux (estructura de la Bandeja, autorizada)
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Bandeja | Pestañas | Avisos · Tu contenido (con 3 columnas) → Para aprobar · Te preguntan · En camino, con el número en cada pestaña | Cada cosa en un solo lugar (PLAN-V2) |
+| Bandeja | Avisos informativos | vivían en la pestaña Avisos → SOLO en la campana (misma lista de avisos-store). La campana excluye los tipos 'aprobar' y 'decidir' | No se mezcla lo que se aprueba con lo informativo |
+| avisos-store | Tipo nuevo 'decidir' | — → 2 ejemplos aprobados: «¿Sale hoy a las 7 pm, después de tu post de las flores?» [Sí, a las 7 pm] [Otra fecha] y «Esta nota tuvo 77 me gusta · ¿La dejamos o la archivamos?» [Dejarla] [Archivarla] | Te preguntan |
+| Bandeja | Pestaña al abrir | abría en Avisos → Para aprobar; si está vacía y hay preguntas, Te preguntan (bCur, mientras el cliente no elija otra) | Nunca abre en una pestaña vacía |
+| Bandeja | Vacíos | — → si no hay nada por aprobar ni preguntas: «Estás al día. Pídele algo al Director» + botón. Si no hay nada por aprobar pero sí preguntas: botón «Nada por aprobar · Tienes N preguntas →» | Textos aprobados |
+| Menú | Ícono de Bandeja | avisos sin leer → Para aprobar + Te preguntan | Lo que espera al cliente |
+| Campana | Número | todos los avisos sin leer → solo los informativos sin leer | Igual |
+| Bandeja · En camino | Contenido | — → las columnas En proceso y Listo de siempre (tarjetas M y Listo), en 2 columnas | Solo para mirar |
+
+### Tarjetas y vista previa
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Para aprobar | Cuadrícula | columna única → auto-fill minmax(300px, 1fr) de tarjetas M | Ver varias piezas |
+| Para aprobar | Tarjeta | Aprobar · Cambios · Rechazar → Aprobar (verde) · Pedir cambios (fantasma) · «⋯» (abre la vista previa, donde están Rechazar, Archivar y Eliminar). La portada abre la vista previa (role="button", Enter o espacio) | 2 acciones claras; las destructivas, aparte |
+| Te preguntan | Tarjeta | — → miniatura chica (abre la vista previa si la pregunta tiene pieza) + pregunta en 1 línea + «Tu equipo · hace 20 min» + la respuesta recomendada como principal, la otra como fantasma y «⋯» = «Otra cosa…» (abre el chat con la pregunta). Al responder sale con «Listo · respuesta · Deshacer» (5 s) | Spec |
+| Vista previa (`Vista previa.dc.html`, nuevo) | Panel | — → panel de 880 px sobre un velo con blur, entrada de 360 ms (scale .96→1 + opacidad), role="dialog" aria-modal aria-labelledby; Esc o el velo la cierran y el foco vuelve a la tarjeta | Ver antes de aprobar |
+| Vista previa | Reproductor | — → reel: play/pausa (botón grande y en la barra; espacio), sonido, barra arrastrable (input range con accent-color), «0:12 / 0:32» y pantalla completa (requestFullscreen), con un tiempo simulado sobre la portada inventada. Carrusel: flechas, puntitos y «2 de 6» con aria-live; ← → cambian de lámina | En la plataforma real se conecta al video y se carga solo al tocar play (DISENO-V2 §8) |
+| Vista previa | Derecha | — → «PARA APROBAR · 1 DE 3», título en 1 línea, «Reel · sale mañana a las 7:00 pm en Instagram», «Lo que hizo tu equipo» (las viñetas de avisos-store) y abajo, fijos: Aprobar, Pedir cambios y el menú «⋯» (Rechazar, Archivar, Eliminar) | Spec |
+| Vista previa | Navegación | — → flechas laterales de pieza anterior y siguiente; con el teclado, ← → (en un carrusel, Shift + ← →) | Revisar varias piezas seguidas |
+| Aprobar (tarjeta y vista previa) | Resultado | toast sin deshacer → chispa (ronda 4) + «Aprobado · sale mañana 7 pm · Deshacer» durante 5 s; la pieza pasa a En camino. En la vista previa salta a la pieza siguiente | Spec |
+| Pedir cambios | Resultado | movía la pieza a En proceso → abre el chat del Director con «Cambios en «título»: » escrito y el foco en el campo | Spec |
+
+**Notas:**
+- **Red y fecha en la vista previa:** las piezas de la demo no traen red. Se muestra «en Instagram», que es la red de los avisos de esas piezas; en la plataforma real sale del dato de la pieza.
+- **Atajos de teclado:** en un carrusel, ← → cambian la lámina y Shift + ← → cambian de pieza, para que no choquen.
+- **Archivar y Eliminar:** en la demo hacen lo mismo que Rechazar (la pieza sale de la lista).
+- **Celular:** las pestañas nuevas también se ven en celular; las pestañas internas de columnas quedan ocultas.
+
+| Vista previa | Foco y teclado | el foco se quedaba en el body (el panel carga de forma diferida), así que Esc y las flechas no respondían → el panel toma el foco cuando su ref existe (con reintento) y el teclado se escucha en window mientras está abierta | Esc y las flechas funcionan siempre |
+| Vista previa | Primer play | se perdía (el primer cambio de estado reiniciaba la pieza) → la pieza actual se guarda al montar y solo se reinicia cuando cambia de verdad | Play funciona al primer clic |
+
+## Ronda 6 · Dirección «luz de borde» (punto de control 6A)
+Base guardada en `Base ronda 6/` (ronda 5 aprobada). **Cambia la guía DISENO-V2:** el acento dorado se retira de la app. Pasa a blanco para actuar (CTA) y azul para la luz (decisión del dueño del producto; falta avisar al equipo: Dilan y Sofía).
+Alcance del 6A: el shell (marco, menú, encabezado, campana, barra del Director y Bandeja), Avisos y Vista previa. Las demás pantallas siguen con los tokens anteriores hasta el 6B.
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Shell, Avisos, Vista previa | Tokens | #0B0D12/#12161F/#1A2030/#232A38/#2E3647 → bg #05070D · N1 #0C1018 · N2 #131A26 · line #1C2433 · line-strong #2A3447. Texto #F4F1EA/#C9CFDA/#9AA3B2 → #F2F4F8/#B9C2D3/#8C97AB. Info #7EC8F0 → blue-ink #6EA0FF | Paleta de la ronda 6 |
+| Shell | var(--acc) | dorado en botones, foco, activo y luz → --acc del shell = blue-ink #6EA0FF (foco, ícono activo, textos de acento). La marca del cliente (prop accent) queda reservada para la luz del edificio (6B) | Roles nuevos |
+| Shell, Avisos, Vista previa | Botón principal | píldora dorada → píldora #F2F4F8 con texto #05070D; en hover, #FFFFFF + halo azul; presión .97. Aprobar sigue verde | Blanco para actuar |
+| Todas | Foco | anillo dorado → 0 0 0 2px #05070D, 0 0 0 4px #6EA0FF | Azul para el foco |
+| Shell | Logo «K&Co» y números grandes en DM Serif | azul (var(--acc)) → #F2F4F8 | Spec: logo y números en blanco |
+| Shell | Menú activo | fondo del acento al 16 % → blue-ink al 16 % e ícono #6EA0FF con FILL 1 | Spec |
+| Shell, Vista previa | Luz de borde | panel N1 con borde #1C2433 → borde transparente con degradado de 160° (rgba(110,160,255,.45) → .06 → transparente) en border-box sobre N1 en padding-box; en hover de tarjeta sube a .65 sobre N2. Solo en paneles y tarjetas de radio 12 a 20, nunca en chips ni botones | La firma de las referencias |
+| Shell | Fondo | luz del acento al 8 % + grano al 5 % → fondo liso, radial azul al 14 % arriba a la izquierda (deriva de 48 s), contraluz fría y 2 cintas de luz SVG (path curvo con trazo degradado #3B7BFF → #5EC8FF/#8B6CFF → transparente de 1,5 px, más una copia con feGaussianBlur), ancladas a las esquinas y con deriva de 60 s. Se quitó la capa de grano | Vidrio y líquido, sin grano |
+
+**Pendiente para el 6B:** replicar en Calendario, Métricas, Ganadores, Mi cerebro, Mis redes, Estudio y Chat Agente; el anillo de luz del edificio y A7 (noche por defecto); el grano de las portadas a .08 con el brillo líquido; y el recolor (hilo del Director a cian, chispa en verde y azul, barras de Métricas, Mi cerebro).
+
+## Ronda 6 v3 · «Escenario negro con luz de cine» (basada en Screen Movie) · punto de control 6A
+**Reemplaza** a la versión azul de «luz de borde» de arriba: se descartó y, para este 6A, el shell, Avisos y la Vista previa se rehicieron desde `Base ronda 6/`.
+**Cambia la guía DISENO-V2:** se retiran el dorado, la serif (DM Serif Display) y el grano. Queda blanco y negro con luz de escena, con Inter en negrita (falta avisar al equipo).
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Shell, Avisos, Vista previa | Tokens | bg #000 · panel #141414 con hilo interior rgba(255,255,255,.12) (sin borde externo ni sombras grandes) · hover rgba(255,255,255,.05) · texto #fff / #a6a6a6 / #8a8a8a · en proceso y programado #5EB8FF · estados igual (bad #FF8A90). Sin dorados | Escenario negro |
+| Shell | var(--acc) | dorado → --acc = blanco (foco, activo, chips de humo con color-mix blanco). La prop accent pasa a ser «brand» (por defecto ember #ff6200): solo para la luz del edificio en el 6B. Nunca botones | Roles nuevos |
+| Todas (estas 3) | Tipografía | DM Serif Display, Plus Jakarta Sans y JetBrains Mono → Inter (Google Fonts con eje opsz 14..32). Los títulos y números en 700 con -0.04em; las etiquetas mono pasan a Inter 600, sin mayúsculas ni tracking | Carteles de cine |
+| Shell, Avisos, Vista previa | Botón principal | píldora dorada → rectángulo blanco #fff de radio 20 con texto #000 (compacto de 36 px o menos: radio 8); hover #e6e6e6, presión .97 en 150 ms. Aprobar: misma forma en verde | Blanco para actuar |
+| Shell, Avisos, Vista previa | Secundario | fantasma con borde → fondo rgba(255,255,255,.10), sin borde, radio 20; hover .16 | Spec |
+| Todas (estas 3) | Foco | anillo del acento → 0 0 0 2px #000, 0 0 0 4px #fff | Spec |
+| Shell | Barra del Director | translúcida con desenfoque de 14 px y radio 999 → vidrio flotante: radio 18, padding 10, blur 20, rgba(20,20,20,.6) y las 3 sombras interiores de la referencia. El hilo de luz pasa a cian #00bfff y el borde mientras escribe a cian al 60 % | Barra de vidrio de la referencia |
+| Shell | Campana y «Más» | panel con sombra externa → el mismo vidrio | Spec |
+| Shell | Logo K&Co | texto dorado → baldosa iluminada de 56 px (radio 14, fondo #0d0d0d, borde degradado de 320°: ember → oxide → transparente → cobalt → cyan, con la misma luz desenfocada detrás) | Lit app tile |
+| Shell | Fondo | luz del acento, cintas o grano → #000 liso (bgFx desactivado); sin luces de fondo en las pantallas de trabajo | Spec |
+| Bandeja · Te preguntan | Lista | tarjetas en caja → filas silenciosas de 56 px con separador rgba(255,255,255,.06), sin caja; hover .05 con radio 20 | Filas de The Resonance |
+| Vista previa | Panel | radio 16 con sombra → panel grande de radio 30 con hilo de .20; textos en minúscula inicial («Para aprobar · 1 de 3», «Lo que hizo tu equipo») | Spec |
+
+**Pendiente para el 6B:** Calendario, Métricas, Ganadores, Mi cerebro, Mis redes, Estudio y Chat Agente; Mi edificio (cintas de espectro, marco de vidrio y A7); vacíos con cintas invertidas; portadas lisas; recolor (chispa verde y blanco, barras grises con el pico blanco, Mi cerebro blanco con cian). Las tarjetas M de la Bandeja todavía tienen grano y tinte; se quitan con las portadas en el 6B.
+
+## Video de prueba (demo.mp4)
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Vista previa | Reproductor de reel | portada inventada con temporizador simulado → `<video>` real con demo.mp4: play y pausa, barra de tiempo, silencio y duración real; el gancho se oculta sobre el video | Probar cómo se ve con contenido real |
+| Bandeja | Miniaturas de reel (Para aprobar, En camino y Te preguntan) | degradado → fotograma real del video (en el segundo 1,5, solo metadatos, silenciado y sin interacción); carruseles y estáticas siguen con su portada | Saber cuál es cada pieza |
+| Calendario | Miniaturas de las tarjetas y del panel | degradado (solo reels con video) → todas las piezas, sin excepción, muestran el fotograma de demo.mp4 (cada una en un segundo distinto); el panel trae el video con los controles nativos (play, volumen, barra y pantalla completa) | Pedido del dueño: saber cuál es cada pieza |
+| Por hacer | Miniatura y ventana de referencia | degradado + temporizador simulado → fotograma real y video que se reproduce, con su duración real | Igual |
+
+## Qué contiene este paquete (6A)
+La ronda 5 ya salió en su propio export (handoff_creator_os_pc5). Este paquete la incluye completa, más el 6A y los ajustes que pidió el dueño después:
+- **Ronda 5** (ya revisada en el pc5): A6 (Bandeja «Para aprobar · Te preguntan · En camino», con los avisos informativos solo en la campana y el tipo 'decidir'), la tarjeta «Te preguntan», la Vista previa (reel y carrusel, Aprobar, Pedir cambios, menú «⋯» y Deshacer) y sus vacíos y textos.
+- **Punto de control 6A** (este paquete):
+  - «Escenario negro» en el shell, la Bandeja (todas sus pestañas), Avisos y Vista previa: Inter, sin dorado, píldora blanca y foco blanco.
+  - La barra del Director de vidrio y la baldosa K&Co.
+  - Las filas de «Te preguntan».
+- **Ajustes del dueño, sobre comentarios en pantalla** (posteriores al 6A):
+  - demo.mp4 como video de prueba: reproductor real en la Vista previa, en la referencia de Por hacer y en el mini editor de Estudio.
+  - Miniaturas con fotogramas reales en la Bandeja, Por hacer, el Calendario (todas las piezas), Métricas y Estudio.
+  - Controles nativos y «Descargar video» en el panel del Calendario.
+  - «Ver guion completo» en Por hacer.
+  - En Métricas, la fila abre el post en su red (los enlaces son de ejemplo).
+  - Logos de red en el filtro del Calendario.
+  - Botón «Abrir editor» en Estudio.
+  - Espacios del mini editor.
+  - Barra de etapas fija, sin scroll.
+- **Mezcla esperada:** Estudio de video, Calendario, Métricas, Ganadores, Mi cerebro, Mis redes y Chat Agente siguen con el sistema de la ronda 5 (DM Serif, Plus Jakarta, JetBrains Mono y dorado). Se unifican completos en la ronda 6B, con fuente, tokens, portadas, Mi edificio y recolor, no solo la letra.

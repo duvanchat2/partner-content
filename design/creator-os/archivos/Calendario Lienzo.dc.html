@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<style>html,body{margin:0;background:#06070A}a{color:#E8B84A}a:hover{color:#F4F1EA}</style>
+</helmet>
+<section style="padding:64px; display:flex; flex-direction:column; gap:40px; font-family:'Plus Jakarta Sans',sans-serif; color:#F4F1EA">
+  <div style="display:flex; align-items:baseline; gap:16px; flex-wrap:wrap">
+    <h1 style="margin:0; font-family:'DM Serif Display',serif; font-weight:400; font-size:40px">Calendario</h1>
+    <span style="font-size:15px; color:#9AA3B2">Tu equipo lo llena · tú miras, apruebas o mueves · demo: hoy es jueves 26 de noviembre, 3:40 pm</span>
+  </div>
+
+  <div style="display:flex; gap:48px; align-items:flex-start; flex-wrap:wrap">
+    <div id="6a" style="display:flex; flex-direction:column; gap:12px">
+      <div style="display:flex; align-items:center; gap:10px"><span style="padding:4px 10px; border-radius:999px; background:#E8B84A; color:#0B0D12; font-weight:700; font-size:14px">6a</span><span style="color:#9AA3B2; font-size:15px">Semana · escritorio 1440 × 900 · arrastra una pieza</span></div>
+      <div style="width:1440px; height:900px; border-radius:16px; overflow:hidden; border:1px solid #232A38"><dc-import name="Creator OS v2" device="desktop" screen="calendario" style="width:1440px; height:900px" hint-size="1440px,900px"></dc-import></div>
+    </div>
+    <div id="6b" style="display:flex; flex-direction:column; gap:12px">
+      <div style="display:flex; align-items:center; gap:10px"><span style="padding:4px 10px; border-radius:999px; background:#E8B84A; color:#0B0D12; font-weight:700; font-size:14px">6b</span><span style="color:#9AA3B2; font-size:15px">Celular · semana en lista por días</span></div>
+      <div style="width:390px; height:844px; border-radius:40px; overflow:hidden; border:8px solid #1A1E27"><dc-import name="Creator OS v2" device="mobile" screen="calendario" style="width:390px; height:844px" hint-size="390px,844px"></dc-import></div>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:48px; align-items:flex-start; flex-wrap:wrap">
+    <div id="6c" style="display:flex; flex-direction:column; gap:12px">
+      <div style="display:flex; align-items:center; gap:10px"><span style="padding:4px 10px; border-radius:999px; background:#E8B84A; color:#0B0D12; font-weight:700; font-size:14px">6c</span><span style="color:#9AA3B2; font-size:15px">Mes · escritorio · toca un día</span></div>
+      <div style="width:1440px; height:900px; border-radius:16px; overflow:hidden; border:1px solid #232A38"><dc-import name="Creator OS v2" device="desktop" screen="calendario" cal-view="mes" style="width:1440px; height:900px" hint-size="1440px,900px"></dc-import></div>
+    </div>
+    <div id="6d" style="display:flex; flex-direction:column; gap:12px">
+      <div style="display:flex; align-items:center; gap:10px"><span style="padding:4px 10px; border-radius:999px; background:#E8B84A; color:#0B0D12; font-weight:700; font-size:14px">6d</span><span style="color:#9AA3B2; font-size:15px">Celular · mes</span></div>
+      <div style="width:390px; height:844px; border-radius:40px; overflow:hidden; border:8px solid #1A1E27"><dc-import name="Creator OS v2" device="mobile" screen="calendario" cal-view="mes" style="width:390px; height:844px" hint-size="390px,844px"></dc-import></div>
+    </div>
+  </div>
+
+  <div id="6e" style="display:flex; flex-direction:column; gap:16px">
+    <div style="display:flex; align-items:center; gap:10px"><span style="padding:4px 10px; border-radius:999px; background:#E8B84A; color:#0B0D12; font-weight:700; font-size:14px">6e</span><span style="color:#9AA3B2; font-size:15px">Panel de una pieza: por aprobar · programada · publicada</span></div>
+    <div style="padding:32px; border-radius:16px; background:#0B0D12; border:1px solid #232A38; align-self:flex-start"><dc-import name="Calendario" frame="panel" device="desktop" hint-size="1220px,980px"></dc-import></div>
+  </div>
+
+  <div id="6f" style="display:flex; flex-direction:column; gap:16px">
+    <div style="display:flex; align-items:center; gap:10px"><span style="padding:4px 10px; border-radius:999px; background:#E8B84A; color:#0B0D12; font-weight:700; font-size:14px">6f</span><span style="color:#9AA3B2; font-size:15px">Arrastrar y mover una pieza</span></div>
+    <div style="display:grid; grid-template-columns:repeat(3, 1200px); gap:32px">
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-family:'DM Serif Display',serif; font-size:24px">1 · La agarras</span><div style="padding:24px; border-radius:16px; background:#0B0D12; border:1px solid #232A38"><dc-import name="Calendario" frame="drag1" device="desktop" style="width:100%" hint-size="100%,860px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-family:'DM Serif Display',serif; font-size:24px">2 · La llevas a otro día</span><div style="padding:24px; border-radius:16px; background:#0B0D12; border:1px solid #232A38"><dc-import name="Calendario" frame="drag2" device="desktop" style="width:100%" hint-size="100%,860px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-family:'DM Serif Display',serif; font-size:24px">3 · La sueltas y se acomoda</span><div style="padding:24px; border-radius:16px; background:#0B0D12; border:1px solid #232A38"><dc-import name="Calendario" frame="drag3" device="desktop" style="width:100%" hint-size="100%,860px"></dc-import></div></div>
+    </div>
+  </div>
+
+  <div id="6g" style="display:flex; flex-direction:column; gap:16px">
+    <div style="display:flex; align-items:center; gap:10px"><span style="padding:4px 10px; border-radius:999px; background:#E8B84A; color:#0B0D12; font-weight:700; font-size:14px">6g</span><span style="color:#9AA3B2; font-size:15px">Aprobar</span></div>
+    <div style="display:grid; grid-template-columns:repeat(2, 1200px); gap:32px">
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-family:'DM Serif Display',serif; font-size:24px">1 · Abres la pieza por aprobar</span><div style="padding:24px; border-radius:16px; background:#0B0D12; border:1px solid #232A38"><dc-import name="Calendario" frame="ok1" device="desktop" style="width:100%" hint-size="100%,860px"></dc-import></div></div>
+      <div style="display:flex; flex-direction:column; gap:10px"><span style="font-family:'DM Serif Display',serif; font-size:24px">2 · Check verde y queda programada</span><div style="padding:24px; border-radius:16px; background:#0B0D12; border:1px solid #232A38"><dc-import name="Calendario" frame="ok2" device="desktop" style="width:100%" hint-size="100%,860px"></dc-import></div></div>
+    </div>
+  </div>
+
+  <div id="6h" style="display:flex; flex-direction:column; gap:16px">
+    <div style="display:flex; align-items:center; gap:10px"><span style="padding:4px 10px; border-radius:999px; background:#E8B84A; color:#0B0D12; font-weight:700; font-size:14px">6h</span><span style="color:#9AA3B2; font-size:15px">Mes vacío · el botón abre el chat con el pedido escrito</span></div>
+    <div style="width:1200px; padding:24px; border-radius:16px; background:#0B0D12; border:1px solid #232A38; box-sizing:border-box"><dc-import name="Calendario" frame="vacio" device="desktop" style="width:100%" hint-size="100%,520px"></dc-import></div>
+  </div>
+</section>
+</x-dc>
+</body>
+</html>

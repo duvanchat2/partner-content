@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<style>html,body{margin:0;background:#07080C}a{color:#E8B84A}a:hover{color:#F4F1EA}</style>
+</helmet>
+<section style="display:flex; flex-direction:column; gap:28px; padding:48px; color:#F4F1EA; font-family:'Plus Jakarta Sans',sans-serif">
+  <h1 style="margin:0; font-family:'DM Serif Display',serif; font-weight:400; font-size:40px">Chat con un agente · «Ver su trabajo»</h1>
+  <div style="display:flex; gap:48px; flex-wrap:wrap; align-items:flex-start">
+    <div id="8a" style="display:flex; flex-direction:column; gap:12px">
+      <div style="display:flex; align-items:center; gap:10px"><span style="padding:4px 10px; border-radius:999px; background:#E8B84A; color:#0B0D12; font-weight:700; font-size:14px">8a</span><span style="color:#9AA3B2">Escritorio · lista de tareas + chat (Guionista)</span></div>
+      <div style="width:1000px; height:680px"><dc-import name="Chat Agente" agent-name="Guionista" group="ideas" color="#9B8CFF" task="Escribiendo el guion de «¿Duele el blanqueamiento?»" style="width:1000px; height:680px" hint-size="1000px,680px"></dc-import></div>
+    </div>
+    <div id="8b" style="display:flex; flex-direction:column; gap:12px">
+      <div style="display:flex; align-items:center; gap:10px"><span style="padding:4px 10px; border-radius:999px; background:#E8B84A; color:#0B0D12; font-weight:700; font-size:14px">8b</span><span style="color:#9AA3B2">Celular · Editor de video</span></div>
+      <div style="width:390px; height:844px; border-radius:40px; overflow:hidden; border:8px solid #1A1E27"><dc-import name="Chat Agente" agent-name="Editor de video" group="produccion" color="#F2545B" task="Editando «Caso real: la sonrisa de Ana»" compact="{{ true }}" style="width:390px; height:844px" hint-size="390px,844px"></dc-import></div>
+    </div>
+  </div>
+</section>
+</x-dc>
+</body>
+</html>
