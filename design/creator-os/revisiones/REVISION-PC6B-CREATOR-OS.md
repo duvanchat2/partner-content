@@ -40,5 +40,13 @@ Claude Design hizo todo de una pasada: A (6B en los 7 módulos), B (lo que falta
    - El `<video>` queda solo dentro de la Vista previa, la vista «solo mirar» de Métricas, el panel del Calendario y la referencia de Por hacer, con `preload="none"` y la imagen como `poster`. El video se carga recién al tocar play.
 5. **Lienzos viejos** (menor): los `* Lienzo.dc.html` siguen con DM Serif y dorado. Actualízalos al estilo nuevo, o márcalos como «obsoleto» en su título, para que nadie revise con ellos.
 
+6. **Tipografía fiel a Screen Movie** (pedido del dueño del producto: «que quede como la referencia elegida»). Medido en el código del 6B:
+   - **Letra monoespaciada:** quedan 8 usos de `ui-monospace, Menlo, monospace` en Mi cerebro (los códigos de cada zona). Pásalos a Inter 600 de 12 px en `#8a8a8a`.
+   - **Etiquetas en MAYÚSCULAS con espaciado positivo** (`.08em` / `.1em`): 10 en Mi cerebro, 5 en el marco general (por ejemplo «DRA. LAURA · K&CO» y el departamento del agente), 1 en Chat Agente y 1 en Mis redes. En Screen Movie todo va en minúscula inicial: Inter 600 de 12 px, tracking normal y `#8a8a8a`.
+   - **Peso 800:** 3 en Ganadores, 1 en Estudio y 1 en el marco general. El máximo es 700.
+   - **Números grandes de 40 px:** `letter-spacing: -0.05em` (hoy todo va en `-0.04em`, que es para 28 y 20).
+   - **Etiquetas de estado:** la referencia es una píldora de humo `rgba(255,255,255,.10)` con un **punto de color de 6 px y el texto en blanco** (12/600). Hoy el texto va en el color del estado (por ejemplo «Por aprobar» en ámbar). Pásalo a blanco: el color queda en el punto.
+   - **Vista previa.dc.html** no carga Inter por su cuenta: agrega el mismo `<link>` de Google Fonts que usan las demás, para que se vea bien también al abrirla sola.
+
 ## Se acepta
 - El letrero del edificio con el nombre de la marca en serif: es la letra de la marca del cliente, no de la interfaz.
