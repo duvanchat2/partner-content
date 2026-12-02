@@ -441,7 +441,6 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
           <button onClick="{{ empty.onBtn }}" style="height:48px; padding:0 24px; border:0; border-radius:20px; background:#FFFFFF; color:#000000; font-weight:700; font-size:16px; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)" style-hover="background:#e6e6e6">{{ empty.btn }}</button>
           <sc-if value="{{ isAyuda }}">
             <div style="width:100%; max-width:560px; display:flex; flex-direction:column; align-items:stretch; gap:16px; text-align:left">
-              <button onClick="{{ askWhats }}" style="height:48px; padding:0 24px; border:0; border-radius:20px; background:rgba(255,255,255,.10); color:#FFFFFF; font-weight:700; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.16)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">chat</span>Escríbele a tu equipo por WhatsApp</button>
               <div style="display:flex; flex-direction:column">
                 <sc-for list="{{ faqs }}" as="fq" hint-placeholder-count="3">
                   <div style="border-bottom:1px solid rgba(255,255,255,.06)">
@@ -1023,7 +1022,7 @@ class Component extends DCLogic {
     return {
       accent, m, d, L, bgFx, mHead: m && !(s.full && s.screen === 'estudio'), showDock: !(m && s.full && s.screen === 'estudio'), title: SCREENS[s.screen],
       skipToMain: () => { const el = document.getElementById('co-main'); if (el) el.focus(); },
-      isAyuda: s.screen === 'ayuda', faqs, askWhats: () => this.toast('open_in_new', '#FFFFFF', 'En tu plataforma, esto abre WhatsApp con tu equipo'),
+      isAyuda: s.screen === 'ayuda', faqs,
       nav, counters, masBg: s.masOpen ? '#1F1F1F' : 'transparent',
       toggleMas: () => this.setState(x => ({ masOpen: !x.masOpen, bellOpen: false })),
       masItems: [['estudio', 'video_library', 'Estudio de video'], ['redes', 'share', 'Mis redes'], ['ganadores', 'emoji_events', 'Ganadores'], ['cerebro', 'psychology', 'Mi cerebro'], ['ayuda', 'help', 'Ayuda']].map(([k, icon, label]) => ({ icon, label, onClick: () => this.go(k) })),

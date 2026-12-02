@@ -473,3 +473,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - El dueño subió el «video para la demo»: es idéntico al `demo.mp4` actual (mismo sha256; muestra RentApp y Higgsfield). Decidió usarlo así: el P0-4 se cierra por decisión del dueño.
 - WhatsApp en Ayuda: no va. Se envió al ejecutor quitar la fila (commit «diseño: Ayuda sin WhatsApp (decisión del dueño)»).
 - Siguiente paso exacto: revisar ese commit e integrarlo en esta rama.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Ayuda sin WhatsApp (decisión del dueño)
+- Hecho: quitada la fila «Escríbele a tu equipo por WhatsApp» de Ayuda y su aviso de demo. Quedan «Pregúntale al Director» y las 3 preguntas frecuentes. Publicado en el artifact (versión 17). `demo.mp4` sin tocar.
+- A medias o pendiente: nada de este pedido. Sigue abierto el enlace real de WhatsApp, que ya no se necesita mientras el soporte no esté confirmado.
+- Decisiones o propuestas nuevas: ninguna (pedido del dueño, vía el supervisor).
+- Archivos tocados: `archivos/Creator OS v2.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa el commit (sha256 artifact contra rama, 1440 y 1280).

@@ -703,3 +703,13 @@ Brief: `revisiones/REVISION-AUDITORIA-TANDA2-3.md`, sección «Correcciones». A
 **Para el supervisor:** el aviso de Ganadores se movió otra vez. A 800 px de alto no hay un hueco libre sobre la barra sin tocar la fila de «Ver detalles» (las columnas van escalonadas), así que el aviso queda sobre la barra del Director solo 3 s y deja pasar los toques. Si prefieres otra opción, dímelo.
 
 **Verificación** (Playwright con WebGL por software, 1440 × 900, 1280 × 900 y 1280 × 800): el aviso toca 0 botones «Ver detalles» en los 3 tamaños y desaparece a los 3 s; la Vista previa de «3 hábitos» dice «Carrusel · sale hoy a las 7:00 pm en TikTok»; el Calendario muestra «3 hábitos para una sonrisa sana, jueves 7:00 pm» y su panel abre la lámina 1 con la etiqueta de TikTok y «Carrusel»; el aviso «Deja al menos una red» y «Esta semana» de la tanda 3 siguen funcionando; 0 desbordes en 9 pantallas × 2 anchos; 0 errores de JavaScript.
+
+## Ayuda sin WhatsApp (decisión del dueño)
+
+Archivo: `Creator OS v2.dc.html`. Pedido del dueño: el soporte por WhatsApp no está confirmado. `demo.mp4` no se tocó (el dueño decidió usar el video actual).
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Ayuda | «Escríbele a tu equipo por WhatsApp» | botón bajo «Pregúntale al Director», con el aviso «En tu plataforma, esto abre WhatsApp con tu equipo» → quitado, junto con su función `askWhats`. Quedan «Pregúntale al Director» y las 3 preguntas frecuentes; sin huecos ni separadores sueltos (la lista de preguntas ya traía solo líneas entre preguntas) | decisión del dueño |
+
+**Verificación** (Playwright, 1440 y 1280): ninguna aparición de «WhatsApp» en la pantalla; botones: «Pregúntale al Director» (48 px) y 3 preguntas (56 px); Enter y Espacio abren las preguntas y Tab pasa de una a otra con anillo de foco; 0 desbordes; 0 errores de JavaScript.
