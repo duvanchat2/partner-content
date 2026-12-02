@@ -398,3 +398,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Decisiones o propuestas nuevas: textos PROPUESTA («Hoy sale…», «Ver calendario», «buscando ideas») y las láminas de ejemplo, todo listado en NOTAS; «Enviar» con la nota vacía no envía.
 - Archivos tocados: `archivos/Creator OS v2.dc.html`, `archivos/Vista previa.dc.html`, `archivos/Calendario.dc.html`, `archivos/Metricas.dc.html`, `archivos/Mi cerebro.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
 - Siguiente paso exacto: el supervisor revisa el commit de la tanda 1.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Auditoría tanda 2 · P1 (A22)
+- Hecho: «Cerrar» y Esc en el flujo Conectar de Mis redes (el foco vuelve al botón); «Elegir video» visible sin scroll en Estudio y tarjeta de subida clicable; piezas del Calendario con teclado (Tab, Enter, Espacio) y Esc con foco de vuelta; el aviso de entrada espera a que termine la guía; Ayuda con WhatsApp (aviso de demo) y 3 preguntas plegables; «Te esperan» → «Por grabar» con tooltip. Antes de editar, el sha256 de los 4 archivos coincidía con el de la rama (a708311).
+- A medias o pendiente: tanda 3 (P2) y P0-4 (video de clínica dental, del dueño). El enlace real de WhatsApp lo da Duvan. Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: textos PROPUESTA de Ayuda y de la barra superior, listados en NOTAS.
+- Archivos tocados: `archivos/Mis redes.dc.html`, `archivos/Estudio de video.dc.html`, `archivos/Calendario.dc.html`, `archivos/Creator OS v2.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa el commit de la tanda 2.

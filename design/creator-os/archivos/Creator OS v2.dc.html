@@ -79,7 +79,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
             <span style="font-weight:700; white-space:nowrap">Dra. Laura</span>
           </div>
           <sc-for list="{{ counters }}" as="c" hint-placeholder-count="5">
-            <button onClick="{{ c.onClick }}" aria-label="{{ c.label }}" title="{{ c.label }}" style="height:44px; flex:none; display:flex; align-items:center; gap:8px; padding:0 {{ L.cPad }}; border:0; border-radius:999px; background:transparent; cursor:pointer; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
+            <button onClick="{{ c.onClick }}" aria-label="{{ c.tip }}" title="{{ c.tip }}" style="height:44px; flex:none; display:flex; align-items:center; gap:8px; padding:0 {{ L.cPad }}; border:0; border-radius:999px; background:transparent; cursor:pointer; white-space:nowrap; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
               <span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; color:{{ c.color }}; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ c.icon }}</span>
               <span style="font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:20px; line-height:1">{{ c.num }}</span>
               <span style="display:{{ L.cLong }}; font-size:12px; color:#8a8a8a; font-weight:600; white-space:nowrap">{{ c.label }}</span><span style="display:{{ L.cShort }}; font-size:12px; color:#8a8a8a; font-weight:600; white-space:nowrap">{{ c.short }}</span>
@@ -112,7 +112,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
         </div>
         <div style="display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); background:#141414; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); border-radius:16px; padding:4px">
           <sc-for list="{{ counters }}" as="c" hint-placeholder-count="5">
-            <button onClick="{{ c.onClick }}" aria-label="{{ c.label }}" style="min-height:52px; border:0; background:transparent; border-radius:16px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:4px 0; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
+            <button onClick="{{ c.onClick }}" aria-label="{{ c.tip }}" style="min-height:52px; border:0; background:transparent; border-radius:16px; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:4px 0; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
               <span style="display:flex; align-items:center; gap:3px">
                 <span style="font-family:'Material Symbols Rounded'; font-size:16px; width:16px; height:16px; overflow:hidden; line-height:1; color:{{ c.color }}; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ c.icon }}</span>
                 <span style="font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:20px; line-height:1">{{ c.num }}</span>
@@ -438,6 +438,19 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
           {{ emptyArt }}
           <div style="font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:28px; line-height:1.15">{{ empty.text }}</div>
           <button onClick="{{ empty.onBtn }}" style="height:48px; padding:0 24px; border:0; border-radius:20px; background:#FFFFFF; color:#000000; font-weight:700; font-size:16px; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)" style-hover="background:#e6e6e6">{{ empty.btn }}</button>
+          <sc-if value="{{ isAyuda }}">
+            <div style="width:100%; max-width:560px; display:flex; flex-direction:column; align-items:stretch; gap:16px; text-align:left">
+              <button onClick="{{ askWhats }}" style="height:48px; padding:0 24px; border:0; border-radius:20px; background:rgba(255,255,255,.10); color:#FFFFFF; font-weight:700; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.16)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">chat</span>Escríbele a tu equipo por WhatsApp</button>
+              <div style="display:flex; flex-direction:column">
+                <sc-for list="{{ faqs }}" as="fq" hint-placeholder-count="3">
+                  <div style="border-bottom:1px solid rgba(255,255,255,.06)">
+                    <button onClick="{{ fq.onToggle }}" aria-expanded="{{ fq.open }}" style="width:100%; min-height:56px; padding:8px 4px; border:0; background:transparent; color:#FFFFFF; font-weight:600; font-size:16px; text-align:left; cursor:pointer; display:flex; align-items:center; gap:12px; border-radius:12px; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="flex:1; min-width:0">{{ fq.q }}</span><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; flex:none; overflow:hidden; line-height:1; color:#8a8a8a; transform:rotate({{ fq.rot }}); transition:transform 160ms cubic-bezier(.2,.8,.2,1); font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">expand_more</span></button>
+                    <sc-if value="{{ fq.open }}"><p style="margin:0 4px 14px; font-size:16px; line-height:1.4; color:#a6a6a6; text-wrap:pretty; animation:co-in 200ms cubic-bezier(.2,.8,.2,1)">{{ fq.a }}</p></sc-if>
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
         </section>
       </sc-if>
     </main>
@@ -718,7 +731,7 @@ class Component extends DCLogic {
     floors: { direccion: { on: true, b: 'Repartiendo el trabajo' }, estrategia: { on: true, b: 'Planeando el mes' }, ideas: { on: true, b: 'Buscando ideas…' }, produccion: { on: true, b: 'Editando tu video' }, calidad: { on: true, b: 'Revisando antes de enviar' }, redes: { on: true, b: 'Programando tu reel' } }, agent: null,
     chat: [{ dir: true, text: 'Hola, Laura 👋 ¿Qué hacemos hoy?' }], agentChat: null, dirTyping: false, chatOpen: false, draft: '', listening: false,
     toast: null, bellOpen: false, bellN: 0, masOpen: false, avItems: (window.__coAvisos && window.__coAvisos.items) || [],
-    chgFor: null, chgDraft: '', bTab: 'aprobar', bSeg: 'aprobar', bPicked: false, previewId: null, avisosN: 4, pTab: 'ideas', noteFor: null, noteDraft: '',
+    chgFor: null, chgDraft: '', faq: null, bTab: 'aprobar', bSeg: 'aprobar', bPicked: false, previewId: null, avisosN: 4, pTab: 'ideas', noteFor: null, noteDraft: '',
     mt: 1, ask: [{ dir: true, text: '¿Qué quieres saber de tus números?' }], askDraft: '',
     avisos: [
       { icon: 'link_off', color: '#F5A524', text: 'Tu Instagram se desconectó · toca para arreglarlo', time: 'Hace 1 h', go: 'redes' },
@@ -733,7 +746,8 @@ class Component extends DCLogic {
     window.addEventListener('resize', this.onR);
     this.onFocusChat = (e) => { this.setState(e && e.detail && e.detail.text ? { chatOpen: true, draft: e.detail.text } : { chatOpen: true }); setTimeout(() => this.inputRef.current && this.inputRef.current.focus(), 30); };
     window.addEventListener('co-focus-chat', this.onFocusChat);
-    try { const g = this.props.guia; if (g !== false && g !== 'no' && g !== 'false' && !localStorage.getItem('co-guia-v1')) this.setState({ guide: 1, screen: 'edificio' }); } catch (e) {}
+    let guideOn = false;
+    try { const g = this.props.guia; if (g !== false && g !== 'no' && g !== 'false' && !localStorage.getItem('co-guia-v1')) { this.setState({ guide: 1, screen: 'edificio' }); guideOn = true; } } catch (e) {}
     this.onEsc = (e) => { if (e.key !== 'Escape' || e.defaultPrevented) return; const s = this.state; if (s.previewId || s.refId) return;
       if (s.chgFor) { this.setState({ chgFor: null }); return; }
       if (s.guide) this.endGuide(); else if (s.agentChat) this.setState({ agentChat: null }); else if (s.agent) this.setState({ agent: null }); else if (s.bellOpen || s.masOpen) this.setState({ bellOpen: false, masOpen: false }); else if (s.noteFor) this.setState({ noteFor: null }); else if (s.chatOpen) this.setState({ chatOpen: false }); };
@@ -753,12 +767,12 @@ class Component extends DCLogic {
     this.onAvN = () => { const st = window.__coAvisos; if (st && st.items !== this.state.avItems) this.setState({ avItems: st.items }); }; window.addEventListener('co-avisos', this.onAvN); this.onAvN();
     this.onGo = (e) => e.detail && e.detail.screen && this.go(e.detail.screen); window.addEventListener('co-go', this.onGo);
     this.sync3d();
-    this.t1 = setTimeout(() => {
-      this.toast('usb_off', '#F5A524', 'Se desconectaron los discos, Mauricio', true);
-      if (window.__coAvisos) window.__coAvisos.bump('d1', { unread: true, time: 'Ahora' });
-    }, 1400);
+    // El aviso de entrada espera a que termine la guía de primera visita
+    this.entryDone = false;
+    this.entryNotice = () => { if (this.entryDone) return; this.entryDone = true; this.toast('usb_off', '#F5A524', 'Se desconectaron los discos, Mauricio', true); if (window.__coAvisos) window.__coAvisos.bump('d1', { unread: true, time: 'Ahora' }); };
+    if (!guideOn) this.t1 = setTimeout(this.entryNotice, 1400);
   }
-  endGuide() { try { localStorage.setItem('co-guia-v1', '1'); } catch (e) {} this.setState({ guide: 0 }); }
+  endGuide() { try { localStorage.setItem('co-guia-v1', '1'); } catch (e) {} this.setState({ guide: 0 }); if (!this.entryDone) { clearTimeout(this.t1); this.t1 = setTimeout(() => this.entryNotice && this.entryNotice(), 1000); } }
   componentWillUnmount() { clearTimeout(this.dirT); window.removeEventListener('co-ask-director', this.onAskDir); window.removeEventListener('keydown', this.onEsc);  if (this.h3d) this.h3d.destroy(); this.el3d = null; window.removeEventListener('co-focus-chat', this.onFocusChat); window.removeEventListener('co-go', this.onGo); this.stopRec && this.stopRec(true); clearInterval(this.refTimer); window.removeEventListener('co-inbox', this.onInbox); window.removeEventListener('co-preview', this.onPv); window.removeEventListener('co-agent-chat', this.onAgentChat); window.removeEventListener('co-avisos', this.onAvN); window.removeEventListener('resize', this.onR); clearTimeout(this.t1); clearTimeout(this.tt); cancelAnimationFrame(this.raf); (this.timers || []).forEach(clearTimeout); }
   componentDidUpdate() { [this.chatRef, this.askRef].forEach(r => { if (r.current) r.current.scrollTop = r.current.scrollHeight; }); this.sync3d(); }
   opts3d() {
@@ -944,10 +958,10 @@ class Component extends DCLogic {
     const waiting = ideasL.filter(x => x.col !== 'listo').length;
     const counters = [
       { icon: 'pending_actions', color: '#F5A524', num: aprobarL.length, label: 'Por aprobar', short: 'Aprobar', go: 'bandeja', seg: 'aprobar' },
-      { icon: 'videocam', color: accent, num: waiting, label: 'Te esperan', short: 'Esperan', go: 'porhacer' },
+      { icon: 'videocam', color: accent, num: waiting, label: 'Por grabar', short: 'Grabar', tip: 'Videos por grabar · ver en Por hacer', go: 'porhacer' },
       { icon: 'autorenew', color: '#5EB8FF', num: procesoL.length, label: 'En proceso', short: 'Proceso', go: 'bandeja', seg: 'camino' },
       { icon: 'calendar_month', color: '#FFFFFF', num: 9, label: 'Esta semana', short: 'Semana', go: 'calendario' }
-    ].map(c => ({ ...c, onClick: () => { if (c.seg) this.setState({ bSeg: c.seg, bPicked: true }); this.go(c.go); } }));
+    ].map(c => ({ ...c, tip: c.tip || c.label, onClick: () => { if (c.seg) this.setState({ bSeg: c.seg, bPicked: true }); this.go(c.go); } }));
 
     const GRAIN = 'none';
     const bgFx = null;
@@ -981,6 +995,9 @@ class Component extends DCLogic {
       ayuda: { icon: 'play_circle', text: 'Los videos de Kenny llegan pronto', btn: 'Pregúntale al Director', onBtn: focusChat }
     };
     const empty = EMPTY[s.screen] || EMPTY.ayuda;
+    /* PROPUESTA (A22): textos de Ayuda */
+    const FAQ = [['¿Cómo apruebo un video?', 'En Bandeja toca el video y luego «Aprobar». Sale a la hora que ves en la tarjeta.'], ['¿Cómo cambio algo que no me gusta?', 'Toca «Pedir cambios», escribe qué quieres que cambiemos y tu equipo lo hace.'], ['¿Qué es Mi cerebro?', 'Es todo lo que tu equipo sabe de ti. Lo puedes corregir o enseñarle algo nuevo cuando quieras.']];
+    const faqs = FAQ.map(([q, a], i) => ({ q, a, open: s.faq === i, rot: s.faq === i ? '180deg' : '0deg', onToggle: () => this.setState(x => ({ faq: x.faq === i ? null : i })) }));
 
     const bubble = (x) => x.me ? { align: 'flex-end', bg: accent, fg: '#000000' } : { align: 'flex-start', bg: '#1F1F1F', fg: '#FFFFFF' };
     const chat = s.chat.map(x => ({ ...x, ...bubble(x), hasCard: !!x.card, cardIcon: x.card && x.card.icon, cardText: x.card && x.card.text, onCard: x.card ? () => this.go(x.card.go) : null }));
@@ -1004,6 +1021,7 @@ class Component extends DCLogic {
 
     return {
       accent, m, d, L, bgFx, mHead: m && !(s.full && s.screen === 'estudio'), showDock: !(m && s.full && s.screen === 'estudio'), title: SCREENS[s.screen],
+      isAyuda: s.screen === 'ayuda', faqs, askWhats: () => this.toast('open_in_new', '#FFFFFF', 'En tu plataforma, esto abre WhatsApp con tu equipo'),
       nav, counters, masBg: s.masOpen ? '#1F1F1F' : 'transparent',
       toggleMas: () => this.setState(x => ({ masOpen: !x.masOpen, bellOpen: false })),
       masItems: [['estudio', 'video_library', 'Estudio de video'], ['redes', 'share', 'Mis redes'], ['ganadores', 'emoji_events', 'Ganadores'], ['cerebro', 'psychology', 'Mi cerebro'], ['ayuda', 'help', 'Ayuda']].map(([k, icon, label]) => ({ icon, label, onClick: () => this.go(k) })),

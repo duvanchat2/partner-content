@@ -129,7 +129,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
             </div>
           </sc-if>
           <sc-for list="{{ cards }}" as="p" hint-placeholder-count="10">
-            <div data-thumb="{{ p.id }}" onPointerDown="{{ p.onDown }}" onPointerMove="{{ p.onMove }}" onPointerUp="{{ p.onUp }}" onPointerCancel="{{ p.onCancel }}" role="button" aria-label="{{ p.aria }}" style="position:absolute; left:{{ p.left }}; top:{{ p.top }}; width:{{ p.width }}; height:76px; box-sizing:border-box; display:flex; gap:8px; padding:6px; border-radius:12px; background:#141414; border:1px solid {{ p.border }}; box-shadow:{{ p.shadow }}; transform:{{ p.transform }}; transition:{{ p.transition }}; z-index:{{ p.z }}; cursor:{{ p.cursor }}; touch-action:none; animation:{{ p.anim }}">
+            <div data-thumb="{{ p.id }}" onPointerDown="{{ p.onDown }}" onPointerMove="{{ p.onMove }}" onPointerUp="{{ p.onUp }}" onPointerCancel="{{ p.onCancel }}" role="button" tabindex="0" onKeyDown="{{ p.onKey }}" aria-label="{{ p.aria }}" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style="position:absolute; left:{{ p.left }}; top:{{ p.top }}; width:{{ p.width }}; height:76px; box-sizing:border-box; display:flex; gap:8px; padding:6px; border-radius:12px; background:#141414; border:1px solid {{ p.border }}; box-shadow:{{ p.shadow }}; transform:{{ p.transform }}; transition:{{ p.transition }}; z-index:{{ p.z }}; cursor:{{ p.cursor }}; touch-action:none; animation:{{ p.anim }}">
               <span style="position:relative; display:{{ L.thumbDisp }}; width:{{ L.thumbW }}; height:{{ L.thumbH }}; flex:none; border-radius:8px; overflow:hidden; background:{{ p.thumbBg }}; transition:background .3s"><sc-if value="{{ p.isVid }}"><img src="{{ p.poster }}" alt="" aria-hidden="true" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none"></img></sc-if>
                 <span style="position:absolute; left:3px; bottom:3px; width:16px; height:16px; border-radius:50%; background:#FFFFFF; display:flex; align-items:center; justify-content:center"><svg viewBox="0 0 24 24" width="10" height="10" role="img" aria-label="{{ p.netName }}" style="display:block"><path d="{{ p.logoPath }}" fill="{{ p.logoFill }}"></path></svg></span>
               </span>
@@ -396,6 +396,7 @@ class Component extends DCLogic {
     this.observe();
     this.ensureRO();
     this.onFill = () => this.fill(); window.addEventListener('co-cal-fill', this.onFill);
+    this.onCalEsc = (e) => { const sel = this.state.sel; if (e.key !== 'Escape' || e.defaultPrevented || !sel) return; e.preventDefault(); this.setState({ sel: null, res: null }); const id = sel.id; if (id) setTimeout(() => { const el = document.querySelector('[data-thumb="' + id + '"]'); if (el) el.focus(); }, 60); }; window.addEventListener('keydown', this.onCalEsc);
     const f = this.props.frame ?? 'live', P = this.state.pieces;
     const find = (d, h) => P.find(p => p.y === 2026 && p.m === 10 && p.d === d && p.h === h);
     if (this.props.view === 'mes' || f === 'mes') this.setState({ view: 'mes' });
@@ -408,7 +409,7 @@ class Component extends DCLogic {
     if (f === 'ok2' && pend) this.setState(s => ({ sel: { id: pend.id }, okId: pend.id, pieces: s.pieces.map(p => p.id === pend.id ? { ...p, st: 'programado' } : p), toast: { icon: 'check_circle', color: '#3DD9A8', text: 'Aprobado. Sale el viernes 9:00 am' } }));
   }
   componentDidUpdate() { this.observe(); }
-  componentWillUnmount() { this.ro && this.ro.disconnect(); window.removeEventListener('resize', this.onR); window.removeEventListener('co-cal-fill', this.onFill); this.io && this.io.disconnect(); this.timers.forEach(clearTimeout); }
+  componentWillUnmount() { this.ro && this.ro.disconnect(); window.removeEventListener('resize', this.onR); window.removeEventListener('co-cal-fill', this.onFill); window.removeEventListener('keydown', this.onCalEsc); this.io && this.io.disconnect(); this.timers.forEach(clearTimeout); }
   observe() { const r = this.rootRef.current; if (!r || !this.io) return; r.querySelectorAll('[data-thumb]').forEach(el => { const id = el.dataset.thumb; if (el.__obs !== id && !this.state.seen[id]) { el.__obs = id; this.io.observe(el); } }); }
   persist() { const f = this.props.frame ?? 'live'; return f !== 'live' && f !== 'mes'; }
   toast(icon, color, text) { clearTimeout(this.tt); this.setState({ toast: { icon, color, text } }); if (!this.persist()) this.tt = this.later(() => this.setState({ toast: null }), 3200); }
@@ -527,7 +528,7 @@ class Component extends DCLogic {
         pillShort: x.st === 'poraprobar' ? 'Aprobar' : x.st === 'programado' ? 'Program.' : 'Publicado', pillText: tiny ? '' : compact ? (x.st === 'poraprobar' ? 'Aprobar' : x.st === 'programado' ? 'Listo' : 'Publicado') : ST[x.st][0],
         isDragging: !!isD, dragLabel: isD ? `→ ${DOW[dr.col]} ${fmtH(dr.h)}` : '', isOk: s.okId === x.id,
         aria: `${x.title}, ${DOWF[col]} ${fmtH(x.h)}`,
-        onDown: (e) => this.down(e, x, col), onMove: (e) => this.move(e), onUp: (e) => this.up(e, x), onCancel: () => { this.ds = null; this.setState({ drag: null }); }
+        onKey: (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); this.open(x.id); } }, onDown: (e) => this.down(e, x, col), onMove: (e) => this.move(e), onUp: (e) => this.up(e, x), onCancel: () => { this.ds = null; this.setState({ drag: null }); }
       });
     });
 
