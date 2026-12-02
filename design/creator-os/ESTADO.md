@@ -37,8 +37,9 @@ Reglas de trabajo:
 | Enlaces de ejemplo (A15) + contadores de humo + Mis redes alineada | Hecho en claude.ai + texto del aviso | ✅ **Aprobado y cerrado** |
 | Mis redes · lo que falta de P1 (A16) | Línea de equipo, reconectar con un toque, desconectar con confirmación, vacío y error | ✅ **Aprobado** (`revisiones/REVISION-A16-MIS-REDES-CREATOR-OS.md`) |
 | Mis redes · texto repetido + aviso a otras pantallas (A17) | Quitar «Todavía no está conectada»; arreglar `__coNets` | ✅ **Aprobado** (revisión en la bitácora del 02-12) |
-| **Mi cerebro · cerebro low-poly animado** (A18) | three.js detrás de las zonas HTML | ⏳ **En el ejecutor** (ver §4) |
-| **Mi cerebro · zonas, núcleo, panel y conflictos** (A19–A21) | Propuesta MOUSTRO aprobada | ⏳ **En fila, en el ejecutor** (después de A18) |
+| Mi cerebro · cerebro low-poly animado (A18) | three.js detrás de las zonas HTML | ✅ Entregado en `diseno/creator-os-ejecutor` (5b445af); revisado dentro de la auditoría. Falta integrarlo en esta rama cuando el dueño apruebe |
+| Mi cerebro · zonas, núcleo, panel y conflictos (A19–A21) | Propuesta MOUSTRO aprobada | ✅ Entregado (5b445af); 2 detalles P2 en la tanda 3 de la auditoría |
+| **Auditoría de producción (02-12)** | UX, UI y funcionamiento, 15 tareas de «Laura», 509 elementos | ⚠️ **LISTO CON CAMBIOS**: 4 P0, 8 P1 y 7 P2 → 3 tandas (`revisiones/AUDITORIA-PRODUCCION-2026-12-02.md`). Tanda 1 en §4 |
 
 El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 23:55): el 6C con sus correcciones y A12–A14. `demo.mp4` no se versiona (`.gitignore`): viene en el zip.
 
@@ -82,7 +83,20 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - quedan «Estudio de video» y el chat con cada agente;
   - se quitan el dorado y los números en serif.
 
-## 4. Lo siguiente: Mi cerebro · A18 → A19 → A20 → A21 (en el ejecutor, en fila)
+## 4. Lo siguiente: auditoría de producción · Tanda 1 (P0)
+
+Origen: `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md` (sección g). Se manda al ejecutor **cuando el dueño dé el visto bueno** a los textos marcados (PROPUESTA). La lógica nueva queda como **A22** (Pedir cambios con nota, nuevas reglas del Director, láminas de carrusel y miniaturas en el Calendario).
+
+1. «Pedir cambios» con nota («¿Qué cambiamos aquí?») antes de mover la pieza.
+2. Director: «mejor» antes que «video»; regla «¿Qué sale hoy?»; «buscando ideas» sin el 10.
+3. Carruseles con 6 láminas reales y portada (sin ▶).
+4. Vista previa de carrusel: botonera completa y flechas separadas.
+5. Calendario: miniaturas a 1280 y en la vista de mes.
+6. Métricas: quitar «C_whatsapp».
+
+**Del dueño, en paralelo:** el video de demostración de clínica dental (reemplaza `demo.mp4`) y el canal de contacto humano para Ayuda. Tandas 2 y 3: en el informe.
+
+## 4b. Histórico: Mi cerebro · A18 → A21 (entregado en 5b445af)
 
 - **A18** (malla low-poly animada): brief de abajo.
 - **A19, A20 y A21** (zonas y núcleo; panel para corregir y enseñar; Deshacer y conflictos): `direccion/BRIEFS-A19-A21-MI-CEREBRO.md`, aprobados por el dueño el 02-12-2026. Cada tanda va en su propio commit; el supervisor las revisa una por una.
@@ -350,3 +364,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 ### 2026-12-02 · Supervisor (Claude Code, nube) · A19–A21 aprobados y enviados
 - El dueño aprobó `direccion/MI-CEREBRO-PROPUESTA.md` y sus textos. Escribí los 3 briefs en `direccion/BRIEFS-A19-A21-MI-CEREBRO.md`, registré A19–A21 en §3 y se los mandé al ejecutor para hacerlos en fila después de A18, con un commit por tanda.
 - Siguiente paso exacto: el ejecutor entrega A18, A19, A20 y A21; el supervisor revisa cada commit.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · auditoría de producción
+- Sin otra auditoría en curso. Auditada la rama `diseno/creator-os-ejecutor` (5b445af, con A18–A21), idéntica al artifact (sha256). No se tocó `archivos/`.
+- Playwright a 1440 y 1280 con clics y teclado reales: 509 elementos, 15 tareas de «Laura», miniaturas, carga, contraste, «reducir movimiento». 0 errores de JavaScript; 0 desbordes.
+- Veredicto: **LISTO CON CAMBIOS**. P0: «Pedir cambios» sin nota, el Director responde mal «¿Cuál fue mi mejor video?», carruseles sin láminas, video de demostración ajeno a la clínica. Carga inicial de 5,9 MB por la fuente de íconos (5,3 MB).
+- Informe y prompts en 3 tandas: `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md`; 18 capturas en `revisiones/capturas-auditoria/`.
+- Siguiente paso exacto: el dueño aprueba los textos (PROPUESTA) de la tanda 1 y consigue el video dental; luego el supervisor manda la tanda 1 al ejecutor.
