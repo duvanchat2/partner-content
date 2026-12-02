@@ -57,6 +57,7 @@ html,body{font-family:'Inter',system-ui,sans-serif}
         </div>
         <h2 id="vp-title" style="margin:0; font-size:20px; font-weight:700; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ title }}</h2>
         <span style="font-size:14px; color:#a6a6a6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ meta }}</span>
+        <sc-if value="{{ hasLinea }}"><div style="display:flex; align-items:center; gap:6px; min-width:0; font-size:14px; color:#a6a6a6"><!-- PROPUESTA --><sc-if value="{{ lock }}"><span role="img" aria-label="Aprobada: no se cambia la hora ni la red" style="font-family:'Material Symbols Rounded'; font-size:15px; width:15px; height:15px; flex:none; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">lock</span></sc-if><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; font-size:15px; width:15px; height:15px; flex:none; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ redIcon }}</span><span style="min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ linea }}</span><sc-if value="{{ lock }}"><span style="flex:none; display:flex; align-items:center; gap:6px; margin-left:4px; padding:3px 10px; border-radius:999px; background:rgba(255,255,255,.10); color:#FFFFFF; font-size:12px; font-weight:600"><span style="width:6px; height:6px; border-radius:50%; background:{{ pillDot }}"></span>{{ pillTxt }}</span></sc-if></div></sc-if>
         <sc-if value="{{ hasSteps }}" hint-placeholder-val="{{ true }}"><div style="display:flex; flex-direction:column; gap:8px">
           <span style="font-family:'Inter',system-ui,sans-serif; font-size:12px; font-weight:600;  color:#8a8a8a">Lo que hizo tu equipo</span>
           <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
@@ -131,7 +132,7 @@ class Component extends DCLogic {
       dots: Array.from({ length: n }, (_, i) => ({ bg: i === s.slide ? '#FFFFFF' : 'rgba(244,241,234,.35)' })), slideLabel: `${s.slide + 1} de ${n}`,
       prevSlide: () => go(s.slide - 1), nextSlide: () => go(s.slide + 1),
       hasPrev: d.idx > 0, hasNext: d.idx < d.total - 1, prevPiece: () => emit('prev', d.id), nextPiece: () => emit('next', d.id),
-      counter: d.counter || `Para aprobar · ${(d.idx || 0) + 1} de ${d.total || 1}`, canAct: !d.ver, hasSteps: (d.steps || []).length > 0, title: d.title, meta: d.meta,
+      counter: d.counter || `Para aprobar · ${(d.idx || 0) + 1} de ${d.total || 1}`, canAct: !d.ver, hasSteps: (d.steps || []).length > 0, title: d.title, meta: d.meta, hasLinea: !!d.linea, linea: d.linea, redIcon: d.redIcon, lock: !!d.lock, pillTxt: d.pillTxt, pillDot: d.pillDot,
       steps: (d.steps || []).map(t => ({ t })),
       approve: () => emit('approve', d.id), close: () => emit('close', d.id),
       noting: !!s.noting, note: s.note, onNote: (e) => this.setState({ note: e.target.value }),

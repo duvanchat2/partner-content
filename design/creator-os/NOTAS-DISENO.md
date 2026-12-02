@@ -713,3 +713,65 @@ Archivo: `Creator OS v2.dc.html`. Pedido del dueño: el soporte por WhatsApp no 
 | Ayuda | «Escríbele a tu equipo por WhatsApp» | botón bajo «Pregúntale al Director», con el aviso «En tu plataforma, esto abre WhatsApp con tu equipo» → quitado, junto con su función `askWhats`. Quedan «Pregúntale al Director» y las 3 preguntas frecuentes; sin huecos ni separadores sueltos (la lista de preguntas ya traía solo líneas entre preguntas) | decisión del dueño |
 
 **Verificación** (Playwright, 1440 y 1280): ninguna aparición de «WhatsApp» en la pantalla; botones: «Pregúntale al Director» (48 px) y 3 preguntas (56 px); Enter y Espacio abren las preguntas y Tab pasa de una a otra con anillo de foco; 0 desbordes; 0 errores de JavaScript.
+
+## A23 · Mis redes, aprobación y publicación
+
+Brief: `direccion/BRIEF-A23-REDES-Y-PUBLICACION.md` (decisión del director aprobada por el dueño; opción (a) para los enlaces: URL o `null` y, si es `null`, el aviso A15). Orden: B4 → B5 → B2/B3 → B6/B7. **Todos los textos nuevos van como PROPUESTA** (comentario `<!-- PROPUESTA -->` o `// PROPUESTA` junto al texto) hasta que el dueño los confirme.
+
+**Archivo nuevo:** `archivos/datos-demo.js`: la fuente única de datos de ejemplo. Define el reloj de la demo (jueves 26-11-2026, 3:40 pm), `__coNets` y las piezas de la Bandeja, y los ayudantes `hace()`, `cuando()`, `cuandoSale()`, `linea()`. Creator OS v2, Calendario, Mis redes, Métricas y Avisos lo cargan en su `helmet`.
+
+**Modelo de datos (nombres del motor)**
+- **Red** (`__coNets[red]`): `estado` = `conectada | conectando | sesion_caida | sin_conectar | error`, `handle`, `metricasAt` (ms), `fuente` = `navegador | api`; además `st` con el código anterior (`ok`/`warn`/`off`; `conectando` y `error` cuentan como `off`) para que Ganadores y Métricas sigan leyendo igual. El evento `co-nets` se mantiene. Hoy: Instagram `sesion_caida` (números de hace 2 días), TikTok `conectada` (hace 2 h), YouTube `sin_conectar`, Facebook `conectada` (hace 3 h, `api`).
+- **Pieza** (Bandeja y Calendario): `estado` = `por_aprobar | aprobada | programada | publicando | publicada | fallida`, `red`, `cuenta`, `fechaHora`, `bloqueada`, `url` (`null` en la demo), `error`. En el Calendario `estado` sale del `st` interno de la pieza (`poraprobar`→`por_aprobar`, `programado`→`programada`, `publicado`→`publicada`, y los nuevos `aprobada`, `publicando`, `fallida`).
+- Ya no queda ningún valor fijo de red, cuenta, fecha u hora: la tarjeta, la Vista previa, el aviso de aprobar, el Calendario, los Avisos y la respuesta del Director a «¿Qué sale hoy?» los leen de la pieza.
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Bandeja › Para aprobar | Tarjeta | sin red ni fecha → línea sobre los botones «TikTok · @dralaura · Hoy 7:00 pm» (ícono de la red de 15 px, `#a6a6a6`) | B4 |
+| Vista previa | Encabezado | meta «Carrusel · sale hoy… en TikTok» con la red fija en `'Instagram'` → meta «Carrusel» y la misma línea de red · cuenta · fecha; si la pieza está aprobada, candado y píldora «Aprobado» | B4 |
+| Marco general | Aviso al aprobar | «Aprobado · sale mañana 7 pm» fijo → «Aprobado · sale hoy 7:00 pm en TikTok», calculado de la pieza (el de Deshacer sigue) | B4 |
+| Bandeja › En camino › Listo | Tarjeta aprobada | píldora con una fecha fija → candado + línea de la pieza + píldora «Aprobado» (o «Programado» en las ya programadas). `bloqueada = true` al aprobar; para cambiar la hora o la red: Deshacer o «Pedir cambios» | B4 |
+| Calendario | Pieza aprobada | se podía arrastrar → no se arrastra; al intentarlo sale «Ya está aprobada. Pide cambios para moverla». En su panel no aparece «Cambiar hora» y «Pedir cambios» ocupa todo el ancho | B4 |
+| Calendario | Panel de la pieza | sin red ni cuenta → línea «Instagram · @dralaura · Mié 7:00 pm» (con candado si está aprobada) | B4 |
+| Calendario | Estados nuevos | solo por aprobar, programado y publicado → además **Aprobado** (candado), **Publicando…** (punto azul) y **No se pudo publicar** (punto ámbar). Una pieza de ejemplo de cada una en la semana del 23: aprobada (sáb 28, 9:00 am, Instagram), publicando (sáb 28, 12:30 pm, TikTok), fallida (mié 25, 7:00 pm, Instagram) | B5 |
+| Calendario | Pieza publicada | sin salida → botón «Ver en Instagram» (o la red de la pieza): abre `url` y, si es `null`, sale el aviso A15 «En tu plataforma, esto abre tu publicación en Instagram» | B5 |
+| Calendario | Pieza fallida | — → recuadro ámbar con el error en lenguaje simple y botón «Reintentar»: la pone en «Publicando…» y a los 2 s en «Publicado ✅ · Ver en Instagram» | B5 |
+| Calendario | Avisos con acción | los avisos solo tenían texto → pueden llevar un botón de 44 px: «Publicado ✅ · [Ver en Instagram]» y «No se pudo publicar en Instagram · [Reintentar]» | B5 |
+| Marco general | Campana | — → entrada «No se pudo publicar en Instagram» (con el error al abrirla) | B5 |
+| Bandeja › Te preguntan | Fila nueva | — → «No se pudo publicar en Instagram» con [Reintentar] [Ver detalle]. Reintentar la reintenta en el Calendario y la quita de las dos listas; Ver detalle abre la pieza en el Calendario; la miniatura también (su etiqueta es «Ver la pieza que no se publicó») | B5 |
+| Calendario | Frames de demostración | — → `publicando`, `publicada` y `fallida` (panel abierto con su aviso) | B5 |
+| Mis redes | `conectando` | al tocar «Conectar» se abría el flujo y la tarjeta seguía «Sin conectar» → la tarjeta pasa a «Conectando…» (punto ámbar, píldora de humo), «Abriendo YouTube en tu navegador» y botón «Cancelar», que vuelve a `sin_conectar`. Cerrar el flujo (X o Esc) hace lo mismo; al terminar queda `conectada` | B2 |
+| Mis redes | `error` | solo existía en el flujo → la tarjeta lo muestra: «No se pudo conectar», «No pudimos conectarla. Intenta otra vez» y botón «Reintentar». Lo vemos en el frame `estados` (ahora con 5 estados) | B2 |
+| Métricas | Fuente y antigüedad | «Última actualización: 26 de nov, 3:40 p. m.» → «Datos de hace 3 h · Facebook · por la conexión oficial» (de `metricasAt` y `fuente`; «desde tu navegador» si la fuente es `navegador`) | B3 |
+| Métricas | Sesión caída | «Tu sesión de Instagram se cerró: estos números son de hace 2 días. Toca para entrar de nuevo.» → «Sesión caída: números de hace 2 días · Volver a entrar» (lleva a Mis redes); el punto de la línea queda ámbar | B3 |
+| Mis redes | «Actualizado hace 2 h» | texto fijo → mismo cálculo (`hace(metricasAt)`); al conectar dice «Actualizado ahora mismo» | B3 |
+| Mis redes | Modal de Conectar | — → línea gris «Publicamos desde tu navegador, como lo harías tú. Si Instagram pide verificar, te avisamos» (con el nombre de la red); sin rojo ni íconos de alerta | B6 |
+| Ayuda | Preguntas | 3 → 4.ª «¿Es seguro conectar mis redes?» con 2 frases | B6 |
+| Mis redes | Desconectar | «¿Desconectar Instagram? Dejamos de publicar y medir.» → «… Dejamos de publicar y medir, y olvidamos tu sesión. Para volver, entras de nuevo». Al confirmar: `sin_conectar`, se borra el `handle` y los datos de métricas | B7 |
+| Mis redes | «Desconectar» | 36 px → 44 px | MOUSTRO §6 |
+| Calendario | Pieza «3 hábitos» | su red y hora salían de valores propios → salen de la pieza de la Bandeja (`pieza(2)`) | B4 |
+
+**Textos PROPUESTA (para que el dueño los confirme):**
+1. Línea de la pieza: «<Red> · <cuenta> · <Hoy|Mañana|día> <hora>» (formato).
+2. «Aprobado · sale hoy 7:00 pm en TikTok» (formato).
+3. Píldoras: «Aprobado», «Publicando…», «No se pudo publicar», «Programado» (la de las ya programadas en la Bandeja) y, cortas en el Calendario, «No salió» y «Publicando».
+4. «Ya está aprobada. Pide cambios para moverla».
+5. «Publicado ✅ ·» + botón «Ver en <Red>».
+6. «No se pudo publicar en Instagram» (+ botones «Reintentar» y «Ver detalle»).
+7. Error de ejemplo: «Instagram cerró tu sesión. Vuelve a entrar y lo reintentamos».
+8. «Ver la pieza que no se publicó» (etiqueta de la miniatura en Te preguntan).
+9. «Conectando…», «Abriendo <Red> en tu navegador», «Cancelar».
+10. «No se pudo conectar», «No pudimos conectarla. Intenta otra vez», «Reintentar».
+11. Métricas: «Datos de hace 3 h · <Red> · desde tu navegador / por la conexión oficial» y «Sesión caída: números de hace 2 días · Volver a entrar».
+12. «Publicamos desde tu navegador, como lo harías tú. Si <Red> pide verificar, te avisamos».
+13. Ayuda: «¿Es seguro conectar mis redes?» / «Sí. Publicamos desde tu navegador, como lo harías tú, y solo lo que tú apruebas. Si una red te pide verificar tu cuenta, te avisamos y tú lo confirmas.»
+14. «¿Desconectar <Red>? Dejamos de publicar y medir, y olvidamos tu sesión. Para volver, entras de nuevo».
+
+**Decisiones mías (para que el supervisor las revise):**
+- `bloqueada = true` solo en las piezas aprobadas dentro de la demo (estado `aprobada`) y en las 2 ya programadas de la Bandeja; las piezas «Programado» que el Calendario genera siguen movibles, para no romper el arrastre de la demo (frames `drag1–3`).
+- La demo no tiene URL reales (`url: null`), así que «Ver en …» siempre muestra el aviso A15.
+- La pieza de la Bandeja «Un día en el consultorio» pasa de «el viernes» a «Sáb 9:00 am» porque «mañana» (viernes 7:00 pm) ya era la de «Mito…».
+
+**Lógica añadida (A23):** `datos-demo.js`; `fromGlobal`, `cancelConnect` y el código `conn`/`err` en Mis redes; `retry`, `openUrl`, `toast` con acción y el bloqueo del arrastre en el Calendario; el evento `co-cal-q` (y la cola `__coCalQueue` si el Calendario no está abierto); `FALLO()` en `avisos-store.js`; `answer()` con las respuestas de un fallo.
+
+**Verificación** (Playwright con WebGL por software, 1440 y 1280): líneas «Instagram · @dralaura · Mañana 7:00 pm», «TikTok · @dralaura · Hoy 7:00 pm» y «Instagram · @dralaura · Sáb 9:00 am» en las 3 tarjetas y la de la Vista previa; al aprobar sale «Aprobado · sale hoy 7:00 pm en TikTok» y la tarjeta pasa a Listo con candado y «Aprobado»; el arrastre de la pieza aprobada da el aviso y no se mueve; la pieza fallida muestra su error y «Reintentar» → «Publicando…» → «Publicado ✅ · Ver en Instagram» → aviso A15; campana y Te preguntan tienen la entrada del fallo y «Ver detalle» abre la pieza en el Calendario; Mis redes: Conectar → «Conectando…» con «Abriendo YouTube en tu navegador», cerrar o Esc vuelve a «Sin conectar», entrar deja «Conectada · Actualizado ahora mismo»; Desconectar muestra el texto nuevo y deja `sin_conectar` con `handle` en `null` (`__coNets` con los campos del motor); Métricas: «Datos de hace 2 días · Instagram · desde tu navegador» y «Sesión caída: números de hace 2 días · Volver a entrar»; Ayuda con 4 preguntas; el Director responde «Hoy sale «3 hábitos para una sonrisa sana» a las 7:00 pm en TikTok» leyendo la pieza; teclado en Mis redes (Enter, Esc, foco de vuelta); sin regresiones en las pruebas de la tanda 3 (44 px, aviso de red única, «Esta semana», «Saltar al contenido»), 0 desbordes en 9 pantallas × 2 anchos, escaneo de contraste solo con el «Enviar» deshabilitado (exento) y 0 errores de JavaScript. Sin animaciones nuevas (solo `transform` y `opacity` ya existentes).

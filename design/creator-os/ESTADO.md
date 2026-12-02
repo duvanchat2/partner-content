@@ -491,3 +491,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - El director decidió (con el visto bueno del dueño): opción (a) y los cambios B2–B7 en una tanda, en el orden B4 → B5 → B2/B3 → B6/B7, con el modelo de estados y campos del motor. Brief en `direccion/BRIEF-A23-REDES-Y-PUBLICACION.md`.
 - La lista de textos aprobados no llegó (el mensaje decía «[pega los que apruebe Duvan]"): van como PROPUESTA.
 - Siguiente paso exacto: el ejecutor entrega «diseño: A23 – redes, aprobación y publicación»; el supervisor la revisa, la integra y avisa al director.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · A23 · Mis redes, aprobación y publicación
+- Hecho: B4 (red · cuenta · fecha antes de Aprobar, aviso con los datos de la pieza, candado y «Aprobado», el Calendario no deja mover una pieza aprobada), B5 (Publicando…, Publicado ✅ · Ver en…, No se pudo publicar con Reintentar, entradas en la campana y en Te preguntan, una pieza de ejemplo en cada estado y 3 frames), B2 (Conectando… con Cancelar; error con Reintentar), B3 (fuente y antigüedad en Métricas, mismo cálculo en Mis redes), B6 (línea gris en el modal y 4.ª pregunta de Ayuda) y B7 (desconectar olvida la sesión y borra el handle). Datos con los nombres del motor en el archivo nuevo `datos-demo.js`. Publicado en el artifact.
+- A medias o pendiente: el dueño confirma los 14 textos PROPUESTA (lista en NOTAS). La demo no trae URL reales (siempre sale el aviso A15). Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: 3 decisiones mías sobre datos de ejemplo, listadas en NOTAS («Decisiones mías»).
+- Archivos tocados: `archivos/datos-demo.js` (nuevo), `archivos/avisos-store.js`, `archivos/Avisos.dc.html`, `archivos/Creator OS v2.dc.html`, `archivos/Vista previa.dc.html`, `archivos/Calendario.dc.html`, `archivos/Mis redes.dc.html`, `archivos/Metricas.dc.html`, `archivos/Ganadores.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa el commit de A23 (sha256 artifact contra rama, 1440 y 1280) y el dueño confirma los textos.

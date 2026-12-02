@@ -143,6 +143,7 @@ const P = [
 const MULT = { instagram: 1, tiktok: 6.4, youtube: .9, facebook: .45 };
 const fmt = (n) => Math.round(n).toLocaleString('es-CO');
 
+const STN = (v) => (v && typeof v === 'object' ? v.st : v); // __coNets: texto antiguo (ok/warn/off) o el objeto con estado y st
 class Component extends DCLogic {
   state = { nets: (window.__coNets && { ...window.__coNets }) || { instagram: 'warn', tiktok: 'ok', youtube: 'off', facebook: 'ok' }, net: null, filter: 'ganadores', open: null, replicated: {}, toast: null, wk: 0, w: window.innerWidth };
   rootRef = React.createRef();
@@ -163,7 +164,7 @@ class Component extends DCLogic {
     const s = this.state, p = this.props, accent = p.accent ?? '#FFFFFF';
     const dev = p.device ?? 'auto', bw = s.bw || (dev === 'mobile' ? 360 : window.innerWidth);
     const m = dev === 'mobile' || (dev !== 'desktop' && s.w < 760);
-    const connected = Object.keys(NETS).filter(k => s.nets[k] === 'ok' || s.nets[k] === 'warn');
+    const connected = Object.keys(NETS).filter(k => STN(s.nets[k]) === 'ok' || STN(s.nets[k]) === 'warn');
     const cur = connected.includes(s.net) ? s.net : (connected[0] || 'instagram');
     const N = NETS[cur], k = MULT[cur];
     const goRedes = () => window.dispatchEvent(new CustomEvent('co-go', { detail: { screen: 'redes' } }));

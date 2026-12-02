@@ -8,6 +8,7 @@
 <body>
 <x-dc>
 <helmet>
+<script src="datos-demo.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,300..600,0..1,-25..0&display=block">
 <style>
@@ -73,12 +74,12 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
               <sc-if value="{{ c.isOk }}">
                 <div style="height:44px; display:flex; align-items:center; justify-content:space-between; gap:8px">
                   <span style="min-width:0; display:flex; align-items:center; gap:6px; font-size:14px; color:#8a8a8a; font-weight:600"><span style="flex:none; font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; color:#3DD9A8; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">sync</span>{{ c.upd }}</span>
-                  <button onClick="{{ c.onOff }}" data-off="{{ c.key }}" style="height:36px; padding:0 12px; border:0; border-radius:999px; background:transparent; color:#8a8a8a; font-size:14px; font-weight:600; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05);color:#FFFFFF" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">Desconectar</button>
+                  <button onClick="{{ c.onOff }}" data-off="{{ c.key }}" style="height:44px; padding:0 12px; border:0; border-radius:999px; background:transparent; color:#8a8a8a; font-size:14px; font-weight:600; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05);color:#FFFFFF" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">Desconectar</button>
                 </div>
               </sc-if>
               <sc-if value="{{ c.confirm }}">
                 <div role="group" aria-label="Confirmar desconexión" style="display:flex; flex-direction:column; gap:12px; padding:12px 14px; border-radius:12px; background:#000000; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); animation:rd-in 160ms cubic-bezier(.2,.8,.2,1)">
-                  <span style="font-size:14px; font-weight:600; line-height:1.35; text-wrap:pretty">¿Desconectar {{ c.name }}? Dejamos de publicar y medir.</span>
+                  <span style="font-size:14px; font-weight:600; line-height:1.35; text-wrap:pretty"><!-- PROPUESTA -->¿Desconectar {{ c.name }}? Dejamos de publicar y medir, y olvidamos tu sesión. Para volver, entras de nuevo</span>
                   <div style="display:flex; gap:8px">
                     <button onClick="{{ c.onOffGo }}" style="flex:1; min-width:0; height:44px; padding:0 8px; border:1px solid rgba(242,84,91,.45); border-radius:20px; background:transparent; color:#FF8A90; font-weight:700; font-size:14px; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(242,84,91,.12)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">Desconectar</button>
                     <button onClick="{{ c.onCancel }}" data-cancel="{{ c.key }}" style="flex:1; min-width:0; height:44px; padding:0 8px; border:0; border-radius:20px; background:rgba(255,255,255,.10); color:#FFFFFF; font-weight:700; font-size:14px; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.16)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">Cancelar</button>
@@ -123,6 +124,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
               <button onClick="{{ fc.onLogin }}" style="width:100%; height:56px; display:flex; align-items:center; gap:12px; padding:0 8px; border:0; border-radius:20px; background:#FFFFFF; color:#000000; cursor:pointer; font-weight:700; font-size:16px; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)" style-hover="background:#e6e6e6"><span style="width:40px; height:40px; flex:none; border-radius:50%; background:#2A3344; color:#FFFFFF; display:flex; align-items:center; justify-content:center; font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:16px">DL</span>Continuar como @dralaura.demo</button>
               <button onClick="{{ fc.onLogin }}" style="height:44px; padding:0 12px; border:0; background:transparent; color:#8a8a8a; font-size:14px; font-weight:600; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">Usar otra cuenta</button>
             </sc-if>
+            <sc-if value="{{ fc.showNote }}"><span style="max-width:320px; font-size:14px; line-height:1.4; color:#8a8a8a; text-align:center; text-wrap:pretty"><!-- PROPUESTA -->Publicamos desde tu navegador, como lo harías tú. Si {{ fc.name }} pide verificar, te avisamos</span></sc-if>
             <sc-if value="{{ fc.stepErr }}">
               <span style="width:72px; height:72px; border-radius:16px; background:{{ fc.brandBg }}; color:{{ fc.iconFg }}; display:flex; align-items:center; justify-content:center"><svg viewBox="0 0 24 24" width="44" height="44" aria-hidden="true" style="display:block"><path d="{{ fc.logo }}" fill="#FFFFFF"></path></svg></span>
               <span role="alert" style="font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:28px; line-height:1.15; text-wrap:balance">No pudimos conectar {{ fc.name }}</span>
@@ -174,62 +176,71 @@ const LOGO_D = {"instagram":"M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.788
 Object.keys(NETS).forEach(k => { NETS[k].logo = LOGO_D[k]; });
 const fmt = (n) => Math.round(n).toLocaleString('es-CO');
 
+const DT = window.__coDatos;
+// estado de la red en el motor (conectada, conectando, sesion_caida, sin_conectar, error) y su código interno de esta pantalla
+const CODE = { conectada: 'ok', conectando: 'conn', sesion_caida: 'warn', sin_conectar: 'off', error: 'err' };
+const EST_OF = { ok: 'conectada', conn: 'conectando', warn: 'sesion_caida', off: 'sin_conectar', err: 'error' };
+const FOLLOWERS = { instagram: 18420, tiktok: 9310, facebook: 6240 };
+const fromGlobal = (g, prev) => Object.fromEntries(['instagram', 'tiktok', 'youtube', 'facebook'].map(k => { const n = (g && g[k]) || { estado: 'sin_conectar' }; const e = typeof n === 'string' ? ({ ok: 'conectada', warn: 'sesion_caida', off: 'sin_conectar' }[n]) : n.estado; return [k, { ...((prev && prev[k]) || {}), st: CODE[e] || 'off', handle: n.handle || null, metricasAt: n.metricasAt || null, fuente: n.fuente || null, followers: (prev && prev[k] && prev[k].followers) || FOLLOWERS[k] }]; }));
+
 class Component extends DCLogic {
   state = {
-    nets: { instagram: { st: 'warn', followers: 18420 }, tiktok: { st: 'ok', followers: 9310, upd: 'Actualizado hace 2 h' }, youtube: { st: 'off' }, facebook: { st: 'ok', followers: 6240, upd: 'Actualizado hace 3 h' } },
+    nets: fromGlobal(window.__coNets),
     flow: null, confN: 0, w: window.innerWidth, rec: {}, conf: null
   };
   timers = []; later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
-  publish() { if (this.props.frame && this.props.frame !== 'live') return; const n = this.state.nets; window.__coNets = { instagram: n.instagram.st, tiktok: n.tiktok.st, youtube: n.youtube.st, facebook: n.facebook.st }; window.dispatchEvent(new CustomEvent('co-nets')); }
+  publish() { if (this.props.frame && this.props.frame !== 'live') return; const n = this.state.nets; window.__coNets = Object.fromEntries(Object.keys(n).map(k => [k, { estado: EST_OF[n[k].st], st: DT.legacy(EST_OF[n[k].st]), handle: n[k].handle || null, metricasAt: n[k].metricasAt || null, fuente: n[k].fuente || null }])); window.dispatchEvent(new CustomEvent('co-nets')); }
   componentDidUpdate() { if (this.state.nets !== this._pubNets) { this._pubNets = this.state.nets; this.publish(); } }
   componentDidMount() {
-    const g = window.__coNets; if (g && (!this.props.frame || this.props.frame === 'live')) this.setState(s => ({ nets: Object.fromEntries(Object.keys(s.nets).map(k => [k, { ...s.nets[k], st: g[k] || s.nets[k].st, upd: s.nets[k].upd || 'Actualizado hace 2 h', followers: s.nets[k].followers || 2140 }])) }));
+    const g = window.__coNets; if (g && (!this.props.frame || this.props.frame === 'live')) this.setState(st => ({ nets: fromGlobal(g, st.nets) }));
     this.onR = () => this.setState({ w: window.innerWidth }); window.addEventListener('resize', this.onR); this.onFlowEsc = (e) => { if (e.key === 'Escape' && this.state.flow && !e.defaultPrevented) { e.preventDefault(); this.closeFlow(); } }; window.addEventListener('keydown', this.onFlowEsc); this.onEsc = (e) => { if (e.key === 'Escape' && this.state.conf) this.cancelOff(this.state.conf); }; window.addEventListener('keydown', this.onEsc); if (this.props.frame === 'flujo') this.iv = setInterval(() => this.setState(s => ({ confN: s.confN + 1 })), 2600); }
   componentWillUnmount() { window.removeEventListener('resize', this.onR); window.removeEventListener('keydown', this.onEsc); window.removeEventListener('keydown', this.onFlowEsc); this.timers.forEach(clearTimeout); clearInterval(this.iv); }
-  connect(k) { this.setState({ flow: { k, step: 1 } }); this.later(() => this.setState(s => s.flow && s.flow.k === k && s.flow.step === 1 ? { flow: { k, step: 2 } } : null), 1500); }
+  connect(k) { this.setState(s => ({ flow: { k, step: 1 }, nets: { ...s.nets, [k]: { ...s.nets[k], st: 'conn', handle: null } } })); this.later(() => this.setState(s => s.flow && s.flow.k === k && s.flow.step === 1 ? { flow: { k, step: 2 } } : null), 1500); }
   focusSel(sel, ms) { this.later(() => { const el = document.querySelector(sel); if (el && !el.disabled) el.focus(); }, ms || 60); }
   reconnect(k) {
     if (this.state.rec[k]) return;
     this.setState(s => ({ rec: { ...s.rec, [k]: true } }));
     this.later(() => {
       const a = document.activeElement, lost = !a || a === document.body || (a.getAttribute && a.getAttribute('data-main') === k);
-      this.setState(s => ({ rec: { ...s.rec, [k]: false }, nets: { ...s.nets, [k]: { st: 'ok', followers: s.nets[k].followers || 2140, upd: 'Actualizado ahora mismo', isNew: true } } }));
+      this.setState(s => ({ rec: { ...s.rec, [k]: false }, nets: { ...s.nets, [k]: { ...s.nets[k], st: 'ok', followers: s.nets[k].followers || 2140, handle: s.nets[k].handle || '@dralaura', metricasAt: DT.NOW, fuente: s.nets[k].fuente || 'navegador', isNew: true } } }));
       if (lost) this.focusSel('[data-off="' + k + '"]');
     }, 1200);
   }
+  cancelConnect(k) { this.setState(s => ({ flow: s.flow && s.flow.k === k ? null : s.flow, nets: { ...s.nets, [k]: { st: 'off', handle: null } } })); this.focusSel('[data-main="' + k + '"]'); }
   askOff(k) { this.setState({ conf: k }); this.focusSel('[data-cancel="' + k + '"]'); }
   cancelOff(k) { this.setState({ conf: null }); this.focusSel('[data-off="' + k + '"]'); }
-  doOff(k) { this.setState(s => ({ conf: null, nets: { ...s.nets, [k]: { st: 'off' } } })); this.focusSel('[data-main="' + k + '"]'); }
+  doOff(k) { this.setState(s => ({ conf: null, nets: { ...s.nets, [k]: { st: 'off', handle: null, metricasAt: null, fuente: null } } })); this.focusSel('[data-main="' + k + '"]'); }
   // Cerrar el flujo (botón, Esc o «Listo»): el foco vuelve al botón de esa red
   closeFlow() {
-    const f = this.state.flow; this.setState({ flow: null });
+    const f = this.state.flow; this.setState(s => ({ flow: null, nets: f && s.nets[f.k] && s.nets[f.k].st === 'conn' ? { ...s.nets, [f.k]: { st: 'off', handle: null } } : s.nets }));
     if (f) this.later(() => { const el = document.querySelector('[data-main="' + f.k + '"]') || document.querySelector('[data-off="' + f.k + '"]'); if (el) el.focus(); }, 60);
   }
-  login() { const f = this.state.flow; if (!f) return; this.setState(s => ({ flow: { k: f.k, step: 3 }, confN: s.confN + 1, nets: { ...s.nets, [f.k]: { st: 'ok', followers: s.nets[f.k].followers || 2140, upd: 'Actualizado ahora mismo', isNew: true } } })); }
+  login() { const f = this.state.flow; if (!f) return; this.setState(s => ({ flow: { k: f.k, step: 3 }, confN: s.confN + 1, nets: { ...s.nets, [f.k]: { st: 'ok', followers: s.nets[f.k].followers || 2140, handle: '@dralaura', metricasAt: DT.NOW, fuente: 'navegador', isNew: true } } })); }
   confetti(key) {
     const cols = ['#FFFFFF', '#3DD9A8', '#F2795B', '#5EB8FF', '#B9A7FF'];
     return h('div', { key, style: { position: 'absolute', left: '50%', top: '34%', width: 0, height: 0, pointerEvents: 'none' } },
       ...Array.from({ length: 22 }, (_, i) => { const a = i / 22 * Math.PI * 2, r = 110 + (i % 4) * 22; return h('span', { key: i, style: { position: 'absolute', width: i % 2 ? 7 : 6, height: i % 2 ? 11 : 6, borderRadius: i % 3 ? 2 : '50%', background: cols[i % 5], '--dx': Math.cos(a) * r + 'px', '--dy': Math.sin(a) * r + 30 + 'px', '--r': (i * 53 % 360) + 'deg', animation: 'rd-confetti 1.3s cubic-bezier(.2,.8,.2,1) forwards' } }); }));
   }
   card(k, st, i) {
-    const N = NETS[k], ok = st.st === 'ok', warn = st.st === 'warn', off = st.st === 'off';
+    const N = NETS[k], ok = st.st === 'ok', warn = st.st === 'warn', off = st.st === 'off', conn = st.st === 'conn', err = st.st === 'err';
     const accent = this.accent;
     const rec = !this.est && !!(this.state.rec || {})[k], conf = !this.est && this.state.conf === k;
     return {
       ...N, key: k,
-      role: ok ? (k === 'youtube' ? 'Publicamos tus Shorts y medimos' : 'Publicamos y medimos') : warn ? 'En pausa hasta que vuelvas a entrar' : 'Conéctala y empezamos a publicar',
+      role: ok ? (k === 'youtube' ? 'Publicamos tus Shorts y medimos' : 'Publicamos y medimos') : warn ? 'En pausa hasta que vuelvas a entrar' : conn ? 'Abriendo ' + N.name + ' en tu navegador' : err ? 'No pudimos conectarla. Intenta otra vez' : 'Conéctala y empezamos a publicar', // PROPUESTA
+     
       busy: rec, btnOp: rec ? 0.7 : 1, btnCursor: rec ? 'default' : 'pointer', btnAnim: rec ? 'rd-spin 1s linear infinite' : 'none',
       confirm: ok && conf, brandShadow: N.shadow || 'none',
       tint: `color-mix(in oklch, ${N.color} 12%, #141414)`,
       border: warn ? '#F5A524' : '#232A38', anim: warn ? 'rd-warn 2.4s ease-in-out  3' : st.isNew ? 'rd-pop .4s cubic-bezier(.2,.8,.2,1)' : 'none',
-      pill: ok ? 'Conectada' : warn ? 'Vuelve a entrar' : 'Sin conectar', pillIcon: ok ? 'check_circle' : warn ? 'warning' : 'radio_button_unchecked',
-      pillBg: ok ? 'rgba(61,217,168,.14)' : warn ? 'rgba(245,165,36,.14)' : '#1F1F1F', pillFg: ok ? '#3DD9A8' : warn ? '#F5A524' : '#8a8a8a',
-      hasAccount: !off, noAccount: off, handle: '@dralaura.demo', avatarRing: ok ? '#3DD9A8' : warn ? '#F5A524' : '#2E3647',
+      pill: ok ? 'Conectada' : warn ? 'Vuelve a entrar' : conn ? 'Conectando…' : err ? 'No se pudo conectar' : 'Sin conectar', pillIcon: ok ? 'check_circle' : warn ? 'warning' : 'radio_button_unchecked',
+      pillBg: ok ? 'rgba(61,217,168,.14)' : warn ? 'rgba(245,165,36,.14)' : '#1F1F1F', pillFg: ok ? '#3DD9A8' : warn || conn || err ? '#F5A524' : '#8a8a8a',
+      hasAccount: ok || warn, noAccount: !(ok || warn), handle: st.handle || '', avatarRing: ok ? '#3DD9A8' : warn ? '#F5A524' : '#2E3647',
       data: ok || warn ? `Seguidores ${fmt(st.followers || 0)}` : 'Conéctala y verás tus números',
       dataIcon: ok || warn ? 'group' : 'monitoring', dataIconFg: ok ? '#3DD9A8' : warn ? '#F5A524' : '#8a8a8a',
-      isWarn: warn && !rec, isOk: ok && !conf, hasMain: !ok, upd: st.upd || '',
-      btn: rec ? 'Reconectando…' : warn ? 'Volver a entrar' : 'Conectar', btnIcon: rec ? 'progress_activity' : warn ? 'login' : 'link', btnBg: warn ? '#FFFFFF' : (Object.values(this.state.nets || {}).some(n => n && n.st === 'warn') ? 'rgba(255,255,255,.10)' : accent), btnFg: warn || !Object.values(this.state.nets || {}).some(n => n && n.st === 'warn') ? '#000000' : '#FFFFFF', btnBorder: '0',
-      onMain: () => warn ? this.reconnect(k) : this.connect(k), onOff: () => this.askOff(k), onOffGo: () => this.doOff(k), onCancel: () => this.cancelOff(k),
+      isWarn: warn && !rec, isOk: ok && !conf, hasMain: !ok, upd: st.metricasAt && DT ? 'Actualizado ' + DT.hace(st.metricasAt) : (st.upd || ''),
+      btn: rec ? 'Reconectando…' : warn ? 'Volver a entrar' : conn ? 'Cancelar' : err ? 'Reintentar' : 'Conectar', btnIcon: rec ? 'progress_activity' : warn ? 'login' : conn ? 'close' : err ? 'replay' : 'link', btnBg: conn || err ? 'rgba(255,255,255,.10)' : warn ? '#FFFFFF' : (Object.values(this.state.nets || {}).some(n => n && n.st === 'warn') ? 'rgba(255,255,255,.10)' : accent), btnFg: conn || err ? '#FFFFFF' : warn || !Object.values(this.state.nets || {}).some(n => n && n.st === 'warn') ? '#000000' : '#FFFFFF', btnBorder: '0',
+      onMain: () => warn ? this.reconnect(k) : conn ? this.cancelConnect(k) : this.connect(k), onOff: () => this.askOff(k), onOffGo: () => this.doOff(k), onCancel: () => this.cancelOff(k),
       confetti: null
     };
   }
@@ -242,11 +253,11 @@ class Component extends DCLogic {
     const isEstados = frame === 'estados', isFlujo = frame === 'flujo', isErr = frame === 'error', isVacio = frame === 'vacio', lay = isFlujo || isErr;
     this.est = isEstados;
     let cards;
-    if (isEstados) cards = ['ok', 'warn', 'off'].flatMap(stt => Object.keys(NETS).map((k, i) => this.card(k, { st: stt, followers: [18420, 9310, 2140, 6240][i], upd: 'Actualizado hace 2 h' }, i)));
+    if (isEstados) cards = ['ok', 'warn', 'off', 'conn', 'err'].flatMap(stt => Object.keys(NETS).map((k, i) => this.card(k, { st: stt, followers: [18420, 9310, 2140, 6240][i], handle: '@dralaura', metricasAt: DT.NOW - 2 * DT.H }, i)));
     else cards = Object.keys(NETS).map((k, i) => this.card(k, isVacio ? { st: 'off' } : s.nets[k], i));
     const mk = (k, step, caption) => {
       const N = NETS[k], on = (n) => n <= step ? (step === 3 ? '#3DD9A8' : accent) : '#232A38';
-      return { ...N, step1: step === 1, step2: step === 2, step3: step === 3, stepErr: step === 'error', showBars: step !== 'error', onRetry: () => this.connect(k), s1: on(1), s2: on(2), s3: on(3), caption,
+      return { ...N, step1: step === 1, step2: step === 2, step3: step === 3, stepErr: step === 'error', showBars: step !== 'error', showNote: step === 1 || step === 2, onRetry: () => this.connect(k), s1: on(1), s2: on(2), s3: on(3), caption,
         confetti: step === 3 ? this.confetti('cf' + s.confN + k) : null,
         onLogin: () => this.login(), onDone: () => this.closeFlow(), onClose: () => this.closeFlow() };
     };
