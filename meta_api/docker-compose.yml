@@ -1,0 +1,11 @@
+# Contenedor aparte en el VPS. No toca las demás apps. Escucha solo en 127.0.0.1 (nginx lo expone).
+services:
+  creatoros-meta:
+    build: { context: .., dockerfile: meta_api/Dockerfile }
+    container_name: creatoros-meta
+    restart: unless-stopped
+    env_file: /opt/creatoros-meta/.env      # claves: fuera del repo, permisos 600
+    ports: ["127.0.0.1:8800:8800"]
+    volumes: ["creatoros-meta-data:/data"]
+volumes:
+  creatoros-meta-data:
