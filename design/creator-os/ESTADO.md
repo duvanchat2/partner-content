@@ -208,3 +208,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Decisiones o propuestas nuevas: los contadores y números de color se quedan; la píldora de humo es solo para estados.
 - Archivos tocados: `archivos/`, `NOTAS-DISENO.md`, `ESTADO.md`, `revisiones/REVISION-PC6C2-CREATOR-OS.md`.
 - Siguiente paso exacto: Duvan elige una opción del §4 y el supervisor escribe el brief.
+
+### 2026-12-02 · Supervisor (Claude Code, PC de Duvan) · traspaso
+- Hecho: me sincronicé con la rama (incluidas la 6C complemento y la PC6C2). El dueño decidió que **el supervisor activo es la sesión en la nube**. El supervisor del PC queda en pausa y no revisa ni sube nada mientras no se lo pidan.
+- A medias o pendiente: ninguno de mi parte.
+- Decisiones o propuestas nuevas: ninguna.
+- Archivos tocados: `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el dueño elige la tanda del §4 con el supervisor en la nube.
