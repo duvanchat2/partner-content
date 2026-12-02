@@ -74,6 +74,7 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - **A17** (dueño, 02-12-2026): Mis redes sin «Todavía no está conectada» en las redes sin conectar; `componentDidUpdate` sin `prevState` (support.js solo pasa `prevProps`), para que `__coNets` y el evento `co-nets` lleguen a Métricas y Ganadores.
   - **A18** (dueño, 02-12-2026): Mi cerebro tiene un fondo 3D low-poly (malla de triángulos con puntos, como `direccion/REF-CEREBRO-LOWPOLY.png`) (three.js, `archivos/cerebro3d.js`) detrás de las zonas HTML, con `select(k)` y `pulse('aprendi')` conectados a la pantalla; el SVG queda de respaldo y para «reducir movimiento». Reemplaza el video de Higgsfield de P2.
   - **A19 · A20 · A21** (dueño, 02-12-2026; propuesta y textos aprobados): Mi cerebro con zonas en su región del cerebro, núcleo «Lo que aprendí», estados en palabras, `fingerprint` en Identidad, «Completar con el Director» y «Cambiar esto» (A19); panel del núcleo con lista completa, filtro, Editar, Fijar, Olvidar con Deshacer, enseñar a mano y los interruptores «Aprender solo» y «Preguntarme antes de guardar» (A20); aviso «Aprendí» con Deshacer y conflictos en Te preguntan con el evento `co-learn-resolve` (A21). Briefs en `direccion/BRIEFS-A19-A21-MI-CEREBRO.md`.
+  - **A22** (dueño, 02-12-2026; textos (PROPUESTA) de las 3 tandas de la auditoría aprobados): «Pedir cambios» con nota antes de mover la pieza; reglas del Director para «mejor video» y «¿Qué sale hoy?»; carruseles con láminas reales; miniaturas del Calendario a 1280 y en la vista de mes; «Te esperan» → «Por grabar»; Ayuda con WhatsApp del equipo y 3 preguntas frecuentes; aviso «Deja al menos una red»; «Saltar al contenido». Detalle en `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md` (g).
 - **Estados vs. contadores** (supervisor, 01-12; ajustado el 02-12): la píldora de humo con punto de color y texto blanco es para los estados de una pieza o de una red, y también para los contadores de las columnas de la Bandeja (así quedó en claude.ai; se acepta). Los números grandes (Calendario, Ganadores) y el contenido con color propio (Mi cerebro) pueden ir en color.
 - **Dónde se trabaja** (dueño, 02-12-2026): el proyecto vive en claude.ai (https://claude.ai/artifact/CGAYQ45DH28paFLz9yw29j); allí está la versión en vivo. **El único editor es el ejecutor del supervisor de la nube**: desde el 02-12 es la sesión «Creator OS · Ejecutor de diseño» (Duvan le puede hablar directo; el supervisor le manda instrucciones por mensajes entre sesiones). El ejecutor trabaja en la rama `diseno/creator-os-ejecutor`, publica en el artifact y avisa; el supervisor revisa e integra en `diseno/creator-os-visual`. El dueño ya no le pega briefs a Claude Design. Antes de editar, el ejecutor compara el artifact con el repo y, si no coinciden, se detiene. El supervisor revisa y sincroniza el repo.
 - **Se respetan del plan del equipo (PLAN-V2):**
@@ -85,7 +86,7 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
 
 ## 4. Lo siguiente: auditoría de producción · Tanda 1 (P0)
 
-Origen: `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md` (sección g). Se manda al ejecutor **cuando el dueño dé el visto bueno** a los textos marcados (PROPUESTA). La lógica nueva queda como **A22** (Pedir cambios con nota, nuevas reglas del Director, láminas de carrusel y miniaturas en el Calendario).
+Origen: `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md` (sección g). Textos aprobados por el dueño el 02-12 (A22). **Enviada al ejecutor el 02-12.** La lógica nueva queda como **A22** (Pedir cambios con nota, nuevas reglas del Director, láminas de carrusel y miniaturas en el Calendario).
 
 1. «Pedir cambios» con nota («¿Qué cambiamos aquí?») antes de mover la pieza.
 2. Director: «mejor» antes que «video»; regla «¿Qué sale hoy?»; «buscando ideas» sin el 10.
@@ -371,3 +372,8 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Veredicto: **LISTO CON CAMBIOS**. P0: «Pedir cambios» sin nota, el Director responde mal «¿Cuál fue mi mejor video?», carruseles sin láminas, video de demostración ajeno a la clínica. Carga inicial de 5,9 MB por la fuente de íconos (5,3 MB).
 - Informe y prompts en 3 tandas: `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md`; 18 capturas en `revisiones/capturas-auditoria/`.
 - Siguiente paso exacto: el dueño aprueba los textos (PROPUESTA) de la tanda 1 y consigue el video dental; luego el supervisor manda la tanda 1 al ejecutor.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · tanda 1 de la auditoría enviada
+- El dueño aprobó los textos (PROPUESTA) de las 3 tandas → registrado como A22 en §3. Tanda 1 (P0) enviada al ejecutor por su tarea programada.
+- Pendiente del dueño: video de clínica dental y canal de WhatsApp para Ayuda (tanda 2).
+- Siguiente paso exacto: el ejecutor entrega la tanda 1 en `diseno/creator-os-ejecutor`; el supervisor la revisa (sha256 artifact contra rama, 1440 y 1280) y manda la tanda 2.
