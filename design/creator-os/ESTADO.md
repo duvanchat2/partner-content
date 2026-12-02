@@ -39,6 +39,7 @@ Reglas de trabajo:
 | Mis redes · texto repetido + aviso a otras pantallas (A17) | Quitar «Todavía no está conectada»; arreglar `__coNets` | ✅ **Aprobado** (revisión en la bitácora del 02-12) |
 | Mi cerebro · cerebro low-poly animado (A18) | three.js detrás de las zonas HTML | ✅ Entregado en `diseno/creator-os-ejecutor` (5b445af); revisado dentro de la auditoría. Falta integrarlo en esta rama cuando el dueño apruebe |
 | Mi cerebro · zonas, núcleo, panel y conflictos (A19–A21) | Propuesta MOUSTRO aprobada | ✅ Entregado (5b445af); 2 detalles P2 en la tanda 3 de la auditoría |
+| Auditoría · tanda 1 (P0) | Pedir cambios con nota, Director, carruseles, Calendario y Métricas | ✅ **Aprobada** con 2 P2 que pasan a la tanda 2 (`revisiones/REVISION-AUDITORIA-TANDA1.md`). En `diseno/creator-os-ejecutor` (a708311) |
 | **Auditoría de producción (02-12)** | UX, UI y funcionamiento, 15 tareas de «Laura», 509 elementos | ⚠️ **LISTO CON CAMBIOS**: 4 P0, 8 P1 y 7 P2 → 3 tandas (`revisiones/AUDITORIA-PRODUCCION-2026-12-02.md`). Tanda 1 en §4 |
 
 El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 23:55): el 6C con sus correcciones y A12–A14. `demo.mp4` no se versiona (`.gitignore`): viene en el zip.
@@ -377,3 +378,8 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - El dueño aprobó los textos (PROPUESTA) de las 3 tandas → registrado como A22 en §3. Tanda 1 (P0) enviada al ejecutor por su tarea programada.
 - Pendiente del dueño: video de clínica dental y canal de WhatsApp para Ayuda (tanda 2).
 - Siguiente paso exacto: el ejecutor entrega la tanda 1 en `diseno/creator-os-ejecutor`; el supervisor la revisa (sha256 artifact contra rama, 1440 y 1280) y manda la tanda 2.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · revisión de la tanda 1 de la auditoría
+- a708311: el sha256 coincide con el artifact. Los 6 puntos pasan a 1440 y 1280, con 0 errores y 0 desbordes. **APROBADA.**
+- 2 detalles P2 para la tanda 2: el dato de «3 hábitos» en la Bandeja (jueves, 12:30 pm, Instagram) no coincide con el Calendario (7:00 pm, TikTok), y el título de la portada del carrusel tiene poco contraste.
+- Siguiente paso exacto: mandar la tanda 2 (más los 2 P2) cuando el dueño diga, y pasar a esta rama lo del ejecutor (A18–A21 y la tanda 1) cuando el dueño lo apruebe.
