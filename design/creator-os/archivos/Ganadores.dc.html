@@ -93,7 +93,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
         <span style="font-size:14px; line-height:1.4; color:#a6a6a6; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden" title="{{ c.why }}">{{ c.whyShort }}</span>
         <button type="button" onClick="{{ c.onOpen }}" aria-expanded="{{ c.open }}" style="align-self:flex-start; display:flex; align-items:center; gap:4px; height:32px; padding:0 10px 0 8px; margin-top:-4px; border:0; border-radius:8px; background:transparent; color:#FFFFFF; font-size:14px; font-weight:600; cursor:pointer; transition:background-color 160ms cubic-bezier(.2,.8,.2,1), transform 150ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.08)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1">{{ c.detIcon }}</span>{{ c.detText }}</button>
         <sc-if value="{{ c.hasReplica }}">
-          <span style="align-self:flex-start; box-sizing:border-box; display:flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.10) 14%, transparent); color:#FFFFFF; font-size:12px; font-weight:600; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis"><span style="width:6px; height:6px; flex:none; border-radius:50%; background:var(--acc,#FFFFFF)"></span><span style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">{{ c.repStatus }}</span></span>
+          <span style="align-self:flex-start; box-sizing:border-box; display:flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.10); color:#FFFFFF; font-size:12px; font-weight:600; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis"><span style="width:6px; height:6px; flex:none; border-radius:50%; background:var(--acc,#FFFFFF)"></span><span style="flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">{{ c.repStatus }}</span></span>
         </sc-if>
         <sc-if value="{{ c.open }}">
             <div style="display:flex; flex-direction:column; gap:10px; padding-top:6px; border-top:1px solid #1F1F1F; animation:gn-pop 220ms cubic-bezier(.2,.8,.2,1)">
@@ -122,10 +122,10 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:1200},&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;auto&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;desktop&quot;,&quot;mobile&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Vista&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#FFFFFF&quot;,&quot;options&quot;:[&quot;#FFFFFF&quot;,&quot;#2BB6A3&quot;,&quot;#F2795B&quot;,&quot;#9B8CFF&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Marca&quot;}}">
 const NETS = {
-  instagram: { name: 'Instagram', icon: 'photo_camera', brand: 'linear-gradient(135deg,#F9B233,#E1306C 55%,#8A3AB9)', ring: 'none', metric: 'ME GUSTA' },
-  tiktok: { name: 'TikTok', icon: 'music_note', brand: '#000000', ring: 'inset 0 0 0 1px #3a3a3a', metric: 'VISTAS' },
-  youtube: { name: 'YouTube', icon: 'play_arrow', brand: '#FFFFFF', ring: 'none', metric: 'VISTAS' },
-  facebook: { name: 'Facebook', icon: 'thumb_up', brand: '#1877F2', ring: 'none', metric: 'REACCIONES' }
+  instagram: { name: 'Instagram', icon: 'photo_camera', brand: 'linear-gradient(135deg,#F9B233,#E1306C 55%,#8A3AB9)', ring: 'none', metric: 'me gusta' },
+  tiktok: { name: 'TikTok', icon: 'music_note', brand: '#000000', ring: 'inset 0 0 0 1px #3a3a3a', metric: 'vistas' },
+  youtube: { name: 'YouTube', icon: 'play_arrow', brand: '#FFFFFF', ring: 'none', metric: 'vistas' },
+  facebook: { name: 'Facebook', icon: 'thumb_up', brand: '#1877F2', ring: 'none', metric: 'reacciones' }
 };
 const HUES = [35, 205, 285, 165, 15, 250, 120];
 const photo = (i) => `radial-gradient(90% 70% at 25% 0%, rgba(255,255,255,.10), transparent 70%), linear-gradient(165deg, oklch(0.36 0.04 ${HUES[i % 7]}) 0%, oklch(0.30 0.04 ${HUES[i % 7]}) 100%)`;
@@ -176,9 +176,9 @@ class Component extends DCLogic {
     const setF = (f) => () => this.setState(st => ({ filter: f, open: null, wk: st.wk + 1 }));
     const sel = (f, c) => ({ bg: s.filter === f ? `color-mix(in oklch, ${c} 10%, #141414)` : '#141414', border: s.filter === f ? c : '#232A38' });
     const summary = [
-      { n: all.length, label: 'MEDIDAS', color: '#FFFFFF', onClick: setF('todos'), ...sel('todos', '#8a8a8a') },
-      { n: wins.length, label: 'GANADORES', color: '#3DD9A8', onClick: setF('ganadores'), ...sel('ganadores', '#3DD9A8') },
-      { n: loses.length, label: 'NO PEGARON', color: '#FF8A90', onClick: setF('nopegaron'), ...sel('nopegaron', '#F2545B') }];
+      { n: all.length, label: 'Medidas', color: '#FFFFFF', onClick: setF('todos'), ...sel('todos', '#8a8a8a') },
+      { n: wins.length, label: 'Ganadores', color: '#3DD9A8', onClick: setF('ganadores'), ...sel('ganadores', '#3DD9A8') },
+      { n: loses.length, label: 'No pegaron', color: '#FF8A90', onClick: setF('nopegaron'), ...sel('nopegaron', '#F2545B') }];
     const list = s.filter === 'ganadores' ? wins : s.filter === 'nopegaron' ? loses : all;
     const animN = s.wk % 2 ? 'gn-in2' : 'gn-in';
     const cols = bw >= 1100 ? 'repeat(5,minmax(0,1fr))' : bw >= 700 ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))';
@@ -217,7 +217,7 @@ class Component extends DCLogic {
 
     return {
       rootRef: this.rootRef, accent, tabs, summary, cards, empty: cards.length === 0,
-      listLabel: s.filter === 'ganadores' ? 'GANADORES' : s.filter === 'nopegaron' ? 'NO PEGARON' : 'TODAS', listColor: s.filter === 'ganadores' ? '#3DD9A8' : s.filter === 'nopegaron' ? '#FF8A90' : '#8a8a8a', count: cards.length,
+      listLabel: s.filter === 'ganadores' ? 'Ganadores' : s.filter === 'nopegaron' ? 'No pegaron' : 'Todas', listColor: s.filter === 'ganadores' ? '#3DD9A8' : s.filter === 'nopegaron' ? '#FF8A90' : '#8a8a8a', count: cards.length,
       hasToast: !!s.toast, toast: s.toast,
       L: { h2: m ? '28px' : '34px', sumGap: m ? '8px' : '12px', sumPad: m ? '12px' : '16px 20px', sumNum: m ? '34px' : '48px', cols, gap: narrow ? '10px' : '16px', big: narrow ? '26px' : '34px', tweetSize: narrowCard ? '12px' : '13px', tweetTop: narrowCard ? '10%' : '13%', tweetPad: narrowCard ? '10px' : '14px', tweetGap: narrowCard ? '6px' : '10px', handleDisp: narrowCard ? 'none' : 'block', slideSize: narrow ? '17px' : '24px' }
     };

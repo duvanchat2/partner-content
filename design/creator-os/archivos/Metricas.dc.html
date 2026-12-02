@@ -106,7 +106,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
             <span style="font-size:14px; color:#8a8a8a">{{ tp.sub }}</span>
           </div>
           <sc-for list="{{ tp.rows }}" as="r" hint-placeholder-count="5">
-            <div role="button" tabindex="0" onClick="{{ r.onOpen }}" onKeyDown="{{ r.onKey }}" aria-label="Ver video: {{ r.title }}" style="display:flex; align-items:center; gap:12px; min-height:52px; border-top:1px solid #1F1F1F; padding:6px 8px 0; margin:0 -8px; border-radius:12px; cursor:pointer; transition:background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff">
+            <div role="button" tabindex="0" onClick="{{ r.onOpen }}" onKeyDown="{{ r.onKey }}" aria-label="Ver video: {{ r.title }}" style="display:flex; align-items:center; gap:12px; min-height:52px; border-top:1px solid #1F1F1F; padding:6px 8px 0; margin:0 -8px; border-radius:12px; cursor:pointer; transition:background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:inset 0 0 0 2px #fff">
               <span style="width:18px; flex:none; font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:20px; color:{{ r.rankFg }}">{{ r.n }}</span>
               <span style="position:relative; overflow:hidden; width:30px; height:53px; flex:none; border-radius:8px; background:{{ r.thumb }}"><img src="{{ r.poster }}" alt="" aria-hidden="true" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none"></img></span>
               <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px"><span style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ r.title }}</span><span style="font-size:12px; color:#8a8a8a; white-space:nowrap">{{ r.meta }}</span></span>
@@ -133,7 +133,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
             </sc-for>
           </div>
           <sc-for list="{{ rows }}" as="r" hint-placeholder-count="8">
-            <div role="button" tabindex="0" onClick="{{ r.onOpen }}" onKeyDown="{{ r.onKey }}" aria-label="Ver video: {{ r.title }}" style="display:grid; grid-template-columns:{{ L.tcols }}; gap:8px; align-items:center; padding:8px 4px; border-bottom:1px solid #1F1F1F; border-radius:8px; cursor:pointer; animation:{{ r.anim }}; transition:background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff">
+            <div role="button" tabindex="0" onClick="{{ r.onOpen }}" onKeyDown="{{ r.onKey }}" aria-label="Ver video: {{ r.title }}" style="display:grid; grid-template-columns:{{ L.tcols }}; gap:8px; align-items:center; padding:8px 4px; border-bottom:1px solid #1F1F1F; border-radius:8px; cursor:pointer; animation:{{ r.anim }}; transition:background-color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:inset 0 0 0 2px #fff">
               <span style="display:flex; align-items:center; gap:10px; min-width:0">
                 <span style="width:8px; height:8px; flex:none; border-radius:50%; background:{{ r.dot }}"></span>
                 <span style="position:relative; overflow:hidden; width:26px; height:46px; flex:none; border-radius:8px; background:{{ r.thumb }}"><img src="{{ r.poster }}" alt="" aria-hidden="true" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none"></img></span>
@@ -186,7 +186,7 @@ const DATA = {
     followers: 18420, gained: 1240, lost: 410, saves: 2380, pubs: 88, shares: 1610, views: 286400, scale: 4.4,
     cards: (d) => [
       { label: 'Seguidores Instagram', v: d.followers, sub: 'Total ahora mismo' },
-      { label: 'Seguidores Facebook', v: 6240, sub: 'Últimos 30 días', delta: '−162', down: true },
+      { label: 'Alcance · 30 días', v: 64800, sub: 'Personas distintas que te vieron' },
       { label: 'Ganados en 30 días', v: d.gained, sub: `Neto +${fmt(d.gained - d.lost)} · se fueron`, delta: fmt(d.lost), down: true },
       { label: 'Guardados · 30 días', v: d.saves, sub: `En ${d.pubs} publicaciones` },
       { label: 'Compartidos · 30 días', v: d.shares, sub: 'Veces que lo enviaron' },
@@ -215,7 +215,7 @@ const DATA = {
   facebook: {
     followers: 6240, gained: 380, lost: 95, saves: 820, pubs: 40, shares: 1260, views: 98200, scale: 1.35,
     cards: (d) => [
-      { label: 'Seguidores', v: d.followers, sub: 'Total ahora mismo' },
+      { label: 'Seguidores Facebook', v: d.followers, sub: 'Total ahora mismo' },
       { label: 'Alcance · 30 días', v: 41200, sub: 'Personas distintas que te vieron' },
       { label: 'Ganados en 30 días', v: d.gained, sub: `Neto +${fmt(d.gained - d.lost)} · se fueron`, delta: fmt(d.lost), down: true },
       { label: 'Reacciones · 30 días', v: d.saves, sub: `En ${d.pubs} publicaciones` },

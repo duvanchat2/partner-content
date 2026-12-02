@@ -33,9 +33,10 @@ Reglas de trabajo:
 | 6A | Estilo Screen Movie en el marco general, Bandeja, Avisos y Vista previa | ✅ Estilo aprobado |
 | 6B + lo que faltaba de la 5 | Estilo en toda la app, 3 botones, Métricas y 5B | ✅ Aprobado con 6 correcciones (`revisiones/REVISION-PC6B-CREATOR-OS.md`) |
 | Correcciones del 6B + cambios del dueño | Guía, carga liviana, tipografía, cielo Mañana/Tarde/Noche y Facebook | ✅ Aprobado con 3 correcciones en Mis redes (`revisiones/REVISION-PC6C-CREATOR-OS.md`) + 5 más del complemento (`revisiones/REVISION-PC6C-COMPLEMENTO-CREATOR-OS.md`) |
-| **6C · correcciones** (Mis redes + complemento) | **SIGUIENTE** (ver §4) | ⏳ |
+| 6C · correcciones (Mis redes + complemento) + A12–A14 | Las 8 correcciones; Listo «solo mirar», panel del día y Métricas por red | ✅ **Aprobado** sin correcciones (`revisiones/REVISION-PC6C2-CREATOR-OS.md`) |
+| **Siguiente** | Decide el dueño (ver §4) | ⏳ |
 
-El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 15:55): el 6B con sus correcciones y los cambios del dueño. Incluye `demo.mp4` y `posters/`.
+El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 23:55): el 6C con sus correcciones y A12–A14. `demo.mp4` no se versiona (`.gitignore`): viene en el zip.
 
 ## 3. Decisiones vigentes (no se discuten de nuevo)
 
@@ -59,7 +60,11 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - **A8:** selector de cielo (`radiogroup`, `skyModes`), `sky` en `applySky` y Mañana por defecto.
   - **A9:** Facebook en **su propia tarjeta**: no se agrupa como «Meta». Está en `__coNets` y en los filtros de Métricas, Ganadores y Calendario.
   - **A10:** Ganadores con pestañas con logo, miniatura con play, «Ver detalles» y la portada que abre la publicación (`onSocial`).
-  - **A11:** Bandeja › Te preguntan siempre con miniatura; En camino abre ese video en Estudio (`onEdit`).
+  - **A11:** Bandeja › Te preguntan siempre con miniatura; En camino abre ese video en Estudio (`onEdit`, buscado por título con `ED_BY_TITLE`; si no hay video, abre «Tus videos»).
+  - **A12** (dueño, por comentario): Bandeja › En camino › Listo: la miniatura abre la Vista previa en modo **solo mirar**, sin acciones (`ver` en los datos; `onPv` también lee Listo, pero ahí solo atiende cerrar, anterior y siguiente).
+  - **A13** (dueño, por comentario): el panel del día del Calendario muestra tarjetas 9:16 con poster, play, estado y logo de la red.
+  - **A14** (dueño, por comentario): en Métricas cada red muestra solo sus números (Instagram: «Alcance · 30 días» en vez de «Seguidores Facebook»).
+- **Estados vs. contadores** (supervisor, 01-12): la píldora de humo con punto de color y texto blanco es para los **estados de una pieza** o de una red. Los contadores, los números grandes y las etiquetas de sección pueden ir en color.
 - **Se respetan del plan del equipo (PLAN-V2):**
   - el menú de 5 íconos + «Más»;
   - los textos «Se desconectaron los discos, Mauricio» y «Subí tu reel… ✅».
@@ -67,9 +72,15 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - quedan «Estudio de video» y el chat con cada agente;
   - se quitan el dorado y los números en serif.
 
-## 4. Lo siguiente: 6C · correcciones (Mis redes + complemento, tanda chica)
+## 4. Lo siguiente: decide el dueño
 
-Detalle en `revisiones/REVISION-PC6C-CREATOR-OS.md` (puntos 1–3) y `revisiones/REVISION-PC6C-COMPLEMENTO-CREATOR-OS.md` (puntos 4–8). **Si ya le pegaste a Claude Design el prompt del 6C (1–3), pégale solo los puntos 4–8.** Prompt completo:
+La tanda 6C quedó **aprobada** el 02-12-2026 (`revisiones/REVISION-PC6C2-CREATOR-OS.md`). No hay correcciones pendientes. Opciones para la próxima tanda; el supervisor escribe el brief de la que elija el dueño:
+1. **Enlaces de ejemplo** (Ganadores, Te preguntan, Métricas): (a) un aviso «En tu plataforma esto abre tu publicación», sin salir de la app (recomendado), o (b) dejarlos como están. Si es (a), es una tanda muy chica.
+2. **P1 · lo que falta de Mis redes:** la línea «qué hace tu equipo con ella», reconectar con un toque, y los vacíos y errores claros.
+3. **P2 · Mi cerebro con Higgsfield** (gasta créditos: primero se pasa el costo).
+4. **Versión celular.**
+
+Para el registro, abajo queda el prompt de la tanda 6C, ya cumplida:
 
 ```
 Supervisor · 6C: APROBADO CON CAMBIOS. Las 6 correcciones del 6B quedaron muy bien: la guía aparece y ya no se descarga video al abrir. El dueño confirmó Mañana por defecto y Facebook en su propia tarjeta (A8–A11 en ESTADO.md). Haz SOLO esto:
@@ -177,3 +188,23 @@ Cada sesión de trabajo, de cualquier cuenta, agrega su entrada aquí, la más r
 - Decisiones o propuestas nuevas: A8–A11 (§3). Para la plataforma: la fuente de íconos de 5,4 MB.
 - Archivos tocados: `ESTADO.md`, `MEMORIA-SUPERVISOR.md`, `revisiones/REVISION-PC6C-COMPLEMENTO-CREATOR-OS.md`.
 - Siguiente paso exacto: Duvan le pega a Claude Design el prompt del §4 (o solo los puntos 4–8 si ya mandó el del 6C). **Que un solo supervisor revise el próximo handoff**, para no duplicar.
+
+### 2026-12-01 · Claude Design (cuenta nueva) · 6C
+_Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` no viene en el handoff._
+- Hecho:
+  - Retomé desde `handoff_creator_os_actual` y anoté en `NOTAS-DISENO.md` los cambios del dueño posteriores al 6B.
+  - Corregí 3 detalles a 1280: el ícono «sync» de Mis redes, el fondo de «Replicar…» y el foco de las filas de Métricas.
+  - Por comentarios del dueño: Listo abre la Vista previa (solo mirar), el panel del día del Calendario muestra tarjetas de video, y Métricas › Instagram ya no muestra Facebook.
+  - Apliqué las 8 correcciones del 6C y el complemento, menos el «−162», que ya no aplica.
+- Verificado a 1440 y 1280. El foco y «reducir movimiento», solo en el código.
+- Export: `handoff_creator_os_actual` (6C), 01-12 23:55.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · revisión de la entrega del 6C
+- Hecho:
+  - Revisé el paquete del 01-12 23:55 (el zip se llamaba «Formulario para decidir tareas (1).zip»). Antes comprobé que no hubiera otra revisión en la rama.
+  - Las 8 correcciones están comprobadas en el navegador: selector libre de 1 a 13 s, En camino en los dos casos, 0 MAYÚSCULAS visibles, Mis redes con 1 solo «Todavía no está conectada», 0 desbordes a 1440 y 1280, y foco con teclado real en la miniatura de Listo.
+  - Veredicto: **APROBADO**. Registré A12–A14 y la regla de estados vs. contadores (§3). Subí el paquete y su `NOTAS-DISENO.md`.
+- A medias o pendiente: la decisión del dueño sobre los enlaces de ejemplo, y elegir la próxima tanda (§4).
+- Decisiones o propuestas nuevas: los contadores y números de color se quedan; la píldora de humo es solo para estados.
+- Archivos tocados: `archivos/`, `NOTAS-DISENO.md`, `ESTADO.md`, `revisiones/REVISION-PC6C2-CREATOR-OS.md`.
+- Siguiente paso exacto: Duvan elige una opción del §4 y el supervisor escribe el brief.

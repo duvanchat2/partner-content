@@ -366,19 +366,76 @@ La ronda 5 ya salió en su propio export (handoff_creator_os_pc5). Este paquete 
 - **Posters:** no venían en el proyecto, así que los saqué del mismo `demo.mp4` (fotogramas en 1,5 / 1 / 6 / 11 / 16 / 21 / 26 s). Están en `archivos/posters/`; si el supervisor tiene los suyos, se reemplazan con el mismo nombre.
 - **Referencia de Por hacer:** usaba los segundos 1–11; ahora rota entre los 6 posters disponibles.
 
+## Cambios del dueño después del 6B
+Pedidos por el dueño del producto sobre la app ya aprobada en el 6B. Ya estaban en los archivos; aquí quedan anotados.
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Mi edificio · ux | Hora del día | cielo «día/noche» solo por Tweak, noche por defecto (A7) → selector «Mañana · Tarde · Noche» arriba a la derecha del 3D (radiogroup de vidrio, 36 px). Mañana: azul claro · Tarde: azul oscuro · Noche: azul marino; el 3D lo recibe en applySky con la opción `sky`. **Por defecto: Mañana** (prop cielo = 'manana'; 'dia' se lee como 'manana') | Pedido del dueño. **Reemplaza A7** (noche por defecto): avisar al supervisor |
+| Mis redes | Tarjetas | Instagram, TikTok y YouTube → + Facebook (conectada, 6.240 seguidores, la misma cifra que Métricas). Logos SVG reales (Simple Icons, CC0) en las 4 tarjetas; la etiqueta de estado pasa a una línea propia debajo del nombre | Pedido del dueño |
+| Métricas, Ganadores, Calendario | Filtro por red | sin Facebook → con Facebook (Métricas con sus datos propios). `__coNets` incluye `facebook: 'ok'` | Pedido del dueño |
+| Ganadores | Pestañas de red | solo texto → logo de la red en una baldosa de 26 px + nombre | Pedido del dueño |
+| Ganadores | Reels | portada inventada → miniatura (poster) con botón de play de 44 px | Pedido del dueño |
+| Ganadores | Portada | abría el detalle → abre la publicación en su red (enlaces de ejemplo); «Ver detalles» despliega los números | Pedido del dueño |
+| Bandeja · Te preguntan | Miniatura | solo si la pregunta traía pieza → siempre. Pieza por aprobar: abre la vista previa; ya publicada: abre Instagram (↗) | Pedido del dueño |
+| Bandeja · En camino | Portada | solo para mirar → abre Estudio de video en el editor del video que se está editando (v2) | Pedido del dueño |
 
-## Cambios pedidos por el dueño después del 6B (01-12-2026)
-_Los pasó el supervisor desde el README del paquete `handoff_creator_os_actual`, porque el ejecutor no alcanzó a anotarlos aquí._
+### Revisión a 1440 y 1280 (después de los cambios del dueño)
+Medido en el navegador a 1440 y a 1280 px: desbordes horizontales, textos cortados y anillos de foco recortados por un contenedor con overflow. También se revisó en el código que todos los botones nuevos tengan `:focus-visible`.
+- **Sin problemas:** el selector Mañana · Tarde · Noche cabe (a 1280 ocupa 939–1228 dentro del marco); las pestañas de red de Ganadores con Facebook caben sin scroll a 1280 (550 de 550 px); los filtros de Métricas y Calendario con Facebook; Bandeja › Para aprobar, Te preguntan y En camino. Ninguna pantalla tiene scroll horizontal.
+- **Foco:** todos los botones nuevos (selector de hora, tarjeta de Facebook, pestañas de red, portada y «Ver detalles» de Ganadores, miniatura de Te preguntan, portada de En camino) llevan el anillo 0 0 0 2px #000, 0 0 0 4px #fff.
 
-1. **Mi edificio:**
-     - selector «Mañana · Tarde · Noche» arriba a la derecha. Mañana es azul claro, tarde azul oscuro y noche azul marino; el 3D usa la opción `sky` en applySky;
-     - por defecto: **Mañana** (reemplaza A7).
-  2. **Mis redes:** tarjeta de **Facebook** (conectada, 6.240 seguidores); logos SVG reales en todas las tarjetas; la etiqueta de estado va en una línea propia, debajo del nombre.
-  3. **Facebook en los filtros por red:** Métricas (datos propios), Ganadores y Calendario. `__coNets` ahora incluye `facebook: 'ok'`.
-  4. **Ganadores:**
-     - las pestañas de red con su logo;
-     - los reels muestran la miniatura (poster) con el botón de play;
-     - al tocar la portada se abre la publicación en su red (enlaces de ejemplo);
-     - «Ver detalles» despliega los números.
-  5. **Bandeja › Te preguntan:** miniatura siempre. Si la pieza está por aprobar, abre la vista previa; si ya está publicada, abre Instagram (↗).
-  6. **Bandeja › En camino:** al tocar la portada se abre Estudio de video en el editor del video que se está editando (v2).
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Mis redes | Ícono «sync» de «Actualizado…» en las 4 tarjetas | se aplastaba a 17 px (1440) y 12 px (1280) porque el texto lo empujaba → `flex:none` en el ícono y `min-width:0` en la fila | Con 4 tarjetas, el ícono quedaba deformado |
+| Ganadores | Etiqueta «Replicar…» | fondo inválido (`rgba(255,255,255,.10) 14%, transparent)`, resto del cambio 6e), así que la píldora no tenía fondo → `rgba(255,255,255,.10)`; el texto interno con `flex:1 1 auto` para que la elipsis funcione | La píldora de estado del sistema no se veía |
+| Métricas | Filas «Ver video» (top 5 y lista) | anillo externo de 4 px, recortado a los lados por el panel → anillo interior `inset 0 0 0 2px #fff` (el mismo de las filas del shell) | El foco con teclado no se veía completo |
+
+## Comentario del dueño · Bandeja › En camino › Listo
+**EXCEPCIÓN de lógica (pedida por el dueño):** se agrega onClick a la miniatura y un modo «solo mirar» en la Vista previa.
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Bandeja · En camino · Listo | Miniatura (72×96) | los carruseles mostraban solo el ícono view_carousel y no se podía tocar → botón con la miniatura del contenido: los reels con el poster y un play de 28 px; los carruseles con la portada (el título en 12/700 y 3 puntitos de lámina). Hover con brillo, presión .97 y foco blanco | «Debe verse la miniatura del contenido» |
+| Bandeja · En camino · Listo | Toque en la miniatura | nada → abre la Vista previa de esa pieza | Pedido del dueño |
+| Vista previa | Modo solo mirar (`ver` en data) | siempre con Aprobar, Pedir cambios, Rechazar y ⋯ → en las piezas de Listo, sin barra de acciones. El encabezado dice «Listo · 1 de 2», debajo «Carrusel · sale jue · 7:00 pm en Instagram»; las flechas recorren solo Listo. «Lo que hizo tu equipo» se oculta si no hay pasos | Ya está aprobada: solo se mira |
+| Shell · lógica | onPv | solo buscaba en Para aprobar → busca en Para aprobar o en Listo. En Listo solo atiende cerrar, anterior y siguiente | El teclado no puede aprobar algo ya aprobado |
+
+## Comentario del dueño · Calendario › panel del día
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Calendario · panel del día | Piezas del día | filas de 40×71 px con el ícono Material de la red, la miniatura sin position:relative (el poster se salía y tapaba la fila) y la etiqueta de estado en color → cuadrícula de 2 columnas con tarjetas de vista previa 9:16: poster del video, play de 44 px, etiqueta de estado del sistema (punto de 6 px + texto blanco) arriba a la izquierda, logo SVG de la red arriba a la derecha, hora y tipo sobre el velo y el título debajo (2 líneas). Hover 1.02 con el reflejo de la ronda 4, foco blanco. Al tocarla se abre el detalle con el video, como antes | «Esto está muy feo; debe tener una vista previa del video» |
+
+## Comentario del dueño · Métricas › tarjetas por red
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Métricas · Instagram | 2.ª tarjeta | «Seguidores Facebook 6.240 · −162» dentro de Instagram → «Alcance · 30 días 64.800 · Personas distintas que te vieron». Cambio de datos pedido por el dueño | Cada red muestra solo sus números |
+| Métricas · Facebook | 1.ª tarjeta | «Seguidores» → «Seguidores Facebook», igual que «Seguidores Instagram» y «Seguidores TikTok» | Mismo patrón en todas las redes |
+
+## 6C · correcciones
+Supervisor: 6C aprobado con cambios + complemento. Cambios de lógica solo donde el supervisor los autorizó (punto 5) y en los datos de etiquetas (puntos 6 y 7).
+| # | Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|---|
+| 1 | Mis redes | «Todavía no está conectada» | salía en las 4 tarjetas: un `</div>` de más después del ícono person la sacaba de `<sc-if c.noAccount>` → se quitó ese cierre; ahora sale solo en YouTube | Textos que se contradecían |
+| 2 | Mis redes | Nombre de la red | `flex:1; min-width:0` con elipsis («YouT…» a 1280) → `flex:1 0 auto`, sin elipsis. La fila ya envuelve; la etiqueta de estado sigue en su propia línea | El nombre de la red nunca se corta |
+| 3 | Mis redes | «Volver a entrar» | botón ámbar #F5A524 de radio 999 → botón principal blanco #fff, texto #000, radio 20. «Conectar» como secundario (cuando hay una red por reconectar): de transparente con borde #2E3647 a rgba(255,255,255,.10) sin borde. El aviso «Tu sesión se cerró…» sigue en ámbar | Screen Movie: el blanco es la acción; el ámbar solo marca el estado |
+| 4 | Mi edificio | Selector Mañana · Tarde · Noche | arriba a la derecha (right:16px), tapado por el aviso de entrada entre 2,5 y 7 s → arriba a la izquierda (left:16px; top:16px). Medido con elementFromPoint: los 3 botones reciben el clic a 1440 y a 1280 con el aviso en pantalla | El clic no funcionaba |
+| 5 | Bandeja · En camino | Portada → Estudio | siempre abría v2 → busca el video por título (mapa `ED_BY_TITLE` en el shell, con los 5 videos de Estudio). «Caso real: la sonrisa de Ana» → v3; si no hay video («¿Duele el blanqueamiento?»), `edOpen: null` y abre la lista «Tus videos». Probado con los dos casos | Abría otro video |
+| 6 | Ganadores | Mayúsculas escritas | MEDIDAS, GANADORES, NO PEGARON, TODAS, y la métrica ME GUSTA / VISTAS / REACCIONES → Medidas, Ganadores, No pegaron, Todas · me gusta, vistas, reacciones («Reel · me gusta») | Minúscula inicial |
+| 6 | Estudio | Mayúsculas escritas | VIDEO 0n (3 lugares y el toast), LÍNEA DE TIEMPO, EN VIVO, EDITANDO, y además LISTO PARA REVISAR / APROBADO → Video 0n, Línea de tiempo, En vivo, Editando, Listo para revisar, Aprobado | Igual |
+| 6 | Avisos | Mayúsculas escritas | LO QUE HIZO TU EQUIPO → Qué hizo tu equipo | Igual (texto del supervisor) |
+| 6 | Chat Agente | Mayúsculas escritas | SU LISTA DE TAREAS → Lista de tareas; además CHAT CON NOMBRE (upperName) → Chat con Nombre | Igual |
+| 6 | Calendario | Mayúsculas escritas | LUN…DOM (toUpperCase en la cabecera de semana y de mes) → Lun…Dom; además RED / FECHA / HORA del panel → Red / Fecha / Hora | Igual |
+| 7 | Calendario | Etiquetas de estado (tarjeta de la semana, lista de la semana y panel de la pieza) | fondo del color al 14 % y texto de color (el panel además con ícono, 14/700) → píldora rgba(255,255,255,.10), punto de 6 px del color y texto blanco 12/600 | Estados del sistema |
+| 7 | Mis redes | «Conectada», «Vuelve a entrar», «Sin conectar» | fondo de color + ícono + texto de color 14/700 → píldora de humo + punto de 6 px + texto blanco 12/600 | Igual |
+| 7 | Estudio · editor | «Editando» y «Listo para revisar» / «Aprobado» | ámbar / verde sobre su color al 14 % → píldora de humo con el punto ámbar / verde y el texto blanco | Igual |
+| 8 | Shell | tsType de la prop cielo | 'dia'\|'noche' → 'manana'\|'tarde'\|'noche' | Coincide con las opciones |
+| 8 | Mi cerebro | «85 %» (44 px) | letter-spacing -.04em → -.05em | Regla de los 40 px o más |
+| 8 | Métricas · Instagram | «Seguidores Facebook −162» | **No se cambió a +285:** el dueño pidió antes quitar esa tarjeta de Instagram (cada red muestra solo sus números; ver «Comentario del dueño · Métricas»). Hoy esa tarjeta es «Alcance · 30 días». La pestaña Facebook muestra su neto +285 | Decisión del dueño, posterior |
+
+**Verificación (1440 y 1280):**
+- Sin scroll horizontal en Mi edificio, Mis redes, Ganadores, Calendario, Bandeja y Estudio (scrollWidth = ancho). Lo único que sale del borde son la cinta decorativa de Mi edificio (recortada por su sección) y el texto de «Replicar…» en Ganadores (recortado con elipsis); ninguno genera scroll.
+- Ningún nombre de red se corta: Instagram, TikTok, YouTube y Facebook miden 148/148 px a 1280.
+- «Todavía no está conectada» aparece 1 vez (YouTube).
+- Foco: los botones tocados conservan `0 0 0 2px #000, 0 0 0 4px #fff`. «Reducir movimiento» no cambia: las píldoras nuevas usan el mismo `pulse` que ya respetaba la consulta.
+
+**Encontrado y no tocado (fuera de la lista; para decidir):**
+- Contadores con texto de color en Bandeja › En camino (cabecera de «En proceso» y «Listo») y en Bandeja › Te preguntan, la etiqueta del tipo en Avisos (`askLabel`) y 2 etiquetas en Mi cerebro. Son números y etiquetas, no estados de pieza; se dejan hasta que el supervisor diga.
