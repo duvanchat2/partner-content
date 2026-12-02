@@ -36,7 +36,8 @@ Reglas de trabajo:
 | 6C · correcciones (Mis redes + complemento) + A12–A14 | Las 8 correcciones; Listo «solo mirar», panel del día y Métricas por red | ✅ **Aprobado** sin correcciones (`revisiones/REVISION-PC6C2-CREATOR-OS.md`) |
 | Enlaces de ejemplo (A15) + contadores de humo + Mis redes alineada | Hecho en claude.ai + texto del aviso | ✅ **Aprobado y cerrado** |
 | Mis redes · lo que falta de P1 (A16) | Línea de equipo, reconectar con un toque, desconectar con confirmación, vacío y error | ✅ **Aprobado** (`revisiones/REVISION-A16-MIS-REDES-CREATOR-OS.md`) |
-| **Mis redes · texto repetido + aviso a otras pantallas** (A17) | Quitar «Todavía no está conectada»; arreglar `__coNets` | ⏳ **En el ejecutor** (ver §4) |
+| Mis redes · texto repetido + aviso a otras pantallas (A17) | Quitar «Todavía no está conectada»; arreglar `__coNets` | ✅ **Aprobado** (revisión en la bitácora del 02-12) |
+| **Siguiente** | Decide el dueño | ⏳ |
 
 El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 23:55): el 6C con sus correcciones y A12–A14. `demo.mp4` no se versiona (`.gitignore`): viene en el zip.
 
@@ -295,3 +296,14 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Decisiones o propuestas nuevas: ninguna.
 - Archivos tocados: `archivos/Mis redes.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
 - Siguiente paso exacto: el supervisor revisa la rama `diseno/creator-os-ejecutor` y el artifact.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · revisión A17 — APROBADO
+- Hecho:
+  - Revisé la entrega del ejecutor (`526e7e5`). El diff son exactamente 2 líneas de `Mis redes.dc.html` (quitar el texto; `componentDidUpdate` con `_pubNets`), más NOTAS y la bitácora. El artifact es idéntico a la rama (sha256 `5ecd462d…`).
+  - Probado dentro de la app, a 1440 y 1280:
+    - reconectar Instagram cambia `__coNets.instagram` a 'ok' y Métricas deja de mostrar el aviso ámbar;
+    - desconectar TikTok cambia `__coNets.tiktok` a 'off', y en Métricas y Ganadores aparece «Conectar TikTok»;
+    - conectar YouTube con el flujo de 3 pasos hace aparecer su pestaña en Ganadores;
+    - 0 «Todavía no está conectada», 0 errores y 0 desbordes.
+  - Integré la rama del ejecutor (fast-forward).
+- Siguiente paso exacto: el dueño elige la próxima tanda (versión celular o Mi cerebro con Higgsfield).
