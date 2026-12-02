@@ -117,8 +117,8 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
                 </div>
               </sc-if>
               <div style="display:flex; gap:6px; padding:8px; border-top:1px solid #1F1F1F">
-                <input value="{{ it.draft }}" onChange="{{ it.onDraft }}" onKeyDown="{{ it.onKey }}" placeholder="{{ it.placeholder }}" aria-label="Respuesta" style="flex:1; min-width:0; height:44px; padding:0 14px; border-radius:999px; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); background:#141414; font-size:16px" style-focus-visible=" box-shadow:inset 0 0 0 2px #fff; border-radius:12px">
-                <button onClick="{{ it.onSend }}" aria-label="Enviar" style="width:44px; height:44px; flex:none; border:0; border-radius:50%; background:#FFFFFF; color:#000000; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)" style-hover="background:#e6e6e6"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">send</span></button>
+                <input data-av-input="{{ it.avId }}" value="{{ it.draft }}" onChange="{{ it.onDraft }}" onKeyDown="{{ it.onKey }}" placeholder="{{ it.placeholder }}" aria-label="Respuesta" style="flex:1; min-width:0; height:44px; padding:0 14px; border-radius:999px; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); background:#141414; font-size:16px" style-focus-visible=" box-shadow:inset 0 0 0 2px #fff; border-radius:12px">
+                <button onClick="{{ it.onSend }}" aria-label="Enviar" aria-disabled="{{ it.sendDis }}" style="opacity:{{ it.sendOp }}; width:44px; height:44px; flex:none; border:0; border-radius:50%; background:#FFFFFF; color:#000000; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)" style-hover="background:#e6e6e6"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">send</span></button>
               </div>
             </div>
           </div>
@@ -226,7 +226,7 @@ class Component extends DCLogic {
         quick: (QUICK[x.type] || []).map(t => ({ t, onClick: () => this.send(x, t) })),
         draft: s.drafts[x.id] || '', placeholder: x.type === 'aprobar' && !decided ? 'Escribe «sí», «no» o qué cambiar…' : 'Escribe tu respuesta…',
         onDraft: (e) => { const v = e.target.value; this.setState(st2 => ({ drafts: { ...st2.drafts, [x.id]: v } })); },
-        onKey: (e) => { if (e.key === 'Enter') this.send(x); }, onSend: () => this.send(x),
+        onKey: (e) => { if (e.key === 'Enter') this.send(x); }, avId: x.id, sendOp: (s.drafts[x.id] || '').trim() ? 1 : .5, sendDis: (s.drafts[x.id] || '').trim() ? 'false' : 'true', onSend: () => { if (!(this.state.drafts[x.id] || '').trim()) { const el = document.querySelector('[data-av-input="' + x.id + '"]'); if (el) el.focus(); return; } this.send(x); },
         onToggle: () => this.toggle(x.id)
       };
     });

@@ -443,3 +443,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Tanda 2 (P1) enviada al ejecutor por su tarea programada, con las 2 correcciones de la tanda 1: el dato de «3 hábitos» alineado con el Calendario y el título de la portada del carrusel en blanco.
 - Son 7 puntos en lugar de 6, porque el dueño pidió sumar los 2 detalles.
 - Siguiente paso exacto: el ejecutor entrega «diseño: auditoría tanda 2 – P1»; el supervisor la revisa.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Auditoría tanda 3 · P2 (A22)
+- Hecho: Esc y estado en palabras en el panel de zona de Mi cerebro; flechas y zoom del 3D, «Otra cosa…» y los 4 botones del reproductor a 44 px; aviso «Deja al menos una red» y «Esta semana» → semana de hoy en el Calendario; aviso de Ganadores abajo al centro sin tapar «Ver detalles»; «Enviar» vacío deshabilitado (opacity .5, `aria-disabled`, enfoca el campo) en 5 pantallas; contraste AA en la campana, «Redes» y «DL»; enlace «Saltar al contenido». Publicado en el artifact (versión 15).
+- A medias o pendiente: P0-4 (video de clínica dental, del dueño) y el enlace real de WhatsApp. «Ganadores» en gris no se cambió: el escaneo no encontró falla de contraste (ver NOTAS). Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: textos PROPUESTA «Deja al menos una red» y «Saltar al contenido». En el mensaje la tanda venía como «TANDA N»; se tomó como la 3.
+- Archivos tocados: `archivos/Mi cerebro.dc.html`, `archivos/Creator OS v2.dc.html`, `archivos/Vista previa.dc.html`, `archivos/Calendario.dc.html`, `archivos/Ganadores.dc.html`, `archivos/Chat Agente.dc.html`, `archivos/Avisos.dc.html`, `archivos/edificio3d.js`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa el commit de la tanda 3 (sha256 artifact contra rama, 1440 y 1280).

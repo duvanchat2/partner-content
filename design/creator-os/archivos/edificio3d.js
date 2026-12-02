@@ -469,7 +469,7 @@ class Edificio extends Base {
     Object.keys(this.bubbles).forEach(k => {
       const f = on[k] || { on: true, name: k, b: '' }, b = this.bubbles[k];
       const nEl = b.querySelector('[data-n]'), tEl = b.querySelector('[data-t]');
-      nEl.textContent = f.name || k; nEl.style.background = f.on ? (k === 'redes' ? '#E1306C' : DEPTS[k].color) : '#3A4252'; nEl.style.color = f.on ? (k === 'redes' ? '#fff' : '#0B0D12') : '#C9CFDA';
+      nEl.textContent = f.name || k; nEl.style.background = f.on ? (k === 'redes' ? '#E9457F' : DEPTS[k].color) : '#3A4252'; nEl.style.color = f.on ? '#0B0D12' : '#C9CFDA';
       const txt = f.on ? (f.b || 'Trabajando') : 'Descansando'; this.changed = this.changed || {}; if (b._last !== undefined && b._last !== txt) this.changed[k] = performance.now(); b._last = txt;
       tEl.textContent = txt; tEl.style.color = f.on ? '#F4F1EA' : '#9AA3B2';
     });

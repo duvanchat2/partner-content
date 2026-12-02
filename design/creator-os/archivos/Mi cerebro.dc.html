@@ -259,8 +259,8 @@ input::placeholder{color:#8a8a8a;opacity:1}
               </div>
             </sc-if>
             <div style="display:flex; align-items:center; gap:8px">
-              <input value="{{ teach }}" onChange="{{ onTeach }}" onKeyDown="{{ onTeachKey }}" placeholder="{{ teachPh }}" aria-label="{{ teachPh }}" style="flex:1; min-width:0; height:44px; padding:0 14px; border-radius:999px; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); background:#000000; font-size:16px; color:#FFFFFF" style-focus-visible="outline:none; box-shadow:inset 0 0 0 2px #fff"></input>
-              <button onClick="{{ sendTeach }}" aria-label="Enviar" title="Enviar" style="width:44px; height:44px; flex:none; border:0; border-radius:50%; background:#FFFFFF; color:#000000; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:#e6e6e6" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">send</span></button>
+              <input data-teach-input="1" value="{{ teach }}" onChange="{{ onTeach }}" onKeyDown="{{ onTeachKey }}" placeholder="{{ teachPh }}" aria-label="{{ teachPh }}" style="flex:1; min-width:0; height:44px; padding:0 14px; border-radius:999px; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); background:#000000; font-size:16px; color:#FFFFFF" style-focus-visible="outline:none; box-shadow:inset 0 0 0 2px #fff"></input>
+              <button onClick="{{ sendTeach }}" aria-label="Enviar" title="Enviar" aria-disabled="{{ sendDis }}" style="opacity:{{ sendOp }}; width:44px; height:44px; flex:none; border:0; border-radius:50%; background:#FFFFFF; color:#000000; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:#e6e6e6" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">send</span></button>
             </div>
             <div role="radiogroup" aria-label="Filtrar por zona" style="display:flex; flex-wrap:wrap; gap:8px">
               <sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
@@ -407,6 +407,8 @@ class Component extends DCLogic {
     if (f === 'vacio-aprendi') this.setState({ learned: [] });
     if (f === 'error-guardar') this.setState({ saveError: { text: 'No usar la palabra «partner»' } });
     if (!f || f === 'live') window.addEventListener('co-learn', this.onLearn);
+    this.onEsc = (e) => { if (e.key !== 'Escape' || e.defaultPrevented) return; if (f && f !== 'live') return; const k = this.state.sel; if (!k || k === '__none') return; this.setState({ sel: null, menu: false }); this.focusSel('[data-zone="' + k + '"]', 60); };
+    window.addEventListener('keydown', this.onEsc);
     this.later(() => this.sync3d(), 60);
     if (f === 'aprendi') { const loop = () => { this.learn('No usar la palabra «partner»', true); }; this.later(loop, 600); this.iv = setInterval(loop, 5200); }
   }
@@ -434,7 +436,7 @@ class Component extends DCLogic {
       if (this.acc3d !== this.lastAcc) { this.lastAcc = this.acc3d; this.b3d.setAccent(this.acc3d); }
     }
   }
-  componentWillUnmount() { if (this.b3d) { this.b3d.destroy(); this.b3d = null; } this.el3d = null; this.ro && this.ro.disconnect(); window.removeEventListener('resize', this.onR); window.removeEventListener('co-learn', this.onLearn); window.removeEventListener('co-learn-resolve', this.onResolve); window.removeEventListener('co-avisos', this.onAv); clearTimeout(this.ut); this.timers.forEach(clearTimeout); clearInterval(this.iv); }
+  componentWillUnmount() { if (this.b3d) { this.b3d.destroy(); this.b3d = null; } this.el3d = null; this.ro && this.ro.disconnect(); window.removeEventListener('resize', this.onR); window.removeEventListener('co-learn', this.onLearn); window.removeEventListener('co-learn-resolve', this.onResolve); window.removeEventListener('co-avisos', this.onAv); window.removeEventListener('keydown', this.onEsc); clearTimeout(this.ut); this.timers.forEach(clearTimeout); clearInterval(this.iv); }
   focusSel(sel, ms) { this.later(() => { const el = document.querySelector(sel); if (el) el.focus(); }, ms || 50); }
   // Entrada de una regla nueva: la guarda, la deja pendiente o, si choca con otra, la manda a «Te preguntan»
   intake(text, manual, from) {
@@ -541,7 +543,7 @@ class Component extends DCLogic {
     const selN = sel && byK[sel];
     const cur = selN ? {
       ...selN, name: selN.learned ? 'Lo que aprendí de ti' : selN.name, isCore: !!selN.learned, isEmpty: !selN.learned && selN.have === 0,
-      count: selN.learned ? String(count) : `${selN.have}/${selN.total}`,
+      count: selN.learned ? String(count) : (selN.total - selN.have === 0 ? 'Completo' : selN.total - selN.have === 1 ? 'Falta 1 cosa' : 'Faltan ' + (selN.total - selN.have) + ' cosas'),
       isZone: !selN.learned && selN.have > 0, missing: !selN.learned && selN.have < selN.total && selN.have > 0, hasRules: !selN.learned && saved.some(x => x.z === selN.k),
       tileBg: selN.learned ? 'rgba(61,217,168,.16)' : (selN.have === 0 ? '#1F1F1F' : `color-mix(in oklch, ${accent} 18%, transparent)`),
       tileFg: selN.learned ? '#3DD9A8' : (selN.have === 0 ? '#666666' : accent),
@@ -593,7 +595,7 @@ class Component extends DCLogic {
       banned,
       toggleMenu: () => this.setState(st => ({ menu: !st.menu })), menuShown: !!selN && !!selN.learned && s.menu, menuOpen: s.menu, switches,
       onMenuKey: (e) => { if (e.key === 'Escape') { e.stopPropagation(); this.setState({ menu: false }); this.focusSel('[data-menu-btn]', 40); } },
-      teach: s.teach, teachPh: TEACH_PH, onTeach: (e) => this.setState({ teach: e.target.value }), onTeachKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.teachNow(); } }, sendTeach: () => this.teachNow(),
+      teach: s.teach, teachPh: TEACH_PH, onTeach: (e) => this.setState({ teach: e.target.value }), onTeachKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.teachNow(); } }, sendOp: s.teach.trim() ? 1 : .5, sendDis: s.teach.trim() ? 'false' : 'true', sendTeach: () => { if (!this.state.teach.trim()) { this.focusSel('[data-teach-input]', 0); return; } this.teachNow(); },
       conflicts, hasConflicts: conflicts.length > 0, filters, items, coreEmpty: s.learned.length === 0, editVal: s.editVal, onEditChange: (e) => this.setState({ editVal: e.target.value }),
       saveError: !!s.saveError, retrySave: () => this.setState(st => st.saveError ? { saveError: null, learned: [{ id: Date.now(), t: st.saveError.text, d: 'Ahora', isNew: true, z: zoneOf(st.saveError.text) }, ...st.learned] } : null),
       hasUndo: !!s.undo, doUndo: () => this.doUndo(),

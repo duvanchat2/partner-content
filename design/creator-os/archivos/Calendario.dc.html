@@ -396,6 +396,7 @@ class Component extends DCLogic {
     this.observe();
     this.ensureRO();
     this.onFill = () => this.fill(); window.addEventListener('co-cal-fill', this.onFill);
+    this.onToday = () => this.setState(x => ({ view: 'semana', ws: monday(TODAY), wk: x.wk + 1, sel: null, res: null })); window.addEventListener('co-cal-today', this.onToday);
     this.onCalEsc = (e) => { const sel = this.state.sel; if (e.key !== 'Escape' || e.defaultPrevented || !sel) return; e.preventDefault(); this.setState({ sel: null, res: null }); const id = sel.id; if (id) setTimeout(() => { const el = document.querySelector('[data-thumb="' + id + '"]'); if (el) el.focus(); }, 60); }; window.addEventListener('keydown', this.onCalEsc);
     const f = this.props.frame ?? 'live', P = this.state.pieces;
     const find = (d, h) => P.find(p => p.y === 2026 && p.m === 10 && p.d === d && p.h === h);
@@ -409,7 +410,7 @@ class Component extends DCLogic {
     if (f === 'ok2' && pend) this.setState(s => ({ sel: { id: pend.id }, okId: pend.id, pieces: s.pieces.map(p => p.id === pend.id ? { ...p, st: 'programado' } : p), toast: { icon: 'check_circle', color: '#3DD9A8', text: 'Aprobado. Sale el viernes 9:00 am' } }));
   }
   componentDidUpdate() { this.observe(); }
-  componentWillUnmount() { this.ro && this.ro.disconnect(); window.removeEventListener('resize', this.onR); window.removeEventListener('co-cal-fill', this.onFill); window.removeEventListener('keydown', this.onCalEsc); this.io && this.io.disconnect(); this.timers.forEach(clearTimeout); }
+  componentWillUnmount() { this.ro && this.ro.disconnect(); window.removeEventListener('resize', this.onR); window.removeEventListener('co-cal-fill', this.onFill); window.removeEventListener('co-cal-today', this.onToday); window.removeEventListener('keydown', this.onCalEsc); this.io && this.io.disconnect(); this.timers.forEach(clearTimeout); }
   observe() { const r = this.rootRef.current; if (!r || !this.io) return; r.querySelectorAll('[data-thumb]').forEach(el => { const id = el.dataset.thumb; if (el.__obs !== id && !this.state.seen[id]) { el.__obs = id; this.io.observe(el); } }); }
   persist() { const f = this.props.frame ?? 'live'; return f !== 'live' && f !== 'mes'; }
   toast(icon, color, text) { clearTimeout(this.tt); this.setState({ toast: { icon, color, text } }); if (!this.persist()) this.tt = this.later(() => this.setState({ toast: null }), 3200); }
@@ -498,7 +499,7 @@ class Component extends DCLogic {
       { n: inMonth.filter(x => x.st === 'poraprobar').length, label: 'por aprobar', color: '#F5A524' },
       { n: inMonth.filter(x => x.st === 'publicado').length, label: m ? 'publicados' : 'publicados este mes', color: '#3DD9A8' }];
     const LK = NET_KEY;
-    const netChips = Object.keys(NETS).map(k => ({ ...NETS[k], brand: k === 'yt' ? '#FFFFFF' : NETS[k].bg, logo: LOGO_PATHS[LK[k]], logoFill: k === 'yt' ? '#FF0000' : '#FFFFFF', on: !!s.nets[k], opacity: s.nets[k] ? 1 : .45, bg: s.nets[k] ? '#141414' : 'transparent', border: s.nets[k] ? '#2E3647' : '#232A38', onClick: () => this.setState(x => { const n = { ...x.nets, [k]: !x.nets[k] }; return Object.values(n).some(Boolean) ? { nets: n } : null; }) }));
+    const netChips = Object.keys(NETS).map(k => ({ ...NETS[k], brand: k === 'yt' ? '#FFFFFF' : NETS[k].bg, logo: LOGO_PATHS[LK[k]], logoFill: k === 'yt' ? '#FF0000' : '#FFFFFF', on: !!s.nets[k], opacity: s.nets[k] ? 1 : .45, bg: s.nets[k] ? '#141414' : 'transparent', border: s.nets[k] ? '#2E3647' : '#232A38', onClick: () => { const n = { ...this.state.nets, [k]: !this.state.nets[k] }; if (!Object.values(n).some(Boolean)) { this.toast('info', '#F5A524', 'Deja al menos una red'); return; } this.setState({ nets: n }); } }));
     const viewPills = [['semana', 'Semana'], ['mes', 'Mes']].map(([k, label]) => ({ label, bg: s.view === k ? '#FFFFFF' : 'transparent', fg: s.view === k ? '#000000' : '#8a8a8a', onClick: () => this.setState(x => x.view === k ? null : { view: k, wk: x.wk + 1, sel: null, res: null }) }));
 
     const we = weekDays[6], wsd = weekDays[0];

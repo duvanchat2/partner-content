@@ -659,3 +659,31 @@ Brief: `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md`, sección g, tanda 2. Arc
 **Lógica añadida (A22):** `closeFlow()` y el Esc de Mis redes; `onCardClick` de Estudio; `onKey` y el Esc de Calendario; `guideOn`/`entryNotice` en el marco; `faq`, `faqs` y `askWhats`.
 
 **Verificación** (Playwright con WebGL por software, 1440 y 1280): con la guía abierta no hay aviso a los 3,5 s; al saltarla sale entre 0,5 y 1,7 s; sin guía sale a los 2,2 s; la barra dice «Por grabar» (0 apariciones de «Te esperan») con su tooltip; en Conectar, «Cerrar» mide 44×44, Esc y el botón cierran y el foco vuelve a «Conectar»; en Estudio el botón «Elegir video» queda dentro de los 900 px de alto, el clic en la tarjeta abre el selector y el clic en el campo no; en Calendario el foco con Tab llega a una pieza, Enter y Espacio abren, Esc cierra y el foco vuelve a la misma pieza; en Ayuda aparecen el botón de WhatsApp, las 3 preguntas se despliegan y pliegan con `aria-expanded` y el botón de WhatsApp da el aviso; sin desbordes; 0 errores de consola. Las pruebas de la tanda 1 se repitieron al final sin regresiones.
+
+## Auditoría tanda 3 · P2 (A22)
+
+Brief: `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md`, sección g, tanda 3 (en el mensaje del supervisor la tanda llegó como «TANDA N»; se tomó como la 3, la única que faltaba). Archivos: `Mi cerebro.dc.html`, `Creator OS v2.dc.html`, `Vista previa.dc.html`, `Calendario.dc.html`, `Ganadores.dc.html`, `Chat Agente.dc.html`, `Avisos.dc.html` y `edificio3d.js`.
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Mi cerebro | Panel de zona · encabezado | fracción «3/4» → «Completo», «Falta 1 cosa» o «Faltan N cosas» (las mismas palabras de la etiqueta de la zona); el núcleo «Lo que aprendí» sigue mostrando su cuenta | P2-1 |
+| Mi cerebro | Esc | no cerraba el panel de zona → Esc lo cierra y el foco vuelve al botón de la zona (`[data-zone]`); no actúa si otro control ya consumió el Esc (menú, edición) | P2-1 |
+| Marco general | Flechas y zoom del 3D | 40 × 40 px → 44 × 44 px (la cuadrícula pasa de 40 a 44 px) | P2-2 |
+| Marco general | «Otra cosa…» en Te preguntan | 40 × 40 px → 44 × 44 px | P2-2 |
+| Vista previa | Reproducir, Silenciar, Pantalla completa y Cerrar vista previa | 36 × 36 px → 44 × 44 px (la barra de control se ve igual: solo crece el área de toque) | P2-2 |
+| Calendario | Filtro de redes | al apagar la última red no pasaba nada y no se decía por qué → no se apaga y sale el aviso «Deja al menos una red» (PROPUESTA) | P2-3 |
+| Calendario | «Esta semana» de la barra superior | en la vista de mes llevaba al Calendario pero se quedaba en mes → la barra avisa (`co-cal-today`) y el Calendario cambia a la vista semana de hoy (jueves 26 con «Hoy») | P2-3 |
+| Ganadores | Aviso «En tu plataforma…» | sticky al fondo del contenido, tapaba «Ver detalles» → fijo abajo al centro, justo encima de la barra del Director (92 px del borde); no tapa los «Ver detalles» (su borde inferior más bajo está en y = 729 y el aviso arranca en y = 760) ni el campo de la barra | P2-4 |
+| Director, Chat Agente, Avisos, Mi cerebro (Enséñale) y Vista previa (nota) | «Enviar» con el campo vacío | se veía activo → opacity .5 y `aria-disabled="true"`; al tocarlo enfoca el campo y no envía. Con texto vuelve a opacity 1 (el Director y el chat no se deshabilitan mientras graban voz) | P2-5 |
+| Marco general | Insignia de la campana | «2» blanco sobre rojo (3,39 : 1) → «2» negro sobre el mismo rojo (6,2 : 1) | P2-6, AA |
+| Mi edificio | Etiqueta «Redes» (globito 3D) | blanco sobre rosa (4,34 : 1) → texto oscuro `#0B0D12`, igual que las demás, sobre un rosa un poco más claro `#E9457F` (≥ 4,5 : 1) | P2-6, AA |
+| Ganadores | Avatar «DL» del tuit de ejemplo | blanco sobre verde azulado claro `#2BB6A3` (2,4 : 1) → blanco sobre `#1D7F72` (5,3 : 1) | P2-6, AA |
+| Marco general | «Saltar al contenido» | no había forma de saltar la navegación → primer botón en el orden de Tab; oculto sobre el borde superior y aparece arriba a la izquierda al enfocarlo (PROPUESTA); Enter lleva el foco al contenido (`<main id="co-main" tabindex="-1">`) | P2-6 |
+
+**Nota sobre «Ganadores» en gris:** el escaneo de contraste de todas las pantallas (texto contra su fondo real) no encontró ningún «Ganadores» por debajo de 4,5 : 1 (el gris de la etiqueta, `#8a8a8a` sobre negro, da 5,8 : 1); no se cambió. Si el supervisor lo vio en un estado concreto, que diga cuál.
+
+**Textos PROPUESTA (para que el dueño los revise):** «Deja al menos una red» y «Saltar al contenido». El resto de textos son los que ya existían.
+
+**Lógica añadida (A22):** `onEsc` en Mi cerebro; `co-cal-today` (se emite desde la barra, lo escucha el Calendario); `onClick` de las redes del Calendario con el aviso; `skipToMain`; `sendOp`/`sendDis` y el enfoque del campo vacío en los 5 «Enviar».
+
+**Verificación** (Playwright con WebGL por software, 1440 y 1280): Tab → «Saltar al contenido» aparece en y = 16 y Enter pone el foco en `co-main`; flechas y zoom 44 × 44; «Otra cosa…» 44 × 44; los 4 botones del reproductor 44 × 44; Calendario: con las 4 redes apagadas una queda encendida y sale el aviso; «Esta semana» desde la vista mes abre la semana con «Hoy 26»; Ganadores: aviso centrado (x = 720 a 1440, x = 640 a 1280) en y = 760–808, sin tapar nada; zonas de Mi cerebro: «Completo» (identidad, contenido, voz), «Falta 1 cosa» (kit, video); Esc cierra y el foco vuelve a cada una de las 6 zonas; «Enviar» vacío en Director, Chat Agente, Avisos, Mi cerebro y la nota de la Vista previa: opacity .5, `aria-disabled`, el clic enfoca el campo; escaneo de contraste de 9 pantallas: solo queda el «Enviar» deshabilitado (exento); 0 desbordes en 9 pantallas × 2 anchos; 0 errores de JavaScript.
