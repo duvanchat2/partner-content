@@ -23,3 +23,13 @@ Se aceptan las decisiones del ejecutor sobre los datos de ejemplo: las piezas «
 2. **«No se pudo publicar» se corta** en la columna de la semana del Calendario («No se pudo publi…»). Usar una versión corta en la píldora, por ejemplo «No salió», y dejar el texto completo en el panel.
 
 **Textos:** los 14 textos nuevos siguen como PROPUESTA (lista en NOTAS-DISENO.md, «A23») hasta que el dueño los confirme.
+
+---
+
+## Cierre de A23 · `936293d` · ✅ APROBADO e integrado
+El sha256 de los 8 archivos tocados coincide con el artifact v21. Probado a 1440 y 1280:
+- **Textos confirmados por el dueño**, sin la marca de propuesta. Desconectar lleva punto final. Los 8 textos que faltan siguen como PROPUESTA en NOTAS.
+- **`fuente = 'api'`:** Facebook, desconectado y vuelto a conectar, muestra «Conectando…» sin la línea de riesgo y sin «Abriendo… en tu navegador». YouTube (`navegador`) muestra las dos. Instagram pasó a `api`, por la nota del director, y Métricas dice «… · por la conexión oficial».
+- **P2 de la cuenta:** «@dralaura.demo» ya no aparece; Métricas, el modal de Conectar, Ganadores, la Vista previa y Mi cerebro leen `@dralaura` de la red.
+- **P2 del Calendario:** la píldora dice «No se pudo» y cabe dentro de su tarjeta; el aria-label conserva «No se pudo publicar».
+- 0 errores de JavaScript y 0 desbordes.
