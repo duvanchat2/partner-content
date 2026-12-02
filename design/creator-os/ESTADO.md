@@ -38,6 +38,7 @@ Reglas de trabajo:
 | Mis redes · lo que falta de P1 (A16) | Línea de equipo, reconectar con un toque, desconectar con confirmación, vacío y error | ✅ **Aprobado** (`revisiones/REVISION-A16-MIS-REDES-CREATOR-OS.md`) |
 | Mis redes · texto repetido + aviso a otras pantallas (A17) | Quitar «Todavía no está conectada»; arreglar `__coNets` | ✅ **Aprobado** (revisión en la bitácora del 02-12) |
 | **Mi cerebro · cerebro low-poly animado** (A18) | three.js detrás de las zonas HTML | ⏳ **En el ejecutor** (ver §4) |
+| **Mi cerebro · zonas, núcleo, panel y conflictos** (A19–A21) | Propuesta MOUSTRO aprobada | ⏳ **En fila, en el ejecutor** (después de A18) |
 
 El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 23:55): el 6C con sus correcciones y A12–A14. `demo.mp4` no se versiona (`.gitignore`): viene en el zip.
 
@@ -71,6 +72,7 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - **A16** (dueño, 02-12-2026): Mis redes tiene la línea «qué hace tu equipo», reconectar con un toque («Reconectando…» 1,2 s), Desconectar con confirmación dentro de la tarjeta, el estado vacío y el paso de error en el modal (frames «vacio» y «error»). Textos aprobados en el brief de §4.
   - **A17** (dueño, 02-12-2026): Mis redes sin «Todavía no está conectada» en las redes sin conectar; `componentDidUpdate` sin `prevState` (support.js solo pasa `prevProps`), para que `__coNets` y el evento `co-nets` lleguen a Métricas y Ganadores.
   - **A18** (dueño, 02-12-2026): Mi cerebro tiene un fondo 3D low-poly (malla de triángulos con puntos, como `direccion/REF-CEREBRO-LOWPOLY.png`) (three.js, `archivos/cerebro3d.js`) detrás de las zonas HTML, con `select(k)` y `pulse('aprendi')` conectados a la pantalla; el SVG queda de respaldo y para «reducir movimiento». Reemplaza el video de Higgsfield de P2.
+  - **A19 · A20 · A21** (dueño, 02-12-2026; propuesta y textos aprobados): Mi cerebro con zonas en su región del cerebro, núcleo «Lo que aprendí», estados en palabras, `fingerprint` en Identidad, «Completar con el Director» y «Cambiar esto» (A19); panel del núcleo con lista completa, filtro, Editar, Fijar, Olvidar con Deshacer, enseñar a mano y los interruptores «Aprender solo» y «Preguntarme antes de guardar» (A20); aviso «Aprendí» con Deshacer y conflictos en Te preguntan con el evento `co-learn-resolve` (A21). Briefs en `direccion/BRIEFS-A19-A21-MI-CEREBRO.md`.
 - **Estados vs. contadores** (supervisor, 01-12; ajustado el 02-12): la píldora de humo con punto de color y texto blanco es para los estados de una pieza o de una red, y también para los contadores de las columnas de la Bandeja (así quedó en claude.ai; se acepta). Los números grandes (Calendario, Ganadores) y el contenido con color propio (Mi cerebro) pueden ir en color.
 - **Dónde se trabaja** (dueño, 02-12-2026): el proyecto vive en claude.ai (https://claude.ai/artifact/CGAYQ45DH28paFLz9yw29j); allí está la versión en vivo. **El único editor es el ejecutor del supervisor de la nube**: desde el 02-12 es la sesión «Creator OS · Ejecutor de diseño» (Duvan le puede hablar directo; el supervisor le manda instrucciones por mensajes entre sesiones). El ejecutor trabaja en la rama `diseno/creator-os-ejecutor`, publica en el artifact y avisa; el supervisor revisa e integra en `diseno/creator-os-visual`. El dueño ya no le pega briefs a Claude Design. Antes de editar, el ejecutor compara el artifact con el repo y, si no coinciden, se detiene. El supervisor revisa y sincroniza el repo.
 - **Se respetan del plan del equipo (PLAN-V2):**
@@ -80,7 +82,12 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - quedan «Estudio de video» y el chat con cada agente;
   - se quitan el dorado y los números en serif.
 
-## 4. Lo siguiente: Mi cerebro con cerebro low-poly animado en three.js (A18)
+## 4. Lo siguiente: Mi cerebro · A18 → A19 → A20 → A21 (en el ejecutor, en fila)
+
+- **A18** (malla low-poly animada): brief de abajo.
+- **A19, A20 y A21** (zonas y núcleo; panel para corregir y enseñar; Deshacer y conflictos): `direccion/BRIEFS-A19-A21-MI-CEREBRO.md`, aprobados por el dueño el 02-12-2026. Cada tanda va en su propio commit; el supervisor las revisa una por una.
+
+### A18
 
 El dueño decidió el 02-12-2026: **sin Higgsfield**; la animación va con un marco de animación en código. Elegido: three.js, que el proyecto ya usa (0.160.0 desde jsDelivr). Brief para el ejecutor:
 
@@ -339,3 +346,7 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
   - Propuesta A, agente automático con mando: aviso con Deshacer; núcleo central; reglas dentro de cada zona; panel con Editar, Fijar y Olvidar; enseñar a mano; 2 interruptores; conflictos en Te preguntan.
   - Propuesta B, zonas en su región real del cerebro, con `fingerprint` para Identidad, estados en palabras, «Completar con el Director» y «Cambiar esto».
 - Pendiente: el visto bueno del dueño a la propuesta y a los textos (§5 del documento). Orden sugerido de tandas: A19 → A20 → A21, después de A18.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · A19–A21 aprobados y enviados
+- El dueño aprobó `direccion/MI-CEREBRO-PROPUESTA.md` y sus textos. Escribí los 3 briefs en `direccion/BRIEFS-A19-A21-MI-CEREBRO.md`, registré A19–A21 en §3 y se los mandé al ejecutor para hacerlos en fila después de A18, con un commit por tanda.
+- Siguiente paso exacto: el ejecutor entrega A18, A19, A20 y A21; el supervisor revisa cada commit.
