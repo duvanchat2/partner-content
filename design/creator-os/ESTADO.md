@@ -35,7 +35,8 @@ Reglas de trabajo:
 | Correcciones del 6B + cambios del dueño | Guía, carga liviana, tipografía, cielo Mañana/Tarde/Noche y Facebook | ✅ Aprobado con 3 correcciones en Mis redes (`revisiones/REVISION-PC6C-CREATOR-OS.md`) + 5 más del complemento (`revisiones/REVISION-PC6C-COMPLEMENTO-CREATOR-OS.md`) |
 | 6C · correcciones (Mis redes + complemento) + A12–A14 | Las 8 correcciones; Listo «solo mirar», panel del día y Métricas por red | ✅ **Aprobado** sin correcciones (`revisiones/REVISION-PC6C2-CREATOR-OS.md`) |
 | Enlaces de ejemplo (A15) + contadores de humo + Mis redes alineada | Hecho en claude.ai + texto del aviso | ✅ **Aprobado y cerrado** |
-| **Mis redes · lo que falta de P1** (A16) | Línea de equipo, reconectar con un toque, desconectar con confirmación, vacío y error | ⏳ **En el ejecutor** (ver §4) |
+| Mis redes · lo que falta de P1 (A16) | Línea de equipo, reconectar con un toque, desconectar con confirmación, vacío y error | ✅ **Aprobado** (`revisiones/REVISION-A16-MIS-REDES-CREATOR-OS.md`) |
+| **Siguiente** | Decide el dueño | ⏳ |
 
 El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 23:55): el 6C con sus correcciones y A12–A14. `demo.mp4` no se versiona (`.gitignore`): viene en el zip.
 
@@ -275,3 +276,11 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Decisiones o propuestas nuevas: ninguna. La confirmación abierta hace más altas las 4 tarjetas (subgrid): se acepta para mantenerlas alineadas.
 - Archivos tocados: `archivos/Mis redes.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
 - Siguiente paso exacto: el supervisor revisa la rama `diseno/creator-os-ejecutor` y el artifact.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · revisión A16 (Mis redes)
+- Hecho:
+  - Revisé la entrega del ejecutor (`3fa08e3`): diff solo A16, artifact idéntico a la rama, flujos probados con teclado a 1440 y 1280 y con «reducir movimiento». **Aprobado.**
+  - Integré `diseno/creator-os-ejecutor` en `diseno/creator-os-visual` (fast-forward).
+- Pendiente nuevo (ya pasaba antes): los cambios de Mis redes no llegan a `__coNets` dentro de la app, así que Métricas y Ganadores no se enteran.
+- Propuesta al dueño: quitar «Todavía no está conectada» en las redes sin conectar (repite la idea).
+- Siguiente paso exacto: el dueño decide la propuesta y la próxima tanda.
