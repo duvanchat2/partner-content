@@ -57,7 +57,6 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
               </sc-if>
               <sc-if value="{{ c.noAccount }}">
                 <span style="width:48px; height:48px; flex:none; border-radius:50%; border:2px dashed #333333; display:flex; align-items:center; justify-content:center; color:#666666"><span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">person</span></span>
-                <span style="font-size:16px; color:#8a8a8a; font-weight:600">Todavía no está conectada</span>
               </sc-if>
             </div>
             <div style="display:flex; align-items:center; gap:10px; padding:12px 14px; border-radius:12px; background:#000000; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)">
@@ -181,7 +180,7 @@ class Component extends DCLogic {
   };
   timers = []; later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
   publish() { if (this.props.frame && this.props.frame !== 'live') return; const n = this.state.nets; window.__coNets = { instagram: n.instagram.st, tiktok: n.tiktok.st, youtube: n.youtube.st, facebook: n.facebook.st }; window.dispatchEvent(new CustomEvent('co-nets')); }
-  componentDidUpdate(pp, ps) { if (ps.nets !== this.state.nets) this.publish(); }
+  componentDidUpdate() { if (this.state.nets !== this._pubNets) { this._pubNets = this.state.nets; this.publish(); } }
   componentDidMount() {
     const g = window.__coNets; if (g && (!this.props.frame || this.props.frame === 'live')) this.setState(s => ({ nets: Object.fromEntries(Object.keys(s.nets).map(k => [k, { ...s.nets[k], st: g[k] || s.nets[k].st, upd: s.nets[k].upd || 'Actualizado hace 2 h', followers: s.nets[k].followers || 2140 }])) }));
     this.onR = () => this.setState({ w: window.innerWidth }); window.addEventListener('resize', this.onR); this.onEsc = (e) => { if (e.key === 'Escape' && this.state.conf) this.cancelOff(this.state.conf); }; window.addEventListener('keydown', this.onEsc); if (this.props.frame === 'flujo') this.iv = setInterval(() => this.setState(s => ({ confN: s.confN + 1 })), 2600); }

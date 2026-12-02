@@ -288,3 +288,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
   - Causa encontrada: `support.js` llama a `componentDidUpdate(prevProps)` sin el estado anterior, y Mis redes comparaba `ps.nets` (siempre undefined), así que `publish()` nunca corría. Es la única pantalla con ese patrón.
   - Escribí el brief en §4 y se lo mandé al ejecutor.
 - Siguiente paso exacto: el ejecutor entrega en su rama; el supervisor revisa e integra.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Mis redes · texto repetido y aviso a otras pantallas (A17)
+- Hecho: quité «Todavía no está conectada» junto al avatar vacío; cambié `componentDidUpdate` para que `publish()` corra de verdad (antes `ps` llegaba indefinido) y Métricas y Ganadores se enteren de conectar, reconectar y desconectar. Antes de editar, el sha256 de `Mis redes.dc.html` en el artifact coincidía con el de la rama (e0f2f043…). Probado dentro de la app a 1440 y 1280.
+- A medias o pendiente: nada del brief.
+- Decisiones o propuestas nuevas: ninguna.
+- Archivos tocados: `archivos/Mis redes.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa la rama `diseno/creator-os-ejecutor` y el artifact.
