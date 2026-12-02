@@ -40,6 +40,7 @@ Reglas de trabajo:
 | Mi cerebro · cerebro low-poly animado (A18) | three.js detrás de las zonas HTML | ✅ Entregado en `diseno/creator-os-ejecutor` (5b445af); revisado dentro de la auditoría. Falta integrarlo en esta rama cuando el dueño apruebe |
 | Mi cerebro · zonas, núcleo, panel y conflictos (A19–A21) | Propuesta MOUSTRO aprobada | ✅ Entregado (5b445af); 2 detalles P2 en la tanda 3 de la auditoría |
 | Auditoría · tanda 1 (P0) | Pedir cambios con nota, Director, carruseles, Calendario y Métricas | ✅ **Aprobada** con 2 P2 que pasan a la tanda 2 (`revisiones/REVISION-AUDITORIA-TANDA1.md`). En `diseno/creator-os-ejecutor` (a708311) |
+| Auditoría · tandas 2 y 3 (P1 y P2) | Mis redes, Estudio, teclado, Ayuda, 44 px, accesibilidad… | ✅ **Aprobadas** con 2 correcciones (`revisiones/REVISION-AUDITORIA-TANDA2-3.md`). En `diseno/creator-os-ejecutor` (8afaa7a) |
 | **Auditoría de producción (02-12)** | UX, UI y funcionamiento, 15 tareas de «Laura», 509 elementos | ⚠️ **LISTO CON CAMBIOS**: 4 P0, 8 P1 y 7 P2 → 3 tandas (`revisiones/AUDITORIA-PRODUCCION-2026-12-02.md`). Tanda 1 en §4 |
 
 El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 23:55): el 6C con sus correcciones y A12–A14. `demo.mp4` no se versiona (`.gitignore`): viene en el zip.
@@ -388,3 +389,8 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Tanda 2 (P1) enviada al ejecutor por su tarea programada, con las 2 correcciones de la tanda 1: el dato de «3 hábitos» alineado con el Calendario y el título de la portada del carrusel en blanco.
 - Son 7 puntos en lugar de 6, porque el dueño pidió sumar los 2 detalles.
 - Siguiente paso exacto: el ejecutor entrega «diseño: auditoría tanda 2 – P1»; el supervisor la revisa.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · revisión de las tandas 2 y 3 de la auditoría
+- 9d50285 y 8afaa7a: el sha256 de los 10 archivos coincide con el artifact v15. 0 errores y 0 desbordes a 1440 y 1280. **APROBADAS.**
+- 2 correcciones enviadas al ejecutor: (1) el dato de «3 hábitos» todavía no está alineado (la Vista previa dice 12:30 pm en Instagram; la red está fija en `Creator OS v2.dc.html:820`); (2) a 1280, el aviso de Ganadores tapa «Ver detalles» en 2 de 6 tarjetas.
+- La rama visual puede avanzar por fast-forward hasta la del ejecutor: falta el visto bueno del dueño.
