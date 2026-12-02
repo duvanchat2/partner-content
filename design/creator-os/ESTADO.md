@@ -42,6 +42,7 @@ Reglas de trabajo:
 | Auditoría · tanda 1 (P0) | Pedir cambios con nota, Director, carruseles, Calendario y Métricas | ✅ **Aprobada** con 2 P2 que pasan a la tanda 2 (`revisiones/REVISION-AUDITORIA-TANDA1.md`). En `diseno/creator-os-ejecutor` (a708311) |
 | Auditoría · tandas 2 y 3 (P1 y P2) | Mis redes, Estudio, teclado, Ayuda, 44 px, accesibilidad… | ✅ **Aprobadas** con 2 correcciones (`revisiones/REVISION-AUDITORIA-TANDA2-3.md`). En `diseno/creator-os-ejecutor` (8afaa7a) |
 | Auditoría · correcciones finales | Un solo dato para «3 hábitos»; aviso de Ganadores | ✅ **Aprobadas** (`revisiones/REVISION-AUDITORIA-CORRECCIONES-FINALES.md`) |
+| Redes, aprobación y publicación (A23) | B2–B7 con el modelo del motor (`datos-demo.js`) | ✅ **Aprobado e integrado** con 2 P2 (`revisiones/REVISION-A23.md`). Textos en PROPUESTA |
 | **Auditoría de producción (02-12)** | UX, UI y funcionamiento, 15 tareas de «Laura», 509 elementos | ✅ **Cerrada en diseño.** Las 3 tandas y las correcciones están integradas en esta rama (8ab7cde). Quedan el video dental y el WhatsApp, del dueño |
 
 El contenido actual de `archivos/` es el del artifact v16 (02-12-2026): el 6C más A12–A22 y las 3 tandas de la auditoría, integrado desde `diseno/creator-os-ejecutor` (d0ab5e5). `demo.mp4` no se versiona (`.gitignore`).
@@ -498,3 +499,8 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Decisiones o propuestas nuevas: 3 decisiones mías sobre datos de ejemplo, listadas en NOTAS («Decisiones mías»).
 - Archivos tocados: `archivos/datos-demo.js` (nuevo), `archivos/avisos-store.js`, `archivos/Avisos.dc.html`, `archivos/Creator OS v2.dc.html`, `archivos/Vista previa.dc.html`, `archivos/Calendario.dc.html`, `archivos/Mis redes.dc.html`, `archivos/Metricas.dc.html`, `archivos/Ganadores.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
 - Siguiente paso exacto: el supervisor revisa el commit de A23 (sha256 artifact contra rama, 1440 y 1280) y el dueño confirma los textos.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · revisión de A23
+- f88e05d: el sha256 de 9 archivos coincide con el artifact v19. B2–B7 pasan a 1440 y 1280, con 0 errores y 0 desbordes. **APROBADO** e integrado por fast-forward.
+- 2 P2: el handle no coincide en todas partes (`@dralaura` frente a «@dralaura.demo») y la píldora «No se pudo publicar» se corta en la semana del Calendario.
+- Siguiente paso exacto: el dueño confirma los 14 textos de A23; se avisa al director que A23 está en la rama.
