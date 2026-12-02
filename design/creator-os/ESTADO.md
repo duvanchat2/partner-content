@@ -332,3 +332,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 ### 2026-12-02 · Supervisor (Claude Code, nube) · A18 ajustado a la referencia low-poly
 - El dueño mandó una referencia (cerebro low-poly de triángulos con puntos, violeta → turquesa). La guardé en `direccion/REF-CEREBRO-LOWPOLY.png`.
 - Cambié los puntos 2 y 3 del brief: malla Delaunay de 250 a 400 vértices dentro de la silueta, en gradiente cobalto → cian; brasa (o el accent) solo en las chispas y en «Aprendí»; respiración de los vértices, vaivén de ±6° y pulsos que saltan por las aristas. El resto del brief (funcionalidad, respaldo SVG, reducir movimiento, rendimiento) queda igual.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · evaluación de Mi cerebro (MOUSTRO, Operar)
+- Hecho: evalué Mi cerebro en pantalla y escribí la propuesta en `direccion/MI-CEREBRO-PROPUESTA.md`.
+  - 9 problemas, entre ellos: «✕» borra sin Deshacer; «Y 19 cosas más» no se puede tocar; no se puede enseñar ni corregir a mano; «Lo que aprendí» como zona confunde; fracciones crípticas; el chip parece botón y no lo es; el ícono de Identidad no dice identidad.
+  - Propuesta A, agente automático con mando: aviso con Deshacer; núcleo central; reglas dentro de cada zona; panel con Editar, Fijar y Olvidar; enseñar a mano; 2 interruptores; conflictos en Te preguntan.
+  - Propuesta B, zonas en su región real del cerebro, con `fingerprint` para Identidad, estados en palabras, «Completar con el Director» y «Cambiar esto».
+- Pendiente: el visto bueno del dueño a la propuesta y a los textos (§5 del documento). Orden sugerido de tandas: A19 → A20 → A21, después de A18.
