@@ -377,3 +377,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Decisiones o propuestas nuevas: variantes gramaticales de textos aprobados («Faltan N cosas», frases del chat por zona), listadas en NOTAS.
 - Archivos tocados: `archivos/Mi cerebro.dc.html`, `archivos/cerebro3d.js`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
 - Siguiente paso exacto: A20.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · A20 · panel del núcleo
+- Hecho: panel «Lo que aprendí de ti» con campo para enseñar a mano, las 23 reglas con filtro (radiogroup), origen, Editar / Fijar / Olvidar con Deshacer de 5 s, menú «⋯» con los 2 interruptores, núcleo «En pausa», regla pendiente con «Preguntarme antes de guardar» y los frames `vacio-aprendi` y `error-guardar`. Antes de editar, `Mi cerebro.dc.html` coincidía con la rama (el artifact ya tenía A19).
+- A medias o pendiente: A21 (sigue en fila). Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: PROPUESTA de texto «¿Guardo esto?» (regla pendiente) y etiquetas de lectores de pantalla «Guardar», «Filtrar por zona», «Editar»; datos de ejemplo (23 reglas) listados en NOTAS.
+- Archivos tocados: `archivos/Mi cerebro.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: A21.

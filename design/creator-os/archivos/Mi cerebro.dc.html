@@ -24,6 +24,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
 @keyframes cb-core{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes cb-flash{0%{box-shadow:0 0 0 0 rgba(61,217,168,.8)}100%{box-shadow:0 0 0 16px rgba(61,217,168,0)}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:120ms!important;animation-iteration-count:1!important;animation-delay:0ms!important;transition-duration:120ms!important}@keyframes cb-in{from{opacity:0}to{opacity:1}}@keyframes cb-pop{from{opacity:0}to{opacity:1}}}
+input::placeholder{color:#8a8a8a;opacity:1}
 ::selection{background:color-mix(in srgb, var(--acc,#FFFFFF) 32%, transparent);color:#FFFFFF}
 *{caret-color:var(--acc,#FFFFFF);scrollbar-width:thin;scrollbar-color:#2E3647 transparent}
 </style>
@@ -112,9 +113,10 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
               </sc-for>
               {{ spark }}
               <sc-if value="{{ hasToast }}">
-                <div role="status" style="position:absolute; left:50%; top:8px; z-index:6; display:flex; align-items:center; gap:10px; padding:8px 18px 8px 8px; border-radius:999px; background:#141414; border:1px solid rgba(61,217,168,.45); box-shadow:0 16px 40px rgba(0,0,0,.45); white-space:nowrap; animation:cb-pop 220ms cubic-bezier(.2,.8,.2,1) forwards" aria-live="polite">
+                <div role="status" style="position:absolute; left:50%; top:8px; z-index:6; display:flex; align-items:center; gap:10px; padding:8px 18px 8px 8px; border-radius:999px; background:#141414; border:1px solid rgba(61,217,168,.45); box-shadow:0 16px 40px rgba(0,0,0,.45); max-width:calc(100% - 16px); box-sizing:border-box; white-space:nowrap; animation:cb-pop 220ms cubic-bezier(.2,.8,.2,1) forwards" aria-live="polite">
                   <span style="width:32px; height:32px; border-radius:50%; background:rgba(61,217,168,.18); color:#3DD9A8; display:flex; align-items:center; justify-content:center"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">auto_awesome</span></span>
-                  <span style="font-size:16px; font-weight:600">{{ toast }}</span>
+                  <span style="min-width:0; overflow:hidden; text-overflow:ellipsis; font-size:16px; font-weight:600">{{ toast }}</span>
+                  <sc-if value="{{ hasUndo }}"><span style="flex:none; color:#8a8a8a">·</span><button data-undo="1" onClick="{{ doUndo }}" style="flex:none; height:44px; margin:-6px -6px -6px 0; padding:0 14px; border:0; border-radius:999px; background:transparent; color:#FFFFFF; font-weight:700; font-size:16px; text-decoration:underline; cursor:pointer" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">Deshacer</button></sc-if>
                 </div>
               </sc-if>
             </sc-if>
@@ -139,8 +141,24 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
             <span style="font-size:14px; color:#8a8a8a; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ cur.sub }}</span>
           </div>
           <span style="padding:4px 12px; border-radius:999px; background:#1F1F1F; font-weight:700; font-size:14px; color:{{ cur.countFg }}">{{ cur.count }}</span>
+          <sc-if value="{{ cur.isCore }}">
+            <button data-menu-btn="1" onClick="{{ toggleMenu }}" aria-label="Más acciones" title="Más acciones" aria-expanded="{{ menuOpen }}" style="width:44px; height:44px; flex:none; border:0; border-radius:50%; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#8a8a8a; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05);color:#FFFFFF" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">more_horiz</span></button>
+          </sc-if>
           <button onClick="{{ closeSel }}" aria-label="Cerrar" style="width:44px; height:44px; flex:none; border:0; border-radius:50%; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#8a8a8a; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">close</span></button>
         </div>
+
+        <sc-if value="{{ menuShown }}">
+          <div role="group" aria-label="Más acciones" onKeyDown="{{ onMenuKey }}" style="display:flex; flex-direction:column; gap:2px; padding:6px 8px; border-radius:16px; background:#000000; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); animation:cb-in .2s cubic-bezier(.2,.8,.2,1)">
+            <sc-for list="{{ switches }}" as="sw" hint-placeholder-count="2">
+              <div style="display:flex; align-items:center; gap:12px; min-height:44px">
+                <span style="flex:1; min-width:0; font-weight:600">{{ sw.label }}</span>
+                <button role="switch" aria-checked="{{ sw.on }}" aria-label="{{ sw.label }}" data-switch="{{ sw.k }}" onClick="{{ sw.onToggle }}" style="width:56px; height:44px; flex:none; border:0; border-radius:12px; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
+                  <span style="position:relative; width:44px; height:26px; border-radius:999px; background:{{ sw.track }}; transition:background-color 160ms cubic-bezier(.2,.8,.2,1)"><span style="position:absolute; left:3px; top:3px; width:20px; height:20px; border-radius:50%; background:#FFFFFF; transform:translateX({{ sw.knob }}); transition:transform 160ms cubic-bezier(.2,.8,.2,1)"></span></span>
+                </button>
+              </div>
+            </sc-for>
+          </div>
+        </sc-if>
 
         <sc-if value="{{ cur.isEmpty }}">
           <div style="display:flex; flex-direction:column; align-items:center; gap:14px; padding:40px 12px; border:1px dashed rgba(255,255,255,.16); border-radius:16px; text-align:center">
@@ -233,17 +251,51 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
         </sc-if>
 
         <sc-if value="{{ show.aprendi }}">
-          <div style="display:flex; flex-direction:column; gap:8px">
-            <sc-for list="{{ learned }}" as="it" hint-placeholder-count="4">
-              <div style="display:flex; align-items:center; gap:12px; padding:10px 8px 10px 14px; border-radius:12px; background:#000000; border:1px solid {{ it.border }}; animation:{{ it.anim }}">
-                <span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; flex:none; overflow:hidden; line-height:1; color:#3DD9A8; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">auto_awesome</span>
-                <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px"><span style="font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">{{ it.t }}</span><span style="font-size:12px; color:#8a8a8a">{{ it.d }}</span></span>
-                <button onClick="{{ it.onForget }}" aria-label="Olvidar" title="Olvidar" style="width:44px; height:44px; flex:none; border:0; border-radius:50%; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#8a8a8a; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05);color:#F2545B" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">close</span></button>
+          <div style="display:flex; flex-direction:column; gap:16px">
+            <sc-if value="{{ saveError }}">
+              <div role="alert" style="display:flex; align-items:center; gap:10px; padding:6px 8px 6px 14px; border-radius:12px; background:rgba(242,84,91,.12); box-shadow:inset 0 0 0 1px rgba(242,84,91,.45)">
+                <span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; flex:none; overflow:hidden; line-height:1; color:#FF8A90; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">error</span>
+                <span style="flex:1; min-width:0; display:flex; align-items:center; flex-wrap:wrap; color:#FF8A90; font-weight:600">No pude guardarlo · <button onClick="{{ retrySave }}" style="height:44px; padding:0 8px; border:0; background:transparent; color:#FFFFFF; font-weight:700; font-size:16px; text-decoration:underline; cursor:pointer; border-radius:8px" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">Reintentar</button></span>
               </div>
-            </sc-for>
-            <span style="padding:4px 14px; font-size:14px; color:#8a8a8a; font-weight:600">Y {{ more }} cosas más</span>
+            </sc-if>
+            <div style="display:flex; align-items:center; gap:8px">
+              <input value="{{ teach }}" onChange="{{ onTeach }}" onKeyDown="{{ onTeachKey }}" placeholder="{{ teachPh }}" aria-label="{{ teachPh }}" style="flex:1; min-width:0; height:44px; padding:0 14px; border-radius:999px; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); background:#000000; font-size:16px; color:#FFFFFF" style-focus-visible="outline:none; box-shadow:inset 0 0 0 2px #fff"></input>
+              <button onClick="{{ sendTeach }}" aria-label="Enviar" title="Enviar" style="width:44px; height:44px; flex:none; border:0; border-radius:50%; background:#FFFFFF; color:#000000; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:#e6e6e6" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">send</span></button>
+            </div>
+            <div role="radiogroup" aria-label="Filtrar por zona" style="display:flex; flex-wrap:wrap; gap:8px">
+              <sc-for list="{{ filters }}" as="f" hint-placeholder-count="6">
+                <button role="radio" aria-checked="{{ f.on }}" onClick="{{ f.onPick }}" style="height:44px; padding:0 16px; border:0; border-radius:999px; background:{{ f.bg }}; color:{{ f.fg }}; font-weight:700; font-size:14px; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">{{ f.label }}</button>
+              </sc-for>
+            </div>
+            <sc-if value="{{ coreEmpty }}">
+              <div style="display:flex; flex-direction:column; align-items:center; gap:14px; padding:32px 12px; border:1px dashed rgba(255,255,255,.16); border-radius:16px; text-align:center">
+                <span style="width:56px; height:56px; border-radius:50%; background:#1F1F1F; color:#666666; display:flex; align-items:center; justify-content:center"><span style="font-family:'Material Symbols Rounded'; font-size:28px; width:28px; height:28px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 300,'GRAD' -25,'opsz' 24">auto_awesome</span></span>
+                <span style="font-size:16px; font-weight:600; text-wrap:balance">Todavía no aprendí nada. Cuando me corrijas, lo guardo aquí</span>
+              </div>
+            </sc-if>
+            <div style="display:flex; flex-direction:column; gap:8px">
+              <sc-for list="{{ items }}" as="it" hint-placeholder-count="5">
+                <div style="display:flex; align-items:center; gap:4px; padding:6px 6px 6px 14px; border-radius:12px; background:#000000; border:1px solid {{ it.border }}; animation:{{ it.anim }}">
+                  <span style="flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; padding:4px 0">
+                    <sc-if value="{{ it.pending }}"><span style="font-size:12px; font-weight:700; color:#F5A524">¿Guardo esto?</span></sc-if>
+                    <sc-if value="{{ it.editing }}"><input data-edit-input="1" value="{{ editVal }}" onChange="{{ onEditChange }}" onKeyDown="{{ it.onEditKey }}" aria-label="Editar" style="width:100%; box-sizing:border-box; height:44px; padding:0 12px; border-radius:12px; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.3); background:#141414; font-size:16px; color:#FFFFFF" style-focus-visible="outline:none; box-shadow:inset 0 0 0 2px #fff"></input></sc-if>
+                    <sc-if value="{{ it.notEditing }}"><span style="font-weight:600; text-wrap:pretty">{{ it.t }}</span></sc-if>
+                    <span style="font-size:12px; color:#8a8a8a">{{ it.d }}</span>
+                  </span>
+                  <button data-edit-btn="{{ it.id }}" onClick="{{ it.onEdit }}" aria-label="Editar" title="Editar" style="width:44px; height:44px; flex:none; border:0; border-radius:50%; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#8a8a8a; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05);color:#FFFFFF" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">edit</span></button>
+                  <sc-if value="{{ it.notPending }}">
+                    <button onClick="{{ it.onPin }}" aria-label="Fijar" title="Fijar" aria-pressed="{{ it.pinned }}" style="width:44px; height:44px; flex:none; border:0; border-radius:50%; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; color:{{ it.pinFg }}; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05);color:#FFFFFF" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' {{ it.pinFill }},'wght' 400,'GRAD' -25,'opsz' 20">push_pin</span></button>
+                  </sc-if>
+                  <sc-if value="{{ it.pending }}">
+                    <button onClick="{{ it.onSave }}" aria-label="Guardar" title="Guardar" style="width:44px; height:44px; flex:none; border:0; border-radius:50%; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#3DD9A8; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(61,217,168,.12)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">check</span></button>
+                  </sc-if>
+                  <button onClick="{{ it.onForget }}" aria-label="Olvidar" title="Olvidar" style="width:44px; height:44px; flex:none; border:0; border-radius:50%; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#8a8a8a; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05);color:#F2545B" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">close</span></button>
+                </div>
+              </sc-for>
+            </div>
           </div>
         </sc-if>
+
         <sc-if value="{{ cur.hasRules }}">
           <div style="display:flex; flex-direction:column; gap:8px">
             <span style="font-size:12px; font-weight:600; color:#8a8a8a">Lo que me enseñaste</span>
@@ -268,7 +320,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
   </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:760},&quot;frame&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;live&quot;,&quot;options&quot;:[&quot;live&quot;,&quot;reposo&quot;,&quot;hover&quot;,&quot;abierto&quot;,&quot;aprendi&quot;,&quot;vacio&quot;,&quot;capas&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Vista&quot;},&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;auto&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;desktop&quot;,&quot;mobile&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Vista&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#FFFFFF&quot;,&quot;options&quot;:[&quot;#FFFFFF&quot;,&quot;#2BB6A3&quot;,&quot;#F2795B&quot;,&quot;#9B8CFF&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Marca&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:760},&quot;frame&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;live&quot;,&quot;options&quot;:[&quot;live&quot;,&quot;reposo&quot;,&quot;hover&quot;,&quot;abierto&quot;,&quot;aprendi&quot;,&quot;vacio&quot;,&quot;capas&quot;,&quot;vacio-aprendi&quot;,&quot;error-guardar&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Vista&quot;},&quot;device&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;auto&quot;,&quot;options&quot;:[&quot;auto&quot;,&quot;desktop&quot;,&quot;mobile&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Vista&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#FFFFFF&quot;,&quot;options&quot;:[&quot;#FFFFFF&quot;,&quot;#2BB6A3&quot;,&quot;#F2795B&quot;,&quot;#9B8CFF&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Marca&quot;}}">
 const h = React.createElement;
 const NODES = [
   { k: 'identidad', name: 'Identidad', icon: 'fingerprint', x: 165, y: 262, have: 2, total: 2, sub: 'Qué vendes y a quién le hablas' },
@@ -283,17 +335,41 @@ const LINKS = [['identidad', 'contenido'], ['contenido', 'aprendi'], ['aprendi',
 const zoneOf = (t) => { const x = String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); return /musica|video|subtitulo/.test(x) ? 'video' : /color|logo|letra/.test(x) ? 'kit' : /palabra|decir|tono/.test(x) ? 'voz' : 'contenido'; };
 const ASK_CHANGE = { identidad: 'Quiero cambiar mi identidad: ', contenido: 'Quiero cambiar mi contenido: ', voz: 'Quiero cambiar mi voz: ', kit: 'Quiero cambiar mi kit visual: ', video: 'Quiero cambiar mi video: ' };
 const ASK_FILL = { identidad: 'Te paso lo que falta de mi identidad: ', contenido: 'Te paso lo que falta de mi contenido: ', voz: 'Te paso lo que falta de mi voz: ', kit: 'Te paso lo que falta de mi kit visual: ', video: 'Te paso lo que falta de mi video: ' };
+const Q = '"';
+const RULES = [
+  { z: 'video', t: 'Nada de música con letra', d: 'Lo dijiste en el chat · hace 2 días' },
+  { z: 'contenido', t: 'Mostrar el consultorio real, no fotos de banco', d: 'Lo dijiste en el chat · hace 4 días' },
+  { z: 'voz', t: 'Decir «tu sonrisa», no «tus dientes»', d: 'Lo dijiste en el chat · hace 1 semana' },
+  { z: 'video', t: 'Subtítulos siempre abajo', d: 'Al pedir cambios en ' + Q + '¿Duele el blanqueamiento?' + Q + ' · hace 2 semanas' },
+  { z: 'voz', t: 'Sin emojis', d: 'Lo dijiste en el chat · hace 4 días' },
+  { z: 'voz', t: 'Hablar de tú, nunca de usted', d: 'Lo dijiste en el chat · hace 3 semanas' },
+  { z: 'voz', t: 'Frases cortas, sin palabras técnicas', d: 'Al pedir cambios en ' + Q + 'Mito: el blanqueamiento daña el esmalte' + Q + ' · hace 5 días' },
+  { z: 'voz', t: 'Tono tranquilo, nunca de urgencia', d: 'Al pedir cambios en ' + Q + 'Antes y después de Ana' + Q + ' · hace 2 semanas' },
+  { z: 'voz', t: 'Decir «consulta», no «cita médica»', d: 'Lo dijiste en el chat · hace 1 mes' },
+  { z: 'video', t: 'Subtítulos blancos, de 2 líneas como máximo', d: 'Al pedir cambios en ' + Q + 'Caso real: la sonrisa de Ana' + Q + ' · hace 3 semanas' },
+  { z: 'video', t: 'Cortes rápidos al inicio, nunca más de 3 segundos sin cambio', d: 'Lo dijiste en el chat · hace 1 mes' },
+  { z: 'video', t: 'Grabar con luz natural, cerca de la ventana', d: 'Lo dijiste en el chat · hace 6 días' },
+  { z: 'video', t: 'Terminar con tu llamado a la acción en pantalla', d: 'Al pedir cambios en ' + Q + 'Mito: el blanqueamiento daña el esmalte' + Q + ' · hace 1 semana' },
+  { z: 'video', t: 'Música suave de fondo, a volumen bajo', d: 'Lo dijiste en el chat · hace 3 semanas' },
+  { z: 'contenido', t: 'Un solo mito por video, no tres', d: 'Al pedir cambios en ' + Q + '3 mitos del blanqueamiento' + Q + ' · hace 9 días' },
+  { z: 'contenido', t: 'No prometer resultados exactos', d: 'Lo dijiste en el chat · hace 2 semanas' },
+  { z: 'contenido', t: 'Los casos reales, siempre con permiso de la paciente', d: 'Lo dijiste en el chat · hace 3 semanas' },
+  { z: 'contenido', t: 'Cerrar con «Escríbeme SONRISA»', d: 'Lo dijiste en el chat · hace 1 mes' },
+  { z: 'contenido', t: 'Publicar los martes y jueves en la tarde', d: 'Lo dijiste en el chat · hace 5 semanas' },
+  { z: 'kit', t: 'Verde agua #2BB6A3 como color principal', d: 'Al pedir cambios en ' + Q + 'Portada: Mito #1' + Q + ' · hace 2 semanas' },
+  { z: 'kit', t: 'Letra Inter en todos los textos', d: 'Lo dijiste en el chat · hace 3 semanas' },
+  { z: 'kit', t: 'El logo siempre abajo a la derecha', d: 'Lo dijiste en el chat · hace 1 mes' },
+  { z: 'identidad', t: 'Le hablo a personas de 25 a 45 que no sonríen en fotos', d: 'Lo dijiste en el chat · hace 6 semanas' }
+];
+const FILTERS = [['todo', 'Todo'], ['voz', 'Voz'], ['video', 'Video'], ['contenido', 'Contenido'], ['kit', 'Kit visual'], ['identidad', 'Identidad']];
+const TEACH_PH = 'Enséñale algo: ' + Q + 'nunca uses…' + Q;
 const BANNED = ['Resultados exactos', 'Sangre', 'Hablar mal de colegas', 'Precios en videos'];
 
 class Component extends DCLogic {
   state = {
     sel: null, hover: null, w: window.innerWidth, reduce: matchMedia('(prefers-reduced-motion: reduce)').matches,
-    count: 23, learnN: 0, sparking: false, flash: false, toast: null, partner: false,
-    learned: [
-      { id: 1, t: 'Nada de música con letra', d: 'Hace 2 días', z: 'video' },
-      { id: 2, t: 'Mostrar el consultorio real, no fotos de banco', d: 'Hace 4 días', z: 'contenido' },
-      { id: 3, t: 'Decir «tu sonrisa», no «tus dientes»', d: 'Hace 1 semana', z: 'voz' },
-      { id: 4, t: 'Subtítulos siempre abajo', d: 'Hace 2 semanas', z: 'video' }]
+    learnN: 0, sparking: false, flash: false, toast: null, partner: false,
+    learned: RULES.map((r, i) => ({ id: i + 1, ...r })), auto: true, askFirst: false, filter: 'todo', editId: null, editVal: '', teach: '', menu: false, undo: null, saveError: null
   };
   timers = []; boxRef = React.createRef(); brainRef = React.createRef();
   later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
@@ -301,8 +377,10 @@ class Component extends DCLogic {
     this.onR = () => this.setState({ w: window.innerWidth }); window.addEventListener('resize', this.onR);
     this.ro = new ResizeObserver(() => { const el = this.boxRef.current; if (!el) return; const w = el.clientWidth, hh = el.clientHeight; if (!this.state.box || Math.abs(this.state.box.w - w) > 1 || Math.abs(this.state.box.h - hh) > 1) this.setState({ box: { w, h: hh } }); });
     if (this.boxRef.current) this.ro.observe(this.boxRef.current);
-    this.onLearn = (e) => this.learn((e.detail && e.detail.text) || 'No usar la palabra «partner»');
+    this.onLearn = (e) => { if (!this.state.auto) return; this.learn((e.detail && e.detail.text) || 'No usar la palabra «partner»'); };
     const f = this.props.frame;
+    if (f === 'vacio-aprendi') this.setState({ learned: [] });
+    if (f === 'error-guardar') this.setState({ saveError: { text: 'No usar la palabra «partner»' } });
     if (!f || f === 'live') window.addEventListener('co-learn', this.onLearn);
     this.later(() => this.sync3d(), 60);
     if (f === 'aprendi') { const loop = () => { this.learn('No usar la palabra «partner»', true); }; this.later(loop, 600); this.iv = setInterval(loop, 5200); }
@@ -331,19 +409,43 @@ class Component extends DCLogic {
       if (this.acc3d !== this.lastAcc) { this.lastAcc = this.acc3d; this.b3d.setAccent(this.acc3d); }
     }
   }
-  componentWillUnmount() { if (this.b3d) { this.b3d.destroy(); this.b3d = null; } this.el3d = null; this.ro && this.ro.disconnect(); window.removeEventListener('resize', this.onR); window.removeEventListener('co-learn', this.onLearn); this.timers.forEach(clearTimeout); clearInterval(this.iv); }
-  learn(text, demo) {
+  componentWillUnmount() { if (this.b3d) { this.b3d.destroy(); this.b3d = null; } this.el3d = null; this.ro && this.ro.disconnect(); window.removeEventListener('resize', this.onR); window.removeEventListener('co-learn', this.onLearn); clearTimeout(this.ut); this.timers.forEach(clearTimeout); clearInterval(this.iv); }
+  focusSel(sel, ms) { this.later(() => { const el = document.querySelector(sel); if (el) el.focus(); }, ms || 50); }
+  learn(text, demo, manual) {
     if (this.state.sparking) return;
     const zone = zoneOf(text);
     this.setState(s => ({ learnN: s.learnN + 1, sparking: true }));
-    this.later(() => this.setState(s => ({
-      flash: true, count: s.count + 1, partner: /partner/i.test(text) || s.partner,
-      toast: 'Aprendí: ' + text.charAt(0).toLowerCase() + text.slice(1),
-      learned: [{ id: Date.now(), t: text, d: 'Ahora', isNew: true, z: zone }, ...s.learned.filter(x => x.t !== text)]
-    })), 1100);
+    this.later(() => this.setState(s => {
+      /* PROPUESTA (A20): con «Preguntarme antes de guardar» la regla queda pendiente con la pregunta «¿Guardo esto?» */
+      const pend = s.askFirst && !manual;
+      return {
+        flash: true, partner: /partner/i.test(text) || s.partner,
+        toast: pend ? s.toast : 'Aprendí: ' + text.charAt(0).toLowerCase() + text.slice(1),
+        learned: [{ id: Date.now(), t: text, d: 'Ahora', isNew: true, z: zone, ...(pend ? { pending: true } : {}) }, ...s.learned.filter(x => x.t !== text)]
+      };
+    }), 1100);
     this.later(() => { if (this.b3d) this.b3d.pulse(zone); }, 1100);
     this.later(() => this.setState({ flash: false }), 2000);
-    this.later(() => this.setState(s => ({ toast: null, sparking: false, ...(demo ? { count: 23, learned: s.learned.filter(x => !x.isNew), partner: false } : {}) })), 4200);
+    this.later(() => this.setState(s => ({ toast: null, sparking: false, ...(demo ? { learned: s.learned.filter(x => !x.isNew), partner: false } : {}) })), 4200);
+  }
+  forget(x) {
+    const idx = this.state.learned.findIndex(y => y.id === x.id); clearTimeout(this.ut);
+    this.setState(st => ({ learned: st.learned.filter(y => y.id !== x.id), undo: { rule: x, idx, text: x.t } }));
+    this.ut = setTimeout(() => this.setState({ undo: null }), 5000); this.focusSel('[data-undo]', 60);
+  }
+  doUndo() {
+    const u = this.state.undo; if (!u) return; clearTimeout(this.ut);
+    this.setState(st => { const l = [...st.learned]; l.splice(Math.min(u.idx, l.length), 0, u.rule); return { learned: l, undo: null }; });
+    this.focusSel('[data-edit-btn="' + u.rule.id + '"]', 60);
+  }
+  commitEdit(id) {
+    const v = this.state.editVal.trim();
+    this.setState(st => ({ learned: st.learned.map(y => y.id === id ? { ...y, t: v || y.t } : y), editId: null })); this.focusSel('[data-edit-btn="' + id + '"]', 40);
+  }
+  cancelEdit(id) { this.setState({ editId: null }); this.focusSel('[data-edit-btn="' + id + '"]', 40); }
+  teachNow() {
+    const raw = this.state.teach.trim(); if (!raw) return;
+    this.setState({ teach: '' }); this.learn(raw.charAt(0).toUpperCase() + raw.slice(1), false, true);
   }
   renderVals() {
     const s = this.state, p = this.props;
@@ -353,8 +455,9 @@ class Component extends DCLogic {
     const accent = p.accent ?? '#FFFFFF';
     const capas = frame === 'capas';
     const videoEmpty = frame === 'vacio';
-    const sel = s.sel ?? (frame === 'abierto' ? 'contenido' : frame === 'vacio' ? 'video' : null);
+    const sel = s.sel ?? (frame === 'abierto' ? 'contenido' : frame === 'vacio' ? 'video' : (frame === 'vacio-aprendi' || frame === 'error-guardar') ? 'aprendi' : null);
     const hover = s.hover ?? (frame === 'hover' ? 'voz' : null);
+    const saved = s.learned.filter(x => !x.pending), count = saved.length;
     const nodes0 = NODES.map(n => n.k === 'video' && videoEmpty ? { ...n, have: 0 } : n);
     const known = nodes0.filter(n => !n.learned);
     const pct = Math.floor(known.reduce((a, n) => a + n.have, 0) / known.reduce((a, n) => a + n.total, 0) * 100);
@@ -365,16 +468,17 @@ class Component extends DCLogic {
       const empty = !n.learned && n.have === 0, act = sel === n.k, hov = hover === n.k, fl = s.flash && n.k === 'aprendi';
       const compact = m || (s.box && !capas && Math.min(s.box.w, s.box.h * 640 / 600) < 560);
       const miss = n.learned ? 0 : n.total - n.have, size = n.learned ? 56 : 44, ring = act || hov ? '0 0 0 2px #FFFFFF, ' : '';
-      const glass = n.learned ? 'rgba(61,217,168,.16)' : 'rgba(255,255,255,.08)', hair = n.learned ? 'inset 0 0 0 1px rgba(61,217,168,.55), 0 0 24px rgba(61,217,168,.25)' : 'inset 0 0 0 1px rgba(255,255,255,.18)';
+      const paused = n.learned && !s.auto, flat = 'rgba(255,255,255,.06)';
+      const glass = paused ? flat : n.learned ? 'rgba(61,217,168,.16)' : 'rgba(255,255,255,.08)', hair = n.learned && !paused ? 'inset 0 0 0 1px rgba(61,217,168,.55), 0 0 24px rgba(61,217,168,.25)' : 'inset 0 0 0 1px rgba(255,255,255,.18)';
       return {
         ...n, left: (n.x / 640 * 100).toFixed(2) + '%', top: (n.y / 600 * 100).toFixed(2) + '%',
         scale: hov ? 1.08 : 1, z: hov || act ? 3 : 2, size: size + 'px', half: (-size / 2) + 'px', orig: (size / 2) + 'px', iconPx: n.learned ? '24px' : '20px',
-        bg: `linear-gradient(${glass}, ${glass}), rgba(10,10,10,.55)`, fg: empty ? '#8a8a8a' : n.learned ? '#3DD9A8' : '#FFFFFF',
+        bg: `linear-gradient(${glass}, ${glass}), rgba(10,10,10,.55)`, fg: paused || empty ? '#8a8a8a' : n.learned ? '#3DD9A8' : '#FFFFFF',
         shadow: ring + hair,
-        anim: fl ? 'cb-flash .9s cubic-bezier(.2,.8,.2,1) 2' : (n.learned && !s.reduce ? 'cb-core 2.4s ease-in-out infinite' : 'none'),
+        anim: fl ? 'cb-flash .9s cubic-bezier(.2,.8,.2,1) 2' : (n.learned && !s.reduce && s.auto ? 'cb-core 2.4s ease-in-out infinite' : 'none'),
         showName: !compact || hov || act,
-        state: n.learned ? String(s.count) : miss === 0 ? 'Completo' : miss === 1 ? 'Falta 1 cosa' : 'Faltan ' + miss + ' cosas',
-        dot: n.learned || miss === 0 ? '#3DD9A8' : '#F5A524',
+        state: n.learned ? (s.auto ? String(count) : 'En pausa') : miss === 0 ? 'Completo' : miss === 1 ? 'Falta 1 cosa' : 'Faltan ' + miss + ' cosas',
+        dot: n.learned ? (s.auto ? '#3DD9A8' : '#8a8a8a') : miss === 0 ? '#3DD9A8' : '#F5A524',
         svgStroke: empty ? '#3a3a3a' : n.learned ? '#3DD9A8' : accent,
         onClick: () => this.setState(x => ({ sel: (x.sel ?? sel) === n.k ? (frame === 'live' ? null : '__none') : n.k })),
         onEnter: () => this.setState({ hover: n.k }), onLeave: () => this.setState({ hover: '__none' })
@@ -391,14 +495,14 @@ class Component extends DCLogic {
 
     const selN = sel && byK[sel];
     const cur = selN ? {
-      ...selN, isEmpty: !selN.learned && selN.have === 0,
-      count: selN.learned ? String(s.count) : `${selN.have}/${selN.total}`,
-      isZone: !selN.learned && selN.have > 0, missing: !selN.learned && selN.have < selN.total && selN.have > 0, hasRules: !selN.learned && s.learned.some(x => x.z === selN.k),
+      ...selN, name: selN.learned ? 'Lo que aprendí de ti' : selN.name, isCore: !!selN.learned, isEmpty: !selN.learned && selN.have === 0,
+      count: selN.learned ? String(count) : `${selN.have}/${selN.total}`,
+      isZone: !selN.learned && selN.have > 0, missing: !selN.learned && selN.have < selN.total && selN.have > 0, hasRules: !selN.learned && saved.some(x => x.z === selN.k),
       tileBg: selN.learned ? 'rgba(61,217,168,.16)' : (selN.have === 0 ? '#1F1F1F' : `color-mix(in oklch, ${accent} 18%, transparent)`),
       tileFg: selN.learned ? '#3DD9A8' : (selN.have === 0 ? '#666666' : accent),
       countFg: selN.learned ? '#3DD9A8' : (selN.have === 0 ? '#8a8a8a' : accent)
     } : {};
-    const zoneRules = selN && !selN.learned ? s.learned.filter(x => x.z === selN.k) : [];
+    const zoneRules = selN && !selN.learned ? saved.filter(x => x.z === selN.k) : [];
     const showK = (k) => !!selN && sel === k && !cur.isEmpty;
 
     const full = { main: true, ring: true, outline: true, folds: true, syn: true, nodesSvg: true, w: '100%', radius: '0', bg: 'transparent' };
@@ -421,14 +525,32 @@ class Component extends DCLogic {
     if (!capas && !m && s.box) full.w = Math.max(200, Math.floor(Math.min(s.box.w, (s.box.h - 4) * 640 / 600))) + 'px';
 
     const banned = [...BANNED.map(t => ({ text: t, anim: 'none' })), ...(s.partner ? [{ text: '«Partner»', anim: 'cb-in .3s cubic-bezier(.2,.8,.2,1)' }] : [])];
-    const learned = s.learned.map(x => ({ ...x, border: x.isNew ? 'rgba(61,217,168,.5)' : '#232A38', anim: x.isNew ? 'cb-in .3s cubic-bezier(.2,.8,.2,1)' : 'none', onForget: () => this.setState(st => ({ learned: st.learned.filter(y => y.id !== x.id), count: st.count - 1 })) }));
+    const order = (x, y) => (y.pending ? 1 : 0) - (x.pending ? 1 : 0) || (y.pinned ? 1 : 0) - (x.pinned ? 1 : 0);
+    const items = [...(s.filter === 'todo' ? s.learned : s.learned.filter(x => x.z === s.filter))].sort(order).map(x => ({
+      ...x, editing: s.editId === x.id, notEditing: s.editId !== x.id, notPending: !x.pending, pinFill: x.pinned ? 1 : 0, pinFg: x.pinned ? '#FFFFFF' : '#8a8a8a',
+      border: x.pending ? 'rgba(245,165,36,.55)' : x.isNew ? 'rgba(61,217,168,.5)' : '#232A38', anim: x.isNew ? 'cb-in .3s cubic-bezier(.2,.8,.2,1)' : 'none',
+      onEdit: () => { this.setState({ editId: x.id, editVal: x.t }); this.focusSel('[data-edit-input]', 40); },
+      onPin: () => this.setState(st => ({ learned: st.learned.map(y => y.id === x.id ? { ...y, pinned: !y.pinned } : y) })),
+      onSave: () => this.setState(st => ({ learned: st.learned.map(y => y.id === x.id ? { ...y, pending: false, isNew: true } : y) })),
+      onForget: () => this.forget(x),
+      onEditKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.commitEdit(x.id); } else if (e.key === 'Escape') { e.stopPropagation(); this.cancelEdit(x.id); } }
+    }));
+    const filters = FILTERS.map(([k, label]) => ({ label, on: s.filter === k, bg: s.filter === k ? '#FFFFFF' : 'rgba(255,255,255,.10)', fg: s.filter === k ? '#000000' : '#FFFFFF', onPick: () => this.setState({ filter: k }) }));
+    const switches = [['auto', 'Aprender solo', s.auto], ['askFirst', 'Preguntarme antes de guardar', s.askFirst]].map(([k, label, on]) => ({ k, label, on, track: on ? '#3DD9A8' : 'rgba(255,255,255,.18)', knob: on ? '18px' : '0px', onToggle: () => this.setState(st => ({ [k]: !st[k] })) }));
+
 
     return {
-      boxRef: this.boxRef, brainRef: this.brainRef, accent, L, pct, count: s.count, notCapas: !capas, panels, nodes, synapses, pulses: !s.reduce && (frame === 'live' || frame === 'aprendi' || frame === 'capas'),
-      ringDash: `${pct} 100`, spark, hasToast: !!s.toast, toast: s.toast,
+      boxRef: this.boxRef, brainRef: this.brainRef, accent, L, pct, count, notCapas: !capas, panels, nodes, synapses, pulses: !s.reduce && (frame === 'live' || frame === 'aprendi' || frame === 'capas'),
+      ringDash: `${pct} 100`, spark, hasToast: !!(s.toast || s.undo), toast: s.undo ? Q + s.undo.text + Q : s.toast,
       hasSel: !!selN && !capas, cur, closeSel: () => this.setState({ sel: frame === 'live' ? null : '__none' }),
       show: { identidad: showK('identidad'), voz: showK('voz'), contenido: showK('contenido'), kit: showK('kit'), video: showK('video'), aprendi: showK('aprendi') },
-      banned, learned, more: Math.max(0, s.count - s.learned.length),
+      banned,
+      toggleMenu: () => this.setState(st => ({ menu: !st.menu })), menuShown: !!selN && !!selN.learned && s.menu, menuOpen: s.menu, switches,
+      onMenuKey: (e) => { if (e.key === 'Escape') { e.stopPropagation(); this.setState({ menu: false }); this.focusSel('[data-menu-btn]', 40); } },
+      teach: s.teach, teachPh: TEACH_PH, onTeach: (e) => this.setState({ teach: e.target.value }), onTeachKey: (e) => { if (e.key === 'Enter') { e.preventDefault(); this.teachNow(); } }, sendTeach: () => this.teachNow(),
+      filters, items, coreEmpty: s.learned.length === 0, editVal: s.editVal, onEditChange: (e) => this.setState({ editVal: e.target.value }),
+      saveError: !!s.saveError, retrySave: () => this.setState(st => st.saveError ? { saveError: null, learned: [{ id: Date.now(), t: st.saveError.text, d: 'Ahora', isNew: true, z: zoneOf(st.saveError.text) }, ...st.learned] } : null),
+      hasUndo: !!s.undo, doUndo: () => this.doUndo(),
       askChat: () => window.dispatchEvent(new CustomEvent('co-focus-chat')),
       openCore: () => this.setState({ sel: 'aprendi' }), zoneRules,
       askFill: () => window.dispatchEvent(new CustomEvent('co-focus-chat', { detail: { text: ASK_FILL[sel] } })),
