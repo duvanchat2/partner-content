@@ -6,6 +6,6 @@ services:
     restart: unless-stopped
     env_file: /opt/creatoros-meta/.env      # claves: fuera del repo, permisos 600
     ports: ["127.0.0.1:8800:8800"]
-    volumes: ["creatoros-meta-data:/data"]
+    volumes: ["creatoros-meta-data:/data", "/var/www/creatoros-media:/media"]
 volumes:
   creatoros-meta-data:

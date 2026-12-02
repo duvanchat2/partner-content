@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 import html
+import os
+import re
 import time
+import uuid
 from typing import Literal
 
-from fastapi import Depends, FastAPI, Header, HTTPException, Query
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, UploadFile
 from fastapi.responses import HTMLResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
@@ -157,6 +160,45 @@ def create_app(ctx: Ctx | None = None) -> FastAPI:
         data["al"] = int(time.time() * 1000)
         return data
 
+    # ---------- archivos: la oficina sube aquí lo aprobado y Meta lo descarga por https ----------
+    EXT = {"image/jpeg": ".jpg", "image/png": ".png", "video/mp4": ".mp4", "video/quicktime": ".mov"}
+    MAX = 1024 * 1024 * 1024  # 1 GB (límite de Meta para reels)
+
+    @app.post("/v1/{cid}/media")
+    def subir(cid: str, archivo: UploadFile = File(...), c: Ctx = Depends(autorizado)):
+        if not c.s.media_base:
+            raise HTTPException(503, "Falta MEDIA_BASE en el servidor")
+        ext = EXT.get((archivo.content_type or "").split(";")[0].strip())
+        if not ext:
+            raise HTTPException(415, "Solo JPG, PNG, MP4 o MOV")
+        carpeta = os.path.join(c.s.media_dir, re.sub(r"[^a-zA-Z0-9_-]", "", cid) or "x")
+        os.makedirs(carpeta, exist_ok=True)
+        nombre = uuid.uuid4().hex + ext
+        ruta, total = os.path.join(carpeta, nombre), 0
+        with open(ruta, "wb") as f:
+            while chunk := archivo.file.read(1024 * 1024):
+                total += len(chunk)
+                if total > MAX:
+                    f.close()
+                    os.remove(ruta)
+                    raise HTTPException(413, "Archivo muy grande (máx. 1 GB)")
+                f.write(chunk)
+        return {"ok": True, "url": f"{c.s.media_base}/{os.path.basename(carpeta)}/{nombre}", "bytes": total,
+                "vence_horas": c.s.media_horas}
+
+    def limpiar_media(c: Ctx) -> int:
+        borrados, limite = 0, time.time() - c.s.media_horas * 3600
+        for raiz, _, files in os.walk(c.s.media_dir):
+            for n in files:
+                f = os.path.join(raiz, n)
+                try:
+                    if os.path.getmtime(f) < limite:
+                        os.remove(f)
+                        borrados += 1
+                except OSError:
+                    pass
+        return borrados
+
     # ---------- mantenimiento (cron diario dentro del contenedor) ----------
     @app.post("/interno/renovar")
     def renovar(x_creatoros_admin: str | None = Header(None), c: Ctx = Depends(get)):
@@ -173,7 +215,7 @@ def create_app(ctx: Ctx | None = None) -> FastAPI:
                 if e.token_invalido:
                     c.store.set_state(a["cid"], a["red"], "sesion_caida")
                     caidas += 1
-        return {"revisadas": hechos, "sesiones_caidas": caidas}
+        return {"revisadas": hechos, "sesiones_caidas": caidas, "archivos_borrados": limpiar_media(c)}
 
     return app
 
