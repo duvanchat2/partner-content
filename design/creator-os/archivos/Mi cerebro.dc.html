@@ -45,12 +45,15 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
       <sc-for list="{{ panels }}" as="pn" hint-placeholder-count="1">
         <div style="display:flex; flex-direction:column; gap:12px; align-items:center; min-width:0; width:100%">
           <div style="position:relative; width:{{ pn.w }}; aspect-ratio:640 / 600; flex:none; border-radius:{{ pn.radius }}; background:{{ pn.bg }}">
+            <sc-if value="{{ pn.main }}">
+              <div ref="{{ brainRef }}" aria-hidden="true" style="position:absolute; inset:0; pointer-events:none"></div>
+            </sc-if>
             <svg viewBox="0 0 640 600" aria-label="Cerebro de tu marca" style="position:absolute; inset:0; width:100%; height:100%; overflow:visible">
               <sc-if value="{{ pn.ring }}">
                 <circle cx="320" cy="300" r="285" fill="none" style="stroke:#232A38; stroke-width:6"></circle>
                 <circle cx="320" cy="300" r="285" fill="none" pathLength="100" transform="rotate(-90 320 300)" style="stroke:var(--acc,#FFFFFF); stroke-width:6; stroke-linecap:round; stroke-dasharray:{{ ringDash }}; transition:stroke-dasharray .6s cubic-bezier(.2,.8,.2,1)"></circle>
               </sc-if>
-              <g transform="translate(18 60)">
+              <g transform="translate(18 60)" style="opacity:{{ pn.svgOp }}; transition:opacity 400ms cubic-bezier(.2,.8,.2,1)">
                 <sc-if value="{{ pn.outline }}">
                   <g style="fill:none; stroke:var(--acc,#FFFFFF); stroke-width:8; filter:blur(4px); opacity:.3; animation:cb-beat 2.6s ease-in-out infinite">
                     <path d="M120,315 C80,280 78,190 120,130 C160,70 250,40 340,45 C430,48 510,95 535,170 C555,230 540,290 500,315 C470,335 430,330 400,338 C360,350 300,345 260,335 C220,345 160,340 120,315 Z"></path>
@@ -265,7 +268,7 @@ class Component extends DCLogic {
       { id: 3, t: 'Decir «tu sonrisa», no «tus dientes»', d: 'Hace 1 semana' },
       { id: 4, t: 'Subtítulos siempre abajo', d: 'Hace 2 semanas' }]
   };
-  timers = []; boxRef = React.createRef();
+  timers = []; boxRef = React.createRef(); brainRef = React.createRef();
   later(fn, ms) { this.timers.push(setTimeout(fn, ms)); }
   componentDidMount() {
     this.onR = () => this.setState({ w: window.innerWidth }); window.addEventListener('resize', this.onR);
@@ -274,12 +277,30 @@ class Component extends DCLogic {
     this.onLearn = (e) => this.learn((e.detail && e.detail.text) || 'No usar la palabra «partner»');
     const f = this.props.frame;
     if (!f || f === 'live') window.addEventListener('co-learn', this.onLearn);
+    this.later(() => this.sync3d(), 60);
     if (f === 'aprendi') { const loop = () => { this.learn('No usar la palabra «partner»', true); }; this.later(loop, 600); this.iv = setInterval(loop, 5200); }
   }
-  componentWillUnmount() { this.ro && this.ro.disconnect(); window.removeEventListener('resize', this.onR); window.removeEventListener('co-learn', this.onLearn); this.timers.forEach(clearTimeout); clearInterval(this.iv); }
+  componentDidUpdate() { this.sync3d(); }
+  sync3d() {
+    const el = this.brainRef.current;
+    if (el && this.el3d !== el) {
+      this.el3d = el; if (this.b3d) { this.b3d.destroy(); this.b3d = null; }
+      const tok = el, t0 = performance.now();
+      import(new URL('cerebro3d.js', document.baseURI).href).then(mod => mod.mountBrain(el, { accent: this.acc3d })).then(b => {
+        if (this.el3d !== tok) { b.destroy(); return; }
+        this.b3d = b; this.lastHl = undefined; window.__coBrainMs = Math.round(performance.now() - t0); this.setState({ ready3d: true });
+      }).catch(e => { console.warn('Cerebro 3D no disponible, se queda el dibujo', e); this.el3d = tok; this.setState({ ready3d: false }); });
+    } else if (!el && this.el3d) { this.el3d = null; if (this.b3d) { this.b3d.destroy(); this.b3d = null; } if (this.state.ready3d) this.setState({ ready3d: false }); }
+    else if (this.b3d) {
+      if (this.hl3d !== this.lastHl) { this.lastHl = this.hl3d; this.b3d.select(this.hl3d); }
+      if (this.acc3d !== this.lastAcc) { this.lastAcc = this.acc3d; this.b3d.setAccent(this.acc3d); }
+    }
+  }
+  componentWillUnmount() { if (this.b3d) { this.b3d.destroy(); this.b3d = null; } this.el3d = null; this.ro && this.ro.disconnect(); window.removeEventListener('resize', this.onR); window.removeEventListener('co-learn', this.onLearn); this.timers.forEach(clearTimeout); clearInterval(this.iv); }
   learn(text, demo) {
     if (this.state.sparking) return;
     this.setState(s => ({ learnN: s.learnN + 1, sparking: true }));
+    if (this.b3d) this.b3d.pulse('aprendi');
     this.later(() => this.setState(s => ({
       flash: true, count: s.count + 1, partner: /partner/i.test(text) || s.partner,
       toast: 'Aprendí: ' + text.charAt(0).toLowerCase() + text.slice(1),
@@ -302,6 +323,7 @@ class Component extends DCLogic {
     const known = nodes0.filter(n => !n.learned);
     const pct = Math.floor(known.reduce((a, n) => a + n.have, 0) / known.reduce((a, n) => a + n.total, 0) * 100);
     const byK = Object.fromEntries(nodes0.map(n => [n.k, n]));
+    this.hl3d = byK[hover] ? hover : byK[sel] ? sel : null; this.acc3d = accent;
 
     const nodes = nodes0.map(n => {
       const empty = !n.learned && n.have === 0, act = sel === n.k, hov = hover === n.k, fl = s.flash && n.k === 'aprendi';
@@ -350,7 +372,7 @@ class Component extends DCLogic {
       { ring: false, syn: true, title: 'Sinapsis', code: '#sinapsis', note: 'Pulsos de luz que viajan' },
       { ring: false, nodesSvg: true, title: 'Nodos', code: '#nodos', note: '6 zonas que se pueden tocar' },
       { ring: true, outline: true, folds: true, syn: true, nodesSvg: true, title: 'Todas juntas', code: '#cerebro', note: 'Con el anillo de progreso' }
-    ].map(x => ({ main: false, caption: true, w: '100%', radius: '16px', bg: '#0a0a0a', ...x })) : [full];
+    ].map(x => ({ main: false, caption: true, svgOp: 1, w: '100%', radius: '16px', bg: '#0a0a0a', ...x })) : [full];
 
     const L = {
       minH: m || capas ? 'auto' : '480px', gap: selN && !m && !capas ? '24px' : '0px', pctSize: m ? '36px' : '44px',
@@ -359,13 +381,14 @@ class Component extends DCLogic {
       nodeSize: m ? '44px' : '54px', iconSize: m ? '22px' : '26px', nodeHalf: m ? '-22px' : '-27px', nodeOrigin: m ? '22px' : '27px',
       panelAnim: m ? 'cb-in .28s cubic-bezier(.2,.8,.2,1)' : 'cb-side .3s cubic-bezier(.2,.8,.2,1)'
     };
+    full.svgOp = s.ready3d ? .2 : 1;
     if (!capas && !m && s.box) full.w = Math.max(200, Math.floor(Math.min(s.box.w, (s.box.h - 4) * 640 / 600))) + 'px';
 
     const banned = [...BANNED.map(t => ({ text: t, anim: 'none' })), ...(s.partner ? [{ text: '«Partner»', anim: 'cb-in .3s cubic-bezier(.2,.8,.2,1)' }] : [])];
     const learned = s.learned.map(x => ({ ...x, border: x.isNew ? 'rgba(61,217,168,.5)' : '#232A38', anim: x.isNew ? 'cb-in .3s cubic-bezier(.2,.8,.2,1)' : 'none', onForget: () => this.setState(st => ({ learned: st.learned.filter(y => y.id !== x.id), count: st.count - 1 })) }));
 
     return {
-      boxRef: this.boxRef, accent, L, pct, count: s.count, notCapas: !capas, panels, nodes, synapses, pulses: !s.reduce && (frame === 'live' || frame === 'aprendi' || frame === 'capas'),
+      boxRef: this.boxRef, brainRef: this.brainRef, accent, L, pct, count: s.count, notCapas: !capas, panels, nodes, synapses, pulses: !s.reduce && (frame === 'live' || frame === 'aprendi' || frame === 'capas'),
       ringDash: `${pct} 100`, spark, hasToast: !!s.toast, toast: s.toast,
       hasSel: !!selN && !capas, cur, closeSel: () => this.setState({ sel: frame === 'live' ? null : '__none' }),
       show: { identidad: showK('identidad'), voz: showK('voz'), contenido: showK('contenido'), kit: showK('kit'), video: showK('video'), aprendi: showK('aprendi') },

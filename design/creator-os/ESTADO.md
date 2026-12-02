@@ -332,3 +332,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 ### 2026-12-02 · Supervisor (Claude Code, nube) · A18 ajustado a la referencia low-poly
 - El dueño mandó una referencia (cerebro low-poly de triángulos con puntos, violeta → turquesa). La guardé en `direccion/REF-CEREBRO-LOWPOLY.png`.
 - Cambié los puntos 2 y 3 del brief: malla Delaunay de 250 a 400 vértices dentro de la silueta, en gradiente cobalto → cian; brasa (o el accent) solo en las chispas y en «Aprendí»; respiración de los vértices, vaivén de ±6° y pulsos que saltan por las aristas. El resto del brief (funcionalidad, respaldo SVG, reducir movimiento, rendimiento) queda igual.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Mi cerebro low-poly (A18)
+- Hecho: cerebro low-poly animado (255 vértices, 689 aristas, Delaunay propio) en `cerebro3d.js` y su conexión en `Mi cerebro.dc.html`: la malla respira, chispas brasa por las aristas, la zona seleccionada ilumina la malla y «Aprendí» lanza una ráfaga. El SVG queda de respaldo. Antes de editar, el sha256 de `Mi cerebro.dc.html` en el artifact coincidía con el de la rama (e92ad796…).
+- A medias o pendiente: nada del brief. No probé celular ni una GPU real (solo WebGL por software).
+- Decisiones o propuestas nuevas: bajé de 330 a 255 vértices (dentro del rango 250–400) porque con más se veía más denso que la referencia.
+- Archivos tocados: `archivos/Mi cerebro.dc.html`, `archivos/cerebro3d.js` (nuevo), `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa la rama `diseno/creator-os-ejecutor` y el artifact; el dueño valida el look contra la referencia.
