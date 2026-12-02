@@ -504,3 +504,9 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - f88e05d: el sha256 de 9 archivos coincide con el artifact v19. B2–B7 pasan a 1440 y 1280, con 0 errores y 0 desbordes. **APROBADO** e integrado por fast-forward.
 - 2 P2: el handle no coincide en todas partes (`@dralaura` frente a «@dralaura.demo») y la píldora «No se pudo publicar» se corta en la semana del Calendario.
 - Siguiente paso exacto: el dueño confirma los 14 textos de A23; se avisa al director que A23 está en la rama.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · textos de A23 confirmados y cierre enviado
+- El dueño confirmó 7 grupos de textos de A23. El de Desconectar lleva punto final. Los demás textos nuevos de A23 siguen como PROPUESTA.
+- Nota técnica del director: Instagram y Facebook pasan a la API oficial de Meta. Con `fuente = 'api'` no se muestra el texto de riesgo del navegador.
+- Enviado al ejecutor: textos confirmados, caso `fuente = 'api'` y los 2 P2 (handle único y píldora «No se pudo»).
+- Siguiente paso exacto: el ejecutor entrega «diseño: A23 – textos confirmados, fuente api y 2 P2»; el supervisor la revisa, la integra y avisa al director.
