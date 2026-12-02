@@ -34,7 +34,8 @@ Reglas de trabajo:
 | 6B + lo que faltaba de la 5 | Estilo en toda la app, 3 botones, Métricas y 5B | ✅ Aprobado con 6 correcciones (`revisiones/REVISION-PC6B-CREATOR-OS.md`) |
 | Correcciones del 6B + cambios del dueño | Guía, carga liviana, tipografía, cielo Mañana/Tarde/Noche y Facebook | ✅ Aprobado con 3 correcciones en Mis redes (`revisiones/REVISION-PC6C-CREATOR-OS.md`) + 5 más del complemento (`revisiones/REVISION-PC6C-COMPLEMENTO-CREATOR-OS.md`) |
 | 6C · correcciones (Mis redes + complemento) + A12–A14 | Las 8 correcciones; Listo «solo mirar», panel del día y Métricas por red | ✅ **Aprobado** sin correcciones (`revisiones/REVISION-PC6C2-CREATOR-OS.md`) |
-| Enlaces de ejemplo (A15) + contadores de humo + Mis redes alineada | Hecho en claude.ai | ✅ Aprobado; falta solo «, … en <red>» en el texto del aviso (lo hace el subagente) |
+| Enlaces de ejemplo (A15) + contadores de humo + Mis redes alineada | Hecho en claude.ai + texto del aviso | ✅ **Aprobado y cerrado** |
+| **Siguiente** | Decide el dueño | ⏳ |
 
 El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 23:55): el 6C con sus correcciones y A12–A14. `demo.mp4` no se versiona (`.gitignore`): viene en el zip.
 
@@ -252,3 +253,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Decisiones o propuestas nuevas: el editor único (§3) y el ajuste de estados vs. contadores (§3).
 - Archivos tocados: `archivos/` (4), `NOTAS-DISENO.md`, `ESTADO.md`.
 - Siguiente paso exacto: el subagente corrige el texto del aviso en claude.ai y en el repo; el supervisor revisa.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · A15 cerrado + ejecutor en sesión aparte
+- Hecho:
+  - El subagente corrigió el texto del aviso a «En tu plataforma, esto abre tu publicación en <red>» (Ganadores con `NETS[cur].name`; Te preguntan «… en Instagram») y lo publicó en claude.ai. Revisé el diff: son solo esas 2 líneas más `NOTAS-DISENO.md`. Verificado a 1440 y 1280 con mouse y teclado. **A15 aprobado y cerrado.**
+  - Creé la sesión «Creator OS · Ejecutor de diseño», que ya tiene su rama `diseno/creator-os-ejecutor`. Desde ahora es el único editor. El subagente dentro del chat del supervisor queda retirado.
+  - Canal supervisor → ejecutor: la tarea programada a demanda «Supervisor → Ejecutor Creator OS», que mete el texto en su sesión. El mensaje directo entre sesiones no está permitido desde la nube. Canal ejecutor → supervisor: commit en su rama + su entrada en esta bitácora + aviso a Duvan.
+- Siguiente paso exacto: Duvan elige la próxima tanda; el supervisor escribe el brief y se lo manda al ejecutor por la tarea programada.

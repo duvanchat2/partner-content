@@ -210,7 +210,7 @@ class Component extends DCLogic {
         anim: `${animN} 220ms cubic-bezier(.2,.8,.2,1) ${Math.min(col * 40, 200)}ms both`,
         onOpen: () => this.setState(st => ({ open: st.open === x.i ? null : x.i })), detText: open ? 'Ocultar detalles' : 'Ver detalles', detIcon: open ? 'expand_less' : 'expand_more',
         poster: `posters/demo-${[1, 6, 11, 16, 21, 26][x.i % 6]}.jpg`,
-        onSocial: () => { this.setState({ toast: 'En tu plataforma esto abre tu publicación', toastIcon: 'open_in_new' }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 3200); },
+        onSocial: () => { this.setState({ toast: 'En tu plataforma, esto abre tu publicación en ' + NETS[cur].name, toastIcon: 'open_in_new' }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 3200); },
         onReplicate: () => { if (rep) { window.dispatchEvent(new CustomEvent('co-go', { detail: { screen: 'porhacer' } })); return; } this.setState(st => ({ replicated: { ...st.replicated, [x.i]: true }, toast: 'Le pedí al equipo uno parecido · va a Por hacer', toastIcon: 'repeat' })); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 3200); }
       };
     });

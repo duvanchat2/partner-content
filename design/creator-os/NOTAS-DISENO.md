@@ -461,3 +461,11 @@ Supervisor: 6C aprobado con cambios + complemento. Cambios de lógica solo donde
 |---|---|---|---|
 | Mis redes | Tarjetas | flex en columna con un espaciador; el aviso ámbar de Instagram y los textos de distinto largo dejaban los botones y las cajas de datos a alturas distintas → la tarjeta usa `grid-template-rows: subgrid` (span 4) sobre la cuadrícula: encabezado, cuenta, datos y pie quedan en la misma fila en todas las tarjetas. El pie (aviso ámbar + botón, o «Actualizado…» + Desconectar) se alinea abajo | «Que queden todos alineados» |
 | Mis redes | Botones | «Volver a entrar» / «Conectar»: 52 px, 16 px y ícono de 24 → 44 px de ancho completo, 14/700 y ícono de 20 (radio 20). Fila de las conectadas: 52 → 44 px; «Desconectar» 44 → 36 px | «Los botones están muy grandes» |
+
+## A15 · texto del aviso
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Ganadores · Bandeja › Te preguntan | Aviso al tocar la portada (`onSocial`) y la miniatura de la pieza publicada (`decidir … onPreview`) | «En tu plataforma esto abre tu publicación» → «En tu plataforma, esto abre tu publicación en <red>» (Ganadores: `NETS[cur].name`; Te preguntan: «Instagram») | Texto aprobado en A15 (con coma y con el nombre de la red) |
+
+**Verificación:** 0 apariciones de «En tu plataforma esto abre» en `archivos/*.dc.html`. Con Playwright a 1440×900 y 1280×800: texto exacto en Ganadores (Instagram, TikTok, Facebook) y en Te preguntan (clic y Tab + Enter); 0 páginas nuevas; `scrollWidth === innerWidth` en las 2 pantallas; 0 errores de página.
