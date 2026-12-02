@@ -383,3 +383,8 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - a708311: el sha256 coincide con el artifact. Los 6 puntos pasan a 1440 y 1280, con 0 errores y 0 desbordes. **APROBADA.**
 - 2 detalles P2 para la tanda 2: el dato de «3 hábitos» en la Bandeja (jueves, 12:30 pm, Instagram) no coincide con el Calendario (7:00 pm, TikTok), y el título de la portada del carrusel tiene poco contraste.
 - Siguiente paso exacto: mandar la tanda 2 (más los 2 P2) cuando el dueño diga, y pasar a esta rama lo del ejecutor (A18–A21 y la tanda 1) cuando el dueño lo apruebe.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · tanda 2 de la auditoría enviada
+- Tanda 2 (P1) enviada al ejecutor por su tarea programada, con las 2 correcciones de la tanda 1: el dato de «3 hábitos» alineado con el Calendario y el título de la portada del carrusel en blanco.
+- Son 7 puntos en lugar de 6, porque el dueño pidió sumar los 2 detalles.
+- Siguiente paso exacto: el ejecutor entrega «diseño: auditoría tanda 2 – P1»; el supervisor la revisa.
