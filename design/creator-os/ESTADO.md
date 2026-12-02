@@ -234,3 +234,9 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Decisiones o propuestas nuevas: A15. Texto del aviso: «En tu plataforma, esto abre tu publicación en <red>» (aprobado por el dueño al pegar el brief).
 - Archivos tocados: `ESTADO.md`.
 - Siguiente paso exacto: Duvan le pega a Claude Design el prompt del §4; el supervisor de la nube revisa el handoff.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · 3D en el proyecto movido a claude.ai
+- Hecho: el dueño movió el proyecto de Claude Design a claude.ai (https://claude.ai/artifact/CGAYQ45DH28paFLz9yw29j) y el 3D dejó de cargar. Causa: `edificio3d.js` importaba three.js desde `esm.sh`, un dominio que claude.ai bloquea (el informe de la mudanza lo marca como «external_blocked»). Cambié las 3 importaciones a jsDelivr: `three@0.160.0/+esm` y los dos `examples/jsm/…/+esm`, que usan la misma copia de three. Publicado en el proyecto (`archivos/` y `handoff_creator_os_actual/archivos/`) y en el repo.
+- Regla nueva: en claude.ai, los scripts externos solo pueden venir de cdnjs, jsDelivr, unpkg, cdn.tailwindcss.com o code.jquery.com, con versión exacta. Nada de `esm.sh`.
+- Archivos tocados: `archivos/edificio3d.js`, `ESTADO.md`.
+- Siguiente paso exacto: el dueño confirma que el 3D carga; después, la tanda A15 del §4.

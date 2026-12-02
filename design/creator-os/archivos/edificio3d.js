@@ -2,10 +2,10 @@
 let T, OC, RBG;
 async function load() {
   if (T) return;
-  T = await import('https://esm.sh/three@0.160.0');
+  T = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/+esm');
   const [a, b] = await Promise.all([
-    import('https://esm.sh/three@0.160.0/examples/jsm/controls/OrbitControls.js'),
-    import('https://esm.sh/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js')]);
+    import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm'),
+    import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/geometries/RoundedBoxGeometry.js/+esm')]);
   OC = a.OrbitControls; RBG = b.RoundedBoxGeometry;
   try { await Promise.all([document.fonts.load('140px "DM Serif Display"'), document.fonts.load('700 48px "Plus Jakarta Sans"')]); } catch (e) {}
 }
