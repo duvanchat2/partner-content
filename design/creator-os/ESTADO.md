@@ -480,3 +480,8 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Decisiones o propuestas nuevas: ninguna (pedido del dueño, vía el supervisor).
 - Archivos tocados: `archivos/Creator OS v2.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
 - Siguiente paso exacto: el supervisor revisa el commit (sha256 artifact contra rama, 1440 y 1280).
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · Ayuda sin WhatsApp aprobada + entrega a la plataforma
+- 7bdab30 (Ayuda sin WhatsApp): sin «WhatsApp»; quedan el Director y las 3 preguntas; 0 errores y 0 desbordes a 1440 y 1280. Aprobado e integrado por fast-forward.
+- La plataforma pidió dónde está la v2: respuesta en `ENTREGA-V2-PLATAFORMA.md`. La v2 es un prototipo con datos simulados que se porta al motor; no reemplaza `plataforma/creator-os.html`.
+- Siguiente paso exacto: la plataforma revisa, porta y publica la 0.4.0 con el visto bueno del dueño.
