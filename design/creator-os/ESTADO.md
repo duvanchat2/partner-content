@@ -339,3 +339,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Decisiones o propuestas nuevas: bajé de 330 a 255 vértices (dentro del rango 250–400) porque con más se veía más denso que la referencia.
 - Archivos tocados: `archivos/Mi cerebro.dc.html`, `archivos/cerebro3d.js` (nuevo), `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
 - Siguiente paso exacto: el supervisor revisa la rama `diseno/creator-os-ejecutor` y el artifact; el dueño valida el look contra la referencia.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Mi cerebro 3D, más grande y con zoom (pedido del dueño)
+- Hecho: por pedido directo del dueño, el cerebro es más grande, con volumen real (cáscara de dos capas y niebla) y se puede girar, hacer zoom y mover; los nodos HTML siguen al cerebro y el doble clic reinicia la vista. Probado a 1440 y 1280. Publicado en el artifact (versión 8).
+- Pedido del dueño (choca con A18 punto 6, «sin pointer-events en el canvas»): el canvas ahora recibe el arrastre y la rueda. Los clics en las zonas siguen siendo HTML.
+- A medias o pendiente: respondí en el hilo del comentario «botón de chat» proponiendo «Chatear con el agente»; espera el visto bueno de Duvan al texto y a la acción. Sin probar en celular.
+- Archivos tocados: `archivos/cerebro3d.js`, `archivos/Mi cerebro.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa la rama `diseno/creator-os-ejecutor`.

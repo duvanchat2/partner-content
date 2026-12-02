@@ -1,7 +1,10 @@
 // Creator OS v2 · Mi cerebro low-poly (three.js 0.160.0 desde jsDelivr, carga diferida)
 // Malla de triángulos finos con un punto en cada vértice, triangulada con Delaunay (Bowyer-Watson, sin librerías).
-let T;
-async function load() { if (!T) T = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/+esm'); }
+let T, OC;
+async function load() {
+  if (!T) T = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/+esm');
+  if (OC === undefined) { try { OC = (await import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js/+esm')).OrbitControls; } catch (e) { OC = null; } }
+}
 export async function mountBrain(el, opts) { await load(); return new Brain(el, opts || {}); }
 
 // Caja del dibujo SVG (640 × 600) y su traslación; 1 unidad 3D = 320 px.
@@ -89,13 +92,20 @@ function buildMesh() {
   tri.forEach(([a, b, c]) => [[a, b], [b, c], [c, a]].forEach(([u, v]) => { const k = Math.min(u, v) * 100000 + Math.max(u, v); if (!emap.has(k)) { emap.set(k, edges.length); edges.push([Math.min(u, v), Math.max(u, v)]); } }));
   // z suave: más alta al centro; el contorno queda casi plano
   const verts = pts.map(([x, y], i) => {
-    const r = Math.min(1, Math.hypot((x - 335) / 255, (y - 275) / 195)), z = .26 * Math.pow(1 - r * r, .8) + (i < nb ? 0 : (rng() - .5) * .04);
+    const r = Math.min(1, Math.hypot((x - 335) / 255, (y - 275) / 195)), z = .3 * Math.pow(1 - r * r, .8) + (i < nb ? 0 : (rng() - .5) * .04);
     const s = Math.min(1, Math.max(0, .5 * (y - 100) / 340 + .5 * (1 - (x - 90) / 495)));
-    return { X: (x - 320) / SC, Y: -(y - 300) / SC, Z: z - .12, s, ph: [rng() * 6.283, rng() * 6.283, rng() * 6.283], w: 6.283 / (6 + rng() * 2) };
+    return { X: (x - 320) / SC, Y: -(y - 300) / SC, Z: z, s, ph: [rng() * 6.283, rng() * 6.283, rng() * 6.283], w: 6.283 / (6 + rng() * 2) };
   });
+  // volumen: se copia la superficie en espejo (z negativa) y se une por el contorno, como una cáscara
+  const n0 = verts.length, map = verts.map((v, i) => i), back = [];
+  verts.forEach((v, i) => { if (i >= nb) { map[i] = n0 + back.length; back.push({ ...v, Z: -v.Z, ph: [rng() * 6.283, rng() * 6.283, rng() * 6.283], w: 6.283 / (6 + rng() * 2) }); } });
+  verts.push(...back);
+  const be = [];
+  edges.forEach(([a, b]) => { const u = map[a], v = map[b]; if (u === a && v === b) return; const k = Math.min(u, v) * 100000 + Math.max(u, v); if (!emap.has(k)) { emap.set(k, edges.length + be.length); be.push([Math.min(u, v), Math.max(u, v)]); } });
+  edges.push(...be);
   const adj = verts.map(() => []);
   edges.forEach(([a, b], ei) => { adj[a].push([b, ei]); adj[b].push([a, ei]); });
-  return { verts, edges, adj, emap };
+  return { verts, edges, adj, emap, n0 };
 }
 
 class Brain {
@@ -107,10 +117,10 @@ class Brain {
     const r = this.r = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     r.setPixelRatio(Math.min(devicePixelRatio, 1.5)); r.setClearColor(0x000000, 0);
     const cv = r.domElement; cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity 400ms cubic-bezier(.2,.8,.2,1)';
+    cv.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;opacity:0;transition:opacity 400ms cubic-bezier(.2,.8,.2,1)';
     el.appendChild(cv);
     this.scene = new THREE.Scene(); this.group = new THREE.Group(); this.scene.add(this.group);
-    this.cam = new THREE.PerspectiveCamera(30, W / H, .1, 20); this.cam.position.set(0, 0, (H / SC / 2) / Math.tan(15 * Math.PI / 180));
+    this.cam = new THREE.PerspectiveCamera(30, W / H, .1, 20); this.cam.position.set(-.95, .5, 2.85); this.cam.lookAt(0, 0, 0); this.scene.fog = new THREE.Fog(0x000000, 2.3, 4.2);
     // aristas
     const lg = this.lg = new THREE.BufferGeometry();
     this.lp = new Float32Array(E * 6); this.lc = new Float32Array(E * 6);
@@ -132,13 +142,23 @@ class Brain {
     this.sp = new Float32Array(this.SK * 3); this.sc = new Float32Array(this.SK * 3);
     sg.setAttribute('position', new THREE.BufferAttribute(this.sp, 3).setUsage(THREE.DynamicDrawUsage));
     sg.setAttribute('color', new THREE.BufferAttribute(this.sc, 3).setUsage(THREE.DynamicDrawUsage));
-    this.sm = new THREE.PointsMaterial({ size: 9, sizeAttenuation: false, vertexColors: true, map: this.tex2, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false });
+    this.sm = new THREE.PointsMaterial({ size: 9, sizeAttenuation: false, vertexColors: true, map: this.tex2, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false });
     this.sparks = new THREE.Points(sg, this.sm); this.sparks.frustumCulled = false; this.group.add(this.sparks);
     // estado animado
     this.pos = M.verts.map(() => [0, 0, 0]);
     this.vi = new Float32Array(N); this.vt = new Float32Array(N); this.vf = new Float32Array(N);
     this.ei = new Float32Array(E); this.et = new Float32Array(E); this.ef = new Float32Array(E);
     this.live = []; this.nextAmbient = 0; this.t = 0; this.ctr = this.nearest(CENTER); this.hl = null;
+    // anclajes 3D de las zonas (sobre la superficie) y controles de órbita / zoom / mover
+    this.az = {}; Object.keys(ZONES).forEach(k => { const [px, py] = ZONES[k]; this.az[k] = new THREE.Vector3((px - 320) / SC, -(py - 300) / SC, M.verts[this.nearest([px, py])].Z); });
+    this.onAnchors = opts.onAnchors; this.anchorPct = {};
+    if (OC) {
+      const c = this.ctl = new OC(this.cam, cv);
+      c.enableDamping = !this.reduce; c.dampingFactor = .08; c.rotateSpeed = .45; c.zoomSpeed = .8; c.enablePan = true; c.screenSpacePanning = true;
+      c.minDistance = 1.5; c.maxDistance = 5; c.minPolarAngle = Math.PI / 2 - .9; c.maxPolarAngle = Math.PI / 2 + .9; c.minAzimuthAngle = -.85; c.maxAzimuthAngle = .85; c.saveState();
+      c.addEventListener('change', () => { if (!this.running && !this.dead) this.frame(0, true); });
+      this.onDbl = () => c.reset(); cv.addEventListener('dblclick', this.onDbl);
+    }
     this.size(); this.frame(0, true);
     // observadores: tamaño, pestaña oculta y fuera de pantalla
     this.vis = true;
@@ -149,13 +169,13 @@ class Brain {
     this.last = performance.now(); this.wake();
   }
   size() { const w = this.el.clientWidth || 1, h = this.el.clientHeight || 1; this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); }
-  nearest([px, py]) { const X = (px - 320) / SC, Y = -(py - 300) / SC; let b = 0, bd = 1e9; this.M.verts.forEach((v, i) => { const d = (v.X - X) ** 2 + (v.Y - Y) ** 2; if (d < bd) { bd = d; b = i; } }); return b; }
+  nearest([px, py]) { const X = (px - 320) / SC, Y = -(py - 300) / SC; let b = 0, bd = 1e9; this.M.verts.forEach((v, i) => { if (i >= this.M.n0) return; const d = (v.X - X) ** 2 + (v.Y - Y) ** 2; if (d < bd) { bd = d; b = i; } }); return b; }
   wake() { if (!this.dead && !this.running && !this.reduce && this.vis && !document.hidden) { this.running = true; this.last = performance.now(); this.raf = requestAnimationFrame(this.tick = (t) => this.loop(t)); } }
   loop(now) {
     if (this.dead) return;
     if (this.reduce || !this.vis || document.hidden) { this.running = false; return; }
     const dt = Math.min(.05, (now - this.last) / 1000); this.last = now; this.t += dt;
-    this.frame(dt, false); this.raf = requestAnimationFrame(this.tick);
+    if (this.ctl) this.ctl.update(); this.frame(dt, false); this.raf = requestAnimationFrame(this.tick);
   }
   // ——— chispas ———
   walk(start, hops) {
@@ -214,7 +234,13 @@ class Brain {
     });
     ['position', 'color'].forEach(n => { this.lg.attributes[n].needsUpdate = true; this.pg.attributes[n].needsUpdate = true; this.sg.attributes[n].needsUpdate = true; });
     this.group.rotation.y = still ? 0 : Math.sin(t * 6.283 / 16) * 6 * Math.PI / 180;
-    this.r.render(this.scene, this.cam);
+    this.r.render(this.scene, this.cam); this.emit();
+  }
+  emit() {
+    if (!this.onAnchors) return;
+    this.group.updateMatrixWorld(); this.cam.updateMatrixWorld(); const out = {};
+    Object.keys(this.az).forEach(k => { const v = this.az[k].clone().applyMatrix4(this.group.matrixWorld).project(this.cam); out[k] = [(v.x * .5 + .5) * 100, (1 - (v.y * .5 + .5)) * 100]; });
+    this.anchorPct = out; this.onAnchors(out);
   }
   sparkStep(dt, still) {
     const P = this.pos, { emap } = this.M;
@@ -239,7 +265,7 @@ class Brain {
     });
   }
   destroy() {
-    this.dead = true; cancelAnimationFrame(this.raf); this.ro && this.ro.disconnect(); this.io && this.io.disconnect(); document.removeEventListener('visibilitychange', this.onVis);
+    this.dead = true; cancelAnimationFrame(this.raf); this.ro && this.ro.disconnect(); this.io && this.io.disconnect(); document.removeEventListener('visibilitychange', this.onVis); if (this.ctl) { this.r.domElement.removeEventListener('dblclick', this.onDbl); this.ctl.dispose(); } if (this.onAnchors) this.onAnchors(null);
     [this.lg, this.pg, this.sg, this.lm, this.pm, this.sm, this.tex1, this.tex2].forEach(o => o && o.dispose());
     this.r.dispose(); try { this.r.forceContextLoss(); } catch (e) {}
     if (this.r.domElement.parentNode) this.r.domElement.parentNode.removeChild(this.r.domElement);
