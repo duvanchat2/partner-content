@@ -64,7 +64,7 @@ class FakeMeta:
 
 @pytest.fixture
 def env(tmp_path):
-    s = load(ENV)
+    s = load(dict(ENV, MEDIA_DIR=str(tmp_path / "media"), MEDIA_BASE="https://x.test/creatoros-media"))
     fake = FakeMeta()
     g = Graph(s.graph, s.app_secret, httpx.Client(transport=httpx.MockTransport(fake)), sleep=lambda *_: None)
     ctx = Ctx(s, Store(str(tmp_path / "m.db")), g)
@@ -153,3 +153,20 @@ def test_renovar_admin(env):
     fake.token_ok = False
     r = client.post("/interno/renovar", headers={"X-CreatorOS-Admin": vault.service_key("svc", "__admin__")}).json()
     assert r["sesiones_caidas"] == 2
+
+
+def test_subir_media_y_limpiar(env, tmp_path):
+    import os
+    import time as _t
+    client, ctx, _ = env
+    r = client.post("/v1/demo/media", headers=key("demo"), files={"archivo": ("a.jpg", b"\xff\xd8\xff" + b"0" * 100, "image/jpeg")})
+    d = r.json()
+    assert r.status_code == 200 and d["url"].startswith("https://x.test/creatoros-media/demo/") and d["url"].endswith(".jpg")
+    f = os.path.join(ctx.s.media_dir, "demo", d["url"].rsplit("/", 1)[1])
+    assert os.path.exists(f)
+    assert client.post("/v1/demo/media", headers=key("demo"), files={"archivo": ("a.txt", b"x", "text/plain")}).status_code == 415
+    assert client.post("/v1/demo/media", headers=key("otro"), files={"archivo": ("a.jpg", b"x", "image/jpeg")}).status_code == 401
+    viejo = _t.time() - 49 * 3600
+    os.utime(f, (viejo, viejo))
+    r = client.post("/interno/renovar", headers={"X-CreatorOS-Admin": vault.service_key("svc", "__admin__")}).json()
+    assert r["archivos_borrados"] == 1 and not os.path.exists(f)

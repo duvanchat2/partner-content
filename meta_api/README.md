@@ -11,6 +11,7 @@ La clave secreta de la app vive solo aquí. SocialDrop **no** se usa: solo su ap
 | `GET /v1/{cid}/redes` | La oficina | Estado: `conectada` · `sesion_caida` · `sin_conectar` |
 | `POST /v1/{cid}/publicar` | La oficina (solo piezas aprobadas) | Publica imagen, carrusel, reel, video, historia o texto. Devuelve `external_id` y `url` (permalink). No duplica (`id_pieza`) |
 | `GET /v1/{cid}/metricas?red=` | La oficina | Seguidores + últimas publicaciones con alcance, guardados, compartidos, vistas y tiempo de reel |
+| `POST /v1/{cid}/media` | La oficina | Sube un JPG, PNG, MP4 o MOV (máx. 1 GB) y devuelve su URL pública para publicar. Se borra a las `MEDIA_HORAS` (48 h) |
 | `DELETE /v1/{cid}/redes/{red}` | La oficina | Desconectar = olvidar el token |
 | `POST /interno/renovar` | Cron diario | Revisa los tokens; los inválidos pasan a `sesion_caida` |
 
@@ -23,6 +24,8 @@ Toda llamada a Meta lleva `appsecret_proof`. Los videos e imágenes deben ser **
 2. Desde la raíz del repo: `docker compose -f meta_api/docker-compose.yml up -d --build`.
 3. nginx: agregar `meta_api/nginx.example.conf` al `server {}` del dominio actual y `nginx -t && systemctl reload nginx`.
 4. Probar: `curl https://TU-DOMINIO/creatoros-meta/salud` → `{"ok":true}`.
+4b. Archivos: `mkdir -p /var/www/creatoros-media && chown 10001 /var/www/creatoros-media`, y en el Caddyfile, dentro del dominio:
+   `handle_path /creatoros-media/* { root * /var/www/creatoros-media; file_server }`. En `.env`: `MEDIA_BASE=https://TU-DOMINIO/creatoros-media`.
 5. Cron diario (crontab del VPS):
    `15 4 * * * curl -s -X POST -H "X-CreatorOS-Admin: <service_key de '__admin__'>" http://127.0.0.1:8800/interno/renovar`
 
@@ -34,3 +37,5 @@ Toda llamada a Meta lleva `appsecret_proof`. Los videos e imágenes deben ser **
 
 ## Pruebas
 `pytest tests/test_meta_api.py` (Graph API simulada, sin red).
+
+**Ojo:** si cambias el `.env`, recrea el contenedor (`docker compose -f meta_api/docker-compose.yml up -d --force-recreate`); `docker restart` no relee el archivo.

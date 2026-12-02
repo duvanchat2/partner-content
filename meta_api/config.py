@@ -16,6 +16,9 @@ class Settings:
     service_secret: str
     db_path: str
     scopes: tuple[str, ...]
+    media_dir: str = "/media"
+    media_base: str = ""
+    media_horas: int = 48
 
     @property
     def graph(self) -> str:
@@ -52,4 +55,7 @@ def load(env: dict[str, str] | None = None) -> Settings:
         service_secret=e["SERVICE_SECRET"],
         db_path=e.get("DB_PATH", "/data/meta.db"),
         scopes=scopes,
+        media_dir=e.get("MEDIA_DIR", "/media"),
+        media_base=e.get("MEDIA_BASE", "").rstrip("/"),
+        media_horas=int(e.get("MEDIA_HORAS", "48")),
     )
