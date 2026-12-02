@@ -13,8 +13,8 @@ const MAIN = 'M120,315 C80,280 78,190 120,130 C160,70 250,40 340,45 C430,48 510,
 const CBL = 'M430,330 C470,325 520,320 525,350 C528,380 490,398 455,390 C425,384 410,355 430,330 Z';
 const STEM = [[378, 340], [400, 340], [409, 436], [384, 436]];
 // Anclajes por zona (mismas posiciones que los nodos HTML de Mi cerebro.dc.html, en px de la caja 640 × 600).
-export const ZONES = { identidad: [178, 222], contenido: [288, 150], aprendi: [430, 178], kit: [522, 300], video: [398, 362], voz: [270, 345] };
-const CENTER = [330, 262];
+export const ZONES = { identidad: [165, 262], contenido: [330, 150], aprendi: [338, 262], kit: [520, 265], video: [490, 420], voz: [290, 372] };
+const CENTER = [338, 262];
 const COBALT = [0x2f / 255, 0x6b / 255, 0xff / 255], CYAN = [0x5e / 255, 0xb8 / 255, 0xff / 255], EMBER = [1, 0x62 / 255, 0];
 
 const rng = (a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; })(20260);
@@ -157,7 +157,7 @@ class Brain {
     this.ei = new Float32Array(E); this.et = new Float32Array(E); this.ef = new Float32Array(E);
     this.live = []; this.nextAmbient = 0; this.t = 0; this.ctr = this.nearest(CENTER); this.hl = null;
     // anclajes 3D de las zonas (sobre la superficie) y controles de órbita / zoom / mover
-    this.az = {}; Object.keys(ZONES).forEach(k => { const [px, py] = ZONES[k]; this.az[k] = new THREE.Vector3((px - 320) / SC, -(py - 300) / SC, M.verts[this.nearest([px, py])].Z); });
+    this.az = {}; Object.keys(ZONES).forEach(k => { const [px, py] = ZONES[k]; if (k === 'aprendi') { this.az[k] = new THREE.Vector3((px - 320) / SC, -(py - 300) / SC, 0); return; } const v = M.verts[this.nearest([px, py])]; this.az[k] = new THREE.Vector3(v.X, v.Y, v.Z); });
     this.onAnchors = opts.onAnchors; this.anchorPct = {};
     if (OC) {
       const c = this.ctl = new OC(this.cam, cv);
@@ -206,9 +206,9 @@ class Brain {
   }
   spawn(path, o) { if (path.length < 2 || this.live.length >= this.SK) return; this.live.push({ path, hop: 0, u: 0, delay: o.delay || 0, dur: o.dur, ember: o.ember, started: false }); }
   pulse(k) {
-    if (k !== 'aprendi' || this.dead) return;
+    if (!ZONES[k] || k === 'aprendi' || this.dead) return;
     if (this.reduce) return;
-    const to = this.nearest(ZONES.aprendi), from = this.ctr;
+    const to = this.nearest(ZONES[k]), from = this.ctr;
     for (let i = 0; i < 10; i++) { const path = this.route(from, to); this.spawn(path, { delay: i * .09, dur: Math.max(.07, .95 / Math.max(1, path.length - 1)), ember: true }); }
     this.wake();
   }
@@ -253,7 +253,7 @@ class Brain {
     Object.keys(this.az).forEach(k => {
       const w = this.az[k].clone().applyMatrix4(this.group.matrixWorld), face = nW.dot(this.cam.position.clone().sub(w).normalize()), v = w.project(this.cam);
       const x = (v.x * .5 + .5) * 100, y = (1 - (v.y * .5 + .5)) * 100;
-      out[k] = [cx + (x - cx) * sc, cy + (y - cy) * sc, face];
+      out[k] = [cx + (x - cx) * sc, cy + (y - cy) * sc, k === 'aprendi' ? 1 : face];
     });
     this.anchorPct = out; this.onAnchors(out);
   }

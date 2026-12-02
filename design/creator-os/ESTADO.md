@@ -370,3 +370,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 ### 2026-12-02 · Supervisor (Claude Code, nube) · A19–A21 aprobados y enviados
 - El dueño aprobó `direccion/MI-CEREBRO-PROPUESTA.md` y sus textos. Escribí los 3 briefs en `direccion/BRIEFS-A19-A21-MI-CEREBRO.md`, registré A19–A21 en §3 y se los mandé al ejecutor para hacerlos en fila después de A18, con un commit por tanda.
 - Siguiente paso exacto: el ejecutor entrega A18, A19, A20 y A21; el supervisor revisa cada commit.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · A19 · zonas en su región, núcleo y estados en palabras
+- Hecho: zonas en su región anatómica, como círculos de vidrio de 44 px sobre vértices de la malla; «Lo que aprendí» pasa a núcleo de 56 px con pulso; `fingerprint` en Identidad; estados «Completo» / «Falta 1 cosa» / «Faltan N cosas»; chip convertido en botón; panel de zona con «Lo que me enseñaste», «Completar con el Director» y «Cambiar esto» (chat con texto escrito, sin enviar). Antes de editar, el sha256 del artifact coincidía con el de la rama en `Mi cerebro.dc.html`, `cerebro3d.js`, `Creator OS v2.dc.html` y `avisos-store.js`.
+- A medias o pendiente: A20 y A21 (siguen en fila). Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: variantes gramaticales de textos aprobados («Faltan N cosas», frases del chat por zona), listadas en NOTAS.
+- Archivos tocados: `archivos/Mi cerebro.dc.html`, `archivos/cerebro3d.js`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: A20.

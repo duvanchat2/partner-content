@@ -542,3 +542,25 @@ Pedido directo del dueño: «quita el círculo blanco y que pueda girar 360; el 
 | Mi cerebro | Iconos por detrás | (nuevo) cuando la zona queda en la cara de atrás del cerebro, su icono baja a 35 % de opacidad; sigue tocable | Con 360° una zona puede quedar detrás |
 
 **Verificación** (Playwright con WebGL por software, 1440 y 1280): `svg circle[r="285"]` = 0 en la pantalla viva; 8 gestos seguidos de arrastre completan más de 2 vueltas y los iconos se atenúan solo en el tramo de atrás; con el zoom al máximo las posiciones de los iconos quedan a ≤ 4 puntos de % de las iniciales; clic y Tab + Enter en las zonas, «Aprendí», salir y volver 3 veces (1 solo canvas), «reducir movimiento», respaldo con el import bloqueado, sin desbordes y 0 errores de consola.
+
+## Mi cerebro · zonas en su región, núcleo y estados en palabras (A19)
+
+Brief: `direccion/BRIEFS-A19-A21-MI-CEREBRO.md`. Archivos: `archivos/Mi cerebro.dc.html` y `archivos/cerebro3d.js`.
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Mi cerebro | Ubicación de las zonas | anillo de zonas alrededor del centro → cada zona en su región (el cerebro mira a la izquierda): Identidad en la frente (izquierda), Contenido arriba, Voz abajo al centro (temporal), Kit visual atrás (derecha), Video en el cerebelo (abajo a la derecha). `x`/`y` de `NODES` y `ZONES` de `cerebro3d.js` cambiados a la vez | A19 punto 1 |
+| Mi cerebro | Zonas como vértices | círculos blancos de 64 px con aro de color → círculo de vidrio de 44 px (`rgba(255,255,255,.08)` con hilo interior), ícono de 20 px blanco y etiqueta siempre visible (nombre + estado). Su anclaje 3D se ajusta al vértice más cercano de la malla; con mouse encima o seleccionada: anillo blanco de 2 px y `select(k)` en el 3D | A19 punto 2 |
+| Mi cerebro | «Lo que aprendí» | una zona más → núcleo en el centro: 56 px, ícono `auto_awesome` verde, pulso de escala 1 → 1,06 cada 2,4 s (`cb-core`, solo `transform`; con «reducir movimiento», quieto). Su anclaje queda dentro del volumen (z = 0) y su icono no se atenúa al girar. Las chispas de la ráfaga salen del centro hacia la zona de la regla, cuando llega la chispa HTML al núcleo (a los 1,1 s) | A19 punto 3 |
+| Mi cerebro | Ícono de Identidad | `ads_click` → `fingerprint` | A19 punto 4 |
+| Mi cerebro | Estado de cada zona | «2/2», «3/4» → píldora «Completo» (punto verde `#3DD9A8`), «Falta 1 cosa» o «Faltan N cosas» (punto ámbar `#F5A524`). Con el panel angosto, la etiqueta muestra solo el estado hasta que hay mouse o selección. El «85 % completo» se queda | A19 punto 5 |
+| Mi cerebro | Chip «Aprendió N cosas de ti» | `<span>` sin acción → `<button>` de 44 px con foco visible que abre el panel del núcleo | A19 punto 6 |
+| Mi cerebro | Panel de zona | sin reglas ni salida al chat → «Lo que me enseñaste» (reglas de esa zona), «Completar con el Director» (solo si falta algo) y «Cambiar esto» (siempre), abajo del panel. Abren el chat del Director con el texto escrito y sin enviar, con el evento `co-focus-chat` que ya usa «Contárselo al Director» | A19 punto 7 |
+
+**Textos con variante gramatical (para que el dueño los revise):** «Faltan N cosas» (plural de «Falta 1 cosa»). Textos prellenados en el chat, uno por zona: «Quiero cambiar mi voz: » (aprobado) y los mismos con «mi identidad», «mi contenido», «mi kit visual» y «mi video»; «Te paso lo que falta de mi kit visual: » (aprobado) y los mismos con «mi identidad», «mi contenido», «mi voz» y «mi video».
+
+**Datos de ejemplo (para que el dueño los revise):** las 4 reglas de ejemplo llevan zona: «Nada de música con letra» → video; «Mostrar el consultorio real, no fotos de banco» → contenido; «Decir «tu sonrisa», no «tus dientes»» → voz; «Subtítulos siempre abajo» → video. Reglas nuevas: zona por palabras clave (música, video, subtítulo → video; color, logo, letra → kit; palabra, decir, tono → voz; el resto → contenido). Estado de ejemplo: Kit visual 2/3 y Video 3/4 muestran «Falta 1 cosa».
+
+**Lógica añadida (A19):** `zoneOf()`, `ASK_CHANGE`/`ASK_FILL`, campo `z` en las reglas, `openCore`, `askFill`, `askChange`, `pulse(zona)` en `cerebro3d.js`, `<sc-if>` para «Lo que me enseñaste» y los dos botones.
+
+**Verificación** (Playwright con WebGL por software, 1440 y 1280): las 6 zonas con su estado en palabras; el chip es botón y abre el núcleo; Kit visual muestra «Completar con el Director» y «Cambiar esto», Voz solo «Cambiar esto»; el chat queda con «Te paso lo que falta de mi kit visual: » y «Quiero cambiar mi voz: » sin enviar; Enter en una zona abre su panel; una regla nueva («Música siempre suave») aparece en Video; núcleo con `cb-core 2.4s` y, con «reducir movimiento», `none`; frames `reposo`, `hover`, `abierto`, `aprendi`, `vacio` y `capas` sin errores; sin desbordes; 0 errores de consola.
