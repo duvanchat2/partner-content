@@ -439,3 +439,25 @@ Supervisor: 6C aprobado con cambios + complemento. Cambios de lógica solo donde
 
 **Encontrado y no tocado (fuera de la lista; para decidir):**
 - Contadores con texto de color en Bandeja › En camino (cabecera de «En proceso» y «Listo») y en Bandeja › Te preguntan, la etiqueta del tipo en Avisos (`askLabel`) y 2 etiquetas en Mi cerebro. Son números y etiquetas, no estados de pieza; se dejan hasta que el supervisor diga.
+
+## Después del 6C · pendientes (el dueño delegó la decisión)
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Ganadores | Toque en la portada | window.open a una publicación inventada (instagram.com/p/…, tiktok.com/@dralaura.demo…, YouTube Shorts, facebook.com/dralaura.demo…) → toast «En tu plataforma esto abre tu publicación» con el ícono open_in_new, sin salir de la app. El toast pasa a tener su propio ícono (toastIcon; «Replicar» sigue con repeat) y su círculo a humo blanco. aria-label: «Ver la publicación en {red}: …» | Recomendación (a) del supervisor: un enlace de ejemplo puede dar error o abrir la cuenta de otra persona |
+| Bandeja · Te preguntan | Miniatura de una pieza ya publicada | window.open a instagram.com/p/… → el mismo toast del shell | Igual |
+| Métricas | Filas | ya abrían la vista solo mirar, sin salir de la app | Sin cambios |
+| Bandeja · columnas | Contadores de Por aprobar, En proceso y Listo | fondo del color al 14 % + número de color → píldora de humo + punto del color + número blanco 12/600 | Mismo patrón que las etiquetas de estado |
+| Bandeja · Listo | «Jue · 7:00 pm» | ícono schedule + texto verde sobre verde al 14 % → píldora de humo + punto verde + texto blanco | Igual |
+| Por hacer | «Enviado al Director» | ícono send + texto verde → píldora de humo + punto verde | Igual |
+| Avisos | Etiqueta de pregunta (askLabel) | ámbar sobre ámbar al 14 % → píldora de humo + punto ámbar | Igual |
+
+**Se dejan a propósito:**
+- **Mi cerebro:** «Aprendió N cosas de ti» y las palabras que no se dicen (fichas rojas). No son estados, son contenido con su propio color de significado.
+- **404 de `poster="{{ refV.poster }}"`:** pasa con cualquier atributo de URL con `{{ }}` (también en los `<img src>` de las miniaturas). El navegador lee la plantilla antes de que el runtime la interprete. No se arregla con estilos; en la plataforma real no existe.
+- **Sin hacer** (necesitan lógica nueva o decisión del equipo): círculo con play al pasar el mouse, tooltip propio en la gráfica, barra de Estudio con scaleX y versión celular.
+
+## Comentario del dueño · Mis redes › botones
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Mis redes | Tarjetas | flex en columna con un espaciador; el aviso ámbar de Instagram y los textos de distinto largo dejaban los botones y las cajas de datos a alturas distintas → la tarjeta usa `grid-template-rows: subgrid` (span 4) sobre la cuadrícula: encabezado, cuenta, datos y pie quedan en la misma fila en todas las tarjetas. El pie (aviso ámbar + botón, o «Actualizado…» + Desconectar) se alinea abajo | «Que queden todos alineados» |
+| Mis redes | Botones | «Volver a entrar» / «Conectar»: 52 px, 16 px y ícono de 24 → 44 px de ancho completo, 14/700 y ícono de 20 (radio 20). Fila de las conectadas: 52 → 44 px; «Desconectar» 44 → 36 px | «Los botones están muy grandes» |

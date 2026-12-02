@@ -34,7 +34,7 @@ Reglas de trabajo:
 | 6B + lo que faltaba de la 5 | Estilo en toda la app, 3 botones, Métricas y 5B | ✅ Aprobado con 6 correcciones (`revisiones/REVISION-PC6B-CREATOR-OS.md`) |
 | Correcciones del 6B + cambios del dueño | Guía, carga liviana, tipografía, cielo Mañana/Tarde/Noche y Facebook | ✅ Aprobado con 3 correcciones en Mis redes (`revisiones/REVISION-PC6C-CREATOR-OS.md`) + 5 más del complemento (`revisiones/REVISION-PC6C-COMPLEMENTO-CREATOR-OS.md`) |
 | 6C · correcciones (Mis redes + complemento) + A12–A14 | Las 8 correcciones; Listo «solo mirar», panel del día y Métricas por red | ✅ **Aprobado** sin correcciones (`revisiones/REVISION-PC6C2-CREATOR-OS.md`) |
-| **Enlaces de ejemplo** (A15) | Aviso en vez de salir de la app | ⏳ **SIGUIENTE** (ver §4) |
+| Enlaces de ejemplo (A15) + contadores de humo + Mis redes alineada | Hecho en claude.ai | ✅ Aprobado; falta solo «, … en <red>» en el texto del aviso (lo hace el subagente) |
 
 El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 23:55): el 6C con sus correcciones y A12–A14. `demo.mp4` no se versiona (`.gitignore`): viene en el zip.
 
@@ -65,7 +65,8 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - **A13** (dueño, por comentario): el panel del día del Calendario muestra tarjetas 9:16 con poster, play, estado y logo de la red.
   - **A14** (dueño, por comentario): en Métricas cada red muestra solo sus números (Instagram: «Alcance · 30 días» en vez de «Seguidores Facebook»).
   - **A15** (dueño, 02-12-2026): en la demo, ningún enlace saca de la app. En los 2 lugares que hoy usan `window.open` (la portada de Ganadores y la miniatura de una pieza publicada en Te preguntan) sale en su lugar el aviso del sistema: «En tu plataforma, esto abre tu publicación en <red>».
-- **Estados vs. contadores** (supervisor, 01-12): la píldora de humo con punto de color y texto blanco es para los **estados de una pieza** o de una red. Los contadores, los números grandes y las etiquetas de sección pueden ir en color.
+- **Estados vs. contadores** (supervisor, 01-12; ajustado el 02-12): la píldora de humo con punto de color y texto blanco es para los estados de una pieza o de una red, y también para los contadores de las columnas de la Bandeja (así quedó en claude.ai; se acepta). Los números grandes (Calendario, Ganadores) y el contenido con color propio (Mi cerebro) pueden ir en color.
+- **Dónde se trabaja** (dueño, 02-12-2026): el proyecto vive en claude.ai (https://claude.ai/artifact/CGAYQ45DH28paFLz9yw29j); allí está la versión en vivo. **El único editor es el subagente ejecutor del supervisor de la nube**: el dueño ya no le pega briefs a Claude Design. Antes de editar, el ejecutor compara el artifact con el repo y, si no coinciden, se detiene. El supervisor revisa y sincroniza el repo.
 - **Se respetan del plan del equipo (PLAN-V2):**
   - el menú de 5 íconos + «Más»;
   - los textos «Se desconectaron los discos, Mauricio» y «Subí tu reel… ✅».
@@ -240,3 +241,14 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Regla nueva: en claude.ai, los scripts externos solo pueden venir de cdnjs, jsDelivr, unpkg, cdn.tailwindcss.com o code.jquery.com, con versión exacta. Nada de `esm.sh`.
 - Archivos tocados: `archivos/edificio3d.js`, `ESTADO.md`.
 - Siguiente paso exacto: el dueño confirma que el 3D carga; después, la tanda A15 del §4.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · A15 hecho en claude.ai + editor único
+- Hecho:
+  - Mi subagente ejecutor aplicó A15, pero no publicó porque en claude.ai ya había otra versión (Claude Design dentro del proyecto). El dueño decidió quedarse con la de claude.ai y que de ahora en adelante el único editor sea el subagente.
+  - Revisé la versión de claude.ai: 0 `window.open`. El aviso sale en Ganadores y en Te preguntan (publicada), la pieza por aprobar abre la vista previa, 0 páginas nuevas, 0 desbordes y 0 errores a 1440 y 1280.
+  - Extras que se aceptan: contadores de la Bandeja, «Jue · 7:00 pm», «Enviado al Director» y `askLabel` en píldora de humo. Mis redes: tarjetas alineadas con subgrid y botones de 44 px (comentario del dueño).
+  - Sincronicé al repo Avisos, Creator OS v2, Ganadores, Mis redes y `NOTAS-DISENO.md`. Descarté la versión del subagente.
+- A medias o pendiente: el texto del aviso dice «En tu plataforma esto abre tu publicación». El aprobado es «En tu plataforma, esto abre tu publicación en <red>». Se lo pedí al subagente.
+- Decisiones o propuestas nuevas: el editor único (§3) y el ajuste de estados vs. contadores (§3).
+- Archivos tocados: `archivos/` (4), `NOTAS-DISENO.md`, `ESTADO.md`.
+- Siguiente paso exacto: el subagente corrige el texto del aviso en claude.ai y en el repo; el supervisor revisa.

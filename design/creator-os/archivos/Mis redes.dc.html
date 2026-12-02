@@ -37,11 +37,11 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
       </sc-if>
       <div style="display:grid; grid-template-columns:{{ L.cols }}; gap:{{ L.gap }}">
         <sc-for list="{{ cards }}" as="c" hint-placeholder-count="3">
-          <article style="position:relative; min-width:0; display:flex; flex-direction:column; gap:16px; padding:20px; border-radius:24px; background:linear-gradient(180deg, {{ c.tint }}, #141414 55%); border:1px solid {{ c.border }}; animation:{{ c.anim }}">
+          <article style="position:relative; min-width:0; display:grid; grid-row:span 4; grid-template-rows:subgrid; align-content:start; gap:16px; padding:20px; border-radius:24px; background:linear-gradient(180deg, {{ c.tint }}, #141414 55%); border:1px solid {{ c.border }}; animation:{{ c.anim }}">
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px 14px">
               <span style="width:56px; height:56px; flex:none; border-radius:16px; background:{{ c.brandBg }}; color:{{ c.iconFg }}; display:flex; align-items:center; justify-content:center; box-shadow:{{ c.brandShadow }}"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" style="display:block"><path d="{{ c.logo }}" fill="#FFFFFF"></path></svg></span>
               <span style="flex:1 0 auto; font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:24px; line-height:1.1; white-space:nowrap">{{ c.name }}</span>
-              <div style="order:3; flex:1 0 100%; display:flex"><span style="flex:none; display:flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.10); color:#FFFFFF; font-size:12px; font-weight:600; white-space:nowrap"><span style="width:6px; height:6px; flex:none; border-radius:50%; background:{{ c.pillFg }}"></span>{{ c.pill }}</span>
+              <div style="order:3; flex:1 0 100%; display:flex"><span style="flex:none; display:flex; align-items:center; gap:6px; padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.10); color:#FFFFFF; font-size:12px; font-weight:600; white-space:nowrap"><span style="width:6px; height:6px; flex:none; border-radius:50%; background:{{ c.pillFg }}"></span>{{ c.pill }}</span></div>
             </div>
             <div style="display:flex; align-items:center; gap:12px; min-height:48px">
               <sc-if value="{{ c.hasAccount }}">
@@ -57,20 +57,21 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
               <span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; flex:none; overflow:hidden; line-height:1; color:{{ c.dataIconFg }}; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ c.dataIcon }}</span>
               <span style="flex:1; min-width:0; font-size:16px; font-weight:600; text-wrap:pretty">{{ c.data }}</span>
             </div>
-            <sc-if value="{{ c.isWarn }}">
-              <button onClick="{{ c.onMain }}" style="display:flex; align-items:center; gap:8px; padding:0; border:0; background:none; color:#F5A524; font-size:14px; font-weight:600; cursor:pointer; text-align:left; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; flex:none; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">info</span>Tu sesión se cerró, toca para entrar de nuevo</button>
-            </sc-if>
-            <div style="flex:1"></div>
-            <sc-if value="{{ c.hasMain }}">
-              <button onClick="{{ c.onMain }}" style="height:52px; border:{{ c.btnBorder }}; border-radius:20px; background:{{ c.btnBg }}; color:{{ c.btnFg }}; font-weight:700; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">{{ c.btnIcon }}</span>{{ c.btn }}</button>
-            </sc-if>
-            <sc-if value="{{ c.isOk }}">
-              <div style="height:52px; display:flex; align-items:center; justify-content:space-between; gap:8px">
-                <span style="min-width:0; display:flex; align-items:center; gap:6px; font-size:14px; color:#8a8a8a; font-weight:600"><span style="flex:none; font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; color:#3DD9A8; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">sync</span>{{ c.upd }}</span>
-                <button onClick="{{ c.onOff }}" style="height:44px; padding:0 12px; border:0; border-radius:999px; background:transparent; color:#8a8a8a; font-size:14px; font-weight:600; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05);color:#FFFFFF" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">Desconectar</button>
-              </div>
-            </sc-if>
-            {{ c.confetti }}
+            <div style="align-self:end; display:flex; flex-direction:column; gap:12px; min-width:0">
+              <sc-if value="{{ c.isWarn }}">
+                <button onClick="{{ c.onMain }}" style="display:flex; align-items:center; gap:8px; padding:0; border:0; background:none; color:#F5A524; font-size:14px; font-weight:600; line-height:1.35; cursor:pointer; text-align:left; border-radius:8px; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; flex:none; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">info</span>Tu sesión se cerró, toca para entrar de nuevo</button>
+              </sc-if>
+              <sc-if value="{{ c.hasMain }}">
+                <button onClick="{{ c.onMain }}" style="width:100%; height:44px; border:{{ c.btnBorder }}; border-radius:20px; background:{{ c.btnBg }}; color:{{ c.btnFg }}; font-weight:700; font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ c.btnIcon }}</span>{{ c.btn }}</button>
+              </sc-if>
+              <sc-if value="{{ c.isOk }}">
+                <div style="height:44px; display:flex; align-items:center; justify-content:space-between; gap:8px">
+                  <span style="min-width:0; display:flex; align-items:center; gap:6px; font-size:14px; color:#8a8a8a; font-weight:600"><span style="flex:none; font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; color:#3DD9A8; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">sync</span>{{ c.upd }}</span>
+                  <button onClick="{{ c.onOff }}" style="height:36px; padding:0 12px; border:0; border-radius:999px; background:transparent; color:#8a8a8a; font-size:14px; font-weight:600; cursor:pointer; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05);color:#FFFFFF" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">Desconectar</button>
+                </div>
+              </sc-if>
+              {{ c.confetti }}
+            </div>
           </article>
         </sc-for>
       </div>
