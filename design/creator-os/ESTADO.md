@@ -307,3 +307,14 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
     - 0 «Todavía no está conectada», 0 errores y 0 desbordes.
   - Integré la rama del ejecutor (fast-forward).
 - Siguiente paso exacto: el dueño elige la próxima tanda (versión celular o Mi cerebro con Higgsfield).
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · P2 (Higgsfield) y agente de aprendizaje
+- **P2 · Mi cerebro con Higgsfield:**
+  - El dueño aprobó unos 132 créditos: 4 por la imagen fija (2 opciones de GPT Image 2.6, 2K, 16:9) y unos 128 por el video de 8 s (Seedance 2.5, 1080p, sin audio, que empieza y termina en la imagen elegida, para un bucle perfecto).
+  - **Bloqueado:** Higgsfield rechazó la generación porque la cuenta está en el plan gratuito, y ese modelo exige el plan Basic o superior aunque haya créditos (10.846). Le pasé al dueño las opciones de plan.
+  - No se gastó ningún crédito.
+- **Agente de aprendizaje:**
+  - En `main` ya hay un prototipo que funciona (en `plataforma/creator-os.html`: `APR_RE` → `aprender()` → `aprendido`, máximo 60; `aprTxt` pasa las 30 últimas a los agentes; tarjeta con «Olvidar esto»).
+  - El `ESTADO.md` de `main` todavía lo da como «no creado: ¿entra en la v1?».
+  - Escribí `direccion/AGENTE-APRENDIZAJE-DISCUSION.md` con 8 preguntas para la sesión «Creator OS plataforma de Dylan» y se la mandé.
+- Siguiente paso exacto: el dueño decide el plan de Higgsfield, y la sesión de la plataforma responde las 8 preguntas.
