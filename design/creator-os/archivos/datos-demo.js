@@ -5,6 +5,9 @@
   const H = 3600e3, D = 24 * H;
   const NOW = new Date(2026, 10, 26, 15, 40).getTime(); // «ahora» de la demo: jueves 26-11-2026, 3:40 pm
   const at = (dias, h, m) => new Date(2026, 10, 26 + dias, h, m || 0).getTime();
+  const CUENTA = '@dralaura'; // la cuenta de la demo: se lee de __coNets[red].handle; esto es solo el valor de partida
+  // Cómo publica cada red (nota técnica del director): Instagram y Facebook por la API oficial de Meta; TikTok y YouTube desde el navegador
+  const FUENTE = { instagram: 'api', facebook: 'api', tiktok: 'navegador', youtube: 'navegador' };
   const RED = {
     instagram: { nombre: 'Instagram', icon: 'photo_camera' },
     tiktok: { nombre: 'TikTok', icon: 'music_note' },
@@ -16,13 +19,15 @@
   const legacy = (e) => LEGACY[e] || 'off';
   const red = (estado, extra) => ({ estado, st: legacy(estado), handle: null, metricasAt: null, fuente: null, ...extra });
   if (!window.__coNets) window.__coNets = {
-    instagram: red('sesion_caida', { handle: '@dralaura', metricasAt: NOW - 2 * D, fuente: 'navegador' }),
-    tiktok: red('conectada', { handle: '@dralaura', metricasAt: NOW - 2 * H, fuente: 'navegador' }),
+    instagram: red('sesion_caida', { handle: CUENTA, metricasAt: NOW - 2 * D, fuente: 'api' }),
+    tiktok: red('conectada', { handle: CUENTA, metricasAt: NOW - 2 * H, fuente: 'navegador' }),
     youtube: red('sin_conectar'),
-    facebook: red('conectada', { handle: '@dralaura', metricasAt: NOW - 3 * H, fuente: 'api' })
+    facebook: red('conectada', { handle: CUENTA, metricasAt: NOW - 3 * H, fuente: 'api' })
   };
   // Estado de una red venga como venga (texto antiguo o el objeto nuevo)
   const estadoRed = (v) => !v ? 'sin_conectar' : typeof v === 'string' ? ({ ok: 'conectada', warn: 'sesion_caida', off: 'sin_conectar' }[v] || v) : v.estado;
+  const fuenteDe = (k) => { const n = window.__coNets && window.__coNets[k]; return (n && typeof n === 'object' && n.fuente) || FUENTE[k] || 'navegador'; };
+  const handleDe = (k) => { const n = window.__coNets && window.__coNets[k]; return (n && typeof n === 'object' && n.handle) || CUENTA; };
   const stRed = (v) => legacy(estadoRed(v));
   // Tiempo
   const hace = (ms) => {
@@ -41,7 +46,7 @@
   // «hoy 7:00 pm» · «mañana 7:00 pm» · «el viernes 7:00 pm»
   const cuandoSale = (ms) => { const o = diaOff(ms); return (o === 0 ? 'hoy' : o === 1 ? 'mañana' : 'el ' + DOW[new Date(ms).getDay()]) + ' ' + hora(ms); };
   // Piezas de la Bandeja (las que no vienen del Calendario)
-  const pz = (id, estado, r, ms, extra) => ({ id, estado, red: r, cuenta: '@dralaura', fechaHora: ms, bloqueada: false, url: null, error: null, ...extra });
+  const pz = (id, estado, r, ms, extra) => ({ id, estado, red: r, cuenta: CUENTA, fechaHora: ms, bloqueada: false, url: null, error: null, ...extra });
   const SEED = {
     1: pz(1, 'por_aprobar', 'instagram', at(1, 19)),
     2: pz(2, 'por_aprobar', 'tiktok', at(0, 19)),
@@ -52,5 +57,5 @@
   const pieza = (id) => SEED[id] ? { ...SEED[id] } : null;
   // «TikTok · @dralaura · Hoy 7:00 pm»
   const linea = (p) => { const R = RED[p.red] || { nombre: p.red, icon: 'public' }; return R.nombre + ' · ' + p.cuenta + ' · ' + cuando(p.fechaHora); };
-  window.__coDatos = { NOW, H, D, RED, legacy, estadoRed, stRed, hace, hora, cuando, cuandoSale, pieza, linea };
+  window.__coDatos = { NOW, H, D, CUENTA, FUENTE, fuenteDe, handleDe, RED, legacy, estadoRed, stRed, hace, hora, cuando, cuandoSale, pieza, linea };
 })();

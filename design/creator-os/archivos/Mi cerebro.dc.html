@@ -234,7 +234,7 @@ input::placeholder{color:#8a8a8a;opacity:1}
               <div style="width:220px; aspect-ratio:4 / 5; border-radius:12px; background:#0b0f14; border:1px solid #222c38; padding:18px; box-sizing:border-box; display:flex; flex-direction:column; justify-content:space-between; font-family:'Inter',system-ui,sans-serif">
                 <span style="align-self:flex-start; padding:4px 10px; border-radius:999px; background:#2bb6a3; color:#0b0f14; font-size:12px; font-weight:700">Mito #1</span>
                 <span style="color:#eef2f6; font-size:20px; font-weight:700; line-height:1.15">El blanqueamiento daña el esmalte</span>
-                <span style="color:#2bb6a3; font-size:12px; font-weight:700">@dralaura.demo</span>
+                <span style="color:#2bb6a3; font-size:12px; font-weight:700">{{ cuentaTxt }}</span>
               </div>
             </div>
             <div style="display:flex; align-items:center; gap:12px; padding:12px 14px; border-radius:12px; border:1px dashed rgba(255,255,255,.16); color:#8a8a8a"><span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">image</span><span style="font-weight:600">Logo · Lo aprendo contigo pronto</span></div>
@@ -590,7 +590,7 @@ class Component extends DCLogic {
     return {
       boxRef: this.boxRef, brainRef: this.brainRef, accent, L, pct, count, notCapas: !capas, panels, nodes, synapses, pulses: !s.reduce && (frame === 'live' || frame === 'aprendi' || frame === 'capas'),
       ringDash: `${pct} 100`, spark, hasToast: !!s.undo, toast: s.undo ? (s.undo.kind === 'learn' ? 'Aprendí: ' + s.undo.text.charAt(0).toLowerCase() + s.undo.text.slice(1) : Q + s.undo.text + Q) : '',
-      hasSel: !!selN && !capas, cur, closeSel: () => this.setState({ sel: frame === 'live' ? null : '__none' }),
+      cuentaTxt: window.__coDatos ? window.__coDatos.handleDe('instagram') : '@dralaura', hasSel: !!selN && !capas, cur, closeSel: () => this.setState({ sel: frame === 'live' ? null : '__none' }),
       show: { identidad: showK('identidad'), voz: showK('voz'), contenido: showK('contenido'), kit: showK('kit'), video: showK('video'), aprendi: showK('aprendi') },
       banned,
       toggleMenu: () => this.setState(st => ({ menu: !st.menu })), menuShown: !!selN && !!selN.learned && s.menu, menuOpen: s.menu, switches,

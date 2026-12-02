@@ -55,7 +55,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
     </div>
 
     <sc-if value="{{ net.isWarn }}">
-      <button onClick="{{ goRedes }}" style="display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; border:1px solid rgba(245,165,36,.45); background:rgba(245,165,36,.08); color:#F5C16B; font-size:14px; font-weight:600; cursor:pointer; text-align:left; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; flex:none; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">warning</span><span style="flex:1"><!-- PROPUESTA -->Sesión caída: números de {{ net.ago }} · Volver a entrar</span><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; flex:none; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">chevron_right</span></button>
+      <button onClick="{{ goRedes }}" style="display:flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; border:1px solid rgba(245,165,36,.45); background:rgba(245,165,36,.08); color:#F5C16B; font-size:14px; font-weight:600; cursor:pointer; text-align:left; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; flex:none; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">warning</span><span style="flex:1">Sesión caída: números de {{ net.ago }} · Volver a entrar</span><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; flex:none; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">chevron_right</span></button>
     </sc-if>
 
     <div style="display:grid; grid-template-columns:{{ L.cards }}; gap:12px">
@@ -281,7 +281,9 @@ class Component extends DCLogic {
     const goRedes = () => window.dispatchEvent(new CustomEvent('co-go', { detail: { screen: 'redes' } }));
     if (!cur) return { rootRef: this.rootRef, accent, noNets: true, hasNets: false, goRedes, L: {} };
     const pid = (x) => (x.id || x.i || 0).toString(36).padStart(4, '0') + 'Dl' + ((x.i || 0) * 7919).toString(36);
-    const postUrl = (x) => cur === 'tiktok' ? `https://www.tiktok.com/@dralaura.demo/video/7${String((x.i || 0) * 104729).padStart(18, '0')}` : cur === 'facebook' ? `https://www.facebook.com/dralaura.demo/videos/${(x.i || 0) * 104729 + 1000}` : cur === 'youtube' ? `https://www.youtube.com/shorts/${pid(x)}` : `https://www.instagram.com/reel/${pid(x)}/`;
+    // «Datos de hace 3 h · <Red>» está confirmado por el dueño; PROPUESTA el final «desde tu navegador» / «por la conexión oficial»
+    const hOf = (k) => (s.nets[k] && typeof s.nets[k] === 'object' && s.nets[k].handle) || (DT ? DT.CUENTA : '@dralaura');
+    const postUrl = (x) => cur === 'tiktok' ? `https://www.tiktok.com/${hOf('tiktok')}/video/7${String((x.i || 0) * 104729).padStart(18, '0')}` : cur === 'facebook' ? `https://www.facebook.com/${hOf('facebook').slice(1)}/videos/${(x.i || 0) * 104729 + 1000}` : cur === 'youtube' ? `https://www.youtube.com/shorts/${pid(x)}` : `https://www.instagram.com/reel/${pid(x)}/`;
     const N = NETS[cur], D = DATA[cur], t = s.t, warn = ST(s.nets[cur]) === 'warn', nd = s.nets[cur] && typeof s.nets[cur] === 'object' ? s.nets[cur] : null, ago = DT && nd && nd.metricasAt ? DT.hace(nd.metricasAt) : (warn ? 'hace 2 días' : 'hace 3 h');
     const animN = s.wk % 2 ? 'mt-in2' : 'mt-in';
     const tabs = [
@@ -313,7 +315,7 @@ class Component extends DCLogic {
     const cols = m ? 'repeat(2,minmax(0,1fr))' : bw >= 1100 ? 'repeat(6,minmax(0,1fr))' : bw >= 700 ? 'repeat(3,minmax(0,1fr))' : 'repeat(2,minmax(0,1fr))';
     return {
       rootRef: this.rootRef, accent, noNets: false, hasNets: true, goRedes,
-      handleLine: '@dralaura.demo · ' + connected.map(k => NETS[k].name).join(' · '),
+      handleLine: hOf(connected[0] || cur) + ' · ' + connected.map(k => NETS[k].name).join(' · '),
       lead1: `En los últimos 30 días ${N.name} sumó`, lead1b: fmt(D.gained), lead1c: 'seguidores nuevos, se fueron', lead1d: fmt(D.lost), lead1e: 'y el neto fue', lead1f: fmt(D.gained - D.lost),
       lead2: 'Tus publicaciones juntaron', lead2b: fmt(D.saves), lead2c: `${saveWord} y`, lead2d: fmt(D.shares), lead2e: 'compartidos',
       net: { name: N.name, isWarn: warn, dot: warn ? '#F5A524' : '#3DD9A8', updated: `Datos de ${ago} · ${N.name} · ${nd && nd.fuente === 'api' ? 'por la conexión oficial' : 'desde tu navegador'}`, ago },

@@ -510,3 +510,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Nota técnica del director: Instagram y Facebook pasan a la API oficial de Meta. Con `fuente = 'api'` no se muestra el texto de riesgo del navegador.
 - Enviado al ejecutor: textos confirmados, caso `fuente = 'api'` y los 2 P2 (handle único y píldora «No se pudo»).
 - Siguiente paso exacto: el ejecutor entrega «diseño: A23 – textos confirmados, fuente api y 2 P2»; el supervisor la revisa, la integra y avisa al director.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · A23 · cierre
+- Hecho: quitada la marca PROPUESTA de los textos que confirmó el dueño (punto final en «Desconectar»); con `fuente === 'api'` (Instagram y Facebook) no sale la línea del navegador ni en el modal de Conectar ni en el estado conectando, y TikTok y YouTube la mantienen; frames `conectando` y `fuente` en Mis redes; una sola cuenta (`@dralaura`) leída del `handle` de la red en todas las pantallas; la píldora «No se pudo publicar» del Calendario pasa a «No se pudo», con el texto completo en el panel, el `aria-label` y el `title`. Publicado en el artifact.
+- A medias o pendiente: 8 textos siguen como PROPUESTA (lista aparte en NOTAS). Instagram pasó a `fuente: 'api'` en `datos-demo.js` (decisión mía por la nota del director). Los frames nuevos de Mis redes no se abrieron con props en Playwright.
+- Decisiones o propuestas nuevas: ninguna de texto.
+- Archivos tocados: `archivos/datos-demo.js`, `archivos/Mis redes.dc.html`, `archivos/Metricas.dc.html`, `archivos/Calendario.dc.html`, `archivos/Creator OS v2.dc.html`, `archivos/Vista previa.dc.html`, `archivos/Ganadores.dc.html`, `archivos/Mi cerebro.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa el commit de cierre (sha256 artifact contra rama, 1440 y 1280).
