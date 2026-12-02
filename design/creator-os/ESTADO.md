@@ -37,13 +37,14 @@ Reglas de trabajo:
 | Enlaces de ejemplo (A15) + contadores de humo + Mis redes alineada | Hecho en claude.ai + texto del aviso | ✅ **Aprobado y cerrado** |
 | Mis redes · lo que falta de P1 (A16) | Línea de equipo, reconectar con un toque, desconectar con confirmación, vacío y error | ✅ **Aprobado** (`revisiones/REVISION-A16-MIS-REDES-CREATOR-OS.md`) |
 | Mis redes · texto repetido + aviso a otras pantallas (A17) | Quitar «Todavía no está conectada»; arreglar `__coNets` | ✅ **Aprobado** (revisión en la bitácora del 02-12) |
-| Mi cerebro · cerebro low-poly animado (A18) | three.js detrás de las zonas HTML | ✅ Entregado en `diseno/creator-os-ejecutor` (5b445af); revisado dentro de la auditoría. Falta integrarlo en esta rama cuando el dueño apruebe |
-| Mi cerebro · zonas, núcleo, panel y conflictos (A19–A21) | Propuesta MOUSTRO aprobada | ✅ Entregado (5b445af); 2 detalles P2 en la tanda 3 de la auditoría |
+| Mi cerebro · cerebro low-poly animado (A18) | three.js detrás de las zonas HTML | ✅ **Aprobado e integrado** en esta rama (02-12) |
+| Mi cerebro · zonas, núcleo, panel y conflictos (A19–A21) | Propuesta MOUSTRO aprobada | ✅ **Aprobado e integrado** (sus P2 se corrigieron en la tanda 3) |
 | Auditoría · tanda 1 (P0) | Pedir cambios con nota, Director, carruseles, Calendario y Métricas | ✅ **Aprobada** con 2 P2 que pasan a la tanda 2 (`revisiones/REVISION-AUDITORIA-TANDA1.md`). En `diseno/creator-os-ejecutor` (a708311) |
 | Auditoría · tandas 2 y 3 (P1 y P2) | Mis redes, Estudio, teclado, Ayuda, 44 px, accesibilidad… | ✅ **Aprobadas** con 2 correcciones (`revisiones/REVISION-AUDITORIA-TANDA2-3.md`). En `diseno/creator-os-ejecutor` (8afaa7a) |
-| **Auditoría de producción (02-12)** | UX, UI y funcionamiento, 15 tareas de «Laura», 509 elementos | ⚠️ **LISTO CON CAMBIOS**: 4 P0, 8 P1 y 7 P2 → 3 tandas (`revisiones/AUDITORIA-PRODUCCION-2026-12-02.md`). Tanda 1 en §4 |
+| Auditoría · correcciones finales | Un solo dato para «3 hábitos»; aviso de Ganadores | ✅ **Aprobadas** (`revisiones/REVISION-AUDITORIA-CORRECCIONES-FINALES.md`) |
+| **Auditoría de producción (02-12)** | UX, UI y funcionamiento, 15 tareas de «Laura», 509 elementos | ✅ **Cerrada en diseño.** Las 3 tandas y las correcciones están integradas en esta rama (8ab7cde). Quedan el video dental y el WhatsApp, del dueño |
 
-El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 23:55): el 6C con sus correcciones y A12–A14. `demo.mp4` no se versiona (`.gitignore`): viene en el zip.
+El contenido actual de `archivos/` es el del artifact v16 (02-12-2026): el 6C más A12–A22 y las 3 tandas de la auditoría, integrado desde `diseno/creator-os-ejecutor` (d0ab5e5). `demo.mp4` no se versiona (`.gitignore`).
 
 ## 3. Decisiones vigentes (no se discuten de nuevo)
 
@@ -86,18 +87,18 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - quedan «Estudio de video» y el chat con cada agente;
   - se quitan el dorado y los números en serif.
 
-## 4. Lo siguiente: auditoría de producción · Tanda 1 (P0)
+## 4. Lo siguiente: cerrar la demo con cliente
 
-Origen: `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md` (sección g). Textos aprobados por el dueño el 02-12 (A22). **Enviada al ejecutor el 02-12.** La lógica nueva queda como **A22** (Pedir cambios con nota, nuevas reglas del Director, láminas de carrusel y miniaturas en el Calendario).
+La auditoría de diseño está cerrada. Para la demo faltan cosas **del dueño**:
+1. Un video corto de clínica dental (propio o con permiso) que reemplace `demo.mp4`; luego el ejecutor regenera los posters con ffmpeg (P0-4 de la auditoría).
+2. El enlace real de WhatsApp del equipo para Ayuda (hoy da el aviso A15).
 
-1. «Pedir cambios» con nota («¿Qué cambiamos aquí?») antes de mover la pieza.
-2. Director: «mejor» antes que «video»; regla «¿Qué sale hoy?»; «buscando ideas» sin el 10.
-3. Carruseles con 6 láminas reales y portada (sin ▶).
-4. Vista previa de carrusel: botonera completa y flechas separadas.
-5. Calendario: miniaturas a 1280 y en la vista de mes.
-6. Métricas: quitar «C_whatsapp».
+Para **producción** (programación, no diseño): la lista f) de `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md`, que incluye la fuente de íconos de 5,3 MB, videos con Range, OAuth de redes, la IA real del Director, subidas y métricas reales, y el agente de aprendizaje.
 
-**Del dueño, en paralelo:** el video de demostración de clínica dental (reemplaza `demo.mp4`) y el canal de contacto humano para Ayuda. Tandas 2 y 3: en el informe.
+Nota: la sesión del ejecutor está cerca de su límite de contexto; para el próximo trabajo conviene abrir una sesión nueva desde esta rama.
+
+## 4a. Histórico: tandas de la auditoría (todas entregadas y aprobadas)
+- Tanda 1 (P0) a708311 · Tanda 2 (P1) 9d50285 · Tanda 3 (P2) 8afaa7a · Correcciones finales d0ab5e5. Prompts en la sección g) del informe.
 
 ## 4b. Histórico: Mi cerebro · A18 → A21 (entregado en 5b445af)
 
@@ -462,3 +463,8 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Decisiones o propuestas nuevas: ninguna de texto. El aviso de Ganadores queda sobre la barra del Director por 3 s (ver NOTAS).
 - Archivos tocados: `archivos/Calendario.dc.html`, `archivos/Avisos.dc.html`, `archivos/avisos-store.js`, `archivos/Creator OS v2.dc.html`, `archivos/Ganadores.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
 - Siguiente paso exacto: el supervisor revisa el commit de las correcciones finales (sha256 artifact contra rama, 1440 y 1280).
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · auditoría cerrada e integración
+- Correcciones finales (d0ab5e5) aprobadas: el sha256 coincide con el artifact v16 y pasan a 1440 y 1280.
+- El dueño aprobó la integración: `diseno/creator-os-ejecutor` se unió a esta rama (8ab7cde, sin conflictos). Los archivos de `archivos/` quedan iguales al artifact v16.
+- Siguiente paso exacto: el dueño entrega el video dental y el enlace de WhatsApp; luego, una tanda corta en una sesión nueva del ejecutor.
