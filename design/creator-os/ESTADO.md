@@ -34,7 +34,7 @@ Reglas de trabajo:
 | 6B + lo que faltaba de la 5 | Estilo en toda la app, 3 botones, Métricas y 5B | ✅ Aprobado con 6 correcciones (`revisiones/REVISION-PC6B-CREATOR-OS.md`) |
 | Correcciones del 6B + cambios del dueño | Guía, carga liviana, tipografía, cielo Mañana/Tarde/Noche y Facebook | ✅ Aprobado con 3 correcciones en Mis redes (`revisiones/REVISION-PC6C-CREATOR-OS.md`) + 5 más del complemento (`revisiones/REVISION-PC6C-COMPLEMENTO-CREATOR-OS.md`) |
 | 6C · correcciones (Mis redes + complemento) + A12–A14 | Las 8 correcciones; Listo «solo mirar», panel del día y Métricas por red | ✅ **Aprobado** sin correcciones (`revisiones/REVISION-PC6C2-CREATOR-OS.md`) |
-| **Siguiente** | Decide el dueño (ver §4) | ⏳ |
+| **Enlaces de ejemplo** (A15) | Aviso en vez de salir de la app | ⏳ **SIGUIENTE** (ver §4) |
 
 El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 23:55): el 6C con sus correcciones y A12–A14. `demo.mp4` no se versiona (`.gitignore`): viene en el zip.
 
@@ -64,6 +64,7 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - **A12** (dueño, por comentario): Bandeja › En camino › Listo: la miniatura abre la Vista previa en modo **solo mirar**, sin acciones (`ver` en los datos; `onPv` también lee Listo, pero ahí solo atiende cerrar, anterior y siguiente).
   - **A13** (dueño, por comentario): el panel del día del Calendario muestra tarjetas 9:16 con poster, play, estado y logo de la red.
   - **A14** (dueño, por comentario): en Métricas cada red muestra solo sus números (Instagram: «Alcance · 30 días» en vez de «Seguidores Facebook»).
+  - **A15** (dueño, 02-12-2026): en la demo, ningún enlace saca de la app. En los 2 lugares que hoy usan `window.open` (la portada de Ganadores y la miniatura de una pieza publicada en Te preguntan) sale en su lugar el aviso del sistema: «En tu plataforma, esto abre tu publicación en <red>».
 - **Estados vs. contadores** (supervisor, 01-12): la píldora de humo con punto de color y texto blanco es para los **estados de una pieza** o de una red. Los contadores, los números grandes y las etiquetas de sección pueden ir en color.
 - **Se respetan del plan del equipo (PLAN-V2):**
   - el menú de 5 íconos + «Más»;
@@ -72,13 +73,24 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - quedan «Estudio de video» y el chat con cada agente;
   - se quitan el dorado y los números en serif.
 
-## 4. Lo siguiente: decide el dueño
+## 4. Lo siguiente: enlaces de ejemplo (A15, tanda muy chica)
 
-La tanda 6C quedó **aprobada** el 02-12-2026 (`revisiones/REVISION-PC6C2-CREATOR-OS.md`). No hay correcciones pendientes. Opciones para la próxima tanda; el supervisor escribe el brief de la que elija el dueño:
-1. **Enlaces de ejemplo** (Ganadores, Te preguntan, Métricas): (a) un aviso «En tu plataforma esto abre tu publicación», sin salir de la app (recomendado), o (b) dejarlos como están. Si es (a), es una tanda muy chica.
-2. **P1 · lo que falta de Mis redes:** la línea «qué hace tu equipo con ella», reconectar con un toque, y los vacíos y errores claros.
-3. **P2 · Mi cerebro con Higgsfield** (gasta créditos: primero se pasa el costo).
-4. **Versión celular.**
+El dueño eligió la opción (a) el 02-12-2026: en la demo, un aviso en vez de salir de la app. Prompt para Claude Design:
+
+```
+Supervisor · tanda «Enlaces de ejemplo» (A15, autorizada por el dueño). Tanda muy chica: haz SOLO esto.
+Contexto: en la demo, 2 lugares abren con window.open publicaciones INVENTADAS (pueden dar error o llevar a la cuenta de otra persona). En la demo nadie sale de la app; en la plataforma real esos enlaces serán los de verdad.
+1. GANADORES: en onSocial, cambia window.open(url, '_blank', 'noopener') por el aviso que ya tiene la pantalla (state.toast, 3,2 s), con el texto: «En tu plataforma, esto abre tu publicación en <red>», donde <red> es Instagram, TikTok, YouTube o Facebook según la pestaña activa. NO borres el código que arma la URL: queda para la plataforma.
+2. BANDEJA › TE PREGUNTAN (Creator OS v2.dc.html, onPreview de decidir): cuando la pieza ya está publicada, cambia window.open(...) por this.toast('open_in_new', '#FFFFFF', 'En tu plataforma, esto abre tu publicación en Instagram'). Si la pieza está por aprobar, sigue abriendo la Vista previa como hoy.
+3. SE QUEDAN IGUAL: el ícono ↗ de la miniatura, los aria-label («Ver en Instagram: …»), el foco y el estilo. Métricas no se toca: arma la URL, pero no la usa en pantalla.
+4. NADA MÁS: ni textos nuevos fuera de ese aviso, ni otros cambios de lógica.
+Verifica:
+- en el código, 0 window.open en todas las pantallas;
+- al tocar la portada de Ganadores (en cada red) y la miniatura publicada de Te preguntan, sale el aviso y no se abre ninguna pestaña;
+- con teclado (Tab + Enter) pasa lo mismo y el foco no se pierde;
+- 1440 y 1280 sin desbordes.
+Anota en NOTAS-DISENO.md bajo «Enlaces de ejemplo (A15)» (pantalla · elemento · antes → después · por qué) y deja tu entrada de bitácora en el README. Exporta el handoff y detente.
+```
 
 Para el registro, abajo queda el prompt de la tanda 6C, ya cumplida:
 
@@ -105,7 +117,7 @@ COMPLEMENTO
 Verifica a 1440 y 1280 (sin desbordes, teclado y «reducir movimiento»). Anota todo en NOTAS-DISENO.md bajo «6C · correcciones» y agrega tu entrada en la Bitácora de sesiones de ESTADO.md. Al terminar, exporta el handoff y detente.
 ```
 
-Pendiente de decisión del dueño: los **enlaces de ejemplo** a publicaciones inventadas (Ganadores, Te preguntan y Métricas). Recomendación: en la demo, un aviso en lugar de salir de la app.
+~~Pendiente de decisión del dueño: los enlaces de ejemplo~~ → decidido el 02-12: aviso en la demo (A15, tanda de arriba).
 
 ## 5. Después de la 6B (pendientes conocidos)
 
@@ -215,3 +227,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Decisiones o propuestas nuevas: ninguna.
 - Archivos tocados: `ESTADO.md` (esta entrada).
 - Siguiente paso exacto: el dueño elige la tanda del §4 con el supervisor en la nube.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · brief «Enlaces de ejemplo»
+- Hecho: el dueño eligió la opción (a). Revisé el código: solo 2 `window.open` (Ganadores `onSocial` y Te preguntan en el marco general); Métricas arma la URL pero no la usa en pantalla. Registré A15 y dejé el prompt en §4.
+- A medias o pendiente: la tanda en Claude Design.
+- Decisiones o propuestas nuevas: A15. Texto del aviso: «En tu plataforma, esto abre tu publicación en <red>» (aprobado por el dueño al pegar el brief).
+- Archivos tocados: `ESTADO.md`.
+- Siguiente paso exacto: Duvan le pega a Claude Design el prompt del §4; el supervisor de la nube revisa el handoff.
