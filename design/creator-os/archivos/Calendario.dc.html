@@ -130,7 +130,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
           </sc-if>
           <sc-for list="{{ cards }}" as="p" hint-placeholder-count="10">
             <div data-thumb="{{ p.id }}" onPointerDown="{{ p.onDown }}" onPointerMove="{{ p.onMove }}" onPointerUp="{{ p.onUp }}" onPointerCancel="{{ p.onCancel }}" role="button" aria-label="{{ p.aria }}" style="position:absolute; left:{{ p.left }}; top:{{ p.top }}; width:{{ p.width }}; height:76px; box-sizing:border-box; display:flex; gap:8px; padding:6px; border-radius:12px; background:#141414; border:1px solid {{ p.border }}; box-shadow:{{ p.shadow }}; transform:{{ p.transform }}; transition:{{ p.transition }}; z-index:{{ p.z }}; cursor:{{ p.cursor }}; touch-action:none; animation:{{ p.anim }}">
-              <span style="position:relative; display:{{ L.thumbDisp }}; width:36px; height:64px; flex:none; border-radius:8px; overflow:hidden; background:{{ p.thumbBg }}; transition:background .3s"><sc-if value="{{ p.isVid }}"><img src="{{ p.poster }}" alt="" aria-hidden="true" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none"></img></sc-if>
+              <span style="position:relative; display:{{ L.thumbDisp }}; width:{{ L.thumbW }}; height:{{ L.thumbH }}; flex:none; border-radius:8px; overflow:hidden; background:{{ p.thumbBg }}; transition:background .3s"><sc-if value="{{ p.isVid }}"><img src="{{ p.poster }}" alt="" aria-hidden="true" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none"></img></sc-if>
                 <span style="position:absolute; left:3px; bottom:3px; width:16px; height:16px; border-radius:50%; background:#FFFFFF; display:flex; align-items:center; justify-content:center"><svg viewBox="0 0 24 24" width="10" height="10" role="img" aria-label="{{ p.netName }}" style="display:block"><path d="{{ p.logoPath }}" fill="{{ p.logoFill }}"></path></svg></span>
               </span>
               <span style="flex:1; min-width:0; display:flex; flex-direction:column; justify-content:space-between; gap:2px">
@@ -188,8 +188,9 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
             <button onClick="{{ ce.onClick }}" disabled="{{ ce.out }}" aria-label="{{ ce.aria }}" style="min-height:{{ L.cellH }}; min-width:0; padding:{{ L.cellPad }}; box-sizing:border-box; border-radius:12px; border:{{ ce.border }}; background:{{ ce.bg }}; opacity:{{ ce.opacity }}; cursor:{{ ce.cursor }}; display:flex; flex-direction:column; align-items:{{ L.cellAlign }}; gap:6px; text-align:left; animation:{{ ce.anim }}; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="border-color:#3a3a3a" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
               <span style="display:flex; align-items:center; justify-content:space-between; gap:4px; width:100%">
                 <span style="width:{{ L.numBox }}; height:{{ L.numBox }}; border-radius:50%; background:{{ ce.numBg }}; color:{{ ce.numFg }}; display:flex; align-items:center; justify-content:center; font-family:'Inter',system-ui,sans-serif; font-weight:700; letter-spacing:-.04em; font-size:{{ L.numSize }}; line-height:1">{{ ce.num }}</span>
-                <sc-if value="{{ ce.showCount }}"><span style="font-family:'Inter',system-ui,sans-serif; font-size:12px; color:#8a8a8a">{{ ce.count }}</span></sc-if>
+                <sc-if value="{{ ce.hasMore }}"><span style="font-family:'Inter',system-ui,sans-serif; font-size:12px; font-weight:600; color:#a6a6a6">{{ ce.more }}</span></sc-if>
               </span>
+              <sc-if value="{{ ce.hasThumb }}"><span aria-hidden="true" style="position:relative; width:26px; height:46px; flex:none; border-radius:6px; overflow:hidden; background:{{ ce.thumbBg }}; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)"><img src="{{ ce.poster }}" alt="" loading="lazy" decoding="async" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; pointer-events:none"></img></span></sc-if>
               <span style="display:flex; flex-wrap:wrap; gap:{{ L.dotGap }}; justify-content:{{ L.dotJustify }}; width:100%">
                 <sc-for list="{{ ce.dots }}" as="dt" hint-placeholder-count="2">
                   <span style="width:{{ L.dot }}; height:{{ L.dot }}; border-radius:50%; background:{{ dt.c }}"></span>
@@ -540,7 +541,7 @@ class Component extends DCLogic {
     const cells = Array.from({ length: nCells }, (_, i) => {
       const dd = addD(start, i), out = dd.getMonth() !== M, today = same(dd, TODAY), list = out ? [] : vis.filter(x => same(pDate(x), dd)).sort(byTime);
       const key = `${dd.getFullYear()}-${dd.getMonth()}-${dd.getDate()}`, act = selDay === key;
-      return { num: out ? '' : dd.getDate(), out, count: list.length, showCount: d && list.length > 0, dots: list.map(x => ({ c: ST[x.st][1] })),
+      return { num: out ? '' : dd.getDate(), out, count: list.length, showCount: false, dots: list.map(x => ({ c: ST[x.st][1] })), hasThumb: d && list.length > 0, thumbBg: list[0] ? stripes(list[0].i) : 'none', poster: list[0] ? `posters/demo-${(((list[0].i || 0) * 5) % 30) + 1}.jpg` : '', more: '+' + (list.length - 1), hasMore: d && list.length > 1,
         bg: out ? 'transparent' : act ? `color-mix(in oklch, ${accent} 12%, #141414)` : '#141414', border: out ? '1px solid transparent' : act ? `1.5px solid ${accent}` : '1px solid #232A38',
         opacity: out ? 0 : 1, cursor: out ? 'default' : 'pointer', numBg: today ? accent : 'transparent', numFg: today ? '#000000' : '#FFFFFF',
         anim: out ? 'none' : anim(i), aria: out ? '' : `${dd.getDate()} de ${MES[M]}, ${list.length} piezas`,
@@ -594,7 +595,7 @@ class Component extends DCLogic {
       pAnim: isPanelFrame ? 'none' : m ? 'cal-sheet .3s cubic-bezier(.2,.8,.2,1)' : 'cal-side .3s cubic-bezier(.2,.8,.2,1)',
       pRadius: m && !isPanelFrame ? '20px 20px 0 0' : '20px', dFlex: isPanelFrame ? '0 0 auto' : '1', dW: isPanelFrame ? '380px' : 'auto',
       prevW: m ? '150px' : '190px',
-      thumbDisp: compact ? 'none' : 'block', compactNet: compact ? 'flex' : 'none', showPill: !tiny, pillPad: tiny ? '0' : '2px 8px', pillDot: tiny ? 'inline-block' : 'none', pillW: tiny ? '10px' : 'auto', pillH: tiny ? '10px' : 'auto', timeSize: compact ? '13px' : '14px'
+      thumbDisp: tiny ? 'none' : 'block', thumbW: compact ? '28px' : '36px', thumbH: compact ? '50px' : '64px', compactNet: tiny ? 'flex' : 'none', showPill: !tiny, pillPad: tiny ? '0' : '2px 8px', pillDot: tiny ? 'inline-block' : 'none', pillW: tiny ? '10px' : 'auto', pillH: tiny ? '10px' : 'auto', timeSize: compact ? '13px' : '14px'
     };
     return {
       rootRef: this.rootRef, areaRef: this.areaRef, accent, L,

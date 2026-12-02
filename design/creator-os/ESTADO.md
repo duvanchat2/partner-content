@@ -391,3 +391,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Decisiones o propuestas nuevas: la respuesta a un conflicto desde Te preguntan no se puede deshacer; texto de demo «Anotado ✨» del Director (propuesta); detalles en NOTAS.
 - Archivos tocados: `archivos/Mi cerebro.dc.html`, `archivos/Creator OS v2.dc.html`, `archivos/avisos-store.js`, `archivos/cerebro3d.js`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
 - Siguiente paso exacto: el supervisor revisa los 3 commits (A19, A20, A21) en `diseno/creator-os-ejecutor`.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Auditoría tanda 1 · P0 (A22)
+- Hecho: «Pedir cambios» con nota (tarjeta y Vista previa; la nota llega a En camino y a Mi cerebro con su origen); el Director responde bien «mejor video» y «qué sale hoy»; 6 láminas reales en los 2 carruseles con portada sin ▶; Vista previa de carrusel sin botones cortados y con las flechas de pieza arriba; miniaturas del Calendario a 1280 y en el mes; «C_whatsapp» fuera. Antes de editar, el sha256 de los archivos coincidía con el de la rama (5b445af).
+- A medias o pendiente: P0-4 (video y posters de clínica dental) depende del dueño. Tandas 2 y 3 sin hacer, a la espera del supervisor. Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: textos PROPUESTA («Hoy sale…», «Ver calendario», «buscando ideas») y las láminas de ejemplo, todo listado en NOTAS; «Enviar» con la nota vacía no envía.
+- Archivos tocados: `archivos/Creator OS v2.dc.html`, `archivos/Vista previa.dc.html`, `archivos/Calendario.dc.html`, `archivos/Metricas.dc.html`, `archivos/Mi cerebro.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa el commit de la tanda 1.

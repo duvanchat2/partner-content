@@ -393,14 +393,14 @@ class Component extends DCLogic {
     this.onR = () => this.setState({ w: window.innerWidth }); window.addEventListener('resize', this.onR);
     this.ro = new ResizeObserver(() => { const el = this.boxRef.current; if (!el) return; const w = el.clientWidth, hh = el.clientHeight; if (!this.state.box || Math.abs(this.state.box.w - w) > 1 || Math.abs(this.state.box.h - hh) > 1) this.setState({ box: { w, h: hh } }); });
     if (this.boxRef.current) this.ro.observe(this.boxRef.current);
-    this.onLearn = (e) => { if (!this.state.auto) return; this.learn((e.detail && e.detail.text) || 'No usar la palabra «partner»'); };
+    this.onLearn = (e) => { if (!this.state.auto) return; this.learn((e.detail && e.detail.text) || 'No usar la palabra «partner»', false, false, e.detail && e.detail.from); };
     const f = this.props.frame;
     this.onAv = () => { const st = window.__coAvisos; if (st) this.setState({ av: st.items }); }; window.addEventListener('co-avisos', this.onAv); this.onAv();
     this.onResolve = (e) => { const d = e.detail || {}; this.resolveConflict(d.id, d.answer, d.conflict); };
     if (!f || f === 'live') {
       window.addEventListener('co-learn-resolve', this.onResolve);
       const keep = window.__coBrainState, q = window.__coBrainQueue || []; window.__coBrainQueue = [];
-      const run = () => q.forEach(it => it.type === 'learn' ? this.intake(it.text, false) : this.resolveConflict(it.id, it.answer, it.conflict));
+      const run = () => q.forEach(it => it.type === 'learn' ? this.intake(it.text, false, it.from) : this.resolveConflict(it.id, it.answer, it.conflict));
       if (keep) this.setState({ learned: keep.learned, auto: keep.auto, askFirst: keep.askFirst }, run); else run();
     }
     if (f === 'conflicto') this.setState({ localConf: [{ id: 'cx', conflict: { text: 'Usar emojis', oldId: 5, oldText: 'Sin emojis', z: 'voz' } }] });
@@ -437,7 +437,7 @@ class Component extends DCLogic {
   componentWillUnmount() { if (this.b3d) { this.b3d.destroy(); this.b3d = null; } this.el3d = null; this.ro && this.ro.disconnect(); window.removeEventListener('resize', this.onR); window.removeEventListener('co-learn', this.onLearn); window.removeEventListener('co-learn-resolve', this.onResolve); window.removeEventListener('co-avisos', this.onAv); clearTimeout(this.ut); this.timers.forEach(clearTimeout); clearInterval(this.iv); }
   focusSel(sel, ms) { this.later(() => { const el = document.querySelector(sel); if (el) el.focus(); }, ms || 50); }
   // Entrada de una regla nueva: la guarda, la deja pendiente o, si choca con otra, la manda a «Te preguntan»
-  intake(text, manual) {
+  intake(text, manual, from) {
     const zone = zoneOf(text), st = this.state, hit = conflictOf(text, st.learned.filter(x => !x.pending));
     if (hit) {
       const c = { text, oldId: hit.id, oldText: hit.t, z: zone };
@@ -445,17 +445,17 @@ class Component extends DCLogic {
       return null;
     }
     /* PROPUESTA (A20): con «Preguntarme antes de guardar» la regla queda pendiente con la pregunta «¿Guardo esto?» */
-    const pend = st.askFirst && !manual, rule = { id: Date.now(), t: text, d: 'Ahora', isNew: true, z: zone, ...(pend ? { pending: true } : {}) };
+    const pend = st.askFirst && !manual, rule = { id: Date.now(), t: text, d: from ? from + ' · ahora' : 'Ahora', isNew: true, z: zone, ...(pend ? { pending: true } : {}) };
     this.setState(x => ({ partner: /partner/i.test(text) || x.partner, learned: [rule, ...x.learned.filter(y => y.t !== text)] }));
     return pend ? null : rule;
   }
-  learn(text, demo, manual) {
+  learn(text, demo, manual, from) {
     if (this.state.sparking) return;
     const zone = zoneOf(text);
     this.setState(s => ({ learnN: s.learnN + 1, sparking: true }));
     this.later(() => {
       this.setState({ flash: true });
-      const rule = this.intake(text, manual);
+      const rule = this.intake(text, manual, from);
       if (rule) { clearTimeout(this.ut); this.setState({ undo: { kind: 'learn', id: rule.id, text } }); this.ut = setTimeout(() => this.setState({ undo: null }), 5000); }
     }, 1100);
     this.later(() => { if (this.b3d) this.b3d.pulse(zone); }, 1100);
