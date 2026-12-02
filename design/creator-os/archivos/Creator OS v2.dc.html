@@ -817,7 +817,7 @@ class Component extends DCLogic {
   pvData(list, id, card, ver) {
     const i = list.findIndex(x => x.id === id); if (i < 0) return '';
     const x = card(list[i]); const av = (this.state.avItems || []).find(a => a.piece === id) || {};
-    const net = 'Instagram', when = (av.when || '').replace('Si lo apruebas, sale ', 'sale ');
+    const net = av.net || 'Instagram', when = (av.when || '').replace('Si lo apruebas, sale ', 'sale ');
     return JSON.stringify({ id, slides: x.kind === 'carrusel' ? (SLIDES[id] || []) : undefined, idx: i, total: list.length, title: x.title, kind: x.kind, len: x.len, ratio: x.ratio, t1: x.t1, t2: x.t2, steps: av.steps || [], meta: ver ? `${x.kindLabel} · sale ${(x.when || '').toLowerCase()} en ${net}` : `${x.kindLabel} · ${when || 'sale mañana a las 7:00 pm'} en ${net}`, ver: !!ver, counter: ver ? `Listo · ${i + 1} de ${list.length}` : undefined });
   }
   approveUndo(id) {

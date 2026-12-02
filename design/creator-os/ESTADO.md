@@ -455,3 +455,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - 9d50285 y 8afaa7a: el sha256 de los 10 archivos coincide con el artifact v15. 0 errores y 0 desbordes a 1440 y 1280. **APROBADAS.**
 - 2 correcciones enviadas al ejecutor: (1) el dato de «3 hábitos» todavía no está alineado (la Vista previa dice 12:30 pm en Instagram; la red está fija en `Creator OS v2.dc.html:820`); (2) a 1280, el aviso de Ganadores tapa «Ver detalles» en 2 de 6 tarjetas.
 - La rama visual puede avanzar por fast-forward hasta la del ejecutor: falta el visto bueno del dueño.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Auditoría · correcciones finales (A22)
+- Hecho: «3 hábitos» con un solo dato (hoy, 7:00 pm, TikTok, carrusel) en el Calendario, Avisos, Bandeja y la Vista previa (la red sale del dato de la pieza); el panel del Calendario muestra la lámina 1 de los carruseles; el aviso de Ganadores ya no toca «Ver detalles» a 1280 (más bajo, sin recibir toques, 3 s). Publicado en el artifact (versión 16).
+- A medias o pendiente: P0-4 (video de clínica dental, del dueño) y el enlace real de WhatsApp. Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: ninguna de texto. El aviso de Ganadores queda sobre la barra del Director por 3 s (ver NOTAS).
+- Archivos tocados: `archivos/Calendario.dc.html`, `archivos/Avisos.dc.html`, `archivos/avisos-store.js`, `archivos/Creator OS v2.dc.html`, `archivos/Ganadores.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa el commit de las correcciones finales (sha256 artifact contra rama, 1440 y 1280).

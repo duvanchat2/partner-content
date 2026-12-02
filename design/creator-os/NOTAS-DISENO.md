@@ -687,3 +687,19 @@ Brief: `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md`, sección g, tanda 3 (en 
 **Lógica añadida (A22):** `onEsc` en Mi cerebro; `co-cal-today` (se emite desde la barra, lo escucha el Calendario); `onClick` de las redes del Calendario con el aviso; `skipToMain`; `sendOp`/`sendDis` y el enfoque del campo vacío en los 5 «Enviar».
 
 **Verificación** (Playwright con WebGL por software, 1440 y 1280): Tab → «Saltar al contenido» aparece en y = 16 y Enter pone el foco en `co-main`; flechas y zoom 44 × 44; «Otra cosa…» 44 × 44; los 4 botones del reproductor 44 × 44; Calendario: con las 4 redes apagadas una queda encendida y sale el aviso; «Esta semana» desde la vista mes abre la semana con «Hoy 26»; Ganadores: aviso centrado (x = 720 a 1440, x = 640 a 1280) en y = 760–808, sin tapar nada; zonas de Mi cerebro: «Completo» (identidad, contenido, voz), «Falta 1 cosa» (kit, video); Esc cierra y el foco vuelve a cada una de las 6 zonas; «Enviar» vacío en Director, Chat Agente, Avisos, Mi cerebro y la nota de la Vista previa: opacity .5, `aria-disabled`, el clic enfoca el campo; escaneo de contraste de 9 pantallas: solo queda el «Enviar» deshabilitado (exento); 0 desbordes en 9 pantallas × 2 anchos; 0 errores de JavaScript.
+
+## Auditoría · correcciones finales (A22)
+
+Brief: `revisiones/REVISION-AUDITORIA-TANDA2-3.md`, sección «Correcciones». Archivos: `Calendario.dc.html`, `Avisos.dc.html`, `avisos-store.js`, `Creator OS v2.dc.html` y `Ganadores.dc.html`.
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Avisos / Bandeja / Vista previa | «3 hábitos para una sonrisa sana» | «sale el jueves a las 12:30 pm en Instagram» → «Carrusel · sale hoy a las 7:00 pm en TikTok». El dato vive en `avisos-store.js` (la fuente de la campana y de Bandeja › Avisos; se espeja en `Avisos.dc.html`): `when` y un campo nuevo `net` por aviso de aprobar (a1 y a3 siguen en Instagram) | un solo dato en todas partes |
+| Marco general | Vista previa · red | `const net = 'Instagram'` fijo → `av.net \|\| 'Instagram'`, la red sale del dato de cada pieza | corrección 1 |
+| Calendario | Pieza «3 hábitos» | no existía a las 7:00 pm; había una de Facebook a las 12:30 pm con ese título → hoy (jueves 26) 7:00 pm, TikTok, Carrusel, «Por aprobar» (la pieza de hoy a esa hora se fija en `initial()`); las otras con ese título pasan a otro título de la misma lista, para que quede una sola | corrección 1 |
+| Calendario | Panel de una pieza Carrusel | siempre un reproductor de video (aunque fuera carrusel) → lámina 1: etiqueta «Hábitos» (solo en esta pieza) y el título de la pieza; no hay botón «Descargar video» | corrección 1 |
+| Ganadores | Aviso «En tu plataforma…» | a 1280 × 800 tapaba «Ver detalles» (columnas 2 y 4) → baja sobre la barra del Director (28 px del borde), es más bajo (40 px), no recibe toques (`pointer-events:none`) y desaparece a los 3 s (antes 3,2 s). Toca la barra durante esos 3 s | corrección 2 |
+
+**Para el supervisor:** el aviso de Ganadores se movió otra vez. A 800 px de alto no hay un hueco libre sobre la barra sin tocar la fila de «Ver detalles» (las columnas van escalonadas), así que el aviso queda sobre la barra del Director solo 3 s y deja pasar los toques. Si prefieres otra opción, dímelo.
+
+**Verificación** (Playwright con WebGL por software, 1440 × 900, 1280 × 900 y 1280 × 800): el aviso toca 0 botones «Ver detalles» en los 3 tamaños y desaparece a los 3 s; la Vista previa de «3 hábitos» dice «Carrusel · sale hoy a las 7:00 pm en TikTok»; el Calendario muestra «3 hábitos para una sonrisa sana, jueves 7:00 pm» y su panel abre la lámina 1 con la etiqueta de TikTok y «Carrusel»; el aviso «Deja al menos una red» y «Esta semana» de la tanda 3 siguen funcionando; 0 desbordes en 9 pantallas × 2 anchos; 0 errores de JavaScript.
