@@ -89,9 +89,9 @@ El contenido actual de `archivos/` es el del artifact v16 (02-12-2026): el 6C m�
 
 ## 4. Lo siguiente: cerrar la demo con cliente
 
-La auditoría de diseño está cerrada. Para la demo faltan cosas **del dueño**:
-1. Un video corto de clínica dental (propio o con permiso) que reemplace `demo.mp4`; luego el ejecutor regenera los posters con ffmpeg (P0-4 de la auditoría).
-2. El enlace real de WhatsApp del equipo para Ayuda (hoy da el aviso A15).
+La auditoría de diseño está cerrada. Decisiones del dueño del 02-12:
+1. **Video:** la demo usa el `demo.mp4` actual (el dueño volvió a subir el mismo archivo, sha256 253fd12c…). El P0-4 queda cerrado por decisión del dueño; el video dental queda como mejora futura.
+2. **WhatsApp en Ayuda:** no va, porque el soporte no está confirmado. Se envió al ejecutor quitar esa fila.
 
 Para **producción** (programación, no diseño): la lista f) de `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md`, que incluye la fuente de íconos de 5,3 MB, videos con Range, OAuth de redes, la IA real del Director, subidas y métricas reales, y el agente de aprendizaje.
 
@@ -468,3 +468,8 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Correcciones finales (d0ab5e5) aprobadas: el sha256 coincide con el artifact v16 y pasan a 1440 y 1280.
 - El dueño aprobó la integración: `diseno/creator-os-ejecutor` se unió a esta rama (8ab7cde, sin conflictos). Los archivos de `archivos/` quedan iguales al artifact v16.
 - Siguiente paso exacto: el dueño entrega el video dental y el enlace de WhatsApp; luego, una tanda corta en una sesión nueva del ejecutor.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · decisiones del dueño: video y WhatsApp
+- El dueño subió el «video para la demo»: es idéntico al `demo.mp4` actual (mismo sha256; muestra RentApp y Higgsfield). Decidió usarlo así: el P0-4 se cierra por decisión del dueño.
+- WhatsApp en Ayuda: no va. Se envió al ejecutor quitar la fila (commit «diseño: Ayuda sin WhatsApp (decisión del dueño)»).
+- Siguiente paso exacto: revisar ese commit e integrarlo en esta rama.
