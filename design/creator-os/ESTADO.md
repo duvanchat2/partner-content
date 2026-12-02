@@ -37,7 +37,7 @@ Reglas de trabajo:
 | Enlaces de ejemplo (A15) + contadores de humo + Mis redes alineada | Hecho en claude.ai + texto del aviso | ✅ **Aprobado y cerrado** |
 | Mis redes · lo que falta de P1 (A16) | Línea de equipo, reconectar con un toque, desconectar con confirmación, vacío y error | ✅ **Aprobado** (`revisiones/REVISION-A16-MIS-REDES-CREATOR-OS.md`) |
 | Mis redes · texto repetido + aviso a otras pantallas (A17) | Quitar «Todavía no está conectada»; arreglar `__coNets` | ✅ **Aprobado** (revisión en la bitácora del 02-12) |
-| **Siguiente** | Decide el dueño | ⏳ |
+| **Mi cerebro · cerebro de partículas** (A18) | three.js detrás de las zonas HTML | ⏳ **En el ejecutor** (ver §4) |
 
 El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 23:55): el 6C con sus correcciones y A12–A14. `demo.mp4` no se versiona (`.gitignore`): viene en el zip.
 
@@ -70,6 +70,7 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - **A15** (dueño, 02-12-2026): en la demo, ningún enlace saca de la app. En los 2 lugares que hoy usan `window.open` (la portada de Ganadores y la miniatura de una pieza publicada en Te preguntan) sale en su lugar el aviso del sistema: «En tu plataforma, esto abre tu publicación en <red>».
   - **A16** (dueño, 02-12-2026): Mis redes tiene la línea «qué hace tu equipo», reconectar con un toque («Reconectando…» 1,2 s), Desconectar con confirmación dentro de la tarjeta, el estado vacío y el paso de error en el modal (frames «vacio» y «error»). Textos aprobados en el brief de §4.
   - **A17** (dueño, 02-12-2026): Mis redes sin «Todavía no está conectada» en las redes sin conectar; `componentDidUpdate` sin `prevState` (support.js solo pasa `prevProps`), para que `__coNets` y el evento `co-nets` lleguen a Métricas y Ganadores.
+  - **A18** (dueño, 02-12-2026): Mi cerebro tiene un fondo 3D de partículas (three.js, `archivos/cerebro3d.js`) detrás de las zonas HTML, con `select(k)` y `pulse('aprendi')` conectados a la pantalla; el SVG queda de respaldo y para «reducir movimiento». Reemplaza el video de Higgsfield de P2.
 - **Estados vs. contadores** (supervisor, 01-12; ajustado el 02-12): la píldora de humo con punto de color y texto blanco es para los estados de una pieza o de una red, y también para los contadores de las columnas de la Bandeja (así quedó en claude.ai; se acepta). Los números grandes (Calendario, Ganadores) y el contenido con color propio (Mi cerebro) pueden ir en color.
 - **Dónde se trabaja** (dueño, 02-12-2026): el proyecto vive en claude.ai (https://claude.ai/artifact/CGAYQ45DH28paFLz9yw29j); allí está la versión en vivo. **El único editor es el ejecutor del supervisor de la nube**: desde el 02-12 es la sesión «Creator OS · Ejecutor de diseño» (Duvan le puede hablar directo; el supervisor le manda instrucciones por mensajes entre sesiones). El ejecutor trabaja en la rama `diseno/creator-os-ejecutor`, publica en el artifact y avisa; el supervisor revisa e integra en `diseno/creator-os-visual`. El dueño ya no le pega briefs a Claude Design. Antes de editar, el ejecutor compara el artifact con el repo y, si no coinciden, se detiene. El supervisor revisa y sincroniza el repo.
 - **Se respetan del plan del equipo (PLAN-V2):**
@@ -79,22 +80,24 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - quedan «Estudio de video» y el chat con cada agente;
   - se quitan el dorado y los números en serif.
 
-## 4. Lo siguiente: Mis redes, texto repetido + aviso a Métricas y Ganadores (A17)
+## 4. Lo siguiente: Mi cerebro con cerebro de partículas en three.js (A18)
 
-El dueño lo pidió el 02-12-2026. Brief para el ejecutor:
+El dueño decidió el 02-12-2026: **sin Higgsfield**; la animación va con un marco de animación en código. Elegido: three.js, que el proyecto ya usa (0.160.0 desde jsDelivr). Brief para el ejecutor:
 
 ```
-Supervisor · tanda «Mis redes: quitar texto repetido + avisar a Métricas y Ganadores» (A17, autorizada por el dueño el 02-12-2026). Trabaja SOLO en archivos/Mis redes.dc.html (más NOTAS-DISENO.md y tu bitácora).
-1. QUITAR TEXTO: en la tarjeta de una red sin conectar, quita el texto «Todavía no está conectada» que va junto al avatar (dentro del <sc-if value="{{ c.noAccount }}">). El avatar vacío con el ícono person se queda. No cambies ningún otro texto.
-2. ARREGLAR EL AVISO A LAS OTRAS PANTALLAS (bug que ya estaba antes): hoy componentDidUpdate(pp, ps) compara ps.nets, pero support.js solo le pasa prevProps (ps siempre llega undefined), así que publish() nunca corre y __coNets no cambia; Métricas y Ganadores no se enteran cuando conectas, reconectas o desconectas una red. Cámbialo por componentDidUpdate() { if (this.state.nets !== this._pubNets) { this._pubNets = this.state.nets; this.publish(); } }. publish() se queda igual (solo publica en el frame live).
-Verifica dentro de la app (Creator OS v2.dc.html), a 1440 y 1280, con la guía saltada (localStorage co-guia-v1 = '1'):
-- Mis redes → «Volver a entrar» en Instagram → espera 1,5 s → window.__coNets.instagram === 'ok' → Métricas ya no muestra el aviso ámbar «Tu sesión de Instagram se cerró…».
-- Mis redes → Desconectar TikTok → confirmar → __coNets.tiktok === 'off' → en Métricas y en Ganadores la pestaña pasa a «Conectar TikTok».
-- Las redes sin conectar ya no dicen «Todavía no está conectada»; las tarjetas siguen alineadas; 0 errores; sin desbordes.
-Entrega: compara antes el sha256 de Mis redes.dc.html del artifact contra diseno/creator-os-visual. Publica en el artifact, anota en NOTAS-DISENO.md bajo «Mis redes · texto repetido y aviso a otras pantallas (A17)», agrega tu entrada a la Bitácora de ESTADO.md, haz commit y push en diseno/creator-os-ejecutor (actualízala antes a lo último de diseno/creator-os-visual) y avísale a Duvan.
+Supervisor · tanda «Mi cerebro: cerebro de partículas en three.js» (A18, autorizada por el dueño el 02-12-2026; reemplaza la idea del video de Higgsfield). Trabaja en archivos/Mi cerebro.dc.html y en un archivo NUEVO archivos/cerebro3d.js (más NOTAS-DISENO.md y tu bitácora). No hay textos nuevos.
+QUÉ SE QUEDA IGUAL (funcionalidad): las 6 zonas tocables (botones con hover, foco y clic), el panel de la zona seleccionada con «Pregúntale al Director», la animación de «Aprendí» (learn(), evento co-learn, contador, aviso, lista y «Olvidar»), los frames de la prop frame (live, reposo, hover, abierto, aprendi, vacio y capas), el «85 % completo» y «Aprendió N cosas de ti». Todo sigue en HTML encima del fondo.
+1. cerebro3d.js (mismo patrón que edificio3d.js): export async function mountBrain(el, opts) → { select(k), pulse(k), setAccent(color), destroy() }. Importa three SOLO así: import('https://cdn.jsdelivr.net/npm/three@0.160.0/+esm') (en claude.ai no se permite esm.sh). Carga diferida: se monta después de pintar la pantalla.
+2. EL CEREBRO: nube de unas 15 000 a 20 000 partículas (THREE.Points, blending aditivo, puntos de 1,5 a 2,5 px) con forma de cerebro visto de lado y algo de tres cuartos: dos hemisferios (elipsoides con una ranura en la línea media), pliegues hechos con ruido 3D sobre la superficie, más cerebelo y tronco pequeños. Color en gradiente: cobalto #2f6bff → cian #5EB8FF en el lado izquierdo y brasa #ff6200 en el derecho; si la prop accent de la marca no es blanca, reemplaza la brasa (como en Mi edificio). Fondo transparente sobre el negro #000 de la pantalla.
+3. MOVIMIENTO (calmado, Screen Movie): una respiración muy suave (escala 1 → 1,015, ciclo de 4 s); un vaivén lento de ±6° (no una rotación completa, para que las zonas HTML sigan encima de su región); y chispas: 2 o 3 destellos a la vez que recorren tramos cortos de partículas (ciclo de 2 a 3 s, como pide DISENO-V2 §7).
+4. CONEXIÓN CON LA PANTALLA: define en cerebro3d.js un punto 3D de anclaje por zona (identidad, contenido, voz, video, kit, aprendi), alineado con donde están hoy los nodos HTML. select(k) ilumina las partículas cerca de esa zona (al pasar el mouse o seleccionar); pulse('aprendi') lanza una ráfaga de chispas desde el centro hacia «Lo que aprendí». Llámalo desde learn(), al mismo tiempo que la animación de hoy.
+5. RESPALDO Y CALIDAD: el dibujo SVG actual del cerebro se queda debajo y se ve hasta que el 3D esté listo (el canvas aparece con opacity 0 → 1 en 400 ms y entonces el SVG baja a opacity .25 o menos, con las líneas de conexión entre zonas si existen). Si falla WebGL o el import, queda el SVG como hoy. Con «reducir movimiento»: se pinta un solo cuadro quieto, sin bucle. setPixelRatio(Math.min(devicePixelRatio, 1.5)); el bucle se pausa con la pestaña oculta (visibilitychange) y fuera de pantalla (IntersectionObserver); destroy() libera geometría, material y renderer al salir de la pantalla.
+6. NO uses pointer-events en el canvas: los clics van a las zonas HTML.
+Verifica a 1440 y 1280: el 3D se ve detrás y las 6 zonas siguen tocables (clic y teclado), el panel abre, «Aprendí» dispara la ráfaga y el aviso, con «reducir movimiento» queda quieto, el respaldo funciona (simula el fallo del import), 0 errores, sin desbordes, y al salir de Mi cerebro y volver no hay fugas (el canvas anterior se destruye). Anota la carga: tiempo hasta ver el 3D.
+Entrega: compara antes el sha256 de Mi cerebro.dc.html del artifact contra diseno/creator-os-visual. Publica en el artifact los 2 archivos (cerebro3d.js es nuevo: va en files como project/archivos/cerebro3d.js), anota en NOTAS-DISENO.md bajo «Mi cerebro · cerebro de partículas (A18)», agrega tu entrada a la Bitácora de ESTADO.md, haz commit y push en diseno/creator-os-ejecutor (actualízala antes a lo último de diseno/creator-os-visual) y avísale a Duvan.
 ```
 
-(A16 quedó aprobado: `revisiones/REVISION-A16-MIS-REDES-CREATOR-OS.md`.) (A15 quedó cerrado; su brief está en el historial de git.) Para el registro, abajo queda el prompt de la tanda 6C, ya cumplida:
+(A17 quedó aprobado; ver la bitácora del 02-12.) (A16 quedó aprobado: `revisiones/REVISION-A16-MIS-REDES-CREATOR-OS.md`.) (A15 quedó cerrado; su brief está en el historial de git.) Para el registro, abajo queda el prompt de la tanda 6C, ya cumplida:
 
 ```
 Supervisor · 6C: APROBADO CON CAMBIOS. Las 6 correcciones del 6B quedaron muy bien: la guía aparece y ya no se descarga video al abrir. El dueño confirmó Mañana por defecto y Facebook en su propia tarjeta (A8–A11 en ESTADO.md). Haz SOLO esto:
@@ -135,7 +138,7 @@ Verifica a 1440 y 1280 (sin desbordes, teclado y «reducir movimiento»). Anota 
   - Estilo Screen Movie, con los logos oficiales en SVG (mismo componente que Ganadores y Calendario).
 - Toca lógica (una red nueva en los datos de la demo) → autorización aparte, como «ux:».
 
-**P2 · Mi cerebro: animación más realista con Higgsfield**
+**P2 · Mi cerebro: animación más realista** → *el 02-12 el dueño descartó Higgsfield; se hace en código con three.js (A18, §4). Lo de abajo es la idea original.*
 - Idea: un **video en bucle de un cerebro realista** generado con Higgsfield: luminoso, en la paleta de Screen Movie (fondo negro, luz cobalto/cian de un lado y brasa del otro). Encima, **la información como interfaz HTML**: las 6 zonas (Identidad, Contenido, Voz, Video, Kit visual y Lo que aprendí) como puntos tocables sobre el cerebro, el «85 % completo» y «Aprendió 23 cosas de ti».
 - Reglas:
   - La información **nunca va dentro del video**: queda en HTML, para que se pueda leer, tocar, traducir y actualizar.
@@ -318,3 +321,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
   - El `ESTADO.md` de `main` todavía lo da como «no creado: ¿entra en la v1?».
   - Escribí `direccion/AGENTE-APRENDIZAJE-DISCUSION.md` con 8 preguntas para la sesión «Creator OS plataforma de Dylan» y se la mandé.
 - Siguiente paso exacto: el dueño decide el plan de Higgsfield, y la sesión de la plataforma responde las 8 preguntas.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · brief A18 (Mi cerebro en three.js)
+- Hecho:
+  - El dueño descartó Higgsfield y pidió un marco de animación. Elegí three.js: ya está en el proyecto, misma versión y mismo CDN, y no suma dependencias.
+  - Revisé Mi cerebro: SVG, 6 zonas, panel, `learn()` y `co-learn`, frames.
+  - Brief en §4: cerebro de partículas en `cerebro3d.js` detrás de las zonas, SVG de respaldo, «reducir movimiento» con un cuadro quieto, pausa fuera de pantalla. Se lo mandé al ejecutor.
+- Siguiente paso exacto: el ejecutor entrega en su rama; el supervisor revisa (sobre todo zonas tocables, respaldo, rendimiento y fugas).
