@@ -284,8 +284,8 @@ class Component extends DCLogic {
   applyAnchors(a) {
     const root = this.brainRef.current && this.brainRef.current.parentNode; if (!root) return;
     root.querySelectorAll('[data-zone]').forEach(b => {
-      const k = b.getAttribute('data-zone'), l = a && a[k] ? a[k][0].toFixed(2) + '%' : b.getAttribute('data-l'), t = a && a[k] ? a[k][1].toFixed(2) + '%' : b.getAttribute('data-t');
-      if (b.style.left !== l) b.style.left = l; if (b.style.top !== t) b.style.top = t;
+      const k = b.getAttribute('data-zone'), l = a && a[k] ? a[k][0].toFixed(2) + '%' : b.getAttribute('data-l'), t = a && a[k] ? a[k][1].toFixed(2) + '%' : b.getAttribute('data-t'), o = a && a[k] && a[k][2] < .05 ? '.35' : '';
+      if (b.style.left !== l) b.style.left = l; if (b.style.top !== t) b.style.top = t; if (b.style.opacity !== o) b.style.opacity = o;
     });
   }
   sync3d() {
@@ -389,7 +389,7 @@ class Component extends DCLogic {
       nodeSize: m ? '44px' : '54px', iconSize: m ? '22px' : '26px', nodeHalf: m ? '-22px' : '-27px', nodeOrigin: m ? '22px' : '27px',
       panelAnim: m ? 'cb-in .28s cubic-bezier(.2,.8,.2,1)' : 'cb-side .3s cubic-bezier(.2,.8,.2,1)'
     };
-    full.svgOp = s.ready3d ? 0 : 1; full.syn = !s.ready3d; full.nodesSvg = !s.ready3d;
+    full.svgOp = s.ready3d ? 0 : 1; full.syn = !s.ready3d; full.nodesSvg = !s.ready3d; full.ring = false;
     if (!capas && !m && s.box) full.w = Math.max(200, Math.floor(Math.min(s.box.w, (s.box.h - 4) * 640 / 600))) + 'px';
 
     const banned = [...BANNED.map(t => ({ text: t, anim: 'none' })), ...(s.partner ? [{ text: '«Partner»', anim: 'cb-in .3s cubic-bezier(.2,.8,.2,1)' }] : [])];

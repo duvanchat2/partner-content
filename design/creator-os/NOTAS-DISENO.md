@@ -528,3 +528,17 @@ El dueño pidió por mensaje directo: «que se vea un poco más grande, que se v
 | Mi cerebro | Dibujo SVG | al 20 % con 3D listo → al 0 %, junto con las sinapsis punteadas y los círculos de nodos del SVG (con el cerebro girando se desalinean); el SVG completo sigue como respaldo si falla el 3D | Evitar nodos y contornos fantasma |
 
 **Verificación** (Playwright con WebGL por software, 1440 y 1280): arrastrar mueve los nodos con el cerebro; la rueda acerca; el clic en una zona sigue abriendo su panel (también con Tab + Enter); el doble clic regresa los nodos a su sitio inicial; «Aprendí» dispara la ráfaga, el aviso y el contador; salir y volver 3 veces deja 1 solo canvas; con «reducir movimiento» el cuadro inicial queda quieto; con el import bloqueado queda el SVG al 100 % y las zonas tocables; sin desbordes; 0 errores de consola. Límite: con el cerebro muy girado algunos nodos se acercan entre sí; por eso el giro lateral se limitó a ±49°. Sin probar en celular ni con GPU real.
+
+### Mi cerebro · sin aro blanco, giro de 360°, más 3D y zoom sin dispersión (pedido del dueño, 02-12-2026)
+
+Pedido directo del dueño: «quita el círculo blanco y que pueda girar 360; el cerebro debe quedar mejor en 3D; que al hacer zoom los iconos no se dispersen tanto». Archivos: `archivos/cerebro3d.js` y `archivos/Mi cerebro.dc.html`. Sin textos nuevos.
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Mi cerebro | Aro blanco de progreso | círculo de 6 px alrededor del cerebro → quitado de la pantalla viva (`full.ring = false`). «85 % completo» arriba se queda; el aro sigue solo en el panel «Todas juntas» del frame `capas` | «Quita el círculo blanco» |
+| Mi cerebro | Giro | ±49° a los lados y ±52° arriba/abajo → giro libre de 360° en los dos ejes (sin límites de acimut ni de polo) | «Que pueda girar 360» |
+| Mi cerebro | Volumen | cáscara de líneas y puntos → además caras translúcidas con luz y sombra plana (`MeshLambertMaterial`, `flatShading`, opacidad .34, una luz direccional y una ambiental) y más grosor (z ≈ .46). Al girar cambia el sombreado de cada cara | «Debe quedar mejor en 3D» |
+| Mi cerebro | Iconos de zonas al hacer zoom | seguían la proyección y se separaban al acercar → su distancia al centro del cerebro se multiplica por `(distancia / 3,04)^0.9` (máximo 1): con el zoom al máximo la separación queda casi igual a la inicial (p. ej. Identidad 28 → 24 % de la caja, Kit visual 89 → 92 %) | «Que los iconos no se dispersen tanto» |
+| Mi cerebro | Iconos por detrás | (nuevo) cuando la zona queda en la cara de atrás del cerebro, su icono baja a 35 % de opacidad; sigue tocable | Con 360° una zona puede quedar detrás |
+
+**Verificación** (Playwright con WebGL por software, 1440 y 1280): `svg circle[r="285"]` = 0 en la pantalla viva; 8 gestos seguidos de arrastre completan más de 2 vueltas y los iconos se atenúan solo en el tramo de atrás; con el zoom al máximo las posiciones de los iconos quedan a ≤ 4 puntos de % de las iniciales; clic y Tab + Enter en las zonas, «Aprendí», salir y volver 3 veces (1 solo canvas), «reducir movimiento», respaldo con el import bloqueado, sin desbordes y 0 errores de consola.

@@ -346,3 +346,9 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - A medias o pendiente: respondí en el hilo del comentario «botón de chat» proponiendo «Chatear con el agente»; espera el visto bueno de Duvan al texto y a la acción. Sin probar en celular.
 - Archivos tocados: `archivos/cerebro3d.js`, `archivos/Mi cerebro.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
 - Siguiente paso exacto: el supervisor revisa la rama `diseno/creator-os-ejecutor`.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Mi cerebro: sin aro, 360°, más 3D, zoom sin dispersión (pedido del dueño)
+- Hecho: por pedido directo del dueño quité el aro blanco de la pantalla viva, el cerebro gira 360° libre, tiene caras translúcidas con luz y sombra (más 3D) y los iconos de zona se compactan hacia el centro al hacer zoom; los de atrás se atenúan. Probado a 1440 y 1280. Publicado en el artifact.
+- A medias o pendiente: el botón de chat del comentario espera el visto bueno de Duvan al texto «Chatear con el agente». Sin probar en celular ni con GPU real.
+- Archivos tocados: `archivos/cerebro3d.js`, `archivos/Mi cerebro.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa la rama `diseno/creator-os-ejecutor`.

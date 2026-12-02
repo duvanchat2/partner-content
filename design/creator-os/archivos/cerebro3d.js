@@ -92,7 +92,7 @@ function buildMesh() {
   tri.forEach(([a, b, c]) => [[a, b], [b, c], [c, a]].forEach(([u, v]) => { const k = Math.min(u, v) * 100000 + Math.max(u, v); if (!emap.has(k)) { emap.set(k, edges.length); edges.push([Math.min(u, v), Math.max(u, v)]); } }));
   // z suave: más alta al centro; el contorno queda casi plano
   const verts = pts.map(([x, y], i) => {
-    const r = Math.min(1, Math.hypot((x - 335) / 255, (y - 275) / 195)), z = .3 * Math.pow(1 - r * r, .8) + (i < nb ? 0 : (rng() - .5) * .04);
+    const r = Math.min(1, Math.hypot((x - 335) / 255, (y - 275) / 195)), z = .46 * Math.pow(1 - r * r, .75) + (i < nb ? 0 : (rng() - .5) * .04);
     const s = Math.min(1, Math.max(0, .5 * (y - 100) / 340 + .5 * (1 - (x - 90) / 495)));
     return { X: (x - 320) / SC, Y: -(y - 300) / SC, Z: z, s, ph: [rng() * 6.283, rng() * 6.283, rng() * 6.283], w: 6.283 / (6 + rng() * 2) };
   });
@@ -105,7 +105,7 @@ function buildMesh() {
   edges.push(...be);
   const adj = verts.map(() => []);
   edges.forEach(([a, b], ei) => { adj[a].push([b, ei]); adj[b].push([a, ei]); });
-  return { verts, edges, adj, emap, n0 };
+  return { verts, edges, adj, emap, n0, tri, map };
 }
 
 class Brain {
@@ -128,6 +128,11 @@ class Brain {
     lg.setAttribute('color', new THREE.BufferAttribute(this.lc, 3).setUsage(THREE.DynamicDrawUsage));
     this.lm = new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, opacity: .6, depthWrite: false });
     this.lines = new THREE.LineSegments(lg, this.lm); this.lines.frustumCulled = false; this.group.add(this.lines);
+    // caras: triángulos translúcidos con luz y sombra plana (le dan cuerpo al volumen al girar)
+    const idx = []; M.tri.forEach(([a, b, c]) => { idx.push(a, b, c); idx.push(M.map[a], M.map[b], M.map[c]); });
+    const fg = this.fg = new THREE.BufferGeometry(); this.fp = null;
+    this.fm = new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true, transparent: true, opacity: .34, side: THREE.DoubleSide, depthWrite: false });
+    this.scene.add(new THREE.AmbientLight(0xffffff, 1.1)); const dl = new THREE.DirectionalLight(0xffffff, 2.2); dl.position.set(-1.5, 2, 3); this.scene.add(dl);
     // vértices
     const dot = (soft) => { const c = document.createElement('canvas'); c.width = c.height = 32; const g = c.getContext('2d'), gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, '#fff'); gr.addColorStop(soft, '#fff'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); };
     this.tex1 = dot(.55); this.tex2 = dot(.15);
@@ -136,6 +141,8 @@ class Brain {
     pg.setAttribute('position', new THREE.BufferAttribute(this.pp, 3).setUsage(THREE.DynamicDrawUsage));
     pg.setAttribute('color', new THREE.BufferAttribute(this.pc, 3).setUsage(THREE.DynamicDrawUsage));
     this.pm = new THREE.PointsMaterial({ size: 2.6, sizeAttenuation: false, vertexColors: true, map: this.tex1, transparent: true, depthWrite: false, alphaTest: .02 });
+    fg.setAttribute('position', pg.attributes.position); fg.setAttribute('color', pg.attributes.color); fg.setIndex(idx);
+    this.faces = new THREE.Mesh(fg, this.fm); this.faces.frustumCulled = false; this.faces.renderOrder = 0; this.group.add(this.faces);
     this.points = new THREE.Points(pg, this.pm); this.points.frustumCulled = false; this.group.add(this.points);
     // chispas (hasta 24 a la vez; las libres quedan en negro, invisibles con mezcla aditiva)
     this.SK = 24; const sg = this.sg = new THREE.BufferGeometry();
@@ -155,7 +162,7 @@ class Brain {
     if (OC) {
       const c = this.ctl = new OC(this.cam, cv);
       c.enableDamping = !this.reduce; c.dampingFactor = .08; c.rotateSpeed = .45; c.zoomSpeed = .8; c.enablePan = true; c.screenSpacePanning = true;
-      c.minDistance = 1.5; c.maxDistance = 5; c.minPolarAngle = Math.PI / 2 - .9; c.maxPolarAngle = Math.PI / 2 + .9; c.minAzimuthAngle = -.85; c.maxAzimuthAngle = .85; c.saveState();
+      c.minDistance = 1.5; c.maxDistance = 5; c.minPolarAngle = 0; c.maxPolarAngle = Math.PI; c.saveState();
       c.addEventListener('change', () => { if (!this.running && !this.dead) this.frame(0, true); });
       this.onDbl = () => c.reset(); cv.addEventListener('dblclick', this.onDbl);
     }
@@ -238,8 +245,16 @@ class Brain {
   }
   emit() {
     if (!this.onAnchors) return;
-    this.group.updateMatrixWorld(); this.cam.updateMatrixWorld(); const out = {};
-    Object.keys(this.az).forEach(k => { const v = this.az[k].clone().applyMatrix4(this.group.matrixWorld).project(this.cam); out[k] = [(v.x * .5 + .5) * 100, (1 - (v.y * .5 + .5)) * 100]; });
+    const THREE = this.THREE; this.group.updateMatrixWorld(); this.cam.updateMatrixWorld(); const out = {};
+    // al acercar, los iconos se juntan hacia el centro del cerebro para no dispersarse
+    const dist = this.cam.position.distanceTo(this.ctl ? this.ctl.target : new THREE.Vector3()), sc = Math.min(1, Math.pow(dist / 3.04, .9));
+    const c0 = new THREE.Vector3().applyMatrix4(this.group.matrixWorld).project(this.cam), cx = (c0.x * .5 + .5) * 100, cy = (1 - (c0.y * .5 + .5)) * 100;
+    const nW = new THREE.Vector3(0, 0, 1).applyQuaternion(this.group.quaternion);
+    Object.keys(this.az).forEach(k => {
+      const w = this.az[k].clone().applyMatrix4(this.group.matrixWorld), face = nW.dot(this.cam.position.clone().sub(w).normalize()), v = w.project(this.cam);
+      const x = (v.x * .5 + .5) * 100, y = (1 - (v.y * .5 + .5)) * 100;
+      out[k] = [cx + (x - cx) * sc, cy + (y - cy) * sc, face];
+    });
     this.anchorPct = out; this.onAnchors(out);
   }
   sparkStep(dt, still) {
@@ -266,7 +281,7 @@ class Brain {
   }
   destroy() {
     this.dead = true; cancelAnimationFrame(this.raf); this.ro && this.ro.disconnect(); this.io && this.io.disconnect(); document.removeEventListener('visibilitychange', this.onVis); if (this.ctl) { this.r.domElement.removeEventListener('dblclick', this.onDbl); this.ctl.dispose(); } if (this.onAnchors) this.onAnchors(null);
-    [this.lg, this.pg, this.sg, this.lm, this.pm, this.sm, this.tex1, this.tex2].forEach(o => o && o.dispose());
+    [this.lg, this.pg, this.sg, this.fg, this.fm, this.lm, this.pm, this.sm, this.tex1, this.tex2].forEach(o => o && o.dispose());
     this.r.dispose(); try { this.r.forceContextLoss(); } catch (e) {}
     if (this.r.domElement.parentNode) this.r.domElement.parentNode.removeChild(this.r.domElement);
   }
