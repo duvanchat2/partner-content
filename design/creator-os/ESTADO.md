@@ -268,3 +268,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
   - El dueño eligió esta tanda, decidió que todas las redes «publican y miden» y aprobó los 6 textos.
   - Registré A16 y escribí el brief en §4. Se lo mandé al ejecutor por la tarea programada.
 - Siguiente paso exacto: el ejecutor entrega en `diseno/creator-os-ejecutor`; el supervisor revisa e integra.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Mis redes · lo que faltaba de P1 (A16)
+- Hecho: línea «qué hace tu equipo» en las 4 redes; reconectar con un toque («Reconectando…», 1,2 s); Desconectar con confirmación dentro de la tarjeta (foco en Cancelar, Esc); panel vacío y paso de error del modal, con las opciones `vacio` y `error` en la prop `frame`. Textos exactos del brief. Antes de editar, el sha256 de `Mis redes.dc.html` en el artifact coincidía con el de `diseno/creator-os-visual` (b9fce4a).
+- A medias o pendiente: nada del brief. En el celular no se probó (solo escritorio).
+- Decisiones o propuestas nuevas: ninguna. La confirmación abierta hace más altas las 4 tarjetas (subgrid): se acepta para mantenerlas alineadas.
+- Archivos tocados: `archivos/Mis redes.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa la rama `diseno/creator-os-ejecutor` y el artifact.
