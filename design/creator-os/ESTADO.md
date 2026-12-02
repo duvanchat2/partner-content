@@ -36,7 +36,7 @@ Reglas de trabajo:
 | 6C · correcciones (Mis redes + complemento) + A12–A14 | Las 8 correcciones; Listo «solo mirar», panel del día y Métricas por red | ✅ **Aprobado** sin correcciones (`revisiones/REVISION-PC6C2-CREATOR-OS.md`) |
 | Enlaces de ejemplo (A15) + contadores de humo + Mis redes alineada | Hecho en claude.ai + texto del aviso | ✅ **Aprobado y cerrado** |
 | Mis redes · lo que falta de P1 (A16) | Línea de equipo, reconectar con un toque, desconectar con confirmación, vacío y error | ✅ **Aprobado** (`revisiones/REVISION-A16-MIS-REDES-CREATOR-OS.md`) |
-| **Siguiente** | Decide el dueño | ⏳ |
+| **Mis redes · texto repetido + aviso a otras pantallas** (A17) | Quitar «Todavía no está conectada»; arreglar `__coNets` | ⏳ **En el ejecutor** (ver §4) |
 
 El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01-12-2026, 23:55): el 6C con sus correcciones y A12–A14. `demo.mp4` no se versiona (`.gitignore`): viene en el zip.
 
@@ -68,6 +68,7 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - **A14** (dueño, por comentario): en Métricas cada red muestra solo sus números (Instagram: «Alcance · 30 días» en vez de «Seguidores Facebook»).
   - **A15** (dueño, 02-12-2026): en la demo, ningún enlace saca de la app. En los 2 lugares que hoy usan `window.open` (la portada de Ganadores y la miniatura de una pieza publicada en Te preguntan) sale en su lugar el aviso del sistema: «En tu plataforma, esto abre tu publicación en <red>».
   - **A16** (dueño, 02-12-2026): Mis redes tiene la línea «qué hace tu equipo», reconectar con un toque («Reconectando…» 1,2 s), Desconectar con confirmación dentro de la tarjeta, el estado vacío y el paso de error en el modal (frames «vacio» y «error»). Textos aprobados en el brief de §4.
+  - **A17** (dueño, 02-12-2026): Mis redes sin «Todavía no está conectada» en las redes sin conectar; `componentDidUpdate` sin `prevState` (support.js solo pasa `prevProps`), para que `__coNets` y el evento `co-nets` lleguen a Métricas y Ganadores.
 - **Estados vs. contadores** (supervisor, 01-12; ajustado el 02-12): la píldora de humo con punto de color y texto blanco es para los estados de una pieza o de una red, y también para los contadores de las columnas de la Bandeja (así quedó en claude.ai; se acepta). Los números grandes (Calendario, Ganadores) y el contenido con color propio (Mi cerebro) pueden ir en color.
 - **Dónde se trabaja** (dueño, 02-12-2026): el proyecto vive en claude.ai (https://claude.ai/artifact/CGAYQ45DH28paFLz9yw29j); allí está la versión en vivo. **El único editor es el ejecutor del supervisor de la nube**: desde el 02-12 es la sesión «Creator OS · Ejecutor de diseño» (Duvan le puede hablar directo; el supervisor le manda instrucciones por mensajes entre sesiones). El ejecutor trabaja en la rama `diseno/creator-os-ejecutor`, publica en el artifact y avisa; el supervisor revisa e integra en `diseno/creator-os-visual`. El dueño ya no le pega briefs a Claude Design. Antes de editar, el ejecutor compara el artifact con el repo y, si no coinciden, se detiene. El supervisor revisa y sincroniza el repo.
 - **Se respetan del plan del equipo (PLAN-V2):**
@@ -77,26 +78,22 @@ El contenido actual de `archivos/` es el paquete `handoff_creator_os_actual` (01
   - quedan «Estudio de video» y el chat con cada agente;
   - se quitan el dorado y los números en serif.
 
-## 4. Lo siguiente: Mis redes, lo que falta de P1 (A16)
+## 4. Lo siguiente: Mis redes, texto repetido + aviso a Métricas y Ganadores (A17)
 
-El dueño la eligió el 02-12-2026 y aprobó los textos. El supervisor se la manda al ejecutor por la tarea programada «Supervisor → Ejecutor Creator OS». Brief:
+El dueño lo pidió el 02-12-2026. Brief para el ejecutor:
 
 ```
-Supervisor · tanda «Mis redes: lo que falta de P1» (A16, autorizada por el dueño el 02-12-2026). Trabaja SOLO en archivos/Mis redes.dc.html (más NOTAS-DISENO.md y tu bitácora). Textos aprobados por el dueño: úsalos EXACTOS, sin inventar otros.
-1. LÍNEA «QUÉ HACE TU EQUIPO», debajo del nombre de la red, en Inter 500 de 14 px y #a6a6a6, en una línea:
-   - conectada: Instagram, TikTok y Facebook → «Publicamos y medimos»; YouTube → «Publicamos tus Shorts y medimos»;
-   - hay que volver a entrar → «En pausa hasta que vuelvas a entrar»;
-   - sin conectar → «Conéctala y empezamos a publicar».
-2. RECONECTAR CON UN TOQUE: en una red en pausa, «Volver a entrar» ya NO abre el flujo de 3 pasos. Al tocarlo, el botón queda deshabilitado y dice «Reconectando…» (con un spinner que gira solo con transform; con «reducir movimiento», sin giro) durante 1,2 s. Después la red pasa a Conectada, con «Actualizado ahora mismo» y la animación rd-pop que ya existe, y se publica en __coNets como hoy. El flujo de 3 pasos se queda SOLO para «Conectar» (una red sin conectar).
-3. DESCONECTAR CON CONFIRMACIÓN: hoy «Desconectar» quita la red al instante. Ahora abre una confirmación dentro de la tarjeta (no un modal): «¿Desconectar <red>? Dejamos de publicar y medir.», con [Desconectar] (texto #FF8A90, borde rgba(242,84,91,.45)) y [Cancelar]. Al abrirse, el foco va a Cancelar; con Esc se cierra. Solo [Desconectar] pasa la red a sin conectar.
-4. VACÍO: si las 4 redes están sin conectar, arriba de la cuadrícula sale un panel #141414 con hilo interior: «Todavía no conectas ninguna red» (Inter 700, 20 px, blanco) y debajo «Conecta una y tu equipo empieza a trabajar» (#a6a6a6). Las 4 tarjetas siguen abajo con su «Conectar». Agrega «vacio» a las opciones de la prop frame para poder verlo en el lienzo.
-5. ERROR AL CONECTAR: agrega un paso de error al modal de conectar: «No pudimos conectar <red>» (título) y «Revisa tu usuario y contraseña e intenta otra vez», con [Reintentar] (botón blanco: vuelve al paso 1) y [Cerrar]. En la demo en vivo nunca falla; el error se ve con la opción «error» de la prop frame (agrégala).
-Reglas: los estilos van en los tokens de Screen Movie (ESTADO §3). Los botones nuevos llevan style-focus-visible con el anillo del sistema; objetivos de 44 px; solo transform y opacity en las animaciones; nada de transition: all. No toques las otras pantallas ni support.js.
-Verifica a 1440 y 1280: sin desbordes; las 4 tarjetas siguen alineadas (subgrid); teclado de punta a punta (Volver a entrar → Reconectando… → Conectada; Desconectar → confirmación → Cancelar con Esc y foco); «reducir movimiento»; los frames vacio y error; 0 errores.
-Entrega: compara el sha256 de Mis redes.dc.html en el artifact contra diseno/creator-os-visual antes de editar. Publica en el artifact, anota en NOTAS-DISENO.md bajo «Mis redes · lo que faltaba de P1 (A16)», agrega tu entrada a la Bitácora de ESTADO.md, haz commit y push en diseno/creator-os-ejecutor y avísale a Duvan en tu chat.
+Supervisor · tanda «Mis redes: quitar texto repetido + avisar a Métricas y Ganadores» (A17, autorizada por el dueño el 02-12-2026). Trabaja SOLO en archivos/Mis redes.dc.html (más NOTAS-DISENO.md y tu bitácora).
+1. QUITAR TEXTO: en la tarjeta de una red sin conectar, quita el texto «Todavía no está conectada» que va junto al avatar (dentro del <sc-if value="{{ c.noAccount }}">). El avatar vacío con el ícono person se queda. No cambies ningún otro texto.
+2. ARREGLAR EL AVISO A LAS OTRAS PANTALLAS (bug que ya estaba antes): hoy componentDidUpdate(pp, ps) compara ps.nets, pero support.js solo le pasa prevProps (ps siempre llega undefined), así que publish() nunca corre y __coNets no cambia; Métricas y Ganadores no se enteran cuando conectas, reconectas o desconectas una red. Cámbialo por componentDidUpdate() { if (this.state.nets !== this._pubNets) { this._pubNets = this.state.nets; this.publish(); } }. publish() se queda igual (solo publica en el frame live).
+Verifica dentro de la app (Creator OS v2.dc.html), a 1440 y 1280, con la guía saltada (localStorage co-guia-v1 = '1'):
+- Mis redes → «Volver a entrar» en Instagram → espera 1,5 s → window.__coNets.instagram === 'ok' → Métricas ya no muestra el aviso ámbar «Tu sesión de Instagram se cerró…».
+- Mis redes → Desconectar TikTok → confirmar → __coNets.tiktok === 'off' → en Métricas y en Ganadores la pestaña pasa a «Conectar TikTok».
+- Las redes sin conectar ya no dicen «Todavía no está conectada»; las tarjetas siguen alineadas; 0 errores; sin desbordes.
+Entrega: compara antes el sha256 de Mis redes.dc.html del artifact contra diseno/creator-os-visual. Publica en el artifact, anota en NOTAS-DISENO.md bajo «Mis redes · texto repetido y aviso a otras pantallas (A17)», agrega tu entrada a la Bitácora de ESTADO.md, haz commit y push en diseno/creator-os-ejecutor (actualízala antes a lo último de diseno/creator-os-visual) y avísale a Duvan.
 ```
 
-(A15 quedó cerrado; su brief está en el historial de git.) Para el registro, abajo queda el prompt de la tanda 6C, ya cumplida:
+(A16 quedó aprobado: `revisiones/REVISION-A16-MIS-REDES-CREATOR-OS.md`.) (A15 quedó cerrado; su brief está en el historial de git.) Para el registro, abajo queda el prompt de la tanda 6C, ya cumplida:
 
 ```
 Supervisor · 6C: APROBADO CON CAMBIOS. Las 6 correcciones del 6B quedaron muy bien: la guía aparece y ya no se descarga video al abrir. El dueño confirmó Mañana por defecto y Facebook en su propia tarjeta (A8–A11 en ESTADO.md). Haz SOLO esto:
@@ -284,3 +281,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Pendiente nuevo (ya pasaba antes): los cambios de Mis redes no llegan a `__coNets` dentro de la app, así que Métricas y Ganadores no se enteran.
 - Propuesta al dueño: quitar «Todavía no está conectada» en las redes sin conectar (repite la idea).
 - Siguiente paso exacto: el dueño decide la propuesta y la próxima tanda.
+
+### 2026-12-02 · Supervisor (Claude Code, nube) · brief A17
+- Hecho:
+  - El dueño aprobó quitar «Todavía no está conectada» y arreglar el fallo de Métricas.
+  - Causa encontrada: `support.js` llama a `componentDidUpdate(prevProps)` sin el estado anterior, y Mis redes comparaba `ps.nets` (siempre undefined), así que `publish()` nunca corría. Es la única pantalla con ese patrón.
+  - Escribí el brief en §4 y se lo mandé al ejecutor.
+- Siguiente paso exacto: el ejecutor entrega en su rama; el supervisor revisa e integra.
