@@ -70,7 +70,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
           <sc-if value="{{ c.isTweet }}">
             <span style="position:absolute; left:8%; right:8%; top:{{ L.tweetTop }}; display:flex; flex-direction:column; gap:{{ L.tweetGap }}; padding:{{ L.tweetPad }}; border-radius:12px; background:#FFFFFF; color:#0F1419; box-shadow:0 10px 28px rgba(0,0,0,.35); font-family:'Inter',system-ui,sans-serif">
               <span style="display:flex; align-items:center; gap:8px">
-                <span style="width:28px; height:28px; flex:none; border-radius:50%; background:#2BB6A3; color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700">DL</span>
+                <span style="width:28px; height:28px; flex:none; border-radius:50%; background:#1D7F72; color:#fff; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700">DL</span>
                 <span style="display:flex; flex-direction:column; line-height:1.15; min-width:0"><span style="font-size:12px; font-weight:700">Dra. Laura</span><span style="display:{{ L.handleDisp }}; font-size:12px; color:#536471">@dralaura.demo</span></span>
               </span>
               <sc-for list="{{ c.lines }}" as="ln" hint-placeholder-count="3">
@@ -113,8 +113,8 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
   </div>
 
   <sc-if value="{{ hasToast }}">
-    <div role="status" style="position:sticky; bottom:12px; align-self:center; display:flex; align-items:center; gap:10px; padding:8px 18px 8px 8px; border-radius:999px; background:#141414; border:0; animation:gn-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)" aria-live="polite">
-      <span style="width:32px; height:32px; border-radius:50%; background:rgba(255,255,255,.10); color:#FFFFFF; display:flex; align-items:center; justify-content:center"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ toastIcon }}</span></span>
+    <div role="status" style="position:fixed; left:50%; translate:-50% 0; bottom:28px; z-index:30; max-width:calc(100% - 32px); pointer-events:none; display:flex; align-items:center; gap:10px; padding:4px 16px 4px 4px; border-radius:999px; background:#141414; border:0; animation:gn-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)" aria-live="polite">
+      <span style="width:32px; height:32px; flex:none; border-radius:50%; background:rgba(255,255,255,.10); color:#FFFFFF; display:flex; align-items:center; justify-content:center"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">{{ toastIcon }}</span></span>
       <span style="font-size:16px; font-weight:600">{{ toast }}</span>
     </div>
   </sc-if>
@@ -210,8 +210,8 @@ class Component extends DCLogic {
         anim: `${animN} 220ms cubic-bezier(.2,.8,.2,1) ${Math.min(col * 40, 200)}ms both`,
         onOpen: () => this.setState(st => ({ open: st.open === x.i ? null : x.i })), detText: open ? 'Ocultar detalles' : 'Ver detalles', detIcon: open ? 'expand_less' : 'expand_more',
         poster: `posters/demo-${[1, 6, 11, 16, 21, 26][x.i % 6]}.jpg`,
-        onSocial: () => { this.setState({ toast: 'En tu plataforma, esto abre tu publicación en ' + NETS[cur].name, toastIcon: 'open_in_new' }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 3200); },
-        onReplicate: () => { if (rep) { window.dispatchEvent(new CustomEvent('co-go', { detail: { screen: 'porhacer' } })); return; } this.setState(st => ({ replicated: { ...st.replicated, [x.i]: true }, toast: 'Le pedí al equipo uno parecido · va a Por hacer', toastIcon: 'repeat' })); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 3200); }
+        onSocial: () => { this.setState({ toast: 'En tu plataforma, esto abre tu publicación en ' + NETS[cur].name, toastIcon: 'open_in_new' }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 3000); },
+        onReplicate: () => { if (rep) { window.dispatchEvent(new CustomEvent('co-go', { detail: { screen: 'porhacer' } })); return; } this.setState(st => ({ replicated: { ...st.replicated, [x.i]: true }, toast: 'Le pedí al equipo uno parecido · va a Por hacer', toastIcon: 'repeat' })); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: null }), 3000); }
       };
     });
 

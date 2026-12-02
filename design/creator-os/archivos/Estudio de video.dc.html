@@ -51,7 +51,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
 
       <sc-if value="{{ hasVideos }}" hint-placeholder-val="{{ true }}">
         <div style="display:flex; flex-direction:{{ L.listDir }}; gap:16px; align-items:stretch">
-          <div onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}" style="flex:none; width:{{ L.uploadW }}; box-sizing:border-box; display:flex; flex-direction:column; gap:12px; padding:20px; border-radius:16px; border:2px dashed {{ dropBorder }}; background:{{ dropBg }}; transition:background .2s, border-color .2s">
+          <div onClick="{{ onCardClick }}" onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" onDrop="{{ onDrop }}" style="flex:none; align-self:flex-start; cursor:pointer; width:{{ L.uploadW }}; box-sizing:border-box; display:flex; flex-direction:column; gap:12px; padding:20px; border-radius:16px; border:2px dashed {{ dropBorder }}; background:{{ dropBg }}; transition:background .2s, border-color .2s">
             <div style="display:flex; align-items:center; gap:12px">
               <span style="width:56px; height:56px; flex:none; border-radius:50%; background:color-mix(in oklch, var(--acc,#FFFFFF) 18%, transparent); color:var(--acc,#FFFFFF); display:flex; align-items:center; justify-content:center"><span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">attach_file</span></span>
               <div style="display:flex; flex-direction:column; gap:2px; min-width:0">
@@ -59,9 +59,9 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
                 <span style="font-size:14px; color:#8a8a8a">Arrastra y suelta aquí</span>
               </div>
             </div>
-            <label style="display:flex; flex-direction:column; gap:6px; flex:1">
+            <label style="display:flex; flex-direction:column; gap:6px; flex:none; cursor:default">
               <span style="font-family:'Inter',system-ui,sans-serif; font-size:12px;   color:#8a8a8a">¿Qué quieres que hagamos?</span>
-              <textarea value="{{ ask }}" onChange="{{ onAsk }}" rows="3" placeholder="Clip de 30 s con la mejor parte, subtítulos y música tranquila" style="flex:1; min-height:84px; resize:none; padding:12px 14px; border-radius:12px; border:1px solid #232A38; background:#000000; font-size:16px; line-height:1.4; " style-focus-visible=" box-shadow:inset 0 0 0 2px #fff; border-radius:12px"></textarea>
+              <textarea value="{{ ask }}" onChange="{{ onAsk }}" rows="3" placeholder="Clip de 30 s con la mejor parte, subtítulos y música tranquila" style="flex:none; height:84px; min-height:84px; resize:none; padding:12px 14px; border-radius:12px; border:1px solid #232A38; background:#000000; font-size:16px; line-height:1.4; " style-focus-visible=" box-shadow:inset 0 0 0 2px #fff; border-radius:12px"></textarea>
             </label>
             <button onClick="{{ pickFile }}" style="height:48px; border:0; border-radius:20px; background:#FFFFFF; color:#000000; font-weight:700; font-size:16px; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)" style-hover="background:#e6e6e6"><span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">upload</span>Elegir video</button>
             <input ref="{{ fileRef }}" type="file" accept="video/*" onChange="{{ onFile }}" style="display:none" style-focus-visible=" box-shadow:inset 0 0 0 2px #fff; border-radius:12px">
@@ -576,6 +576,7 @@ class Component extends DCLogic {
       filters, cards, hasVideos: s.videos.length > 0, noVideos: s.videos.length === 0, stateCards,
       railRef: this.railRef, fileRef: this.fileRef,
       pickFile: () => this.fileRef.current && this.fileRef.current.click(),
+      onCardClick: (e) => { if (e.target && e.target.closest && e.target.closest('textarea,button,label,input')) return; this.fileRef.current && this.fileRef.current.click(); },
       onFile: (e) => { const f = e.target.files && e.target.files[0]; if (f) this.addUpload(f.name); e.target.value = ''; },
       onDragOver: (e) => { e.preventDefault(); if (!this.state.drag) this.setState({ drag: true }); },
       onDragLeave: () => this.setState({ drag: false }),

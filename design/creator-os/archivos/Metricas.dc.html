@@ -234,7 +234,7 @@ function posts(net) {
   return POSTS.map((t, i) => {
     const base = [12044, 2751, 1891, 1553, 1292, 980, 860, 742, 610, 512][i];
     const sh = [18157, 2116, 1168, 1112, 762, 1404, 690, 520, 488, 300][(i + (net === 'tiktok' ? 3 : 0)) % 10];
-    return { i, title: net === 'instagram' && i === 1 ? 'C_whatsapp' : t, kind: net === 'youtube' ? 'Reel' : KINDS[i], date: DATES[i], when: HOURS[i],
+    return { i, title: t, kind: net === 'youtube' ? 'Reel' : KINDS[i], date: DATES[i], when: HOURS[i],
       views: Math.round((1.9e5 - i * 15400 + (i % 3) * 22000) * k), reach: Math.round((9.5e4 - i * 8200 + (i % 2) * 9000) * k), likes: Math.round((16800 - i * 1500 + (i % 4) * 700) * k),
       saves: Math.round(base * k), shares: Math.round(sh * k), follows: Math.round((921 - i * 70 + (i % 3) * 40) * k) };
   });

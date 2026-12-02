@@ -102,7 +102,8 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
     <div style="position:{{ L.flowPos }}; inset:0; z-index:20; display:flex; flex-wrap:wrap; align-items:{{ L.flowAlign }}; justify-content:center; gap:24px; padding:{{ L.flowPad }}; background:{{ L.flowBg }}; backdrop-filter:{{ L.flowBlur }}; border-radius:16px">
       <sc-for list="{{ flowCards }}" as="fc" hint-placeholder-count="1">
         <div style="display:flex; flex-direction:column; gap:12px; align-items:center">
-          <div style="position:relative; width:{{ L.modalW }}; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; gap:18px; padding:28px 24px 24px; border-radius:16px; background:#141414; border:0; text-align:center; animation:rd-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12), 0 30px 80px rgba(0,0,0,.5)">
+          <div role="dialog" aria-label="{{ fc.name }}" style="position:relative; width:{{ L.modalW }}; box-sizing:border-box; display:flex; flex-direction:column; align-items:center; gap:18px; padding:28px 24px 24px; border-radius:16px; background:#141414; border:0; text-align:center; animation:rd-pop 220ms cubic-bezier(.2,.8,.2,1); box-shadow:inset 0 0 0 1px rgba(255,255,255,.12), 0 30px 80px rgba(0,0,0,.5)">
+            <button onClick="{{ fc.onClose }}" aria-label="Cerrar" title="Cerrar" style="position:absolute; top:8px; right:8px; z-index:2; width:44px; height:44px; border:0; border-radius:50%; background:transparent; color:#8a8a8a; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05);color:#FFFFFF" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)"><span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">close</span></button>
             <sc-if value="{{ fc.showBars }}">
               <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px; width:120px">
                 <span style="height:5px; border-radius:999px; background:{{ fc.s1 }}"></span><span style="height:5px; border-radius:999px; background:{{ fc.s2 }}"></span><span style="height:5px; border-radius:999px; background:{{ fc.s3 }}"></span>
@@ -183,8 +184,8 @@ class Component extends DCLogic {
   componentDidUpdate() { if (this.state.nets !== this._pubNets) { this._pubNets = this.state.nets; this.publish(); } }
   componentDidMount() {
     const g = window.__coNets; if (g && (!this.props.frame || this.props.frame === 'live')) this.setState(s => ({ nets: Object.fromEntries(Object.keys(s.nets).map(k => [k, { ...s.nets[k], st: g[k] || s.nets[k].st, upd: s.nets[k].upd || 'Actualizado hace 2 h', followers: s.nets[k].followers || 2140 }])) }));
-    this.onR = () => this.setState({ w: window.innerWidth }); window.addEventListener('resize', this.onR); this.onEsc = (e) => { if (e.key === 'Escape' && this.state.conf) this.cancelOff(this.state.conf); }; window.addEventListener('keydown', this.onEsc); if (this.props.frame === 'flujo') this.iv = setInterval(() => this.setState(s => ({ confN: s.confN + 1 })), 2600); }
-  componentWillUnmount() { window.removeEventListener('resize', this.onR); window.removeEventListener('keydown', this.onEsc); this.timers.forEach(clearTimeout); clearInterval(this.iv); }
+    this.onR = () => this.setState({ w: window.innerWidth }); window.addEventListener('resize', this.onR); this.onFlowEsc = (e) => { if (e.key === 'Escape' && this.state.flow && !e.defaultPrevented) { e.preventDefault(); this.closeFlow(); } }; window.addEventListener('keydown', this.onFlowEsc); this.onEsc = (e) => { if (e.key === 'Escape' && this.state.conf) this.cancelOff(this.state.conf); }; window.addEventListener('keydown', this.onEsc); if (this.props.frame === 'flujo') this.iv = setInterval(() => this.setState(s => ({ confN: s.confN + 1 })), 2600); }
+  componentWillUnmount() { window.removeEventListener('resize', this.onR); window.removeEventListener('keydown', this.onEsc); window.removeEventListener('keydown', this.onFlowEsc); this.timers.forEach(clearTimeout); clearInterval(this.iv); }
   connect(k) { this.setState({ flow: { k, step: 1 } }); this.later(() => this.setState(s => s.flow && s.flow.k === k && s.flow.step === 1 ? { flow: { k, step: 2 } } : null), 1500); }
   focusSel(sel, ms) { this.later(() => { const el = document.querySelector(sel); if (el && !el.disabled) el.focus(); }, ms || 60); }
   reconnect(k) {
@@ -199,6 +200,11 @@ class Component extends DCLogic {
   askOff(k) { this.setState({ conf: k }); this.focusSel('[data-cancel="' + k + '"]'); }
   cancelOff(k) { this.setState({ conf: null }); this.focusSel('[data-off="' + k + '"]'); }
   doOff(k) { this.setState(s => ({ conf: null, nets: { ...s.nets, [k]: { st: 'off' } } })); this.focusSel('[data-main="' + k + '"]'); }
+  // Cerrar el flujo (botón, Esc o «Listo»): el foco vuelve al botón de esa red
+  closeFlow() {
+    const f = this.state.flow; this.setState({ flow: null });
+    if (f) this.later(() => { const el = document.querySelector('[data-main="' + f.k + '"]') || document.querySelector('[data-off="' + f.k + '"]'); if (el) el.focus(); }, 60);
+  }
   login() { const f = this.state.flow; if (!f) return; this.setState(s => ({ flow: { k: f.k, step: 3 }, confN: s.confN + 1, nets: { ...s.nets, [f.k]: { st: 'ok', followers: s.nets[f.k].followers || 2140, upd: 'Actualizado ahora mismo', isNew: true } } })); }
   confetti(key) {
     const cols = ['#FFFFFF', '#3DD9A8', '#F2795B', '#5EB8FF', '#B9A7FF'];
@@ -242,7 +248,7 @@ class Component extends DCLogic {
       const N = NETS[k], on = (n) => n <= step ? (step === 3 ? '#3DD9A8' : accent) : '#232A38';
       return { ...N, step1: step === 1, step2: step === 2, step3: step === 3, stepErr: step === 'error', showBars: step !== 'error', onRetry: () => this.connect(k), s1: on(1), s2: on(2), s3: on(3), caption,
         confetti: step === 3 ? this.confetti('cf' + s.confN + k) : null,
-        onLogin: () => this.login(), onDone: () => this.setState({ flow: null }) };
+        onLogin: () => this.login(), onDone: () => this.closeFlow(), onClose: () => this.closeFlow() };
     };
     const flowCards = isFlujo ? [mk('instagram', 1, 'Paso 1'), mk('instagram', 2, 'Paso 2'), mk('instagram', 3, 'Paso 3')] : isErr ? [mk('instagram', 'error', '')] : s.flow ? [mk(s.flow.k, s.flow.step, '')] : [];
     const L = {

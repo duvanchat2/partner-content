@@ -496,3 +496,210 @@ Solo `archivos/Mis redes.dc.html`.
 | Mis redes · Métricas · Ganadores | `componentDidUpdate` (lógica) | `componentDidUpdate(pp, ps) { if (ps.nets !== this.state.nets) … }`: `support.js` solo pasa `prevProps`, así que `ps` llegaba indefinido, `publish()` nunca corría y `window.__coNets` no cambiaba → `componentDidUpdate() { if (this.state.nets !== this._pubNets) { this._pubNets = this.state.nets; this.publish(); } }`. `publish()` no cambia (solo en el frame live) | Bug previo: Métricas y Ganadores no se enteraban al conectar, reconectar o desconectar una red |
 
 **Verificación dentro de la app** (`Creator OS v2.dc.html`, Playwright, guía saltada con `co-guia-v1 = '1'`, 1440 y 1280): estado inicial `{instagram:'warn', tiktok:'ok', youtube:'off', facebook:'ok'}` y Métricas muestra el aviso ámbar «Tu sesión de Instagram se cerró…» (1). Mis redes → «Volver a entrar» en Instagram → a los 1,6 s `__coNets.instagram === 'ok'`. Desconectar TikTok → confirmar → `__coNets.tiktok === 'off'`. Después Métricas ya no muestra el aviso de Instagram (0) y sí «Conectar TikTok» (1); Ganadores también muestra «Conectar TikTok» (1). «Todavía no está conectada»: 0 apariciones. Tarjetas alineadas (mismo `top` y alto: 416 px a 1440, 435 px a 1280). Sin desbordes en Mis redes, Métricas ni Ganadores; 0 errores de consola.
+
+## Mi cerebro · cerebro de partículas (A18)
+
+Referencia del dueño: `direccion/REF-CEREBRO-LOWPOLY.png`. Archivos: `archivos/Mi cerebro.dc.html` y `archivos/cerebro3d.js` (nuevo). Sin textos nuevos.
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Mi cerebro | Fondo del cerebro | solo el dibujo SVG (contorno, pliegues) → una malla low-poly de triángulos de línea fina con un punto en cada vértice, detrás de las 6 zonas. 255 vértices y 689 aristas; la silueta sale del mismo contorno del SVG (hemisferio, cerebelo y tronco) y se triangula con Delaunay (Bowyer-Watson dentro de `cerebro3d.js`, sin librerías). Cada vértice lleva una z suave (más alta al centro). Color: cobalto `#2f6bff` arriba/atrás → cian `#5EB8FF` abajo/adelante; fondo transparente | Pedido del dueño (referencia low-poly), sin Higgsfield |
+| Mi cerebro | Movimiento | `cb-beat` en el contorno → vértices que flotan ±2 % (ciclo de 6 a 8 s por vértice), vaivén de ±6° (16 s) y 2 o 3 chispas a la vez que saltan de vértice en vértice (4 a 6 saltos, 2 a 3 s), con la arista y el vértice de llegada brillando un instante. La brasa (`#ff6200`, o el `accent` si no es blanco) solo en las chispas | DISENO-V2 §7: movimiento con sentido, calmado |
+| Mi cerebro | Zona al pasar el mouse o seleccionar | solo el nodo HTML → además se ilumina la malla cerca del anclaje de esa zona (`select(k)`; anclajes en `ZONES`, mismas coordenadas que los nodos HTML) | Que el fondo responda a la zona |
+| Mi cerebro | «Aprendí» | chispa HTML + aviso → igual, y además `pulse('aprendi')` lanza 10 chispas brasa por las aristas, del centro a «Lo que aprendí» (cada una por un camino algo distinto), a la vez que la animación de hoy (`learn()`) | Conectar el 3D con la animación existente |
+| Mi cerebro | Dibujo SVG | visible al 100 % → baja a opacidad .2 (400 ms) cuando el 3D está listo; queda como respaldo. Se mantienen la guía de progreso, las sinapsis punteadas y los nodos | Respaldo si falla WebGL o el import |
+
+**Lógica añadida (A18):** `brainRef`, `sync3d()` (monta tras pintar, ~60 ms; destruye al salir), `componentDidUpdate` que pasa `select`/`setAccent`, `state.ready3d`, `pulse` dentro de `learn()`, `<sc-if>` con el contenedor del canvas y `style` de opacidad en el grupo del SVG. Frames `live`, `reposo`, `hover`, `abierto`, `aprendi`, `vacio` y `capas` sin cambios (en `capas` no se monta el 3D).
+
+**Calidad:** `import('https://cdn.jsdelivr.net/npm/three@0.160.0/+esm')`; `setPixelRatio(min(dpr, 1.5))`; el bucle se pausa con la pestaña oculta y fuera de pantalla; con «reducir movimiento» pinta un cuadro quieto sin bucle; el canvas no recibe clics (`pointer-events:none`); `destroy()` libera geometrías, materiales, texturas y renderer. Si falla el import o WebGL, queda el SVG (se avisa con `console.warn`).
+
+**Verificación** (Playwright con WebGL por software, 1440 y 1280): el 3D se ve detrás; las 6 zonas abren su panel con clic y con Tab + Enter; «Aprendí» (evento `co-learn`) dispara la ráfaga, el aviso y el contador; con «reducir movimiento» dos capturas separadas 1,5 s son idénticas; con el import bloqueado queda el SVG al 100 %, 0 canvas y las zonas siguen tocables; al salir y volver 3 veces hay siempre 1 solo canvas (0 fuera de la pantalla); sin desbordes; 0 errores de consola. **Carga:** el import de three + el montaje tardan 130 a 200 ms con la caché de three caliente (≈ 0,7 s en frío, en la prueba suelta); el canvas se ve unos 2,5 s después de tocar «Mi cerebro» en la app (incluye las esperas de la prueba). El navegador de pruebas no pinta el canvas WebGL en las capturas de página completa; se revisó con capturas del elemento.
+
+### Mi cerebro · más grande, en 3D y con zoom (pedido del dueño, 02-12-2026)
+
+El dueño pidió por mensaje directo: «que se vea un poco más grande, que se vea 3D, que pueda hacer zoom y moverse». Choca con el punto 6 de A18 (canvas sin clics); se hace por ser decisión suya. Archivos: `archivos/cerebro3d.js` y `archivos/Mi cerebro.dc.html`. Sin textos nuevos.
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Mi cerebro | Tamaño | la malla ocupaba ~75 % de la caja → cámara más cerca (≈ 19 % más grande; llena el aro de progreso) | «Un poco más grande» |
+| Mi cerebro | Volumen | una sola superficie plana con z suave → cáscara: la superficie se copia en espejo (z negativa) y se une por el contorno (≈ 420 vértices y ≈ 1.100 aristas); relieve más alto (z ≈ .3); niebla negra que apaga la capa de atrás; la vista inicial es de 3/4 (cámara un poco a la izquierda y arriba) | «Que se vea 3D» |
+| Mi cerebro | Mover y zoom | canvas sin eventos → `OrbitControls` (jsDelivr, three 0.160.0): arrastrar gira (±49° a los lados, ±52° arriba y abajo), rueda hace zoom (distancia 1,5 a 5), clic derecho o Mayús + arrastrar mueve, doble clic vuelve a la vista inicial; con amortiguación (sin ella con «reducir movimiento»). El SVG pasa a `pointer-events:none` para que los gestos lleguen al canvas | «Hacer zoom y moverse» |
+| Mi cerebro | Zonas tocables | nodos HTML en posiciones fijas → siguen al cerebro: cada frame se proyecta el anclaje 3D de la zona a la pantalla y se mueve el nodo (`data-zone`, `data-l`, `data-t`); la chispa HTML de «Aprendí» termina en el nodo ya movido. Clic y teclado iguales | Que las zonas acompañen al cerebro |
+| Mi cerebro | Dibujo SVG | al 20 % con 3D listo → al 0 %, junto con las sinapsis punteadas y los círculos de nodos del SVG (con el cerebro girando se desalinean); el SVG completo sigue como respaldo si falla el 3D | Evitar nodos y contornos fantasma |
+
+**Verificación** (Playwright con WebGL por software, 1440 y 1280): arrastrar mueve los nodos con el cerebro; la rueda acerca; el clic en una zona sigue abriendo su panel (también con Tab + Enter); el doble clic regresa los nodos a su sitio inicial; «Aprendí» dispara la ráfaga, el aviso y el contador; salir y volver 3 veces deja 1 solo canvas; con «reducir movimiento» el cuadro inicial queda quieto; con el import bloqueado queda el SVG al 100 % y las zonas tocables; sin desbordes; 0 errores de consola. Límite: con el cerebro muy girado algunos nodos se acercan entre sí; por eso el giro lateral se limitó a ±49°. Sin probar en celular ni con GPU real.
+
+### Mi cerebro · sin aro blanco, giro de 360°, más 3D y zoom sin dispersión (pedido del dueño, 02-12-2026)
+
+Pedido directo del dueño: «quita el círculo blanco y que pueda girar 360; el cerebro debe quedar mejor en 3D; que al hacer zoom los iconos no se dispersen tanto». Archivos: `archivos/cerebro3d.js` y `archivos/Mi cerebro.dc.html`. Sin textos nuevos.
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Mi cerebro | Aro blanco de progreso | círculo de 6 px alrededor del cerebro → quitado de la pantalla viva (`full.ring = false`). «85 % completo» arriba se queda; el aro sigue solo en el panel «Todas juntas» del frame `capas` | «Quita el círculo blanco» |
+| Mi cerebro | Giro | ±49° a los lados y ±52° arriba/abajo → giro libre de 360° en los dos ejes (sin límites de acimut ni de polo) | «Que pueda girar 360» |
+| Mi cerebro | Volumen | cáscara de líneas y puntos → además caras translúcidas con luz y sombra plana (`MeshLambertMaterial`, `flatShading`, opacidad .34, una luz direccional y una ambiental) y más grosor (z ≈ .46). Al girar cambia el sombreado de cada cara | «Debe quedar mejor en 3D» |
+| Mi cerebro | Iconos de zonas al hacer zoom | seguían la proyección y se separaban al acercar → su distancia al centro del cerebro se multiplica por `(distancia / 3,04)^0.9` (máximo 1): con el zoom al máximo la separación queda casi igual a la inicial (p. ej. Identidad 28 → 24 % de la caja, Kit visual 89 → 92 %) | «Que los iconos no se dispersen tanto» |
+| Mi cerebro | Iconos por detrás | (nuevo) cuando la zona queda en la cara de atrás del cerebro, su icono baja a 35 % de opacidad; sigue tocable | Con 360° una zona puede quedar detrás |
+
+**Verificación** (Playwright con WebGL por software, 1440 y 1280): `svg circle[r="285"]` = 0 en la pantalla viva; 8 gestos seguidos de arrastre completan más de 2 vueltas y los iconos se atenúan solo en el tramo de atrás; con el zoom al máximo las posiciones de los iconos quedan a ≤ 4 puntos de % de las iniciales; clic y Tab + Enter en las zonas, «Aprendí», salir y volver 3 veces (1 solo canvas), «reducir movimiento», respaldo con el import bloqueado, sin desbordes y 0 errores de consola.
+
+## Mi cerebro · zonas en su región, núcleo y estados en palabras (A19)
+
+Brief: `direccion/BRIEFS-A19-A21-MI-CEREBRO.md`. Archivos: `archivos/Mi cerebro.dc.html` y `archivos/cerebro3d.js`.
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Mi cerebro | Ubicación de las zonas | anillo de zonas alrededor del centro → cada zona en su región (el cerebro mira a la izquierda): Identidad en la frente (izquierda), Contenido arriba, Voz abajo al centro (temporal), Kit visual atrás (derecha), Video en el cerebelo (abajo a la derecha). `x`/`y` de `NODES` y `ZONES` de `cerebro3d.js` cambiados a la vez | A19 punto 1 |
+| Mi cerebro | Zonas como vértices | círculos blancos de 64 px con aro de color → círculo de vidrio de 44 px (`rgba(255,255,255,.08)` con hilo interior), ícono de 20 px blanco y etiqueta siempre visible (nombre + estado). Su anclaje 3D se ajusta al vértice más cercano de la malla; con mouse encima o seleccionada: anillo blanco de 2 px y `select(k)` en el 3D | A19 punto 2 |
+| Mi cerebro | «Lo que aprendí» | una zona más → núcleo en el centro: 56 px, ícono `auto_awesome` verde, pulso de escala 1 → 1,06 cada 2,4 s (`cb-core`, solo `transform`; con «reducir movimiento», quieto). Su anclaje queda dentro del volumen (z = 0) y su icono no se atenúa al girar. Las chispas de la ráfaga salen del centro hacia la zona de la regla, cuando llega la chispa HTML al núcleo (a los 1,1 s) | A19 punto 3 |
+| Mi cerebro | Ícono de Identidad | `ads_click` → `fingerprint` | A19 punto 4 |
+| Mi cerebro | Estado de cada zona | «2/2», «3/4» → píldora «Completo» (punto verde `#3DD9A8`), «Falta 1 cosa» o «Faltan N cosas» (punto ámbar `#F5A524`). Con el panel angosto, la etiqueta muestra solo el estado hasta que hay mouse o selección. El «85 % completo» se queda | A19 punto 5 |
+| Mi cerebro | Chip «Aprendió N cosas de ti» | `<span>` sin acción → `<button>` de 44 px con foco visible que abre el panel del núcleo | A19 punto 6 |
+| Mi cerebro | Panel de zona | sin reglas ni salida al chat → «Lo que me enseñaste» (reglas de esa zona), «Completar con el Director» (solo si falta algo) y «Cambiar esto» (siempre), abajo del panel. Abren el chat del Director con el texto escrito y sin enviar, con el evento `co-focus-chat` que ya usa «Contárselo al Director» | A19 punto 7 |
+
+**Textos con variante gramatical (para que el dueño los revise):** «Faltan N cosas» (plural de «Falta 1 cosa»). Textos prellenados en el chat, uno por zona: «Quiero cambiar mi voz: » (aprobado) y los mismos con «mi identidad», «mi contenido», «mi kit visual» y «mi video»; «Te paso lo que falta de mi kit visual: » (aprobado) y los mismos con «mi identidad», «mi contenido», «mi voz» y «mi video».
+
+**Datos de ejemplo (para que el dueño los revise):** las 4 reglas de ejemplo llevan zona: «Nada de música con letra» → video; «Mostrar el consultorio real, no fotos de banco» → contenido; «Decir «tu sonrisa», no «tus dientes»» → voz; «Subtítulos siempre abajo» → video. Reglas nuevas: zona por palabras clave (música, video, subtítulo → video; color, logo, letra → kit; palabra, decir, tono → voz; el resto → contenido). Estado de ejemplo: Kit visual 2/3 y Video 3/4 muestran «Falta 1 cosa».
+
+**Lógica añadida (A19):** `zoneOf()`, `ASK_CHANGE`/`ASK_FILL`, campo `z` en las reglas, `openCore`, `askFill`, `askChange`, `pulse(zona)` en `cerebro3d.js`, `<sc-if>` para «Lo que me enseñaste» y los dos botones.
+
+**Verificación** (Playwright con WebGL por software, 1440 y 1280): las 6 zonas con su estado en palabras; el chip es botón y abre el núcleo; Kit visual muestra «Completar con el Director» y «Cambiar esto», Voz solo «Cambiar esto»; el chat queda con «Te paso lo que falta de mi kit visual: » y «Quiero cambiar mi voz: » sin enviar; Enter en una zona abre su panel; una regla nueva («Música siempre suave») aparece en Video; núcleo con `cb-core 2.4s` y, con «reducir movimiento», `none`; frames `reposo`, `hover`, `abierto`, `aprendi`, `vacio` y `capas` sin errores; sin desbordes; 0 errores de consola.
+
+## Mi cerebro · panel del núcleo: ver todo, corregir y enseñar (A20)
+
+Brief: `direccion/BRIEFS-A19-A21-MI-CEREBRO.md`. Archivo: `archivos/Mi cerebro.dc.html`.
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Mi cerebro › núcleo | Título | «Lo que aprendí» → «Lo que aprendí de ti», con el total (23) en la píldora del encabezado | A20 punto 1 |
+| Mi cerebro › núcleo | Enseñar a mano | no existía → campo arriba con placeholder `Enséñale algo: "nunca uses…"`; Enter o el botón Enviar (ícono `send`, `aria-label="Enviar"`) la vuelve regla: la frase tal cual, con mayúscula inicial (sin agregar «nunca uses»), con zona por palabras clave. Dispara la misma animación de `learn()` y se guarda aunque «Aprender solo» esté apagado | A20 punto 2 |
+| Mi cerebro › núcleo | Lista | 4 reglas y «Y 19 cosas más» (sin salida) → las 23 reglas con scroll del panel; se acaba «Y N cosas más». Filtro de píldoras de 44 px (`role="radiogroup"` / `role="radio"`, `aria-checked`): Todo · Voz · Video · Contenido · Kit visual · Identidad. Las fijadas, primero | A20 punto 3 |
+| Mi cerebro › núcleo | Cada regla | texto + «✕» que borraba al instante → texto, **origen** en una línea `#8a8a8a` («Lo dijiste en el chat · hace 2 días», «Al pedir cambios en "…" · hace 2 semanas») y 3 botones de ícono de 44 px con `aria-label` y tooltip: **Editar** (`edit`: el texto pasa a input en el mismo renglón, Enter guarda, Esc cancela, el foco vuelve al botón), **Fijar** (`push_pin`, `aria-pressed`, ícono lleno si está fijada) y **Olvidar** (`close`) | A20 punto 4 |
+| Mi cerebro › núcleo | Olvidar | borraba sin red → quita la regla y muestra «"<regla>" · Deshacer» durante 5 s (el aviso del cerebro, con el botón Deshacer); Deshacer la devuelve a su lugar | A20 punto 4 |
+| Mi cerebro › núcleo | Configuración | no existía → botón «⋯» en el encabezado (`aria-label="Más acciones"`, `aria-expanded`) que abre, dentro del panel, un menú con 2 interruptores (`role="switch"`, `aria-checked`, 44 px): «Aprender solo» (encendido) y «Preguntarme antes de guardar» (apagado). Esc cierra el menú y devuelve el foco a «⋯» | A20 punto 5 |
+| Mi cerebro | «Aprender solo» apagado | (nuevo) el núcleo se ve gris (`#8a8a8a`, sin pulso) con la etiqueta «En pausa» y el evento `co-learn` se ignora | A20 punto 6 |
+| Mi cerebro › núcleo | «Preguntarme antes de guardar» encendido | (nuevo) la regla que llega sola no se guarda: queda arriba de la lista, con borde ámbar, con la pregunta <!-- PROPUESTA -->«¿Guardo esto?», y un botón de guardar (`check`, `aria-label="Guardar"`) en lugar de Fijar. No cuenta en el total hasta guardarla | A20 punto 7 |
+| Mi cerebro › núcleo | Vacío | (nuevo, `frame` = `vacio-aprendi`) «Todavía no aprendí nada. Cuando me corrijas, lo guardo aquí» | A20 punto 8 |
+| Mi cerebro › núcleo | Error al guardar | (nuevo, `frame` = `error-guardar`) banner rojo «No pude guardarlo · Reintentar»; Reintentar guarda la regla y quita el banner | A20 punto 8 |
+
+**PROPUESTAS de texto (no aprobadas, para que el dueño las revise):**
+- <!-- PROPUESTA --> «¿Guardo esto?»: pregunta de la regla pendiente (el texto más corto posible).
+- Etiquetas solo para lectores de pantalla y tooltips, no visibles: «Guardar» (botón de la regla pendiente), «Enviar» (botón del campo; ya existe en el chat), «Más acciones» (botón «⋯»; ya existe en la app), «Filtrar por zona» (el grupo de filtros) y «Editar» (el input de edición).
+
+**Datos de ejemplo (para que el dueño los revise):** las 23 reglas de la demo, con su zona y origen. voz (6): «Decir «tu sonrisa», no «tus dientes»», «Sin emojis», «Hablar de tú, nunca de usted», «Frases cortas, sin palabras técnicas», «Tono tranquilo, nunca de urgencia», «Decir «consulta», no «cita médica»». video (8): «Nada de música con letra», «Subtítulos siempre abajo», «Subtítulos blancos, de 2 líneas como máximo», «Cortes rápidos al inicio, nunca más de 3 segundos sin cambio», «Grabar con luz natural, cerca de la ventana», «Terminar con tu llamado a la acción en pantalla», «Música suave de fondo, a volumen bajo». contenido (6): «Mostrar el consultorio real, no fotos de banco», «Un solo mito por video, no tres», «No prometer resultados exactos», «Los casos reales, siempre con permiso de la paciente», «Cerrar con «Escríbeme SONRISA»», «Publicar los martes y jueves en la tarde». kit (3): «Verde agua #2BB6A3 como color principal», «Letra Inter en todos los textos», «El logo siempre abajo a la derecha». identidad (1): «Le hablo a personas de 25 a 45 que no sonríen en fotos». Los orígenes citan videos de la demo: «¿Duele el blanqueamiento?», «Mito: el blanqueamiento daña el esmalte», «Antes y después de Ana», «Caso real: la sonrisa de Ana», «3 mitos del blanqueamiento» y «Portada: Mito #1». «Sin emojis» queda ya en la lista para A21.
+
+**Lógica añadida (A20):** el total de reglas pasa a calcularse de la lista (`count`); estado `auto`, `askFirst`, `filter`, `editId`/`editVal`, `teach`, `menu`, `undo`, `saveError`; métodos `forget`, `doUndo`, `commitEdit`, `cancelEdit`, `teachNow`, `focusSel`; reglas con `pending`/`pinned`; `<sc-if>` y `<sc-for>` nuevos del panel; opciones nuevas de `frame`.
+
+**Verificación** (Playwright con WebGL por software, 1440 y 1280): título y 23 filas, sin «Y N cosas más»; 6 radios con `aria-checked` y el filtro Voz muestra las 6 de voz; enseñar a mano agrega «Nunca uses fotos de banco rojas» arriba; Fijar la sube y deja `aria-pressed="true"`; Editar enfoca el input, Enter guarda y el foco vuelve al botón, Esc cancela y devuelve el foco; Olvidar muestra Deshacer, Deshacer devuelve la regla a su lugar exacto y a los 5 s el aviso se va; los 2 interruptores cambian `aria-checked`; con «Preguntarme antes de guardar» la regla de `co-learn` queda pendiente y Guardar la confirma; con «Aprender solo» apagado el núcleo dice «En pausa», `co-learn` no agrega nada y lo escrito a mano se guarda; Esc cierra el menú con el foco en «⋯»; frames `vacio-aprendi` y `error-guardar` (Reintentar guarda: 23 → 24 filas); sin desbordes; 0 errores de consola. Se corrigió en esta tanda un error propio: las líneas de los frames nuevos estaban antes de declarar `f` y rompían `componentDidMount`.
+
+## Deshacer al aprender y conflictos en la Bandeja (A21)
+
+Brief: `direccion/BRIEFS-A19-A21-MI-CEREBRO.md`. Archivos: `archivos/Mi cerebro.dc.html`, `archivos/Creator OS v2.dc.html`, `archivos/avisos-store.js` y `archivos/cerebro3d.js` (solo `calm()`).
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Mi cerebro | Aviso al aprender | «Aprendí: <regla>» durante 4,2 s, sin salida → «Aprendí: <regla> · Deshacer» durante 5 s (mismo aviso del cerebro). Deshacer quita la regla, el contador baja 1 y la chispa se apaga (`calm()` limpia las chispas del 3D y se apaga el destello del núcleo). Si la regla queda pendiente o en conflicto, no sale este aviso | A21 punto 1 |
+| Marco general | Aviso al aprender fuera de Mi cerebro | «Aprendí: <regla>» sin Deshacer, y la regla se perdía → mismo aviso del marco, ahora con Deshacer (5 s, el patrón que ya usan «Aprobado» y «Listo · …»). La regla queda en una cola (`window.__coBrainQueue`) que Mi cerebro lee al abrirse; Deshacer la saca de la cola, así que nunca se cuenta | A21 punto 1 |
+| Mi cerebro · Bandeja › Te preguntan · campana | Conflicto | una regla que contradice a otra se guardaba (o se perdía) → no se guarda en silencio: `conflictOf()` detecta «emoji» con signo contrario («Usa emojis» frente a «Sin emojis»). Se agrega a `avisos-store.js` una pregunta (`st.conflict()`, tipo `decidir`): «Esto choca con "Sin emojis". ¿Cuál vale?» con [La nueva] [La de antes], y un aviso `info` pareado en la campana que abre Te preguntan (`tab: 'decidir'`). En Te preguntan la tarjeta lleva un ícono `auto_awesome` en lugar de póster, porque una regla no tiene video | A21 punto 2 |
+| Mi cerebro › núcleo | Conflicto dentro del panel | (nuevo) la misma pregunta con sus dos respuestas aparece arriba de la lista, para resolverla sin salir de Mi cerebro | Que se vea en el lienzo y en la pantalla |
+| Mi cerebro · marco general | Respuesta | [La nueva] reemplaza la regla vieja; [La de antes] descarta la nueva. Se avisa a Mi cerebro con el evento nuevo `co-learn-resolve` (si esa pantalla no está abierta, queda en la cola). La respuesta desde Te preguntan muestra «Listo · La nueva» y **no se puede deshacer**, para no dejar la regla y la pregunta en estados distintos | A21 punto 2 |
+| Mi cerebro | Frame `conflicto` | no existía → opción nueva de la prop `frame`: núcleo abierto con la pregunta de conflicto | A21 punto 3 |
+| Mi cerebro | Estado entre pantallas | las reglas, «Aprender solo» y «Preguntarme antes de guardar» se perdían al salir de Mi cerebro → se guardan en `window.__coBrainState` y se restauran al volver | Que lo corregido (fijar, editar, olvidar, conflictos) siga al volver |
+
+**PROPUESTA de texto de demo (no aprobada):** la respuesta del Director cuando le dicen algo con «emoji» es «Anotado ✨» (en el chat); la regla que se crea es «Usar emojis», o «Sin emojis» si el mensaje trae «no», «sin» o «nunca».
+
+**Lógica añadida (A21):** `intake()`, `resolveConflict()`, `conflictOf()`, persistencia y cola en `componentDidMount`, `calm()` en el 3D, `learned()` y la rama de `emoji` en `reply()` del marco, el aviso pareado en la campana, `st.conflict()` y `st.drop()` en `avisos-store.js`.
+
+**Verificación** (Playwright con WebGL por software, 1440 y 1280): «Aprendí: música ligera siempre · Deshacer», contador 23 → 24 y, al deshacer, 23; sin tocarlo, el aviso se va a los 5 s y el contador queda en 24; «Usa emojis» no se guarda y genera 2 ítems en el store (la pregunta y el aviso de la campana); Te preguntan muestra «Esto choca con "Sin emojis". ¿Cuál vale?» con [La nueva] y [La de antes]; la campana lo muestra y abre Te preguntan; [La nueva] avisa «Listo · La nueva», vacía el store y al volver a Mi cerebro «Sin emojis» ya no está y «Usa emojis» sí; con [La de antes] la regla nueva se descarta; dentro del panel, la pregunta aparece y se resuelve con clic o teclado; desde Bandeja, el chat («no digas «mejor precio»») muestra «Aprendí: …» con Deshacer: si se deshace no entra (contador igual) y si se deja pasar entra al volver a Mi cerebro (contador +1); frame `conflicto`; «reducir movimiento» (núcleo sin animación) y Deshacer con Enter; sin desbordes; 0 errores de consola. Se repitieron las pruebas de A19 y A20 sin regresiones.
+
+## Auditoría tanda 1 · P0 (A22)
+
+Brief: `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md`, sección g, tanda 1. Archivos: `Creator OS v2.dc.html`, `Vista previa.dc.html`, `Calendario.dc.html`, `Metricas.dc.html` y `Mi cerebro.dc.html` (solo el origen de las reglas).
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Bandeja › Para aprobar | «Pedir cambios» (tarjeta) | movía la pieza a En camino al instante → abre en la tarjeta un campo con «¿Qué cambiamos aquí?» (texto de Estudio), «Enviar» y «Cancelar»; Enter envía, Esc o Cancelar cierran sin cambios, «Enviar» con el campo vacío no hace nada y devuelve el foco al campo. Al enviar: aviso «Listo, le paso tus cambios al equipo» y la pieza pasa a En camino con la nota visible (`edit_note` + «<nota>») | P0-1 |
+| Vista previa | «Pedir cambios» | cerraba la vista y dejaba un borrador en el chat → muestra el mismo campo dentro del panel (Enter, Enviar, Cancelar, Esc cancela solo la nota); al enviar, pasa a la pieza siguiente | P0-1 |
+| Mi cerebro | Nota de «Pedir cambios» | no se aprendía → se manda al agente de aprendizaje con el evento `co-learn` (sin otro aviso, el aviso es el de arriba) y entra como regla con el origen `Al pedir cambios en "<título>" · ahora` | P0-1 (como en A21) |
+| Director | «¿Cuál fue mi mejor video?» | respondía «Lo pongo a editar ✂️» → responde «Tu mejor video: «Mito: el blanqueamiento» ✅» con la tarjeta «Ver métricas»: la regla `/mejor\|métric\|metric\|seguidor/` pasa antes de `/video\|edit\|📎/` | P0-2 |
+| Director | «¿Qué sale hoy?» | «¡Hecho! Ya estoy en eso 👍» → «Hoy sale «3 hábitos para una sonrisa sana» a las 7:00 pm en TikTok» (PROPUESTA) con la tarjeta «Ver calendario» (PROPUESTA) que abre el Calendario. El dato sale de la misma generación del Calendario (hoy 26-11: 12:30 pm Facebook, ya publicado, y 7:00 pm TikTok) | P0-2 |
+| Director | Ideas | «buscando 10 ideas» (chat y departamento Ideas) → «buscando ideas» (PROPUESTA) | P0-2 |
+| Bandeja › Para aprobar y Vista previa | Carruseles | portada de degradado con un ▶ engañoso y 6 láminas vacías → 6 láminas reales en 4:5 con la paleta de la marca (`#0B0F14`, `#EEF2F6`, `#2BB6A3`, Inter): etiqueta, frase grande y `@dralaura.demo`. La tarjeta muestra la lámina 1 como portada, sin ▶ y con el ícono de láminas (`view_carousel`) | P0-3 |
+| Bandeja › En camino › Listo | Carrusel «Mitos de la sonrisa #4» | portada de texto → portada con la lámina 1 | P0-3 |
+| Vista previa | Botonera | a 1440 y 1280 «Rechazar» quedaba cortado (3 botones + «⋯» en 280 px) → dos filas: «Aprobar» + «⋯», y debajo «Pedir cambios» + «Rechazar»; el menú «⋯» abre sobre toda la botonera | P0 / P1-11 |
+| Vista previa | Flechas | pieza anterior/siguiente pegadas a las de lámina → las de pieza suben junto a «Para aprobar · 2 de 3» (44 px); las de lámina quedan dentro de la imagen | P0 / P1-11 |
+| Calendario · semana | Miniatura a 1280 | oculta con columnas de menos de 160 px (0 de 14) → 28×50 px a 1280 (36×64 a 1440); se oculta solo bajo 135 px | P0-5 |
+| Calendario · mes | Miniatura | puntitos y un número → miniatura de la primera pieza (26×46 px) con «+N» si hay más; los puntitos de estado se quedan debajo. El celular sigue con puntitos | P0-5 |
+| Métricas | Título | «C_whatsapp» (Instagram, puesto 2) → «Caso real: la sonrisa de Ana» | P0-6 |
+
+**Textos PROPUESTA (para que el dueño los revise):** «Hoy sale «<título>» a las <hora> en <red>», la tarjeta «Ver calendario» y «buscando ideas». Textos que ya existían: «¿Qué cambiamos aquí?», «Enviar», «Cancelar» y «Listo, le paso tus cambios al equipo».
+
+**Textos de ejemplo de los carruseles (para que el dueño los revise).** «3 hábitos para una sonrisa sana»: 1 Hábitos · «3 hábitos para una sonrisa sana»; 2 Hábito 1 · «Cepíllate suave, dos minutos, dos veces al día»; 3 Hábito 2 · «El hilo dental llega donde el cepillo no llega»; 4 Hábito 3 · «Visítame cada 6 meses, aunque no te duela nada»; 5 Recuerda · «Una sonrisa sana se cuida a diario, no en una sola cita»; 6 Escríbeme · «Escríbeme SONRISA y te cuento cómo empezar». «Mitos de la sonrisa #4»: 1 Mito #4 · «Mitos de la sonrisa #4»; 2 Mito · «Blanquear los dientes los debilita»; 3 Verdad · «Hecho con control, el esmalte no se daña»; 4 Mito · «Si no duele, no hay problema»; 5 Verdad · «Muchas caries no duelen hasta que están avanzadas»; 6 Escríbeme · «Escríbeme SONRISA y resolvemos tus dudas».
+
+**Lógica añadida (A22):** `chgFor`/`chgDraft`, `openChanges()`, `sendChanges()` y `changes(id, note)` con nota (Creator OS v2); `learned(text, quiet, from)`; la acción `changes` de la Vista previa lleva `note`; `SLIDES` y `HOY`; `cover` y `hasCover` en las tarjetas; `slides` en `pvData`; estado `noting` de la Vista previa; campos de miniatura en las celdas del mes del Calendario.
+
+**Verificación** (Playwright con WebGL por software, 1440 y 1280): «Pedir cambios» abre el campo con foco y la pieza no se mueve (3 tarjetas); Esc y Cancelar lo cierran; «Enviar» vacío no envía; con nota y Enter la pieza sale (2 tarjetas), sale el aviso, la nota se ve en En camino y la regla aparece en Mi cerebro con su origen; en la Vista previa el campo se abre, Esc cancela solo la nota (la vista sigue) y Enter envía y pasa a la siguiente pieza; «mejor video» ya no dice «Lo pongo a editar», «¿Qué sale hoy?» da el texto y la tarjeta, ideas dice «buscando ideas» (0 apariciones de «10 ideas»); portada de lámina 1 sin ▶, 6 láminas con su texto, «Aprobar», «Pedir cambios», «Rechazar» y «⋯» dentro del panel en dos filas y el menú sobre la botonera; flechas de pieza junto al contador; Calendario semana: 14 de 14 con miniatura (28×50 a 1280, 36×64 a 1440); mes: 26 de 30 celdas con miniatura y 12 con «+N»; «C_whatsapp»: 0; sin desbordes; 0 errores de consola. Se repitió la prueba de A21 sin regresiones.
+
+## Auditoría tanda 2 · P1 (A22)
+
+Brief: `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md`, sección g, tanda 2. Archivos: `Mis redes.dc.html`, `Estudio de video.dc.html`, `Calendario.dc.html` y `Creator OS v2.dc.html`.
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Mis redes | Flujo «Conectar» | sin salida visible (solo un clic en el fondo) → botón «Cerrar» (ícono `close`, 44 px, `aria-label` y tooltip «Cerrar») arriba a la derecha del modal; Esc también lo cierra; el modal pasa a `role="dialog"`. El foco vuelve al botón «Conectar» de esa red (o a «Desconectar» si ya quedó conectada) | P1-5 |
+| Estudio de video | «Elegir video» | quedaba bajo el pliegue, porque la tarjeta se estiraba con las miniaturas y el campo ocupaba todo el alto → la tarjeta se alinea arriba (`align-self:flex-start`), el campo «¿Qué quieres que hagamos?» mide 84 px (3 líneas) y el botón queda justo debajo, a y = 389 px a 1440 y a 1280. Toda la tarjeta abre el selector de archivos; el campo de texto y los botones no | P1-6 |
+| Calendario | Piezas de la semana | `div role="button"` sin `tabindex`: Tab no llegaba → `tabindex="0"`, anillo de foco visible, Enter y Espacio abren la pieza | P1-7 |
+| Calendario | Esc | no cerraba el panel → Esc cierra el panel de la pieza (o del día) y el foco vuelve a la pieza | P1-7 |
+| Marco general | Aviso de entrada | «Se desconectaron los discos, Mauricio» salía a 1,4 s, encima de la guía de primera visita → si la guía está abierta no sale; sale 1 s después de terminarla o saltarla. Sin guía, igual que antes (1,4 s). El texto no cambia (decisión de PLAN-V2) | P1-10 |
+| Ayuda | Contacto y preguntas | solo «Los videos de Kenny llegan pronto» y «Pregúntale al Director» → debajo, «Escríbele a tu equipo por WhatsApp» (PROPUESTA; en la demo da el aviso «En tu plataforma, esto abre WhatsApp con tu equipo», PROPUESTA como variante del A15) y 3 preguntas plegables (`aria-expanded`, botones de 56 px): «¿Cómo apruebo un video?», «¿Cómo cambio algo que no me gusta?» y «¿Qué es Mi cerebro?» (PROPUESTA) | P1-9 |
+| Marco general | Barra superior | «Te esperan» (corto «Esperan») → «Por grabar» (corto «Grabar», PROPUESTA). Su `aria-label` y su tooltip pasan a «Videos por grabar · ver en Por hacer» (PROPUESTA); los otros tres siguen con su nombre | P1-12 |
+
+**Textos PROPUESTA (para que el dueño los revise):** «Escríbele a tu equipo por WhatsApp», «En tu plataforma, esto abre WhatsApp con tu equipo», «Por grabar» / «Grabar», «Videos por grabar · ver en Por hacer» y las respuestas de las 3 preguntas: «En Bandeja toca el video y luego «Aprobar». Sale a la hora que ves en la tarjeta.» · «Toca «Pedir cambios», escribe qué quieres que cambiemos y tu equipo lo hace.» · «Es todo lo que tu equipo sabe de ti. Lo puedes corregir o enseñarle algo nuevo cuando quieras.» El enlace real de WhatsApp lo da Duvan.
+
+**Lógica añadida (A22):** `closeFlow()` y el Esc de Mis redes; `onCardClick` de Estudio; `onKey` y el Esc de Calendario; `guideOn`/`entryNotice` en el marco; `faq`, `faqs` y `askWhats`.
+
+**Verificación** (Playwright con WebGL por software, 1440 y 1280): con la guía abierta no hay aviso a los 3,5 s; al saltarla sale entre 0,5 y 1,7 s; sin guía sale a los 2,2 s; la barra dice «Por grabar» (0 apariciones de «Te esperan») con su tooltip; en Conectar, «Cerrar» mide 44×44, Esc y el botón cierran y el foco vuelve a «Conectar»; en Estudio el botón «Elegir video» queda dentro de los 900 px de alto, el clic en la tarjeta abre el selector y el clic en el campo no; en Calendario el foco con Tab llega a una pieza, Enter y Espacio abren, Esc cierra y el foco vuelve a la misma pieza; en Ayuda aparecen el botón de WhatsApp, las 3 preguntas se despliegan y pliegan con `aria-expanded` y el botón de WhatsApp da el aviso; sin desbordes; 0 errores de consola. Las pruebas de la tanda 1 se repitieron al final sin regresiones.
+
+## Auditoría tanda 3 · P2 (A22)
+
+Brief: `revisiones/AUDITORIA-PRODUCCION-2026-12-02.md`, sección g, tanda 3 (en el mensaje del supervisor la tanda llegó como «TANDA N»; se tomó como la 3, la única que faltaba). Archivos: `Mi cerebro.dc.html`, `Creator OS v2.dc.html`, `Vista previa.dc.html`, `Calendario.dc.html`, `Ganadores.dc.html`, `Chat Agente.dc.html`, `Avisos.dc.html` y `edificio3d.js`.
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Mi cerebro | Panel de zona · encabezado | fracción «3/4» → «Completo», «Falta 1 cosa» o «Faltan N cosas» (las mismas palabras de la etiqueta de la zona); el núcleo «Lo que aprendí» sigue mostrando su cuenta | P2-1 |
+| Mi cerebro | Esc | no cerraba el panel de zona → Esc lo cierra y el foco vuelve al botón de la zona (`[data-zone]`); no actúa si otro control ya consumió el Esc (menú, edición) | P2-1 |
+| Marco general | Flechas y zoom del 3D | 40 × 40 px → 44 × 44 px (la cuadrícula pasa de 40 a 44 px) | P2-2 |
+| Marco general | «Otra cosa…» en Te preguntan | 40 × 40 px → 44 × 44 px | P2-2 |
+| Vista previa | Reproducir, Silenciar, Pantalla completa y Cerrar vista previa | 36 × 36 px → 44 × 44 px (la barra de control se ve igual: solo crece el área de toque) | P2-2 |
+| Calendario | Filtro de redes | al apagar la última red no pasaba nada y no se decía por qué → no se apaga y sale el aviso «Deja al menos una red» (PROPUESTA) | P2-3 |
+| Calendario | «Esta semana» de la barra superior | en la vista de mes llevaba al Calendario pero se quedaba en mes → la barra avisa (`co-cal-today`) y el Calendario cambia a la vista semana de hoy (jueves 26 con «Hoy») | P2-3 |
+| Ganadores | Aviso «En tu plataforma…» | sticky al fondo del contenido, tapaba «Ver detalles» → fijo abajo al centro, justo encima de la barra del Director (92 px del borde); no tapa los «Ver detalles» (su borde inferior más bajo está en y = 729 y el aviso arranca en y = 760) ni el campo de la barra | P2-4 |
+| Director, Chat Agente, Avisos, Mi cerebro (Enséñale) y Vista previa (nota) | «Enviar» con el campo vacío | se veía activo → opacity .5 y `aria-disabled="true"`; al tocarlo enfoca el campo y no envía. Con texto vuelve a opacity 1 (el Director y el chat no se deshabilitan mientras graban voz) | P2-5 |
+| Marco general | Insignia de la campana | «2» blanco sobre rojo (3,39 : 1) → «2» negro sobre el mismo rojo (6,2 : 1) | P2-6, AA |
+| Mi edificio | Etiqueta «Redes» (globito 3D) | blanco sobre rosa (4,34 : 1) → texto oscuro `#0B0D12`, igual que las demás, sobre un rosa un poco más claro `#E9457F` (≥ 4,5 : 1) | P2-6, AA |
+| Ganadores | Avatar «DL» del tuit de ejemplo | blanco sobre verde azulado claro `#2BB6A3` (2,4 : 1) → blanco sobre `#1D7F72` (5,3 : 1) | P2-6, AA |
+| Marco general | «Saltar al contenido» | no había forma de saltar la navegación → primer botón en el orden de Tab; oculto sobre el borde superior y aparece arriba a la izquierda al enfocarlo (PROPUESTA); Enter lleva el foco al contenido (`<main id="co-main" tabindex="-1">`) | P2-6 |
+
+**Nota sobre «Ganadores» en gris:** el escaneo de contraste de todas las pantallas (texto contra su fondo real) no encontró ningún «Ganadores» por debajo de 4,5 : 1 (el gris de la etiqueta, `#8a8a8a` sobre negro, da 5,8 : 1); no se cambió. Si el supervisor lo vio en un estado concreto, que diga cuál.
+
+**Textos PROPUESTA (para que el dueño los revise):** «Deja al menos una red» y «Saltar al contenido». El resto de textos son los que ya existían.
+
+**Lógica añadida (A22):** `onEsc` en Mi cerebro; `co-cal-today` (se emite desde la barra, lo escucha el Calendario); `onClick` de las redes del Calendario con el aviso; `skipToMain`; `sendOp`/`sendDis` y el enfoque del campo vacío en los 5 «Enviar».
+
+**Verificación** (Playwright con WebGL por software, 1440 y 1280): Tab → «Saltar al contenido» aparece en y = 16 y Enter pone el foco en `co-main`; flechas y zoom 44 × 44; «Otra cosa…» 44 × 44; los 4 botones del reproductor 44 × 44; Calendario: con las 4 redes apagadas una queda encendida y sale el aviso; «Esta semana» desde la vista mes abre la semana con «Hoy 26»; Ganadores: aviso centrado (x = 720 a 1440, x = 640 a 1280) en y = 760–808, sin tapar nada; zonas de Mi cerebro: «Completo» (identidad, contenido, voz), «Falta 1 cosa» (kit, video); Esc cierra y el foco vuelve a cada una de las 6 zonas; «Enviar» vacío en Director, Chat Agente, Avisos, Mi cerebro y la nota de la Vista previa: opacity .5, `aria-disabled`, el clic enfoca el campo; escaneo de contraste de 9 pantallas: solo queda el «Enviar» deshabilitado (exento); 0 desbordes en 9 pantallas × 2 anchos; 0 errores de JavaScript.
+
+## Auditoría · correcciones finales (A22)
+
+Brief: `revisiones/REVISION-AUDITORIA-TANDA2-3.md`, sección «Correcciones». Archivos: `Calendario.dc.html`, `Avisos.dc.html`, `avisos-store.js`, `Creator OS v2.dc.html` y `Ganadores.dc.html`.
+
+| Pantalla | Elemento | Antes → después | Por qué |
+|---|---|---|---|
+| Avisos / Bandeja / Vista previa | «3 hábitos para una sonrisa sana» | «sale el jueves a las 12:30 pm en Instagram» → «Carrusel · sale hoy a las 7:00 pm en TikTok». El dato vive en `avisos-store.js` (la fuente de la campana y de Bandeja › Avisos; se espeja en `Avisos.dc.html`): `when` y un campo nuevo `net` por aviso de aprobar (a1 y a3 siguen en Instagram) | un solo dato en todas partes |
+| Marco general | Vista previa · red | `const net = 'Instagram'` fijo → `av.net \|\| 'Instagram'`, la red sale del dato de cada pieza | corrección 1 |
+| Calendario | Pieza «3 hábitos» | no existía a las 7:00 pm; había una de Facebook a las 12:30 pm con ese título → hoy (jueves 26) 7:00 pm, TikTok, Carrusel, «Por aprobar» (la pieza de hoy a esa hora se fija en `initial()`); las otras con ese título pasan a otro título de la misma lista, para que quede una sola | corrección 1 |
+| Calendario | Panel de una pieza Carrusel | siempre un reproductor de video (aunque fuera carrusel) → lámina 1: etiqueta «Hábitos» (solo en esta pieza) y el título de la pieza; no hay botón «Descargar video» | corrección 1 |
+| Ganadores | Aviso «En tu plataforma…» | a 1280 × 800 tapaba «Ver detalles» (columnas 2 y 4) → baja sobre la barra del Director (28 px del borde), es más bajo (40 px), no recibe toques (`pointer-events:none`) y desaparece a los 3 s (antes 3,2 s). Toca la barra durante esos 3 s | corrección 2 |
+
+**Para el supervisor:** el aviso de Ganadores se movió otra vez. A 800 px de alto no hay un hueco libre sobre la barra sin tocar la fila de «Ver detalles» (las columnas van escalonadas), así que el aviso queda sobre la barra del Director solo 3 s y deja pasar los toques. Si prefieres otra opción, dímelo.
+
+**Verificación** (Playwright con WebGL por software, 1440 × 900, 1280 × 900 y 1280 × 800): el aviso toca 0 botones «Ver detalles» en los 3 tamaños y desaparece a los 3 s; la Vista previa de «3 hábitos» dice «Carrusel · sale hoy a las 7:00 pm en TikTok»; el Calendario muestra «3 hábitos para una sonrisa sana, jueves 7:00 pm» y su panel abre la lámina 1 con la etiqueta de TikTok y «Carrusel»; el aviso «Deja al menos una red» y «Esta semana» de la tanda 3 siguen funcionando; 0 desbordes en 9 pantallas × 2 anchos; 0 errores de JavaScript.

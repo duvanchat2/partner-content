@@ -357,6 +357,26 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - El dueño mandó una referencia (cerebro low-poly de triángulos con puntos, violeta → turquesa). La guardé en `direccion/REF-CEREBRO-LOWPOLY.png`.
 - Cambié los puntos 2 y 3 del brief: malla Delaunay de 250 a 400 vértices dentro de la silueta, en gradiente cobalto → cian; brasa (o el accent) solo en las chispas y en «Aprendí»; respiración de los vértices, vaivén de ±6° y pulsos que saltan por las aristas. El resto del brief (funcionalidad, respaldo SVG, reducir movimiento, rendimiento) queda igual.
 
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Mi cerebro low-poly (A18)
+- Hecho: cerebro low-poly animado (255 vértices, 689 aristas, Delaunay propio) en `cerebro3d.js` y su conexión en `Mi cerebro.dc.html`: la malla respira, chispas brasa por las aristas, la zona seleccionada ilumina la malla y «Aprendí» lanza una ráfaga. El SVG queda de respaldo. Antes de editar, el sha256 de `Mi cerebro.dc.html` en el artifact coincidía con el de la rama (e92ad796…).
+- A medias o pendiente: nada del brief. No probé celular ni una GPU real (solo WebGL por software).
+- Decisiones o propuestas nuevas: bajé de 330 a 255 vértices (dentro del rango 250–400) porque con más se veía más denso que la referencia.
+- Archivos tocados: `archivos/Mi cerebro.dc.html`, `archivos/cerebro3d.js` (nuevo), `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa la rama `diseno/creator-os-ejecutor` y el artifact; el dueño valida el look contra la referencia.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Mi cerebro 3D, más grande y con zoom (pedido del dueño)
+- Hecho: por pedido directo del dueño, el cerebro es más grande, con volumen real (cáscara de dos capas y niebla) y se puede girar, hacer zoom y mover; los nodos HTML siguen al cerebro y el doble clic reinicia la vista. Probado a 1440 y 1280. Publicado en el artifact (versión 8).
+- Pedido del dueño (choca con A18 punto 6, «sin pointer-events en el canvas»): el canvas ahora recibe el arrastre y la rueda. Los clics en las zonas siguen siendo HTML.
+- A medias o pendiente: respondí en el hilo del comentario «botón de chat» proponiendo «Chatear con el agente»; espera el visto bueno de Duvan al texto y a la acción. Sin probar en celular.
+- Archivos tocados: `archivos/cerebro3d.js`, `archivos/Mi cerebro.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa la rama `diseno/creator-os-ejecutor`.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Mi cerebro: sin aro, 360°, más 3D, zoom sin dispersión (pedido del dueño)
+- Hecho: por pedido directo del dueño quité el aro blanco de la pantalla viva, el cerebro gira 360° libre, tiene caras translúcidas con luz y sombra (más 3D) y los iconos de zona se compactan hacia el centro al hacer zoom; los de atrás se atenúan. Probado a 1440 y 1280. Publicado en el artifact.
+- A medias o pendiente: el botón de chat del comentario espera el visto bueno de Duvan al texto «Chatear con el agente». Sin probar en celular ni con GPU real.
+- Archivos tocados: `archivos/cerebro3d.js`, `archivos/Mi cerebro.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa la rama `diseno/creator-os-ejecutor`.
+
 ### 2026-12-02 · Supervisor (Claude Code, nube) · evaluación de Mi cerebro (MOUSTRO, Operar)
 - Hecho: evalué Mi cerebro en pantalla y escribí la propuesta en `direccion/MI-CEREBRO-PROPUESTA.md`.
   - 9 problemas, entre ellos: «✕» borra sin Deshacer; «Y 19 cosas más» no se puede tocar; no se puede enseñar ni corregir a mano; «Lo que aprendí» como zona confunde; fracciones crípticas; el chip parece botón y no lo es; el ícono de Identidad no dice identidad.
@@ -367,6 +387,41 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 ### 2026-12-02 · Supervisor (Claude Code, nube) · A19–A21 aprobados y enviados
 - El dueño aprobó `direccion/MI-CEREBRO-PROPUESTA.md` y sus textos. Escribí los 3 briefs en `direccion/BRIEFS-A19-A21-MI-CEREBRO.md`, registré A19–A21 en §3 y se los mandé al ejecutor para hacerlos en fila después de A18, con un commit por tanda.
 - Siguiente paso exacto: el ejecutor entrega A18, A19, A20 y A21; el supervisor revisa cada commit.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · A19 · zonas en su región, núcleo y estados en palabras
+- Hecho: zonas en su región anatómica, como círculos de vidrio de 44 px sobre vértices de la malla; «Lo que aprendí» pasa a núcleo de 56 px con pulso; `fingerprint` en Identidad; estados «Completo» / «Falta 1 cosa» / «Faltan N cosas»; chip convertido en botón; panel de zona con «Lo que me enseñaste», «Completar con el Director» y «Cambiar esto» (chat con texto escrito, sin enviar). Antes de editar, el sha256 del artifact coincidía con el de la rama en `Mi cerebro.dc.html`, `cerebro3d.js`, `Creator OS v2.dc.html` y `avisos-store.js`.
+- A medias o pendiente: A20 y A21 (siguen en fila). Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: variantes gramaticales de textos aprobados («Faltan N cosas», frases del chat por zona), listadas en NOTAS.
+- Archivos tocados: `archivos/Mi cerebro.dc.html`, `archivos/cerebro3d.js`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: A20.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · A20 · panel del núcleo
+- Hecho: panel «Lo que aprendí de ti» con campo para enseñar a mano, las 23 reglas con filtro (radiogroup), origen, Editar / Fijar / Olvidar con Deshacer de 5 s, menú «⋯» con los 2 interruptores, núcleo «En pausa», regla pendiente con «Preguntarme antes de guardar» y los frames `vacio-aprendi` y `error-guardar`. Antes de editar, `Mi cerebro.dc.html` coincidía con la rama (el artifact ya tenía A19).
+- A medias o pendiente: A21 (sigue en fila). Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: PROPUESTA de texto «¿Guardo esto?» (regla pendiente) y etiquetas de lectores de pantalla «Guardar», «Filtrar por zona», «Editar»; datos de ejemplo (23 reglas) listados en NOTAS.
+- Archivos tocados: `archivos/Mi cerebro.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: A21.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · A21 · Deshacer al aprender y conflictos
+- Hecho: aviso «Aprendí: … · Deshacer» de 5 s en Mi cerebro y en el marco general (cola `__coBrainQueue` si Mi cerebro no está abierto); conflicto «Usa emojis» frente a «Sin emojis» como pregunta en Te preguntan y aviso en la campana (`avisos-store.js`), con [La nueva] / [La de antes], evento `co-learn-resolve` y frame `conflicto`; estado de Mi cerebro que sobrevive al cambiar de pantalla. Antes de editar, los 4 archivos coincidían con la rama (el artifact ya tenía A19 y A20).
+- A medias o pendiente: nada del brief. Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: la respuesta a un conflicto desde Te preguntan no se puede deshacer; texto de demo «Anotado ✨» del Director (propuesta); detalles en NOTAS.
+- Archivos tocados: `archivos/Mi cerebro.dc.html`, `archivos/Creator OS v2.dc.html`, `archivos/avisos-store.js`, `archivos/cerebro3d.js`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa los 3 commits (A19, A20, A21) en `diseno/creator-os-ejecutor`.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Auditoría tanda 1 · P0 (A22)
+- Hecho: «Pedir cambios» con nota (tarjeta y Vista previa; la nota llega a En camino y a Mi cerebro con su origen); el Director responde bien «mejor video» y «qué sale hoy»; 6 láminas reales en los 2 carruseles con portada sin ▶; Vista previa de carrusel sin botones cortados y con las flechas de pieza arriba; miniaturas del Calendario a 1280 y en el mes; «C_whatsapp» fuera. Antes de editar, el sha256 de los archivos coincidía con el de la rama (5b445af).
+- A medias o pendiente: P0-4 (video y posters de clínica dental) depende del dueño. Tandas 2 y 3 sin hacer, a la espera del supervisor. Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: textos PROPUESTA («Hoy sale…», «Ver calendario», «buscando ideas») y las láminas de ejemplo, todo listado en NOTAS; «Enviar» con la nota vacía no envía.
+- Archivos tocados: `archivos/Creator OS v2.dc.html`, `archivos/Vista previa.dc.html`, `archivos/Calendario.dc.html`, `archivos/Metricas.dc.html`, `archivos/Mi cerebro.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa el commit de la tanda 1.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Auditoría tanda 2 · P1 (A22)
+- Hecho: «Cerrar» y Esc en el flujo Conectar de Mis redes (el foco vuelve al botón); «Elegir video» visible sin scroll en Estudio y tarjeta de subida clicable; piezas del Calendario con teclado (Tab, Enter, Espacio) y Esc con foco de vuelta; el aviso de entrada espera a que termine la guía; Ayuda con WhatsApp (aviso de demo) y 3 preguntas plegables; «Te esperan» → «Por grabar» con tooltip. Antes de editar, el sha256 de los 4 archivos coincidía con el de la rama (a708311).
+- A medias o pendiente: tanda 3 (P2) y P0-4 (video de clínica dental, del dueño). El enlace real de WhatsApp lo da Duvan. Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: textos PROPUESTA de Ayuda y de la barra superior, listados en NOTAS.
+- Archivos tocados: `archivos/Mis redes.dc.html`, `archivos/Estudio de video.dc.html`, `archivos/Calendario.dc.html`, `archivos/Creator OS v2.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa el commit de la tanda 2.
 
 ### 2026-12-02 · Supervisor (Claude Code, nube) · auditoría de producción
 - Sin otra auditoría en curso. Auditada la rama `diseno/creator-os-ejecutor` (5b445af, con A18–A21), idéntica al artifact (sha256). No se tocó `archivos/`.
@@ -390,7 +445,20 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Son 7 puntos en lugar de 6, porque el dueño pidió sumar los 2 detalles.
 - Siguiente paso exacto: el ejecutor entrega «diseño: auditoría tanda 2 – P1»; el supervisor la revisa.
 
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Auditoría tanda 3 · P2 (A22)
+- Hecho: Esc y estado en palabras en el panel de zona de Mi cerebro; flechas y zoom del 3D, «Otra cosa…» y los 4 botones del reproductor a 44 px; aviso «Deja al menos una red» y «Esta semana» → semana de hoy en el Calendario; aviso de Ganadores abajo al centro sin tapar «Ver detalles»; «Enviar» vacío deshabilitado (opacity .5, `aria-disabled`, enfoca el campo) en 5 pantallas; contraste AA en la campana, «Redes» y «DL»; enlace «Saltar al contenido». Publicado en el artifact (versión 15).
+- A medias o pendiente: P0-4 (video de clínica dental, del dueño) y el enlace real de WhatsApp. «Ganadores» en gris no se cambió: el escaneo no encontró falla de contraste (ver NOTAS). Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: textos PROPUESTA «Deja al menos una red» y «Saltar al contenido». En el mensaje la tanda venía como «TANDA N»; se tomó como la 3.
+- Archivos tocados: `archivos/Mi cerebro.dc.html`, `archivos/Creator OS v2.dc.html`, `archivos/Vista previa.dc.html`, `archivos/Calendario.dc.html`, `archivos/Ganadores.dc.html`, `archivos/Chat Agente.dc.html`, `archivos/Avisos.dc.html`, `archivos/edificio3d.js`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa el commit de la tanda 3 (sha256 artifact contra rama, 1440 y 1280).
 ### 2026-12-02 · Supervisor (Claude Code, nube) · revisión de las tandas 2 y 3 de la auditoría
 - 9d50285 y 8afaa7a: el sha256 de los 10 archivos coincide con el artifact v15. 0 errores y 0 desbordes a 1440 y 1280. **APROBADAS.**
 - 2 correcciones enviadas al ejecutor: (1) el dato de «3 hábitos» todavía no está alineado (la Vista previa dice 12:30 pm en Instagram; la red está fija en `Creator OS v2.dc.html:820`); (2) a 1280, el aviso de Ganadores tapa «Ver detalles» en 2 de 6 tarjetas.
 - La rama visual puede avanzar por fast-forward hasta la del ejecutor: falta el visto bueno del dueño.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · Auditoría · correcciones finales (A22)
+- Hecho: «3 hábitos» con un solo dato (hoy, 7:00 pm, TikTok, carrusel) en el Calendario, Avisos, Bandeja y la Vista previa (la red sale del dato de la pieza); el panel del Calendario muestra la lámina 1 de los carruseles; el aviso de Ganadores ya no toca «Ver detalles» a 1280 (más bajo, sin recibir toques, 3 s). Publicado en el artifact (versión 16).
+- A medias o pendiente: P0-4 (video de clínica dental, del dueño) y el enlace real de WhatsApp. Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: ninguna de texto. El aviso de Ganadores queda sobre la barra del Director por 3 s (ver NOTAS).
+- Archivos tocados: `archivos/Calendario.dc.html`, `archivos/Avisos.dc.html`, `archivos/avisos-store.js`, `archivos/Creator OS v2.dc.html`, `archivos/Ganadores.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa el commit de las correcciones finales (sha256 artifact contra rama, 1440 y 1280).
