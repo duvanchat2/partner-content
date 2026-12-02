@@ -384,3 +384,10 @@ _Copiada por el supervisor desde el `README.md` del paquete, porque `ESTADO.md` 
 - Decisiones o propuestas nuevas: PROPUESTA de texto «¿Guardo esto?» (regla pendiente) y etiquetas de lectores de pantalla «Guardar», «Filtrar por zona», «Editar»; datos de ejemplo (23 reglas) listados en NOTAS.
 - Archivos tocados: `archivos/Mi cerebro.dc.html`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
 - Siguiente paso exacto: A21.
+
+### 2026-12-02 · Ejecutor (Claude Code, nube) · A21 · Deshacer al aprender y conflictos
+- Hecho: aviso «Aprendí: … · Deshacer» de 5 s en Mi cerebro y en el marco general (cola `__coBrainQueue` si Mi cerebro no está abierto); conflicto «Usa emojis» frente a «Sin emojis» como pregunta en Te preguntan y aviso en la campana (`avisos-store.js`), con [La nueva] / [La de antes], evento `co-learn-resolve` y frame `conflicto`; estado de Mi cerebro que sobrevive al cambiar de pantalla. Antes de editar, los 4 archivos coincidían con la rama (el artifact ya tenía A19 y A20).
+- A medias o pendiente: nada del brief. Sin probar en celular ni con GPU real.
+- Decisiones o propuestas nuevas: la respuesta a un conflicto desde Te preguntan no se puede deshacer; texto de demo «Anotado ✨» del Director (propuesta); detalles en NOTAS.
+- Archivos tocados: `archivos/Mi cerebro.dc.html`, `archivos/Creator OS v2.dc.html`, `archivos/avisos-store.js`, `archivos/cerebro3d.js`, `NOTAS-DISENO.md`, `ESTADO.md` (esta entrada).
+- Siguiente paso exacto: el supervisor revisa los 3 commits (A19, A20, A21) en `diseno/creator-os-ejecutor`.

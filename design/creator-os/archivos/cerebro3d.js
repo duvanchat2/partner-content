@@ -212,6 +212,7 @@ class Brain {
     for (let i = 0; i < 10; i++) { const path = this.route(from, to); this.spawn(path, { delay: i * .09, dur: Math.max(.07, .95 / Math.max(1, path.length - 1)), ember: true }); }
     this.wake();
   }
+  calm() { this.live = []; this.vf.fill(0); this.ef.fill(0); if (this.reduce) this.frame(0, true); }
   select(k) {
     this.hl = k || null; const z = k && ZONES[k], R = .36;
     const X = z ? (z[0] - 320) / SC : 0, Y = z ? -(z[1] - 300) / SC : 0;

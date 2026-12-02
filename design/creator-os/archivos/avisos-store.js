@@ -20,6 +20,16 @@
   st.read = (id) => st.set(st.items.map(x => x.id === id ? { ...x, unread: false } : x));
   st.add = (it) => st.set([{ unread: true, time: 'Ahora', ...it }, ...st.items.filter(x => x.id !== it.id)]);
   st.bump = (id, patch) => { const it = st.items.find(x => x.id === id); if (it) st.set([{ ...it, ...patch }, ...st.items.filter(x => x.id !== id)]); };
+  // Conflicto entre reglas de Mi cerebro: una pregunta en Te preguntan (decidir) y su aviso en la campana (pair)
+  st.conflict = (c) => {
+    const id = 'c' + Date.now(), q = 'Esto choca con "' + c.oldText + '". ¿Cuál vale?';
+    st.set([
+      { unread: true, time: 'Ahora', id, type: 'decidir', icon: 'help', color: '#F5A524', title: q, question: q, answers: ['La nueva', 'La de antes'], who: 'Tu equipo', kind: 'regla', conflict: c },
+      { unread: true, time: 'Ahora', id: 'b' + id, type: 'info', icon: 'help', color: '#F5A524', title: q, who: 'Tu equipo', detail: q, tab: 'decidir', pair: id },
+      ...st.items]);
+    return id;
+  };
+  st.drop = (id) => st.set(st.items.filter(x => x.id !== id && x.pair !== id));
   st.unread = () => st.items.filter(x => x.unread).length;
   window.__coAvisos = st; emit();
 })();
