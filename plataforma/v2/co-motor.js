@@ -123,9 +123,17 @@
       var a = agente(seq[i]) || { id: seq[i], n: seq[i] };
       if (i === seq.length - 1) {
         // Antes del resumen: si un agente de contenido entregó algo, se guarda como pieza por aprobar (Bandeja)
-        var creada = false;
-        if (cont) { try { var partes = trozos(cont.res); for (var pi = 0; pi < partes.length; pi++) { var npid = nid(); await setDoc(cp() + '/piezas/' + npid, { id: npid, titulo: titulo(partes[pi], q), formato: cont.formato, etapa: 'guion', texto: partes[pi], aprobacion: 'pendiente', origen: 'director', pedido: cont.id, creado: new Date().toISOString() }); } creada = true; } catch (e) { console.warn('[creator-os] no se pudo crear la pieza', e); } }
-        ins[i] = 'Cuéntale al cliente en 2 o 3 frases cortas, sin asteriscos ni listas, qué hizo el equipo y qué sigue.' + (creada ? ' Dile que lo dejaste en su Bandeja para que lo apruebe.' : ' No digas que hay algo en la Bandeja.');
+        var creada = 0, total = 0;
+        if (cont) {
+          var partes = trozos(cont.res); total = partes.length;
+          for (var pi = 0; pi < partes.length; pi++) {
+            // id fijo por pedido y posición: si se reintenta, se reescribe la misma pieza en vez de duplicarla
+            var npid = String(cont.id || nid()) + '-' + (pi + 1);
+            try { await setDoc(cp() + '/piezas/' + npid, { id: npid, titulo: titulo(partes[pi], q), formato: cont.formato, etapa: 'guion', texto: partes[pi], aprobacion: 'pendiente', version: 1, origen: 'director', pedido: cont.id, creado: new Date().toISOString() }); creada++; }
+            catch (e) { console.warn('[creator-os] no se pudo crear la pieza', npid, e); }
+          }
+        }
+        ins[i] = 'Cuéntale al cliente en 2 o 3 frases cortas, sin asteriscos ni listas, qué hizo el equipo y qué sigue.' + (creada ? ' Dile que dejaste ' + (creada === 1 ? 'una pieza' : creada + ' piezas') + ' en su Bandeja para que las apruebe' + (creada < total ? ' y que ' + (total - creada) + ' no se pudo guardar, que la pida otra vez' : '') + '.' : (total ? ' Dile que el trabajo quedó hecho pero no se pudo guardar en la Bandeja, que lo pida otra vez.' : ' No digas que hay algo en la Bandeja.'));
       }
       var txt = i === 0 ? ('Tu parte: ' + ins[0] + '\n\nPedido del cliente: ' + q) :
         ((ins[i] ? 'Tu parte: ' + ins[i] + '\n\n' : '') + 'Viene de ' + prevName + ':\n' + prevRes + '\n\nPedido original del cliente: ' + q);
