@@ -27,6 +27,15 @@ def service_key(secret: str, cid: str) -> str:
     return hmac.new(secret.encode(), ("cliente:" + cid).encode(), hashlib.sha256).hexdigest()
 
 
+def connect_key(secret: str, cid: str) -> str:
+    """Clave SOLO para abrir el permiso de Meta (va en el botón Conectar). No sirve para publicar ni leer."""
+    return hmac.new(secret.encode(), ("conectar:" + cid).encode(), hashlib.sha256).hexdigest()[:32]
+
+
+def check_connect_key(secret: str, cid: str, given: str | None) -> bool:
+    return bool(given) and hmac.compare_digest(connect_key(secret, cid), given)
+
+
 def check_service_key(secret: str, cid: str, given: str | None) -> bool:
     return bool(given) and hmac.compare_digest(service_key(secret, cid), given)
 

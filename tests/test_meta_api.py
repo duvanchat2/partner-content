@@ -170,3 +170,11 @@ def test_subir_media_y_limpiar(env, tmp_path):
     os.utime(f, (viejo, viejo))
     r = client.post("/interno/renovar", headers={"X-CreatorOS-Admin": vault.service_key("svc", "__admin__")}).json()
     assert r["archivos_borrados"] == 1 and not os.path.exists(f)
+
+
+def test_clave_de_conectar_no_sirve_para_publicar(env):
+    client, _, _ = env
+    ck = vault.connect_key("svc", "demo")
+    r = client.get("/meta/connect", params={"cid": "demo", "k": ck}, follow_redirects=False)
+    assert r.status_code == 307
+    assert client.get("/v1/demo/redes", headers={"X-CreatorOS-Key": ck}).status_code == 401
