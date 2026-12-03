@@ -64,7 +64,7 @@ def create_app(ctx: Ctx | None = None) -> FastAPI:
     # ---------- conectar (lo abre el cliente desde Mis redes) ----------
     @app.get("/meta/connect")
     def connect(cid: str, k: str, c: Ctx = Depends(get)):
-        if not vault.check_service_key(c.s.service_secret, cid, k):
+        if not (vault.check_connect_key(c.s.service_secret, cid, k) or vault.check_service_key(c.s.service_secret, cid, k)):
             return pagina("Enlace no válido", "Vuelve a tocar «Conectar» en tu plataforma.", ok=False)
         st = vault.sign_state(c.s.service_secret, {"cid": cid})
         return RedirectResponse(meta.auth_url(c.s.app_id, c.s.redirect_uri, c.s.graph_version, c.s.scopes, st))
