@@ -178,3 +178,11 @@ def test_clave_de_conectar_no_sirve_para_publicar(env):
     r = client.get("/meta/connect", params={"cid": "demo", "k": ck}, follow_redirects=False)
     assert r.status_code == 307
     assert client.get("/v1/demo/redes", headers={"X-CreatorOS-Key": ck}).status_code == 401
+
+
+def test_paginas_legales(env):
+    client, _, _ = env
+    for p in ("privacy", "terms", "data-deletion"):
+        r = client.get("/legal/" + p)
+        assert r.status_code == 200 and "Creator OS" in r.text and "{CORREO}" not in r.text
+    assert client.get("/legal/otra").status_code == 404
