@@ -32,7 +32,7 @@ Toda llamada a Meta lleva `appsecret_proof`. Los videos e imágenes deben ser **
 ## En la app de Meta (una vez)
 - Inicio de sesión con Facebook → Configuración → URI de redirección OAuth válidas: `https://TU-DOMINIO/creatoros-meta/meta/callback`.
 - Configuración → Básica: agregar el dominio. Activar «Requerir clave secreta de la app». Restablecer el token de cliente.
-- Permisos que pide (todos están en la app): `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights`, `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `read_insights`, `business_management`.
+- Permisos que pide (todos están en la app): `instagram_basic`, `instagram_content_publish`, `instagram_manage_insights`, `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management`.
 - **Para clientes sin rol en la app** hace falta acceso avanzado: verificación del negocio + revisión de la app. Mientras tanto, solo funcionan cuentas con rol (o el método por navegador).
 
 ## Pruebas
