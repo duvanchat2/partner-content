@@ -17,7 +17,7 @@
   var nid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
   var esc = function (s) { return String(s == null ? '' : s); };
 
-  function wto(p, ms) { return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej({ code: 'timeout' }); }, ms || 20000); })]); }
+  function wto(p, ms) { var tm; return Promise.race([p, new Promise(function (_, rej) { tm = setTimeout(function () { rej({ code: 'timeout' }); }, ms || 20000); })]).finally(function () { clearTimeout(tm); }); }
   function ia(pr) { return wto(M.sample(pr, { modelTier: 'quick', cache: false }), 90000); } // la IA no deja el chat colgado
   // id del documento sin importar cómo lo entregue el runtime (id, ref.id, ruta completa o dentro de los datos)
   function docId(d, x) { var v = (d && (d.id || (d.ref && d.ref.id) || d.path || (d.ref && d.ref.path))) || (x && x.id) || ''; return String(v).split('/').pop(); }
@@ -197,7 +197,7 @@
   // ---------- conectar la pantalla ----------
   M.attach = function (comp) {
     M.comps.push(comp);
-    if (M.c) pintar(comp);
+    if (CID || M.c) pintar(comp);
   };
   function pintar(comp) {
     var c = M.c || {}; var nombre = String(c.nombre || '').trim();
@@ -249,7 +249,10 @@
       var r = await ia(prompt(a, 'Rehaz esta pieza aplicando la nota del cliente. Devuelve solo la pieza nueva.\nNota del cliente: ' + (nota || 'mejórala') + '\n\nPieza actual:\n' + (x.texto || '')));
       var t = String(r.text || '').slice(0, 20000);
       if (t) await M.marcarPieza(id, { texto: t, titulo: titulo(t, x.titulo), aprobacion: 'pendiente', version: (x.version || 1) + 1 });
-    } catch (e) {}
+    } catch (e) {
+      try { window.dispatchEvent(new CustomEvent('co-aviso', { detail: { texto: 'No pude rehacer la pieza. Tu pedido de cambios sigue guardado para que la oficina lo retome.' } })); } catch (z) {}
+      throw e;
+    }
   };
   // La pantalla llama esto al Aprobar / Pedir cambios / Rechazar / Ya lo grabé (id = número de la tarjeta)
   M.marcarPieza = function (id, cambios) {
