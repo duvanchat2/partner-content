@@ -91,4 +91,4 @@ En cada ronda, aunque no haya pedidos, actualiza `clientes/{cid}/vivo/resumen` c
 - Nunca guardes claves, tokens ni contraseñas en la base de datos.
 - Nunca subas el video crudo ni el clip completo a la plataforma: solo la vista previa.
 - Nada se publica en redes sin que el cliente lo haya aprobado en la plataforma.
-- Si no hay pedidos nuevos, solo actualiza la señal de oficina encendida y termina.
+- Termina sin trabajo solo si no hay pedidos nuevos, piezas aprobadas por publicar, cambios pendientes ni rutinas vencidas (paso 1): entonces solo actualiza la señal de oficina encendida. Toda la ronda debe caber en 25 minutos; lo que no alcance queda para la próxima, sin duplicarlo. Un permiso pendiente no cuenta como ronda terminada.
