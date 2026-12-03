@@ -12,6 +12,7 @@ La preparación para clientes se dictaminará con evidencia; Claude, ronda y VPS
 
 | Caso | Resultado | Evidencia |
 |---|---|---|
+| Pytest v3 | Pasa: 118 pruebas (130,15 s) | tests/e2e/evidencia/pytest-v3.txt |
 | Pruebas recuperadas | Pendiente de adaptar y ejecutar | tests/e2e/ |
 | window.claude, ronda, VPS y extensión reales | Supuesto | Se simularán; no se ejecutan servicios reales |
 
