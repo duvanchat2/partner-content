@@ -17,7 +17,8 @@
   var nid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
   var esc = function (s) { return String(s == null ? '' : s); };
 
-  function wto(p) { return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej({ code: 'timeout' }); }, 20000); })]); }
+  function wto(p, ms) { return Promise.race([p, new Promise(function (_, rej) { setTimeout(function () { rej({ code: 'timeout' }); }, ms || 20000); })]); }
+  function ia(pr) { return wto(M.sample(pr, { modelTier: 'quick', cache: false }), 90000); } // la IA no deja el chat colgado
   function setDoc(p, d) { return wto(M.db.doc(p).set(d)); }
   function updDoc(p, d) { return wto(M.db.doc(p).update(d)); }
 
@@ -35,9 +36,12 @@
     });
     try { window.dispatchEvent(new CustomEvent('co-nets', { detail: nets })); } catch (e) {}
   }
+  function enlaceMeta(raw) {
+    try { var u = new URL(raw); return u.origin === 'https://metaos.kennypartnerclub.com' && u.pathname === '/creatoros-meta/meta/connect' && !u.username && !u.password && u.searchParams.get('cid') === CID; } catch (e) { return false; }
+  }
   M.conectar = function (red) {
     var c = M.c || {};
-    if ((red === 'instagram' || red === 'facebook') && c.meta_conectar && /^https:\/\//.test(c.meta_conectar)) {
+    if ((red === 'instagram' || red === 'facebook') && c.meta_conectar && enlaceMeta(c.meta_conectar)) {
       window.open(c.meta_conectar, '_blank', 'noopener');
     } else if (red === 'instagram' || red === 'facebook') {
       // Sin enlace de Meta todavía: se avisa claro y se deja pedida para el equipo (no queda en «Conectando…»)
@@ -81,7 +85,7 @@
       '\n\nRecetas:\n' + RECETAS + '\n\nReglas: usa una receta si encaja; si no, la cadena más corta (máx. 5). Si es un saludo o una duda simple, plan vacío y contesta tú en "respuesta". Cada instrucción es una frase concreta.\n\nMensaje del cliente: ' + q +
       '\n\nResponde SOLO JSON: {"plan":[{"agente":"id","instruccion":"..."}],"aviso":"frase corta y cercana con un emoji","respuesta":"solo si el plan está vacío"}';
     try {
-      var r = await M.sample(pr, { modelTier: 'quick', cache: false });
+      var r = await ia(pr);
       var m = String(r.text || '').match(/\{[\s\S]*\}/); var P = m ? JSON.parse(m[0]) : {};
       var ids = A.map(function (x) { return x.id; });
       P.plan = (Array.isArray(P.plan) ? P.plan : []).filter(function (s) { return s && ids.indexOf(s.agente) >= 0; }).slice(0, 5);
@@ -109,19 +113,21 @@
       if (oficina(a) || !M.sample) {
         await setDoc(cp() + '/pedidos/' + id, { agente: a.id, texto: txt, pedido: txt, resumen: txt.slice(0, 140), estado: 'nuevo', destino: 'oficina', cadena: rest, instrucciones: restIns, origen: prevId, creado: new Date().toISOString() });
         comp.addMsg({ dir: true, text: a.n + ' lo hace en tu oficina. Te aviso cuando esté 👍' });
-        comp.setFloor && comp.setFloor('produccion', true, 'Trabajando en tu pedido');
+        M.activos = {}; pintarPisos();
         return;
       }
       await setDoc(cp() + '/pedidos/' + id, { agente: a.id, texto: txt, pedido: txt, resumen: txt.slice(0, 140), estado: 'curso', cadena: rest, instrucciones: restIns, origen: prevId, creado: new Date().toISOString() });
       if (i > 0 && comp.walk) comp.walk(seq[i - 1], a.id);
+      M.activos = {}; M.activos[a.id] = a.id === 'director' ? 'Preparando tu respuesta' : 'Trabajando en tu pedido'; pintarPisos();
       var r;
-      try { r = await M.sample(prompt(a, txt), { modelTier: 'quick', cache: false }); }
-      catch (e) { await updDoc(cp() + '/pedidos/' + id, { estado: 'error', respuesta: 'La IA no respondió.' }); comp.addMsg({ dir: true, text: 'Se me cruzaron los cables 😅 Inténtalo otra vez.' }); return; }
+      try { r = await ia(prompt(a, txt)); }
+      catch (e) { M.activos = {}; pintarPisos(); await updDoc(cp() + '/pedidos/' + id, { estado: 'error', respuesta: 'La IA no respondió.' }).catch(function () {}); comp.addMsg({ dir: true, text: 'Se me cruzaron los cables 😅 Inténtalo otra vez.' }); return; }
       var res = String(r.text || '').slice(0, 20000);
       await updDoc(cp() + '/pedidos/' + id, { estado: 'hecho', respuesta: res, resumen: res.slice(0, 140) });
       prevId = id; prevRes = res; prevName = a.n;
       if (FORMATO[a.id]) cont = { id: id, res: res, formato: FORMATO[a.id] };
     }
+    M.activos = {}; pintarPisos();
     comp.addMsg({ dir: true, text: prevRes.replace(/[*#_`]+/g, '').trim() || 'Listo 👍' });
   }
 
@@ -131,8 +137,8 @@
     if (!M.sample || !APR.test(q)) return null;
     var ap = Array.isArray((M.c || {}).aprendido) ? M.c.aprendido : [];
     try {
-      var r = await M.sample('Eres el agente de aprendizaje de la marca ' + esc((M.c || {}).nombre) + '. Si el mensaje del cliente expresa una preferencia o corrección que debe valer para siempre, escríbela como una regla corta en tercera persona (máx. 15 palabras). Si es de una sola vez o ya la sabemos, responde NADA.\nYa sabemos:\n' +
-        ap.slice(-40).map(function (x) { return '- ' + x.t; }).join('\n') + '\n\nMensaje: ' + q, { modelTier: 'quick', cache: false });
+      var r = await ia('Eres el agente de aprendizaje de la marca ' + esc((M.c || {}).nombre) + '. Si el mensaje del cliente expresa una preferencia o corrección que debe valer para siempre, escríbela como una regla corta en tercera persona (máx. 15 palabras). Si es de una sola vez o ya la sabemos, responde NADA.\nYa sabemos:\n' +
+        ap.slice(-40).map(function (x) { return '- ' + x.t; }).join('\n') + '\n\nMensaje: ' + q);
       var t = String(r.text || '').trim().replace(/^[-*•"\s]+|["\s]+$/g, '');
       if (!t || /^nada\b/i.test(t) || t.length > 160) return null;
       await updDoc(cp(), { aprendido: ap.concat([{ t: t, at: new Date().toISOString(), origen: origen || 'chat' }]).slice(-40) });
@@ -141,6 +147,8 @@
     } catch (e) { return null; }
   }
   M.aprender = aprender;
+  M.olvidarRegla = function (t) { var ap = ((M.c || {}).aprendido || []).filter(function (x) { return x.t !== t; }); return updDoc(cp(), { aprendido: ap }); };
+  M.editarRegla = function (viejo, nuevo) { var ap = ((M.c || {}).aprendido || []).map(function (x) { return x.t === viejo ? Object.assign({}, x, { t: nuevo, editado: new Date().toISOString() }) : x; }); return updDoc(cp(), { aprendido: ap }); };
 
   // ---------- Director (reemplaza las respuestas de la demo) ----------
   M.reply = function (comp, texto) {
@@ -157,8 +165,11 @@
       if (regla) comp.addMsg({ dir: true, text: 'Anotado ✍️ ' + regla.replace(/\.$/, '') + '.' });
       comp.addMsg({ dir: true, text: P.aviso || 'Ya estoy en eso 👍' });
       if (comp.walk) comp.walk('director', P.plan[0].agente);
-      return correr(comp, texto, P).finally(function () { comp.setState({ dirTyping: false }); });
-    });
+      return correr(comp, texto, P);
+    }).catch(function () {
+      M.activos = {}; pintarPisos();
+      comp.addMsg({ dir: true, text: 'Algo falló en el camino 😅 Revisa la Bandeja antes de repetirlo.' });
+    }).finally(function () { comp.setState({ dirTyping: false }); });
     return true;
   };
 
@@ -177,6 +188,19 @@
     });
     if (M.piezas) pintarPiezas(comp);
   }
+
+  // ---------- pisos: se encienden con el trabajo real (vivo/estado de la oficina o cadenas en el navegador) ----------
+  var PISO = { director: 'direccion', analista: 'estrategia', estratega: 'estrategia', referentes: 'ideas', ideas: 'ideas', guion: 'ideas', historias: 'ideas', editor: 'produccion', carruseles: 'produccion', diseno: 'produccion', calidad: 'calidad', aprendizaje: 'calidad', redes: 'redes', gerente: 'redes', comunidad: 'redes' };
+  M.activos = {}; // agente → tarea, de las cadenas que corren en este navegador
+  function pintarPisos() {
+    var F = {}; ['direccion', 'estrategia', 'ideas', 'produccion', 'calidad', 'redes'].forEach(function (k) { F[k] = { on: false, b: '' }; });
+    var it = (M.vivo && M.vivo.estado && M.vivo.estado.items) || {};
+    Object.keys(it).forEach(function (id) { var x = it[id] || {}, k = PISO[id], at = typeof x.at === 'number' ? x.at : Date.parse(x.at || '');
+      if (k && x.estado !== 'libre' && Number(x.total || 1) > Number(x.hecho || 0) && at > Date.now() - 45 * 60000) F[k] = { on: true, b: String(x.tarea || 'Trabajando').slice(0, 40) }; });
+    Object.keys(M.activos).forEach(function (id) { var k = PISO[id]; if (k) F[k] = { on: true, b: M.activos[id] }; });
+    M.comps.forEach(function (comp) { comp.setState && comp.setState(function (s) { var f = Object.assign({}, s.floors || {}); Object.keys(F).forEach(function (k) { f[k] = Object.assign({}, f[k] || {}, F[k]); }); return { floors: f }; }); });
+  }
+  setInterval(function () { if (M.ok) pintarPisos(); }, 60000);
 
   // ---------- piezas ----------
   function numId(s) { var h = 5381; s = String(s); for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return 1000 + (h % 1e9); }
@@ -201,7 +225,7 @@
     var a = agente(AUTOR[x.formato]) || agente('guion');
     if (!a || !M.sample || oficina(a)) return; // sin IA en el navegador: queda en «cambios» para la ronda
     try {
-      var r = await M.sample(prompt(a, 'Rehaz esta pieza aplicando la nota del cliente. Devuelve solo la pieza nueva.\nNota del cliente: ' + (nota || 'mejórala') + '\n\nPieza actual:\n' + (x.texto || '')), { modelTier: 'quick', cache: false });
+      var r = await ia(prompt(a, 'Rehaz esta pieza aplicando la nota del cliente. Devuelve solo la pieza nueva.\nNota del cliente: ' + (nota || 'mejórala') + '\n\nPieza actual:\n' + (x.texto || '')));
       var t = String(r.text || '').slice(0, 20000);
       if (t) await M.marcarPieza(id, { texto: t, titulo: titulo(t, x.titulo), aprobacion: 'pendiente', version: (x.version || 1) + 1 });
     } catch (e) {}
@@ -247,6 +271,8 @@
         if (m && n) { n.seguidores = m.seguidores; n.metricasAt = m.al || n.metricasAt; }
       });
       M.metricas = met;
+      pintarPisos();
+      try { window.dispatchEvent(new CustomEvent('co-vivo')); } catch (e) {}
       try { window.dispatchEvent(new CustomEvent('co-nets', { detail: window.__coNets })); window.dispatchEvent(new CustomEvent('co-metricas', { detail: met })); } catch (e) {}
       var act = (V.actividad && Array.isArray(V.actividad.items)) ? V.actividad.items : [];
       if (window.__coAvisos) {
