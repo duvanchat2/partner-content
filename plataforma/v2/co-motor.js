@@ -94,7 +94,15 @@
   }
 
   var FORMATO = { guion: 'reel', carruseles: 'carrusel', historias: 'historia', diseno: 'estatica' };
-  function titulo(res, q) { var l = String(res || '').split(/\n/).map(function (x) { return x.replace(/^[\s\d.)\-•*#]+/, '').trim(); }).filter(Boolean)[0] || q; return l.length > 70 ? l.slice(0, 67) + '…' : l; }
+  // Si el texto trae varias ideas numeradas («Idea 1…», «1.», «## 2)»), cada una es una pieza aparte
+  function trozos(t) {
+    t = String(t || ''); var re = /^\s*(?:[#*]+\s*)?(?:idea\s*)?(\d{1,2})\s*[.):\-–]\s*\S/gim, m, cortes = [];
+    while ((m = re.exec(t))) cortes.push(m.index);
+    if (cortes.length < 2 || cortes.length > 10) return [t];
+    var out = []; for (var i = 0; i < cortes.length; i++) out.push(t.slice(cortes[i], cortes[i + 1]).trim());
+    return out.filter(function (x) { return x.length > 20; }).length >= 2 ? out : [t];
+  }
+  function titulo(res, q) { var l = String(res || '').split(/\n/).map(function (x) { return x.replace(/^[\s\d.)\-•*#]+/, '').replace(/^idea\s*\d+\s*[.):\-–]\s*/i, '').trim(); }).filter(Boolean)[0] || q; return l.length > 70 ? l.slice(0, 67) + '…' : l; }
   async function correr(comp, q, P) {
     var seq = P.plan.map(function (s) { return s.agente; }).concat(['director']);
     var ins = P.plan.map(function (s) { return s.instruccion || ''; }).concat(['']);
@@ -104,7 +112,7 @@
       if (i === seq.length - 1) {
         // Antes del resumen: si un agente de contenido entregó algo, se guarda como pieza por aprobar (Bandeja)
         var creada = false;
-        if (cont) { try { await setDoc(cp() + '/piezas/' + nid(), { titulo: titulo(cont.res, q), formato: cont.formato, etapa: 'guion', texto: cont.res, aprobacion: 'pendiente', origen: 'director', pedido: cont.id, creado: new Date().toISOString() }); creada = true; } catch (e) {} }
+        if (cont) { try { var partes = trozos(cont.res); for (var pi = 0; pi < partes.length; pi++) { await setDoc(cp() + '/piezas/' + nid(), { titulo: titulo(partes[pi], q), formato: cont.formato, etapa: 'guion', texto: partes[pi], aprobacion: 'pendiente', origen: 'director', pedido: cont.id, creado: new Date().toISOString() }); } creada = true; } catch (e) { console.warn('[creator-os] no se pudo crear la pieza', e); } }
         ins[i] = 'Cuéntale al cliente en 2 o 3 frases cortas, sin asteriscos ni listas, qué hizo el equipo y qué sigue.' + (creada ? ' Dile que lo dejaste en su Bandeja para que lo apruebe.' : ' No digas que hay algo en la Bandeja.');
       }
       var txt = i === 0 ? ('Tu parte: ' + ins[0] + '\n\nPedido del cliente: ' + q) :
@@ -205,7 +213,7 @@
   // ---------- piezas ----------
   function numId(s) { var h = 5381; s = String(s); for (var i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return 1000 + (h % 1e9); }
   var KINDP = { reel: 'reel', historia: 'reel', carrusel: 'carrusel', estatica: 'carrusel' };
-  function lineas(t) { return String(t || '').split(/\n/).map(function (x) { return x.replace(/^[\s\d.)\-•*#]+/, '').trim(); }).filter(Boolean); }
+  function lineas(t) { return String(t || '').split(/\n/).map(function (x) { return x.replace(/^[\s\d.)\-•*#]+/, '').replace(/^idea\s*\d+\s*[.):\-–]\s*/i, '').trim(); }).filter(Boolean); }
   function pintarPiezas(comp) {
     var P = M.piezas || []; if (!comp.setState) return;
     var card = function (x) { return { id: x.n, pid: x.pid, title: x.titulo || 'Pieza nueva', kind: KINDP[x.formato] || 'reel', len: x.formato === 'reel' ? 'Guion' : '', texto: x.texto || '', nota: x.nota || '', real: true }; };
@@ -232,8 +240,8 @@
   };
   // La pantalla llama esto al Aprobar / Pedir cambios / Rechazar / Ya lo grabé (id = número de la tarjeta)
   M.marcarPieza = function (id, cambios) {
-    var x = (M.piezas || []).filter(function (p) { return p.n === id; })[0];
-    if (!x) return Promise.reject(new Error('pieza no encontrada'));
+    var x = (M.piezas || []).filter(function (p) { return p.n === Number(id) || p.pid === id; })[0];
+    if (!x) { try { window.dispatchEvent(new CustomEvent('co-aviso', { detail: { texto: 'No encontré esa pieza. Recarga la página e inténtalo otra vez.' } })); } catch (z) {} return Promise.reject(new Error('pieza no encontrada')); }
     return updDoc(cp() + '/piezas/' + x.pid, Object.assign({ actualizado: new Date().toISOString() }, cambios)).catch(function (e) {
       try { window.dispatchEvent(new CustomEvent('co-aviso', { detail: { texto: 'No se pudo guardar. Revisa tu conexión e inténtalo otra vez.' } })); } catch (z) {}
       throw e;

@@ -559,7 +559,7 @@ class Component extends DCLogic {
 
     const summary = [
       { n: inMonth.filter(x => x.st === 'programado').length, label: 'programados', color: '#5EB8FF' },
-      { n: inMonth.filter(x => x.st === 'poraprobar').length, label: 'por aprobar', color: '#F5A524' },
+      { n: window.__coReal ? (((window.__coMotor || {}).piezas) || []).filter(x => x.aprobacion === 'pendiente').length : inMonth.filter(x => x.st === 'poraprobar').length, label: 'por aprobar', color: '#F5A524' },
       { n: inMonth.filter(x => x.st === 'publicado').length, label: m ? 'publicados' : 'publicados este mes', color: '#3DD9A8' }];
     const LK = NET_KEY;
     const netChips = Object.keys(NETS).map(k => ({ ...NETS[k], brand: k === 'yt' ? '#FFFFFF' : NETS[k].bg, logo: LOGO_PATHS[LK[k]], logoFill: k === 'yt' ? '#FF0000' : '#FFFFFF', on: !!s.nets[k], opacity: s.nets[k] ? 1 : .45, bg: s.nets[k] ? '#141414' : 'transparent', border: s.nets[k] ? '#2E3647' : '#232A38', onClick: () => { const n = { ...this.state.nets, [k]: !this.state.nets[k] }; if (!Object.values(n).some(Boolean)) { this.toast('info', '#F5A524', 'Deja al menos una red'); return; } this.setState({ nets: n }); } }));
