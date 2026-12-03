@@ -74,7 +74,16 @@ class Base {
     this.clock = new THREE.Clock();
     this.loop = () => this.frame();
     this.inView = true;
-    this.onVis = () => r.setAnimationLoop(document.hidden || !this.inView || this.started === false ? null : this.loop);
+    this.onVis = () => {
+      r.setAnimationLoop(document.hidden || !this.inView || this.started === false ? null : this.loop);
+      // Al volver de minimizar: si el WebGL quedó muerto o el lienzo en 0×0, pide volver a montar el edificio
+      if (!document.hidden && !this.destroyed) setTimeout(() => {
+        if (this.destroyed) return;
+        let muerto = false; try { const gl = r.getContext(); muerto = !gl || gl.isContextLost(); } catch (x) { muerto = true; }
+        const c = r.domElement; if (!muerto && c && c.isConnected && (c.width === 0 || c.height === 0)) { try { this.resize && this.resize(); } catch (x) {} if (c.width === 0 || c.height === 0) muerto = true; }
+        if (muerto) { try { window.dispatchEvent(new CustomEvent('co-3d-perdido')); } catch (x) {} }
+      }, 800);
+    };
     document.addEventListener('visibilitychange', this.onVis);
     this.io = new IntersectionObserver((es) => { this.inView = es[0].isIntersecting; this.onVis(); }); this.io.observe(el);
   }
