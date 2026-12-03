@@ -1,0 +1,42 @@
+{
+  "react.js": {
+    "source": "react/umd/react.production.min.js",
+    "sha256": "d949f1c3687aedadcedac85261865f29b17cd273997e7f6b2bfc53b2f9d4c4dd"
+  },
+  "react-dom.js": {
+    "source": "react-dom/umd/react-dom.production.min.js",
+    "sha256": "35f4f974f4b2bcd44da73963347f8952e341f83909e4498227d4e26b98f66f0d"
+  },
+  "babel.js": {
+    "source": "@babel/standalone/babel.min.js",
+    "sha256": "2623a9e22809915ce789b4461154e277ddce520d5a4320c14d44332a5d0dcea0"
+  },
+  "three.js": {
+    "source": "three/build/three.module.js",
+    "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495"
+  },
+  "OrbitControls.js": {
+    "source": "three/examples/jsm/controls/OrbitControls.js",
+    "sha256": "5a44a9e86a2a0fb11933eed69bc2cd33c76a496854c1aed6ed776efa87d7b064"
+  },
+  "RoundedBoxGeometry.js": {
+    "source": "three/examples/jsm/geometries/RoundedBoxGeometry.js",
+    "sha256": "d20aeaf7077c459a8d952d215738d7b44fba028440bb862d84b622a34f0c80bb"
+  },
+  "react-LICENSE.txt": {
+    "source": "react/LICENSE",
+    "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+  },
+  "react-dom-LICENSE.txt": {
+    "source": "react-dom/LICENSE",
+    "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+  },
+  "babel-LICENSE.txt": {
+    "source": "@babel/standalone/LICENSE",
+    "sha256": "117da2af0d4ce0fe1c8e19b5cff9dcd806adf973d328d27b11d4448c4ff24f76"
+  },
+  "three-LICENSE.txt": {
+    "source": "three/LICENSE",
+    "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+  }
+}

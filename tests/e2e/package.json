@@ -1,0 +1,12 @@
+{
+  "name": "creator-os-v2-e2e",
+  "private": true,
+  "scripts": { "test": "playwright test", "vendor": "node vendor.cjs" },
+  "devDependencies": {
+    "@playwright/test": "1.58.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "@babel/standalone": "7.29.0",
+    "three": "0.160.0"
+  }
+}
