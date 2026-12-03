@@ -213,7 +213,14 @@ class Base {
     this.destroyed = true;
     this.r.setAnimationLoop(null); this.io && this.io.disconnect(); document.removeEventListener('visibilitychange', this.onVis); this.ro && this.ro.disconnect();
     this.ctl && this.ctl.dispose();
-    this.scene.traverse(o => { if (o.geometry) o.geometry.dispose(); });
+    const res = new Set();
+    this.scene.traverse(o => {
+      if (o.geometry) res.add(o.geometry);
+      for (const m of Array.isArray(o.material) ? o.material : [o.material]) { if (!m) continue; res.add(m); for (const v of Object.values(m)) if (v && v.isTexture) res.add(v); }
+    });
+    if (this.scene.background && this.scene.background.isTexture) res.add(this.scene.background);
+    if (this.scene.environment && this.scene.environment.isTexture) res.add(this.scene.environment);
+    res.forEach(x => { try { x.dispose(); } catch (e) {} });
     this.r.dispose(); this.r.forceContextLoss && this.r.forceContextLoss();
     this.el.contains(this.r.domElement) && this.el.removeChild(this.r.domElement); this.el.contains(this.ov) && this.el.removeChild(this.ov);
   }
