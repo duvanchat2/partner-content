@@ -57,6 +57,18 @@ def create_app(ctx: Ctx | None = None) -> FastAPI:
             f"<div style='font-size:48px;color:{color}'>{'✓' if ok else '!'}</div><h1 style='font-size:22px'>{html.escape(titulo)}</h1>"
             f"<p style='opacity:.8'>{html.escape(texto)}</p></div></body>", status_code=200 if ok else 400)
 
+    LEGAL = {"privacy": "privacy.html", "terms": "terms.html", "data-deletion": "data-deletion.html"}
+
+    @app.get("/legal/{pagina}")
+    def legal(pagina: str):
+        f = LEGAL.get(pagina)
+        if not f:
+            raise HTTPException(404, "No existe")
+        txt = open(os.path.join(os.path.dirname(__file__), "legal", f), encoding="utf-8").read()
+        txt = txt.replace("{CORREO}", html.escape(os.environ.get("LEGAL_CORREO", "correo-pendiente")))
+        txt = txt.replace("{EMPRESA}", html.escape(os.environ.get("LEGAL_EMPRESA", "KENNY&CO")))
+        return HTMLResponse(txt)
+
     @app.get("/salud")
     def salud():
         return {"ok": True}
