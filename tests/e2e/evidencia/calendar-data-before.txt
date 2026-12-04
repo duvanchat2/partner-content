@@ -1,0 +1,1073 @@
+
+Running 1 test using 1 worker
+
+(node:14992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 calendar.spec.js:28:1 › C04-real-calendar-detail-has-no-demo-or-invented-metrics (30.0s)
+
+
+  1) calendar.spec.js:28:1 › C04-real-calendar-detail-has-no-demo-or-invented-metrics ──────────────
+
+    Error: [2mexpect([22m[31mlocator[39m[2m).not.[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+
+    Locator: locator('body')
+    Expected substring: not [32m"@dralaura"[39m
+    Received string: [31m"[39m
+    [31m[39m
+    [31m  [39m
+    [31m  Saltar al contenido[39m
+    [31m[39m
+    [31m  [39m
+    [31m    [39m
+    [31m      [39m
+    [31m        [39m
+    [31m        K&Co[39m
+    [31m      [39m
+    [31m      [39m
+    [31m        [39m
+    [31m          apartment[39m
+    [31m          Edificio[39m
+    [31m          [39m
+    [31m        [39m
+    [31m      [39m
+    [31m        [39m
+    [31m          inbox[39m
+    [31m          Bandeja[39m
+    [31m          [39m
+    [31m        [39m
+    [31m      [39m
+    [31m        [39m
+    [31m          checklist[39m
+    [31m          Por hacer[39m
+    [31m          [39m
+    [31m        [39m
+    [31m      [39m
+    [31m        [39m
+    [31m          calendar_month[39m
+    [31m          Calendario[39m
+    [31m          [39m
+    [31m        [39m
+    [31m      [39m
+    [31m        [39m
+    [31m          monitoring[39m
+    [31m          Métricas[39m
+    [31m          [39m
+    [31m        [39m
+    [31m      [39m
+    [31m      [39m
+    [31m      [39m
+    [31m        more_horiz[39m
+    [31m        Más[39m
+    [31m      [39m
+    [31m    [39m
+    [31m  [39m
+    [31m[39m
+    [31m  [39m
+    [31m    [39m
+    [31m      [39m
+    [31m        Calendario[39m
+    [31m        [39m
+    [31m          [39m
+    [31m            M[39m
+    [31m            Marca de prueba[39m
+    [31m          [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              pending_actions[39m
+    [31m              0[39m
+    [31m              Por aprobarAprobar[39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              videocam[39m
+    [31m              0[39m
+    [31m              Por grabarGrabar[39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              autorenew[39m
+    [31m              0[39m
+    [31m              En procesoProceso[39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              calendar_month[39m
+    [31m              0[39m
+    [31m              En marchaEn marcha[39m
+    [31m            [39m
+    [31m          [39m
+    [31m        [39m
+    [31m        [39m
+    [31m          [39m
+    [31m            notifications[39m
+    [31m            [39m
+    [31m          [39m
+    [31m        [39m
+    [31m      [39m
+    [31m    [39m
+    [31m[39m
+    [31m    [39m
+    [31m[39m
+    [31m    [39m
+    [31m[39m
+    [31m      [39m
+    [31m[39m
+    [31m      [39m
+    [31m[39m
+    [31m      [39m
+    [31m[39m
+    [31m      [39m
+    [31m      [39m
+    [31m        [39m
+    [31m          [39m
+    [31m  [39m
+    [31m    [39m
+    [31m  [39m
+    [31m[39m
+    [31m  [39m
+    [31m    [39m
+    [31m      Tu calendario[39m
+    [31m      [39m
+    [31m        chevron_left[39m
+    [31m        [39m
+    [31m          Diciembre 2026[39m
+    [31m          30 nov – 6 dic[39m
+    [31m        [39m
+    [31m        chevron_right[39m
+    [31m      [39m
+    [31m      [39m
+    [31m      [39m
+    [31m        [39m
+    [31m          Semana[39m
+    [31m        [39m
+    [31m          Mes[39m
+    [31m        [39m
+    [31m      [39m
+    [31m    [39m
+    [31m[39m
+    [31m    [39m
+    [31m      [39m
+    [31m        [39m
+    [31m          [39m
+    [31m            0[39m
+    [31m            programados[39m
+    [31m          [39m
+    [31m        [39m
+    [31m          [39m
+    [31m            0[39m
+    [31m            por aprobar[39m
+    [31m          [39m
+    [31m        [39m
+    [31m          [39m
+    [31m            1[39m
+    [31m            publicados este mes[39m
+    [31m          [39m
+    [31m        [39m
+    [31m      [39m
+    [31m      [39m
+    [31m        [39m
+    [31m          [39m
+    [31m            [39m
+    [31m            Instagram[39m
+    [31m          [39m
+    [31m        [39m
+    [31m          [39m
+    [31m            [39m
+    [31m            TikTok[39m
+    [31m          [39m
+    [31m        [39m
+    [31m          [39m
+    [31m            [39m
+    [31m            YouTube[39m
+    [31m          [39m
+    [31m        [39m
+    [31m          [39m
+    [31m            [39m
+    [31m            Facebook[39m
+    [31m          [39m
+    [31m        [39m
+    [31m      [39m
+    [31m    [39m
+    [31m  [39m
+    [31m[39m
+    [31m  [39m
+    [31m    [39m
+    [31m[39m
+    [31m    [39m
+    [31m      [39m
+    [31m        [39m
+    [31m        [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                Lun[39m
+    [31m                30[39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                Mar[39m
+    [31m                1[39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                Mié[39m
+    [31m                2[39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                JueHoy[39m
+    [31m                3[39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                Vie[39m
+    [31m                4[39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                Sáb[39m
+    [31m                5[39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                Dom[39m
+    [31m                6[39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m        [39m
+    [31m        [39m
+    [31m          [39m
+    [31m            8 am[39m
+    [31m          [39m
+    [31m            9 am[39m
+    [31m          [39m
+    [31m            10 am[39m
+    [31m          [39m
+    [31m            11 am[39m
+    [31m          [39m
+    [31m            12 pm[39m
+    [31m          [39m
+    [31m            1 pm[39m
+    [31m          [39m
+    [31m            2 pm[39m
+    [31m          [39m
+    [31m            3 pm[39m
+    [31m          [39m
+    [31m            4 pm[39m
+    [31m          [39m
+    [31m            5 pm[39m
+    [31m          [39m
+    [31m            6 pm[39m
+    [31m          [39m
+    [31m            7 pm[39m
+    [31m          [39m
+    [31m            8 pm[39m
+    [31m          [39m
+    [31m            9 pm[39m
+    [31m          [39m
+    [31m        [39m
+    [31m        [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                [39m
+    [31m                  edit_calendar[39m
+    [31m                  Este día está libre[39m
+    [31m                [39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                [39m
+    [31m                  edit_calendar[39m
+    [31m                  Este día está libre[39m
+    [31m                [39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                [39m
+    [31m                  edit_calendar[39m
+    [31m                  Este día está libre[39m
+    [31m                [39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                [39m
+    [31m                  edit_calendar[39m
+    [31m                  Este día está libre[39m
+    [31m                [39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                [39m
+    [31m                  edit_calendar[39m
+    [31m                  Este día está libre[39m
+    [31m                [39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                [39m
+    [31m                  edit_calendar[39m
+    [31m                  Este día está libre[39m
+    [31m                [39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m          [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m          [39m
+    [31m            [39m
+    [31m          [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m              3:40 pm[39m
+    [31m            [39m
+    [31m          [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                [39m
+    [31m              [39m
+    [31m              [39m
+    [31m                10:00 am[39m
+    [31m                photo_cameraReel[39m
+    [31m                Publicado[39m
+    [31m              [39m
+    [31m              [39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m        [39m
+    [31m      [39m
+    [31m      drag_panArrastra una pieza a otro día u hora para moverla[39m
+    [31m    [39m
+    [31m[39m
+    [31m    [39m
+    [31m[39m
+    [31m    [39m
+    [31m[39m
+    [31m    [39m
+    [31m      [39m
+    [31m        [39m
+    [31m[39m
+    [31m        [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m              Publicado[39m
+    [31m              [39m
+    [31m              [39m
+    [31m              close[39m
+    [31m            [39m
+    [31m            photo_cameraInstagram · [7m@dralaura[27m · Hoy 10:00 am[39m
+    [31m            [39m
+    [31m            [39m
+    [31m              photo_cameraReel[39m
+    [31m              [39m
+    [31m              [39m
+    [31m            [39m
+    [31m            downloadDescargar video[39m
+    [31m            [39m
+    [31m              Agenda 0[39m
+    [31m              [39m
+    [31m                [39m
+    [31m                ver todo[39m
+    [31m              [39m
+    [31m            [39m
+    [31m            [39m
+    [31m              RedInstagram[39m
+    [31m              FechaJue 3 dic[39m
+    [31m              Hora10:00 am[39m
+    [31m            [39m
+    [31m[39m
+    [31m            [39m
+    [31m              [39m
+    [31m                [39m
+    [31m                  [39m
+    [31m                    favorite[39m
+    [31m                    0[39m
+    [31m                    me gusta[39m
+    [31m                  [39m
+    [31m                [39m
+    [31m                  [39m
+    [31m                    bookmark[39m
+    [31m                    0[39m
+    [31m                    guardados[39m
+    [31m                  [39m
+    [31m                [39m
+    [31m                  [39m
+    [31m                    share[39m
+    [31m                    0[39m
+    [31m                    compartidos[39m
+    [31m                  [39m
+    [31m                [39m
+    [31m              [39m
+    [31m              open_in_newVer en Instagram[39m
+    [31m            [39m
+    [31m[39m
+    [31m            [39m
+    [31m            [39m
+    [31m            [39m
+    [31m            [39m
+    [31m            [39m
+    [31m            [39m
+    [31m          [39m
+    [31m        [39m
+    [31m      [39m
+    [31m    [39m
+    [31m  [39m
+    [31m        [39m
+    [31m      [39m
+    [31m      [39m
+    [31m      [39m
+    [31m      [39m
+    [31m      [39m
+    [31m      [39m
+    [31m    [39m
+    [31m[39m
+    [31m    [39m
+    [31m    [39m
+    [31m      [39m
+    [31m        [39m
+    [31m        [39m
+    [31m        [39m
+    [31m          [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                today¿Qué sale hoy?[39m
+    [31m              [39m
+    [31m            [39m
+    [31m              [39m
+    [31m                calendar_monthArma mi calendario del mes[39m
+    [31m              [39m
+    [31m            [39m
+    [31m          [39m
+    [31m        [39m
+    [31m        [39m
+    [31m          [39m
+    [31m          [39m
+    [31m          attach_file[39m
+    [31m          [39m
+    [31m          [39m
+    [31m          mic[39m
+    [31m          [39m
+    [31m            Enviarsend[39m
+    [31m          [39m
+    [31m          [39m
+    [31m        [39m
+    [31m      [39m
+    [31m    [39m
+    [31m[39m
+    [31m    [39m
+    [31m    [39m
+    [31m  [39m
+    [31m[39m
+    [31m  [39m
+    [31m[39m
+    [31m  [39m
+    [31m[39m
+    [31m  [39m
+    [31m  [39m
+    [31m  [39m
+    [31m[39m
+    [31m[39m
+    [31m[39m
+    [31m"[39m
+    Timeout: 10000ms
+
+    Call log:
+    [2m  - Expect "not toContainText" with timeout 10000ms[22m
+    [2m  - waiting for locator('body')[22m
+    [2m    13 × locator resolved to <body>…</body>[22m
+    [2m       - unexpected value "[22m
+    [2m[22m
+    [2m  [22m
+    [2m  Saltar al contenido[22m
+    [2m[22m
+    [2m  [22m
+    [2m    [22m
+    [2m      [22m
+    [2m        [22m
+    [2m        K&Co[22m
+    [2m      [22m
+    [2m      [22m
+    [2m        [22m
+    [2m          apartment[22m
+    [2m          Edificio[22m
+    [2m          [22m
+    [2m        [22m
+    [2m      [22m
+    [2m        [22m
+    [2m          inbox[22m
+    [2m          Bandeja[22m
+    [2m          [22m
+    [2m        [22m
+    [2m      [22m
+    [2m        [22m
+    [2m          checklist[22m
+    [2m          Por hacer[22m
+    [2m          [22m
+    [2m        [22m
+    [2m      [22m
+    [2m        [22m
+    [2m          calendar_month[22m
+    [2m          Calendario[22m
+    [2m          [22m
+    [2m        [22m
+    [2m      [22m
+    [2m        [22m
+    [2m          monitoring[22m
+    [2m          Métricas[22m
+    [2m          [22m
+    [2m        [22m
+    [2m      [22m
+    [2m      [22m
+    [2m      [22m
+    [2m        more_horiz[22m
+    [2m        Más[22m
+    [2m      [22m
+    [2m    [22m
+    [2m  [22m
+    [2m[22m
+    [2m  [22m
+    [2m    [22m
+    [2m      [22m
+    [2m        Calendario[22m
+    [2m        [22m
+    [2m          [22m
+    [2m            M[22m
+    [2m            Marca de prueba[22m
+    [2m          [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              pending_actions[22m
+    [2m              0[22m
+    [2m              Por aprobarAprobar[22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              videocam[22m
+    [2m              0[22m
+    [2m              Por grabarGrabar[22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              autorenew[22m
+    [2m              0[22m
+    [2m              En procesoProceso[22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              calendar_month[22m
+    [2m              0[22m
+    [2m              En marchaEn marcha[22m
+    [2m            [22m
+    [2m          [22m
+    [2m        [22m
+    [2m        [22m
+    [2m          [22m
+    [2m            notifications[22m
+    [2m            [22m
+    [2m          [22m
+    [2m        [22m
+    [2m      [22m
+    [2m    [22m
+    [2m[22m
+    [2m    [22m
+    [2m[22m
+    [2m    [22m
+    [2m[22m
+    [2m      [22m
+    [2m[22m
+    [2m      [22m
+    [2m[22m
+    [2m      [22m
+    [2m[22m
+    [2m      [22m
+    [2m      [22m
+    [2m        [22m
+    [2m          [22m
+    [2m  [22m
+    [2m    [22m
+    [2m  [22m
+    [2m[22m
+    [2m  [22m
+    [2m    [22m
+    [2m      Tu calendario[22m
+    [2m      [22m
+    [2m        chevron_left[22m
+    [2m        [22m
+    [2m          Diciembre 2026[22m
+    [2m          30 nov – 6 dic[22m
+    [2m        [22m
+    [2m        chevron_right[22m
+    [2m      [22m
+    [2m      [22m
+    [2m      [22m
+    [2m        [22m
+    [2m          Semana[22m
+    [2m        [22m
+    [2m          Mes[22m
+    [2m        [22m
+    [2m      [22m
+    [2m    [22m
+    [2m[22m
+    [2m    [22m
+    [2m      [22m
+    [2m        [22m
+    [2m          [22m
+    [2m            0[22m
+    [2m            programados[22m
+    [2m          [22m
+    [2m        [22m
+    [2m          [22m
+    [2m            0[22m
+    [2m            por aprobar[22m
+    [2m          [22m
+    [2m        [22m
+    [2m          [22m
+    [2m            1[22m
+    [2m            publicados este mes[22m
+    [2m          [22m
+    [2m        [22m
+    [2m      [22m
+    [2m      [22m
+    [2m        [22m
+    [2m          [22m
+    [2m            [22m
+    [2m            Instagram[22m
+    [2m          [22m
+    [2m        [22m
+    [2m          [22m
+    [2m            [22m
+    [2m            TikTok[22m
+    [2m          [22m
+    [2m        [22m
+    [2m          [22m
+    [2m            [22m
+    [2m            YouTube[22m
+    [2m          [22m
+    [2m        [22m
+    [2m          [22m
+    [2m            [22m
+    [2m            Facebook[22m
+    [2m          [22m
+    [2m        [22m
+    [2m      [22m
+    [2m    [22m
+    [2m  [22m
+    [2m[22m
+    [2m  [22m
+    [2m    [22m
+    [2m[22m
+    [2m    [22m
+    [2m      [22m
+    [2m        [22m
+    [2m        [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                Lun[22m
+    [2m                30[22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                Mar[22m
+    [2m                1[22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                Mié[22m
+    [2m                2[22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                JueHoy[22m
+    [2m                3[22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                Vie[22m
+    [2m                4[22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                Sáb[22m
+    [2m                5[22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                Dom[22m
+    [2m                6[22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m        [22m
+    [2m        [22m
+    [2m          [22m
+    [2m            8 am[22m
+    [2m          [22m
+    [2m            9 am[22m
+    [2m          [22m
+    [2m            10 am[22m
+    [2m          [22m
+    [2m            11 am[22m
+    [2m          [22m
+    [2m            12 pm[22m
+    [2m          [22m
+    [2m            1 pm[22m
+    [2m          [22m
+    [2m            2 pm[22m
+    [2m          [22m
+    [2m            3 pm[22m
+    [2m          [22m
+    [2m            4 pm[22m
+    [2m          [22m
+    [2m            5 pm[22m
+    [2m          [22m
+    [2m            6 pm[22m
+    [2m          [22m
+    [2m            7 pm[22m
+    [2m          [22m
+    [2m            8 pm[22m
+    [2m          [22m
+    [2m            9 pm[22m
+    [2m          [22m
+    [2m        [22m
+    [2m        [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                [22m
+    [2m                  edit_calendar[22m
+    [2m                  Este día está libre[22m
+    [2m                [22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                [22m
+    [2m                  edit_calendar[22m
+    [2m                  Este día está libre[22m
+    [2m                [22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                [22m
+    [2m                  edit_calendar[22m
+    [2m                  Este día está libre[22m
+    [2m                [22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                [22m
+    [2m                  edit_calendar[22m
+    [2m                  Este día está libre[22m
+    [2m                [22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                [22m
+    [2m                  edit_calendar[22m
+    [2m                  Este día está libre[22m
+    [2m                [22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                [22m
+    [2m                  edit_calendar[22m
+    [2m                  Este día está libre[22m
+    [2m                [22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m          [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m          [22m
+    [2m            [22m
+    [2m          [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m              3:40 pm[22m
+    [2m            [22m
+    [2m          [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                [22m
+    [2m              [22m
+    [2m              [22m
+    [2m                10:00 am[22m
+    [2m                photo_cameraReel[22m
+    [2m                Publicado[22m
+    [2m              [22m
+    [2m              [22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m        [22m
+    [2m      [22m
+    [2m      drag_panArrastra una pieza a otro día u hora para moverla[22m
+    [2m    [22m
+    [2m[22m
+    [2m    [22m
+    [2m[22m
+    [2m    [22m
+    [2m[22m
+    [2m    [22m
+    [2m      [22m
+    [2m        [22m
+    [2m[22m
+    [2m        [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m              Publicado[22m
+    [2m              [22m
+    [2m              [22m
+    [2m              close[22m
+    [2m            [22m
+    [2m            photo_cameraInstagram · @dralaura · Hoy 10:00 am[22m
+    [2m            [22m
+    [2m            [22m
+    [2m              photo_cameraReel[22m
+    [2m              [22m
+    [2m              [22m
+    [2m            [22m
+    [2m            downloadDescargar video[22m
+    [2m            [22m
+    [2m              Agenda 0[22m
+    [2m              [22m
+    [2m                [22m
+    [2m                ver todo[22m
+    [2m              [22m
+    [2m            [22m
+    [2m            [22m
+    [2m              RedInstagram[22m
+    [2m              FechaJue 3 dic[22m
+    [2m              Hora10:00 am[22m
+    [2m            [22m
+    [2m[22m
+    [2m            [22m
+    [2m              [22m
+    [2m                [22m
+    [2m                  [22m
+    [2m                    favorite[22m
+    [2m                    0[22m
+    [2m                    me gusta[22m
+    [2m                  [22m
+    [2m                [22m
+    [2m                  [22m
+    [2m                    bookmark[22m
+    [2m                    0[22m
+    [2m                    guardados[22m
+    [2m                  [22m
+    [2m                [22m
+    [2m                  [22m
+    [2m                    share[22m
+    [2m                    0[22m
+    [2m                    compartidos[22m
+    [2m                  [22m
+    [2m                [22m
+    [2m              [22m
+    [2m              open_in_newVer en Instagram[22m
+    [2m            [22m
+    [2m[22m
+    [2m            [22m
+    [2m            [22m
+    [2m            [22m
+    [2m            [22m
+    [2m            [22m
+    [2m            [22m
+    [2m          [22m
+    [2m        [22m
+    [2m      [22m
+    [2m    [22m
+    [2m  [22m
+    [2m        [22m
+    [2m      [22m
+    [2m      [22m
+    [2m      [22m
+    [2m      [22m
+    [2m      [22m
+    [2m      [22m
+    [2m    [22m
+    [2m[22m
+    [2m    [22m
+    [2m    [22m
+    [2m      [22m
+    [2m        [22m
+    [2m        [22m
+    [2m        [22m
+    [2m          [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                today¿Qué sale hoy?[22m
+    [2m              [22m
+    [2m            [22m
+    [2m              [22m
+    [2m                calendar_monthArma mi calendario del mes[22m
+    [2m              [22m
+    [2m            [22m
+    [2m          [22m
+    [2m        [22m
+    [2m        [22m
+    [2m          [22m
+    [2m          [22m
+    [2m          attach_file[22m
+    [2m          [22m
+    [2m          [22m
+    [2m          mic[22m
+    [2m          [22m
+    [2m            Enviarsend[22m
+    [2m          [22m
+    [2m          [22m
+    [2m        [22m
+    [2m      [22m
+    [2m    [22m
+    [2m[22m
+    [2m    [22m
+    [2m    [22m
+    [2m  [22m
+    [2m[22m
+    [2m  [22m
+    [2m[22m
+    [2m  [22m
+    [2m[22m
+    [2m  [22m
+    [2m  [22m
+    [2m  [22m
+    [2m[22m
+    [2m[22m
+    [2m[22m
+    [2m"[22m
+
+
+      29 |   await calendar(page, qa, [{ estado: 'publicado' }]);
+      30 |   await page.locator('[data-thumb="c0"]').first().click();
+    > 31 |   await expect(page.locator('body')).not.toContainText('@dralaura');
+         |                                          ^
+      32 |   expect(await page.locator('[src*="demo"],[href*="demo.mp4"],[poster*="demo"]').count()).toBe(0);
+      33 |   await expect(page.locator('body')).toContainText('—');
+      34 | });
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\calendar.spec.js:31:42
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\calendar-C04-real-calendar-4a0b2-no-demo-or-invented-metrics\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\calendar-C04-real-calendar-4a0b2-no-demo-or-invented-metrics\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\calendar-C04-real-calendar-4a0b2-no-demo-or-invented-metrics\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\calendar-C04-real-calendar-4a0b2-no-demo-or-invented-metrics\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    calendar.spec.js:28:1 › C04-real-calendar-detail-has-no-demo-or-invented-metrics ───────────────

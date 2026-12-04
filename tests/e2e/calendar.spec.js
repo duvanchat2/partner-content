@@ -24,3 +24,13 @@ test('C03-calendar-opens-https-permalink', async ({ page, qa }) => {
   await page.getByRole('button', { name: /Ver en Instagram/ }).last().click();
   expect(await page.evaluate(() => window.__opened)).toEqual(['https://www.instagram.com/p/synthetic/']);
 });
+
+test('C04-real-calendar-detail-has-no-demo-or-invented-metrics', async ({ page, qa }) => {
+  await calendar(page, qa, [{ estado: 'publicado' }]);
+  await page.locator('[data-thumb="c0"]').first().click();
+  await expect(page.locator('body')).not.toContainText('@dralaura');
+  expect(await page.locator('img[src*="demo"],video[src*="demo"],a[href*="demo.mp4"],video[poster*="demo"]').count()).toBe(0);
+  await expect(page.locator('body')).toContainText('—');
+  await page.getByRole('button', { name: 'Mes', exact: true }).click();
+  expect(await page.locator('img[src*="demo"],video[src*="demo"],video[poster*="demo"]').count()).toBe(0);
+});
