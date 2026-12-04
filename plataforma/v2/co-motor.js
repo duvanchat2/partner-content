@@ -35,10 +35,21 @@
       if (est === 'conectando') { var nav = x.fuente === 'navegador'; var viejo = x.at && (Date.now() - Date.parse(x.at)) > (nav ? 24 * 60 + 15 : 15) * 60000; var sinMeta = !nav && (r === 'instagram' || r === 'facebook') && !(c && c.meta_conectar && enlaceMeta(c.meta_conectar)); if (viejo || sinMeta) est = 'sin_conectar'; }
       nets[r] = Object.assign({}, nets[r] || {}, {
         estado: est, st: LEGACY[est] || 'off', handle: x.cuenta || (est === 'conectada' ? (c.handle || null) : null),
-        metricasAt: x.metricasAt || (c.metricas_al && c.metricas_al[r]) || null, fuente: x.fuente || FUENTE[r]
+        metricasAt: x.metricasAt || (c.metricas_al && c.metricas_al[r]) || null, fuente: x.fuente || FUENTE[r],
+        // La ronda conecta la cuenta que encuentra abierta en el navegador: el cliente confirma que es la suya
+        confirmada: x.confirmada !== false
       });
     });
+    aplicarMetricas();
     try { window.dispatchEvent(new CustomEvent('co-nets', { detail: nets })); } catch (e) {}
+  }
+  // Seguidores de vivo/metricas (los escribe el analizador) en las 4 redes, no solo en las de Meta
+  function aplicarMetricas() {
+    var met = (M.vivo && M.vivo.metricas) || {}, nets = window.__coNets || {};
+    REDES.forEach(function (r) {
+      var m = met[r], n = nets[r];
+      if (m && n) { if (typeof m.seguidores === 'number') n.seguidores = m.seguidores; n.metricasAt = m.al || n.metricasAt; }
+    });
   }
   function enlaceMeta(raw) {
     try { var u = new URL(raw); return u.origin === 'https://metaos.kennypartnerclub.com' && u.pathname === '/creatoros-meta/meta/connect' && !u.username && !u.password && u.searchParams.get('cid') === CID; } catch (e) { return false; }
@@ -54,15 +65,24 @@
       try { window.dispatchEvent(new CustomEvent('co-aviso', { detail: { texto: 'Deja tu cuenta abierta en tu navegador (Chrome o Brave, con la extensión de Claude). En la próxima ronda tu oficina la revisa y queda conectada.' } })); } catch (e) {}
     }
     var fuente = (red === 'instagram' || red === 'facebook') && !(c.meta_conectar && enlaceMeta(c.meta_conectar)) ? 'navegador' : FUENTE[red];
-    var X = Object.assign({}, c.redes || {}); X[red] = Object.assign({}, X[red] || {}, { estado: 'conectando', at: new Date().toISOString(), fuente: fuente });
+    // solo los campos de esta red: update() mezcla objetos anidados y no pisa lo que la ronda escribió en otras redes
+    var X = {}; X[red] = { estado: 'conectando', at: new Date().toISOString(), fuente: fuente };
     return updDoc(cp(), { redes: X });
   };
   M.cancelarConexion = function (red) {
-    var c = M.c || {}; var X = Object.assign({}, c.redes || {}); X[red] = Object.assign({}, X[red] || {}, { estado: 'sin_conectar', at: new Date().toISOString() });
+    var c = M.c || {}; // solo los campos de esta red: update() mezcla objetos anidados y no pisa lo que la ronda escribió en otras redes
+    var X = {}; X[red] = { estado: 'sin_conectar', at: new Date().toISOString() };
+    return updDoc(cp(), { redes: X });
+  };
+  // «¿Es tu cuenta?» → Sí: queda confirmada (la ronda la conectó con la sesión abierta en el navegador)
+  M.confirmarCuenta = function (red) {
+    var c = M.c || {}; // solo los campos de esta red: update() mezcla objetos anidados y no pisa lo que la ronda escribió en otras redes
+    var X = {}; X[red] = { confirmada: true };
     return updDoc(cp(), { redes: X });
   };
   M.desconectar = function (red) {
-    var c = M.c || {}; var X = Object.assign({}, c.redes || {}); X[red] = Object.assign({}, X[red] || {}, { estado: 'desconectar', at: new Date().toISOString() });
+    var c = M.c || {}; // solo los campos de esta red: update() mezcla objetos anidados y no pisa lo que la ronda escribió en otras redes
+    var X = {}; X[red] = { estado: 'desconectar', at: new Date().toISOString() };
     return updDoc(cp(), { redes: X });
   };
 
@@ -85,7 +105,8 @@
   function prompt(a, txt) {
     var c = M.c || {};
     return (a.sys || ('Eres ' + a.n + ' del equipo de contenido.')) + '\nTrabajas solo para la marca ' + esc(c.nombre) + '. Respeta su cerebro de marca.\n\n' + ctxMarca(c) +
-      '\n\n<pedido>\n' + limpia(txt) + '\n</pedido>\n\nResponde en español, corto y claro, sin asteriscos ni markdown, máximo 180 palabras.';
+      '\n\n<pedido>\n' + limpia(txt) + '\n</pedido>\n\nResponde en español, corto y claro, sin asteriscos ni markdown, máximo 180 palabras.' +
+      ' Termina con una última línea aparte que empiece con «Entregué:» y diga en una frase corta qué entregaste (por ejemplo «Entregué: 2 ideas de reels sobre herramientas de IA»).';
   }
   function oficina(a) { return !a || a.modo === 'cola' || a.modo === 'oficina'; }
 
@@ -127,8 +148,18 @@
       pasos: (Array.isArray(prev.pasos) ? prev.pasos : []).concat(fin ? [{ t: t, at: now, ok: fin !== 'error' }] : []).slice(-10) };
     return setDoc(cp() + '/vivo/estado', { items: EST, at: now }).catch(function (e) { console.warn('[creator-os] no se pudo escribir vivo/estado', e); });
   }
-  // El paso cuenta lo que entregó el agente (primera línea útil de su respuesta), no la instrucción que recibió
-  function hecho(res, paso) { var l = String(res || '').split(/\n/).map(function (x) { return x.replace(/[*#_`>]+/g, '').trim(); }).filter(function (x) { return x.length > 8; })[0]; return l || paso; }
+  // El paso cuenta lo que entregó el agente (su línea «Entregué: …»), no la instrucción que recibió ni un aviso
+  var ENTREGUE = /^[ \t]*(?:[-•*_>#]+[ \t]*|\d{1,2}[.)][ \t]*)*(?:\*\*)?entregu[eé](?:\*\*)?[ \t]*[:—–-][ \t]*(?:\*\*)?[ \t]*(.+)$/im;
+  var AVISO = /^(faltan?\b|sin (datos|acceso|informaci[oó]n|tu |el |la |los |las )|no hay\b|no tengo\b|no llegaron\b|no puedo\b|nota\s*:|ojo\b|aviso\b|importante\s*:|advertencia\b|antes de\b)/i;
+  var ENTREGUE_MEDIO = /[ \t]*(?:\*\*)?entregu[eé](?:\*\*)?[ \t]*:[ \t]*(?:\*\*)?([^\n]+)$/im; // «… Entregué: …» al final de una línea
+  function sinEntregue(res) { var t = String(res || ''); t = ENTREGUE.test(t) ? t.replace(ENTREGUE, '') : t.replace(ENTREGUE_MEDIO, ''); return t.replace(/\n{3,}/g, '\n\n').trim(); }
+  function hecho(res, paso) {
+    var m = String(res || '').match(ENTREGUE) || String(res || '').match(ENTREGUE_MEDIO), e = m ? m[1].replace(/[*#_`]+/g, '').trim() : ''; if (e.length > 3) return e;
+    var L = sinEntregue(res).split(/\n/).map(function (x) { return x.replace(/[*#_`>]+/g, '').trim(); }).filter(function (x) { return x.length > 8 && !AVISO.test(x); });
+    return L[0] || paso;
+  }
+  // «IDEA 1: …» al inicio de cada pieza sobra: el título ya la nombra
+  function sinNumero(t) { return String(t || '').replace(/^\s*(?:[#*>]+\s*)?(?:idea\s*\d{1,2}|\d{1,2})\s*(?:\*\*)?\s*(?:[.):·]|\s[\-–]|[\-–](?=\s))(?!\d)\s*(?:\*\*\s*)?/i, '').trim(); }
   async function correr(comp, q, P) {
     EST = null;
     var seq = P.plan.map(function (s) { return s.agente; }).concat(['director']);
@@ -144,7 +175,7 @@
           for (var pi = 0; pi < partes.length; pi++) {
             // id fijo por pedido y posición: si se reintenta, se reescribe la misma pieza en vez de duplicarla
             var npid = String(cont.id || nid()) + '-' + (pi + 1);
-            try { await setDoc(cp() + '/piezas/' + npid, { id: npid, titulo: titulo(partes[pi], q), formato: cont.formato, etapa: 'guion', texto: partes[pi], aprobacion: 'pendiente', version: 1, origen: 'director', pedido: cont.id, creado: new Date().toISOString() }); creada++; }
+            try { await setDoc(cp() + '/piezas/' + npid, { id: npid, titulo: titulo(partes[pi], q), formato: cont.formato, etapa: 'guion', texto: partes.length > 1 ? (sinNumero(partes[pi]) || partes[pi]) : partes[pi], aprobacion: 'pendiente', version: 1, origen: 'director', pedido: cont.id, creado: new Date().toISOString() }); creada++; }
             catch (e) { console.warn('[creator-os] no se pudo crear la pieza', npid, e); }
           }
         }
@@ -167,9 +198,9 @@
       var r;
       try { r = await ia(prompt(a, txt)); }
       catch (e) { marcarAgente(a.id, 'No pude terminar: ' + paso, 'error'); M.activos = {}; pintarPisos(); await updDoc(cp() + '/pedidos/' + id, { estado: 'error', respuesta: 'La IA no respondió.' }).catch(function () {}); decir(comp, { dir: true, text: 'Se me cruzaron los cables 😅 Inténtalo otra vez.' }); return; }
-      var res = String(r.text || '').slice(0, 20000);
+      var bruto = String(r.text || '').slice(0, 20000), ent = hecho(bruto, paso), res = sinEntregue(bruto) || bruto;
       await updDoc(cp() + '/pedidos/' + id, { estado: 'hecho', respuesta: res, resumen: res.slice(0, 140) });
-      await marcarAgente(a.id, hecho(res, paso), true);
+      await marcarAgente(a.id, ent, true);
       prevId = id; prevRes = res; prevName = a.n;
       if (FORMATO[a.id]) cont = { id: id, res: res, formato: FORMATO[a.id] };
     }
@@ -356,10 +387,8 @@
     db.collection(cp() + '/vivo').onSnapshot(function (snap) {
       var V = {}; snap.docs.forEach(function (d) { var x = d.data() || {}; V[docId(d, x)] = x; }); M.vivo = V;
       var met = V.metricas || {};
-      ['instagram', 'facebook'].forEach(function (r) {
-        var m = met[r]; var n = window.__coNets && window.__coNets[r];
-        if (m && n) { n.seguidores = m.seguidores; n.metricasAt = m.al || n.metricasAt; }
-      });
+      aplicarMetricas();
+      try { window.dispatchEvent(new CustomEvent('co-nets', { detail: window.__coNets })); } catch (e) {}
       M.metricas = met;
       pintarPisos();
       try { window.dispatchEvent(new CustomEvent('co-vivo')); } catch (e) {}
