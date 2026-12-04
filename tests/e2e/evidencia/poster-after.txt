@@ -1,0 +1,10 @@
+
+Running 1 test using 1 worker
+
+(node:1604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 contracts.spec.js:3:1 › V05-template-poster-does-not-request-literal-expression (14.1s)
+
+  1 passed (18.2s)

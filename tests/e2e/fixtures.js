@@ -56,7 +56,8 @@ function measureBabel() {
 }
 const test = base.extend({
   qa: async ({ page }, use, info) => {
-    const consoleErrors = [], pageErrors = [], external = [];
+    const consoleErrors = [], pageErrors = [], external = [], failedRequests = [];
+    page.on('response', r => { if (r.status() >= 400) failedRequests.push({ url: r.url(), status: r.status() }); });
     page.on('console', m => { if (m.type() === 'error') consoleErrors.push(m.text()); });
     page.on('pageerror', e => pageErrors.push(e.message));
     await page.route('**/*', async route => {
@@ -84,7 +85,7 @@ const test = base.extend({
       return route.abort('blockedbyclient');
     });
     const qa = {
-      consoleErrors, pageErrors, external,
+      consoleErrors, pageErrors, external, failedRequests,
       async engine({ docs = { [CP]: client() }, sampleMode = 'normal' } = {}) {
         await page.route('**/qa-engine.html', route => route.fulfill({ contentType: 'text/html', body: '<meta name="creator-os:cid" content="cliente-test"><pre id="state"></pre>' }));
         await page.goto('/qa-engine.html'); await page.evaluate(mockClaude, { docs, sampleMode });
@@ -136,7 +137,7 @@ const test = base.extend({
     };
     await use(qa);
     await qa.capture(info.title.replace(/[^a-zA-Z0-9-]/g, '-').slice(0, 100)).catch(e => consoleErrors.push('Evidence capture failed: ' + e.message));
-    await info.attach('browser-observations', { body: JSON.stringify({ consoleErrors, pageErrors, external }, null, 2), contentType: 'application/json' });
+    await info.attach('browser-observations', { body: JSON.stringify({ consoleErrors, pageErrors, external, failedRequests }, null, 2), contentType: 'application/json' });
   },
 });
 module.exports = { test, expect, CP, SCREENS, client };
