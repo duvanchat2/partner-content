@@ -6,7 +6,7 @@ Base inicial: `2326f933464701e1433dc86e52fdc5ab4c1bf366` (#105); integrada con `
 
 1. No recomiendo todavía habilitar publicación autónoma para nuevos clientes: falta cerrar el contrato entre plataforma, oficina y servicio de Meta.
 2. Se reprodujeron y corrigieron fallos de piezas, identidad de tarjetas, Calendario, referencias y bloqueo de vista previa.
-3. Python pasó 120 pruebas; Playwright integrado pasó 47/48 y falla únicamente por el MP4 de demo ausente.
+3. Python pasó 120 pruebas; Playwright tras corregir la cadena de ideas pasó 48/49 y falla únicamente por el MP4 de demo ausente.
 4. Estudio real ya no simula subidas; se conserva el chat real de #107 y se corrige su actualización con pasos tardíos.
 5. La carga menor de 3 segundos y las integraciones de Claude, extensión, ronda y VPS requieren validación en producción.
 
@@ -16,9 +16,10 @@ Datos exclusivamente sintéticos. Claude y la base están simulados; las solicit
 
 | Caso | Resultado | Evidencia en `tests/e2e/evidencia/` |
 |---|---|---|
-| Playwright final integrado con #109 | 47 pasan, 1 falla, 0 omitidos, 0 flaky; 10 min 59,1 s | `integrated-final.txt`, `integrated-final-results.json` |
+| Playwright final: corrección de cadena de ideas | 48 pasan, 1 falla (demo.mp4 404), 0 omitidos, 0 flaky; 20 min 55,4 s | `ideas-chain-full.txt`, `ideas-chain-full-results.json` |
+| Playwright integrado con #109, anterior a esta corrección | 47 pasan, 1 falla, 0 omitidos, 0 flaky; 10 min 59,1 s | `integrated-final.txt`, `integrated-final-results.json` |
 | Playwright sobre base #105 (histórico) | 46 pasan, 1 falla, 0 omitidos, 0 flaky; 12 min 47,5 s | `final.txt`, `final-results.json` |
-| Python final | Pasa: 120 en 84,23 s, sin warnings; app/scripts/templates/tests Python no cambiaron al integrar #109 | `pytest-final.txt` |
+| Python final repetido tras corregir la cadena | Pasa: 120 en 130,51 s, sin warnings | `pytest-ideas-chain.txt` |
 | Python, base después de #105 | Pasa: 118 | `pytest-v3.txt` |
 | FFprobe/FFmpeg bloqueados | Fallaban 2; pasan junto a 16 pruebas CLI | `preview-before.txt`, `preview-after.txt` |
 | `set` con `update` fallido/colgado, fallback, errores y timeout | Pasa | M01–M05, `motor-before.txt` |
@@ -56,7 +57,7 @@ P1: riesgo de perder trabajo, actuar sobre otra pieza o afirmar acciones inexist
 
 | Gravedad | Archivo:línea | Qué pasa / reproducción | Estado |
 |---|---|---|---|
-| P1 | `plataforma/v2/co-motor.js:90` | La auditoría introdujo una regresión al usar oficina:true: la cadena analista → estratega → guion quedaba esperando la ronda. | Revertido ese criterio a petición del usuario: solo modo cola/oficina. Nueva regresión comprueba 3 piezas en Bandeja, 4 pedidos hecho y ninguna escritura destino oficina |
+| P1 | `plataforma/v2/co-motor.js:90` | La auditoría introdujo una regresión al usar oficina:true: la cadena analista → estratega → guion quedaba esperando la ronda. | Revertido en `1559d4c` a petición del usuario: solo modo cola/oficina. Nueva regresión comprueba 3 piezas en Bandeja, 4 pedidos hecho y ninguna escritura destino oficina |
 | P1 | `plataforma/v2/co-motor.js:109,287` | Catálogo disenador frente al mapa diseno: no se crean piezas y revisión podía usar guion. | Arreglado `a2a33c1`, M08; alias antiguo conservado |
 | P1 | `plataforma/v2/co-motor.js:264–273,348` | paaB y paba colisionan; al invertir snapshot intercambiaban números de tarjeta. | Arreglado `eed446c`, M09; identidad estable durante la página |
 | P1 | `plataforma/v2/Calendario.dc.html:426` | publicado/fallido/idea se convertían en programado: se reconocían estados de piezas, no §8 de calendario. | Arreglado `c80714b`, C01 |

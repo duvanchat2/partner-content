@@ -1,0 +1,1008 @@
+{
+  "stats": {
+    "startTime": "2026-12-04T12:16:54.661Z",
+    "duration": 1255374.476,
+    "expected": 48,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "C01-calendar-contract-statuses",
+      "file": "calendar.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 25392,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C02-calendar-blocks-unsafe-permalink",
+      "file": "calendar.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 20110,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C03-calendar-opens-https-permalink",
+      "file": "calendar.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 17817,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C04-real-calendar-detail-has-no-demo-or-invented-metrics",
+      "file": "calendar.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 12266,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "V05-template-poster-does-not-request-literal-expression",
+      "file": "contracts.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 9899,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/demo.mp4",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "V01-reject-only-selected-card-persists",
+      "file": "contracts.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 13341,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "V02-api-and-browser-network-transitions",
+      "file": "contracts.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 29816,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "V03-agent-sheet-late-real-steps",
+      "file": "contracts.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 29292,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "V04-piece-content-is-text-not-html",
+      "file": "contracts.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 17719,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "ideas-chain-finishes-in-browser-and-delivers-to-inbox",
+      "file": "ideas-chain.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 25261,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M01-set-succeeds-when-update-reject",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1585,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M01-set-succeeds-when-update-hang",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1732,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M02-update-fallback-after-set-error",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1193,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M03-both-write-errors-are-visible",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1231,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M04-hung-update-times-out-after-set-error",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 909,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M05-two-hung-attempts-have-a-24-second-bound",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2754,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M06-snapshot-without-id-uses-ref",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2366,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M06-snapshot-without-id-uses-path",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 968,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M07-office-flag-keeps-analista-in-browser",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 6164,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M07-office-flag-keeps-referentes-in-browser",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 5675,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M07-office-flag-keeps-comunidad-in-browser",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4972,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M08-designer-produces-pieces-and-rewrites-with-the-same-agent",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 9697,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M09-colliding-card-ids-stay-stable-after-snapshot-reorder",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1647,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "M10-already-learned-and-no-emojis",
+      "file": "motor.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3424,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "R01-real-studio-does-not-simulate-upload",
+      "file": "reality.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 38443,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "R02-real-agent-chat-does-not-invent-progress",
+      "file": "reality.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 35566,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "R03-demo-agent-keeps-its-scripted-progress",
+      "file": "reality.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 24434,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "R04-real-agent-chat-refreshes-late-steps",
+      "file": "reality.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 37001,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "01-demo-all-screens",
+      "file": "revision.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 134160,
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 6\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   Object {\u001b[39m\n\u001b[31m+     \"status\": 404,\u001b[39m\n\u001b[31m+     \"url\": \"http://127.0.0.1:8766/demo.mp4\",\u001b[39m\n\u001b[31m+   },\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  11 |   await qa.capture('01-demo-reference');\n  12 |   expect(qa.pageErrors).toEqual([]);\n> 13 |   expect(qa.failedRequests).toEqual([]);\n     |                             ^\n  14 |   expect(qa.consoleErrors).toEqual([]);\n  15 | });\n  16 |\n    at C:\\Users\\duvan\\AppData\\Local\\Temp\\partner-content-auditoria-v3-20261203\\tests\\e2e\\revision.spec.js:13:29"
+          ],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/demo.mp4",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "02-real-empty-all-screens",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 68357,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "03-piece-lifecycle-and-stable-identity",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 25250,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "04-chat-learning-double-send-and-timeout",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 39166,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "05-late-data-all-projections",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 76054,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "06-calendar-count-updates-on-piece-snapshot",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 47146,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "07-winners-real-null-and-permalink",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 14243,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "08-brain-forget-undo-and-edit",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 55971,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "09-meta-invalid-links",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 25034,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "10-floors-expire",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 17743,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "11-webgl-recovery-and-navigation",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 43086,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "12-speed-and-renderer-budget",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 26724,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "13-mobile-all-screens",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 31429,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "15-real-approved-piece-has-no-demo-poster",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 11121,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "16-recording-write-failure-does-not-mark-done",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 18748,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "17-winners-invalid-permalink-does-not-open",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 13785,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "18-real-missing-client-does-not-show-demo",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 32070,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "19-three-materials-are-disposed-on-navigation",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 15036,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "20-rewrite-sample-failure-is-visible",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 12389,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "21-real-reference-does-not-load-demo-video",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 15465,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "14-approval-failure-is-visible-and-not-success",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 11177,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

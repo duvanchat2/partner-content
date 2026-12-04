@@ -1,0 +1,103 @@
+
+Running 49 tests using 1 worker
+
+(node:16004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16004) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 calendar.spec.js:7:1 › C01-calendar-contract-statuses (25.4s)
+  ok  2 calendar.spec.js:13:1 › C02-calendar-blocks-unsafe-permalink (20.1s)
+  ok  3 calendar.spec.js:20:1 › C03-calendar-opens-https-permalink (17.8s)
+  ok  4 calendar.spec.js:28:1 › C04-real-calendar-detail-has-no-demo-or-invented-metrics (12.3s)
+  ok  5 contracts.spec.js:3:1 › V05-template-poster-does-not-request-literal-expression (9.9s)
+  ok  6 contracts.spec.js:11:1 › V01-reject-only-selected-card-persists (13.3s)
+  ok  7 contracts.spec.js:23:1 › V02-api-and-browser-network-transitions (29.8s)
+  ok  8 contracts.spec.js:37:1 › V03-agent-sheet-late-real-steps (29.3s)
+  ok  9 contracts.spec.js:45:1 › V04-piece-content-is-text-not-html (17.7s)
+  ok 10 ideas-chain.spec.js:4:1 › ideas-chain-finishes-in-browser-and-delivers-to-inbox (25.3s)
+  ok 11 motor.spec.js:6:40 › M01-set-succeeds-when-update-reject (1.6s)
+  ok 12 motor.spec.js:6:40 › M01-set-succeeds-when-update-hang (1.7s)
+  ok 13 motor.spec.js:16:1 › M02-update-fallback-after-set-error (1.2s)
+  ok 14 motor.spec.js:23:1 › M03-both-write-errors-are-visible (1.2s)
+  ok 15 motor.spec.js:30:1 › M04-hung-update-times-out-after-set-error (909ms)
+  ok 16 motor.spec.js:43:1 › M05-two-hung-attempts-have-a-24-second-bound (2.8s)
+  ok 17 motor.spec.js:56:38 › M06-snapshot-without-id-uses-ref (2.4s)
+  ok 18 motor.spec.js:56:38 › M06-snapshot-without-id-uses-path (968ms)
+  ok 19 motor.spec.js:64:59 › M07-office-flag-keeps-analista-in-browser (6.2s)
+  ok 20 motor.spec.js:64:59 › M07-office-flag-keeps-referentes-in-browser (5.7s)
+  ok 21 motor.spec.js:64:59 › M07-office-flag-keeps-comunidad-in-browser (5.0s)
+  ok 22 motor.spec.js:75:1 › M08-designer-produces-pieces-and-rewrites-with-the-same-agent (9.7s)
+  ok 23 motor.spec.js:88:1 › M09-colliding-card-ids-stay-stable-after-snapshot-reorder (1.6s)
+  ok 24 motor.spec.js:98:1 › M10-already-learned-and-no-emojis (3.4s)
+  ok 25 reality.spec.js:3:1 › R01-real-studio-does-not-simulate-upload (38.4s)
+  ok 26 reality.spec.js:10:1 › R02-real-agent-chat-does-not-invent-progress (35.6s)
+  ok 27 reality.spec.js:23:1 › R03-demo-agent-keeps-its-scripted-progress (24.4s)
+  ok 28 reality.spec.js:30:1 › R04-real-agent-chat-refreshes-late-steps (37.0s)
+  x  29 revision.spec.js:3:1 › 01-demo-all-screens (2.2m)
+(node:16880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 30 revision.spec.js:17:1 › 02-real-empty-all-screens (1.1m)
+  ok 31 revision.spec.js:30:1 › 03-piece-lifecycle-and-stable-identity (25.3s)
+  ok 32 revision.spec.js:56:1 › 04-chat-learning-double-send-and-timeout (39.2s)
+  ok 33 revision.spec.js:71:1 › 05-late-data-all-projections (1.3m)
+  ok 34 revision.spec.js:91:1 › 06-calendar-count-updates-on-piece-snapshot (47.1s)
+  ok 35 revision.spec.js:97:1 › 07-winners-real-null-and-permalink (14.2s)
+  ok 36 revision.spec.js:110:1 › 08-brain-forget-undo-and-edit (56.0s)
+  ok 37 revision.spec.js:128:1 › 09-meta-invalid-links (25.0s)
+  ok 38 revision.spec.js:143:1 › 10-floors-expire (17.7s)
+  ok 39 revision.spec.js:151:1 › 11-webgl-recovery-and-navigation (43.1s)
+  ok 40 revision.spec.js:161:1 › 12-speed-and-renderer-budget (26.7s)
+  ok 41 revision.spec.js:178:1 › 13-mobile-all-screens (31.4s)
+  ok 42 revision.spec.js:187:1 › 15-real-approved-piece-has-no-demo-poster (11.1s)
+  ok 43 revision.spec.js:194:1 › 16-recording-write-failure-does-not-mark-done (18.7s)
+  ok 44 revision.spec.js:203:1 › 17-winners-invalid-permalink-does-not-open (13.8s)
+  ok 45 revision.spec.js:213:1 › 18-real-missing-client-does-not-show-demo (32.1s)
+  ok 46 revision.spec.js:219:1 › 19-three-materials-are-disposed-on-navigation (15.0s)
+  ok 47 revision.spec.js:232:1 › 20-rewrite-sample-failure-is-visible (12.4s)
+  ok 48 revision.spec.js:241:1 › 21-real-reference-does-not-load-demo-video (15.5s)
+  ok 49 revision.spec.js:248:1 › 14-approval-failure-is-visible-and-not-success (11.2s)
+
+
+  1) revision.spec.js:3:1 › 01-demo-all-screens ────────────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "status": 404,
+    +     "url": "http://127.0.0.1:8766/demo.mp4",
+    +   },
+    + ]
+
+      11 |   await qa.capture('01-demo-reference');
+      12 |   expect(qa.pageErrors).toEqual([]);
+    > 13 |   expect(qa.failedRequests).toEqual([]);
+         |                             ^
+      14 |   expect(qa.consoleErrors).toEqual([]);
+      15 | });
+      16 |
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\revision.spec.js:13:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revision-01-demo-all-screens\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revision-01-demo-all-screens\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revision-01-demo-all-screens\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revision-01-demo-all-screens\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    revision.spec.js:3:1 › 01-demo-all-screens ─────────────────────────────────────────────────────
+  48 passed (20.9m)
