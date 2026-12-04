@@ -106,7 +106,7 @@
     } catch (e) { return { plan: [], respuesta: null, error: true }; }
   }
 
-  var FORMATO = { guion: 'reel', carruseles: 'carrusel', historias: 'historia', diseno: 'estatica' };
+  var FORMATO = { guion: 'reel', carruseles: 'carrusel', historias: 'historia', disenador: 'estatica', diseno: 'estatica' };
   // Si el texto trae varias ideas numeradas («Idea 1…», «1.», «## 2)»), cada una es una pieza aparte
   function trozos(t) {
     t = String(t || ''); var re = /^\s*(?:[#*]+\s*)?(?:idea\s*)?(\d{1,2})\s*[.):\-–]\s*\S/gim, m, cortes = [];
@@ -252,11 +252,11 @@
     });
   }
   // Pedir cambios: el agente que hizo la pieza la rehace con la nota y vuelve a la Bandeja
-  var AUTOR = { reel: 'guion', historia: 'historias', carrusel: 'carruseles', estatica: 'diseno' };
+  var AUTOR = { reel: 'guion', historia: 'historias', carrusel: 'carruseles', estatica: 'disenador' };
   M.rehacer = async function (id, nota) {
     var x = (M.piezas || []).filter(function (p) { return p.n === id; })[0]; if (!x) throw new Error('pieza no encontrada');
     await M.marcarPieza(id, { aprobacion: 'cambios', nota: nota || '' });
-    var a = agente(AUTOR[x.formato]) || agente('guion');
+    var a = agente(AUTOR[x.formato]) || (x.formato === 'estatica' && agente('diseno')) || agente('guion');
     if (!a || !M.sample || oficina(a)) return; // sin IA en el navegador: queda en «cambios» para la ronda
     try {
       var r = await ia(prompt(a, 'Rehaz esta pieza aplicando la nota del cliente. Devuelve solo la pieza nueva.\nNota del cliente: ' + (nota || 'mejórala') + '\n\nPieza actual:\n' + (x.texto || '')));
