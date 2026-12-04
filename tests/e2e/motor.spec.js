@@ -106,3 +106,14 @@ test('M10-already-learned-and-no-emojis', async ({ page, qa }) => {
   await expect.poll(() => page.evaluate(() => window.__comp.state.dirTyping)).toBe(false);
   expect(await page.evaluate(() => window.__comp.state.chat.filter(m => m.dir).map(m => m.text).join(' '))).not.toMatch(/[\u{1F000}-\u{1FAFF}]/u);
 });
+
+test('M11-piece-text-does-not-repeat-its-title', async ({ page, qa }) => {
+  await qa.engine({ docs: { [CP]: client() } });
+  await page.evaluate(() => window.__coMotor.reply(window.__comp, 'dame 3 ideas'));
+  await expect.poll(() => page.evaluate(() => window.__coMotor.piezas.length)).toBe(3);
+  const P = await page.evaluate(() => window.__coMotor.piezas.map(p => ({ titulo: p.titulo, texto: p.texto })));
+  for (const p of P) {
+    expect(p.texto.split('\n')[0].trim()).not.toBe(p.titulo);
+    expect(p.texto).toMatch(/^Gancho para /);
+  }
+});
