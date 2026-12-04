@@ -98,3 +98,20 @@ Léelo completo antes de tocar algo:
 - Fallos encontrados leyendo el código (van en el pedido 3 de Codex):
   - el Diseñador se busca como `diseno`, pero su id es `disenador`: no llega a la Bandeja;
   - `oficina(a)` ignora `oficina: true`: Referenciador, Analizador y Community corren en el navegador sin datos reales.
+  - Codex ya arregló los dos en el PR #111 (`a2a33c1`, `7b80896`), dentro de su auditoría v3.
+
+## Re-prueba 6 (parcial, 03-12 de 22:47 a 23:02, hora de Colombia)
+El agente local paró sin escribir `INFORME-PRUEBAS-V2-6.md`. Lo que dejó en `D:\CreatorOS-pruebas\duvan\` (`capturas-v2-6/`, `datos-v2-6/`) muestra:
+
+| Punto | Resultado |
+|---|---|
+| Actualizar a 0.3.4 | ✅ `plantilla_version` pasó de 0.3.3 a 0.3.4 |
+| 2 ideas = 2 piezas | ✅ `…-1` y `…-2`, cada una con su título («Sistemas de IA…», «Herramientas reales vs. humo») |
+| Ficha del Guionista y del Analizador | ✅ muestran sus pasos (los alias funcionan) |
+| «Ver su trabajo» sin trabajo | ✅ «0/0 · Esperando encargo», sin «Terminó todo» ni «Pausar» |
+| Aviso de Instagram | ✅ dice «Chrome o Brave» |
+| Instagram por el navegador | ❌ sigue en «Conectando…» tras la ronda de las 03:09 UTC |
+| Métricas del Analizador | ❌ su paso dice «Sin dato: no llegaron cifras…»: respondió la IA del navegador (el fallo de `oficina: true`) |
+| Rondas < 20 min y actividad sin borrar | sin datos |
+
+Fallo nuevo (menor): el paso del Guionista quedó «Falta en el MD: en «A quién le hablamos»…». `hecho()` en `co-motor.js` toma la primera línea útil de la respuesta, y a veces esa línea es un aviso de datos faltantes, no lo que entregó. Va al pedido 3 de Codex.
