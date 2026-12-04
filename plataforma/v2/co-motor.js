@@ -87,7 +87,7 @@
     return (a.sys || ('Eres ' + a.n + ' del equipo de contenido.')) + '\nTrabajas solo para la marca ' + esc(c.nombre) + '. Respeta su cerebro de marca.\n\n' + ctxMarca(c) +
       '\n\n<pedido>\n' + limpia(txt) + '\n</pedido>\n\nResponde en español, corto y claro, sin asteriscos ni markdown, máximo 180 palabras.';
   }
-  function oficina(a) { return !a || a.modo === 'cola' || a.modo === 'oficina'; }
+  function oficina(a) { return !a || a.oficina === true || a.modo === 'cola' || a.modo === 'oficina'; }
 
   var RECETAS = '- Ideas o «quiero subir más contenido»: analista → estratega → guion\n- Editar un video: editor\n- Carrusel o pieza gráfica: carruseles → calidad\n- Guion: guion → calidad\n- Historias: historias\n- Programar o publicar: redes\n- Comentarios o mensajes: comunidad\n- Métricas / cómo me fue: analista → estratega\n- Repetir un ganador: estratega → carruseles → calidad';
 
