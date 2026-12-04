@@ -8,7 +8,12 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
-
+## 0.3.4 · 04-12-2026
+- **Tu equipo muestra lo que hizo:** las fichas y «Ver su trabajo» muestran los pasos reales de cada agente, sin trabajo inventado.
+- **Bandeja:** aprobar, pedir cambios y rechazar se guardan; varias ideas quedan en piezas separadas.
+- **Mi cerebro:** lo que le enseñas se guarda.
+- **Redes por el navegador:** la oficina conecta TikTok, YouTube, Instagram y Facebook leyendo tu sesión (solo lectura).
+- **Oficina más estable:** rondas con tope de tiempo y sin borrar tu actividad.
 
 ## 0.3.3 · 28-11-2026
 - **El Director arma las cadenas solo:** le escribes a él y decide qué agentes trabajan y en qué orden; al final te resume en 2–3 frases.
