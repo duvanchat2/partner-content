@@ -6,7 +6,7 @@ Base inicial: `2326f933464701e1433dc86e52fdc5ab4c1bf366` (#105); integrada con `
 
 1. No recomiendo todavía habilitar publicación autónoma para nuevos clientes: falta cerrar el contrato entre plataforma, oficina y servicio de Meta.
 2. Se reprodujeron y corrigieron fallos de enrutamiento, piezas, identidad de tarjetas, Calendario, referencias y bloqueo de vista previa.
-3. Python pasó 120 pruebas; la pasada previa de Playwright dio 46/47. Revalidación integrada en curso; el MP4 de demo está ausente.
+3. Python pasó 120 pruebas; Playwright integrado pasó 47/48 y falla únicamente por el MP4 de demo ausente.
 4. Estudio real ya no simula subidas; se conserva el chat real de #107 y se corrige su actualización con pasos tardíos.
 5. La carga menor de 3 segundos y las integraciones de Claude, extensión, ronda y VPS requieren validación en producción.
 
@@ -16,6 +16,7 @@ Datos exclusivamente sintéticos. Claude y la base están simulados; las solicit
 
 | Caso | Resultado | Evidencia en `tests/e2e/evidencia/` |
 |---|---|---|
+| Playwright final integrado con #109 | 47 pasan, 1 falla, 0 omitidos, 0 flaky; 10 min 59,1 s | `integrated-final.txt`, `integrated-final-results.json` |
 | Playwright sobre base #105 (histórico) | 46 pasan, 1 falla, 0 omitidos, 0 flaky; 12 min 47,5 s | `final.txt`, `final-results.json` |
 | Python final | Pasa: 120 en 84,23 s, sin warnings; app/scripts/templates/tests Python no cambiaron al integrar #109 | `pytest-final.txt` |
 | Python, base después de #105 | Pasa: 118 | `pytest-v3.txt` |
@@ -47,7 +48,7 @@ Datos exclusivamente sintéticos. Claude y la base están simulados; las solicit
 | Patrones de claves | 0 coincidencias en 63 archivos | `security-scan.json`; no certifica ausencia de secretos |
 | Claude, ronda, extensión y VPS reales | Supuesto | No ejecutados ni publicación real |
 
-La primera tanda UI dio 19/24. Cuatro fallos eran de producto y uno del instrumento: exigir que Babel se hubiera ejecutado. En otra tanda, el test esperaba `rechazado`, pero §8 exige `descartada`, que la aplicación guardó correctamente. Se corrigieron esas expectativas. No sumar ejecuciones de regresión como si fueran casos únicos distintos. La pasada completa anterior a integrar #109 dio 46/47; además se repitieron los dos casos M06 quitando también el id de los datos para comprobar realmente ref.id y path. Ambos pasaron. El código de producto no cambió entre esas dos ejecuciones históricas. La integración posterior conserva las mejoras de #107/#108 (enseñanza, división de ideas, estado y chat reales); requiere su propia pasada completa. La primera comprobación de Chat Agente dependía del texto animado y no detectó el defecto: se reforzó para inspeccionar los pasos demo y los mensajes Terminé; `chat-before-results.json` conserva su reproducción antes del arreglo.
+La primera tanda UI dio 19/24. Cuatro fallos eran de producto y uno del instrumento: exigir que Babel se hubiera ejecutado. En otra tanda, el test esperaba `rechazado`, pero §8 exige `descartada`, que la aplicación guardó correctamente. Se corrigieron esas expectativas. No sumar ejecuciones de regresión como si fueran casos únicos distintos. La pasada completa anterior a integrar #109 dio 46/47; además se repitieron los dos casos M06 quitando también el id de los datos para comprobar realmente ref.id y path. Ambos pasaron. El código de producto no cambió entre esas dos ejecuciones históricas. La integración posterior conserva las mejoras de #107/#108 (enseñanza, división de ideas, estado y chat reales); su pasada completa dio 47/48 con el mismo único fallo de recurso demo ausente. Los cuatro tests reales/demo de Estudio/Chat vuelven a pasar en esta suite. La primera comprobación de Chat Agente dependía del texto animado y no detectó el defecto: se reforzó para inspeccionar los pasos demo y los mensajes Terminé; `chat-before-results.json` conserva su reproducción antes del arreglo.
 
 ## 3. Tabla de fallos
 
@@ -249,21 +250,21 @@ No eliminar todos los catch vacíos indiscriminadamente: algunos protegen avisos
 
 ## 5. Velocidad
 
-Medición del caso 12, sin pytest concurrente; evidencia `tests/e2e/evidencia/performance-v3.json`. Es una observación en un contexto nuevo, no una distribución estadística ni una medición LCP. El tiempo hasta interfaz incluye el arnés de arranque.
+Medición del caso 12 sobre main integrado con #109, sin pytest concurrente; evidencia `tests/e2e/evidencia/performance-v3.json`. Es una observación en un contexto nuevo, no una distribución estadística ni una medición LCP. El tiempo hasta interfaz incluye el arnés de arranque.
 
 | Medida | Resultado local |
 |---|---:|
-| Interfaz utilizable | 4.052 ms |
-| Renderer 3D disponible | 4.107 ms |
+| Interfaz utilizable | 3.428 ms |
+| Renderer 3D disponible | 3.454 ms |
 | Babel cargado / compilaciones / duración | No / 0 / 0 ms |
-| Draw calls en el frame observado | 739 |
+| Draw calls en el frame observado | 738 |
 | Geometrías / texturas / canvases | 410 / 10 / 1 |
-| Triángulos por frame | 128.244 |
-| Ventana CDP | 3.019 ms |
-| TaskDuration / ScriptDuration en esa ventana | 950 / 923 ms |
+| Triángulos por frame | 128.076 |
+| Ventana CDP | 3.069 ms |
+| TaskDuration / ScriptDuration en esa ventana | 1.023 / 1.011 ms |
 | LayoutDuration / nuevos layouts | 0 ms / 0 |
 
-La meta <3 s **no se alcanzó**. Chromium headless con SwiftShader, fuentes omitidas, localhost y Claude simulado no representa el host de producción. No comparar estos 4,05 s con los 10–18 s del usuario como si fueran una mejora antes/después: entornos y métodos son diferentes. No se aplicó un cambio de rendimiento que permita atribuir una reducción medible.
+La meta <3 s **no se alcanzó**. Chromium headless con SwiftShader, fuentes omitidas, localhost y Claude simulado no representa el host de producción. No comparar estos 3,43 s con los 10–18 s del usuario como si fueran una mejora antes/después: entornos y métodos son diferentes. La ejecución previa sobre base #105 midió 4.052/4.107 ms (`performance-base105.json`). No se aplicó un cambio de rendimiento que permita atribuir esta diferencia a una optimización; son observaciones individuales sujetas a variación.
 
 Hallazgo: support.js:842 evalúa lógica .dc.html directamente; ensureBabel:1176 solo se usa para kind=jsx:1200–1211. Se observaron cero transformaciones en el arranque, por lo que no hay evidencia de que Babel explique los 10–18 s reportados. La recomendación general de [precompilar Babel](https://babeljs.io/docs/babel-standalone) aplica cuando está efectivamente en esa ruta.
 
