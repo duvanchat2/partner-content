@@ -8,6 +8,9 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.6 · 04-12-2026
+- **Publicar por el navegador (con tu permiso):** mientras llega la conexión oficial, tu oficina publica lo que apruebes a la hora del Calendario, usando tu sesión abierta. Máximo 2 por red al día. Si no puede subir el archivo, la deja lista y solo tocas Publicar.
+
 ## 0.3.5 · 04-12-2026
 - **La oficina trabaja sola:** al instalar o actualizar se aprueban una sola vez los permisos de la ronda (lista cerrada), y las rondas ya no piden aprobación.
 
