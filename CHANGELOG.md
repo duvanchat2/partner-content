@@ -8,6 +8,9 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.5 · 04-12-2026
+- **La oficina trabaja sola:** al instalar o actualizar se aprueban una sola vez los permisos de la ronda (lista cerrada), y las rondas ya no piden aprobación.
+
 ## 0.3.4 · 04-12-2026
 - **Tu equipo muestra lo que hizo:** las fichas y «Ver su trabajo» muestran los pasos reales de cada agente, sin trabajo inventado.
 - **Bandeja:** aprobar, pedir cambios y rechazar se guardan; varias ideas quedan en piezas separadas.
