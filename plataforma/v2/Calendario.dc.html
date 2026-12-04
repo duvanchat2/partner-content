@@ -496,7 +496,10 @@ class Component extends DCLogic {
   }
   openUrl(id) {
     const p = this.state.pieces.find(x => x.id === id); if (!p) return;
-    if (p.url) { window.open(p.url, '_blank', 'noopener'); return; }
+    if (p.url) {
+      try { const u = new URL(p.url); if (u.protocol === 'https:' && !u.username && !u.password) { window.open(u.href, '_blank', 'noopener,noreferrer'); return; } } catch (_) {}
+      this.toast('open_in_new', '#FFFFFF', 'Esta publicación todavía no tiene un enlace válido.'); return;
+    }
     this.toast('open_in_new', '#FFFFFF', 'En tu plataforma, esto abre tu publicación en ' + NETS[p.net].name);
   }
   moveTo(id, date, h) {
