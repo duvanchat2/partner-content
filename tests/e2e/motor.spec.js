@@ -61,12 +61,15 @@ for (const shape of ['ref', 'path']) test(`M06-snapshot-without-id-uses-${shape}
   expect(await page.evaluate(() => window.__qa.writes.at(-1).path)).toBe(CP + '/piezas/p1');
 });
 
-for (const id of ['analista', 'referentes', 'comunidad']) test(`M07-office-flag-routes-${id}-to-queue`, async ({ page, qa }) => {
+for (const id of ['analista', 'referentes', 'comunidad']) test(`M07-office-flag-keeps-${id}-in-browser`, async ({ page, qa }) => {
   const c = client(); c.equipo = catalog;
   await qa.engine({ docs: { [CP]: c } });
   await page.evaluate(id => { window.__qa.setPlan([{ agente: id, instruccion: 'Revisa los datos de prueba' }]); window.__coMotor.reply(window.__comp, 'Revisa mi cuenta'); }, id);
-  await expect.poll(() => page.evaluate(([cp, id]) => Object.entries(window.__qa.data).some(([path, value]) => path.startsWith(cp + '/pedidos/') && value.agente === id && value.destino === 'oficina' && value.estado === 'nuevo'), [CP, id])).toBe(true);
-  expect(await page.evaluate(() => window.__qa.samples.length)).toBe(1);
+  await expect.poll(() => page.evaluate(cp => Object.entries(window.__qa.data)
+    .filter(([path]) => path.startsWith(cp + '/pedidos/'))
+    .map(([, value]) => [value.agente, value.estado]), CP)).toEqual([[id, 'hecho'], ['director', 'hecho']]);
+  expect(await page.evaluate(cp => window.__qa.writes.some(w =>
+    w.path.startsWith(cp + '/pedidos/') && w.value?.destino === 'oficina'), CP)).toBe(false);
 });
 
 test('M08-designer-produces-pieces-and-rewrites-with-the-same-agent', async ({ page, qa }) => {

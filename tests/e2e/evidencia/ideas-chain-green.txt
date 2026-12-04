@@ -1,0 +1,24 @@
+
+Running 15 tests using 1 worker
+
+(node:18456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 ideas-chain.spec.js:4:1 › ideas-chain-finishes-in-browser-and-delivers-to-inbox (55.9s)
+  ok  2 motor.spec.js:6:40 › M01-set-succeeds-when-update-reject (3.3s)
+  ok  3 motor.spec.js:6:40 › M01-set-succeeds-when-update-hang (2.3s)
+  ok  4 motor.spec.js:16:1 › M02-update-fallback-after-set-error (2.2s)
+  ok  5 motor.spec.js:23:1 › M03-both-write-errors-are-visible (3.2s)
+  ok  6 motor.spec.js:30:1 › M04-hung-update-times-out-after-set-error (23.9s)
+  ok  7 motor.spec.js:43:1 › M05-two-hung-attempts-have-a-24-second-bound (2.5s)
+  ok  8 motor.spec.js:56:38 › M06-snapshot-without-id-uses-ref (3.0s)
+  ok  9 motor.spec.js:56:38 › M06-snapshot-without-id-uses-path (3.4s)
+  ok 10 motor.spec.js:64:59 › M07-office-flag-keeps-analista-in-browser (2.0s)
+  ok 11 motor.spec.js:64:59 › M07-office-flag-keeps-referentes-in-browser (3.4s)
+  ok 12 motor.spec.js:64:59 › M07-office-flag-keeps-comunidad-in-browser (17.1s)
+  ok 13 motor.spec.js:75:1 › M08-designer-produces-pieces-and-rewrites-with-the-same-agent (3.3s)
+  ok 14 motor.spec.js:88:1 › M09-colliding-card-ids-stay-stable-after-snapshot-reorder (5.3s)
+  ok 15 motor.spec.js:98:1 › M10-already-learned-and-no-emojis (2.7s)
+
+  15 passed (2.7m)

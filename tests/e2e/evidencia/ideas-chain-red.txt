@@ -1,0 +1,61 @@
+
+Running 1 test using 1 worker
+
+(node:33532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 ideas-chain.spec.js:4:1 › ideas-chain-finishes-in-browser-and-delivers-to-inbox (29.4s)
+
+
+  1) ideas-chain.spec.js:4:1 › ideas-chain-finishes-in-browser-and-delivers-to-inbox ───────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 13
+    + Received  +  1
+
+      Array [
+        Array [
+          "analista",
+    -     "hecho",
+    -   ],
+    -   Array [
+    -     "estratega",
+    -     "hecho",
+    -   ],
+    -   Array [
+    -     "guion",
+    -     "hecho",
+    -   ],
+    -   Array [
+    -     "director",
+    -     "hecho",
+    +     "nuevo",
+        ],
+      ]
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      12 |   ]));
+      13 |   await qa.send('dame 3 ideas');
+    > 14 |   await expect.poll(() => page.evaluate(cp => Object.entries(window.__qa.data)
+         |   ^
+      15 |     .filter(([path]) => path.startsWith(cp + '/pedidos/'))
+      16 |     .map(([, pedido]) => [pedido.agente, pedido.estado]), CP))
+      17 |     .toEqual([['analista', 'hecho'], ['estratega', 'hecho'], ['guion', 'hecho'], ['director', 'hecho']]);
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\ideas-chain.spec.js:14:3
+
+    Error Context: test-results\ideas-chain-ideas-chain-fi-8d677-owser-and-delivers-to-inbox\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\ideas-chain-ideas-chain-fi-8d677-owser-and-delivers-to-inbox\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\ideas-chain-ideas-chain-fi-8d677-owser-and-delivers-to-inbox\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    ideas-chain.spec.js:4:1 › ideas-chain-finishes-in-browser-and-delivers-to-inbox ────────────────

@@ -1,0 +1,34 @@
+{
+  "stats": {
+    "startTime": "2026-12-04T12:12:07.530Z",
+    "duration": 44433.266,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "ideas-chain-finishes-in-browser-and-delivers-to-inbox",
+      "file": "ideas-chain.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 29416,
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 13\u001b[39m\n\u001b[31m+ Received  +  1\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    Array [\u001b[22m\n\u001b[2m      \"analista\",\u001b[22m\n\u001b[32m-     \"hecho\",\u001b[39m\n\u001b[32m-   ],\u001b[39m\n\u001b[32m-   Array [\u001b[39m\n\u001b[32m-     \"estratega\",\u001b[39m\n\u001b[32m-     \"hecho\",\u001b[39m\n\u001b[32m-   ],\u001b[39m\n\u001b[32m-   Array [\u001b[39m\n\u001b[32m-     \"guion\",\u001b[39m\n\u001b[32m-     \"hecho\",\u001b[39m\n\u001b[32m-   ],\u001b[39m\n\u001b[32m-   Array [\u001b[39m\n\u001b[32m-     \"director\",\u001b[39m\n\u001b[32m-     \"hecho\",\u001b[39m\n\u001b[31m+     \"nuevo\",\u001b[39m\n\u001b[2m    ],\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall Log:\n- Timeout 10000ms exceeded while waiting on the predicate\n\n  12 |   ]));\n  13 |   await qa.send('dame 3 ideas');\n> 14 |   await expect.poll(() => page.evaluate(cp => Object.entries(window.__qa.data)\n     |   ^\n  15 |     .filter(([path]) => path.startsWith(cp + '/pedidos/'))\n  16 |     .map(([, pedido]) => [pedido.agente, pedido.estado]), CP))\n  17 |     .toEqual([['analista', 'hecho'], ['estratega', 'hecho'], ['guion', 'hecho'], ['director', 'hecho']]);\n    at C:\\Users\\duvan\\AppData\\Local\\Temp\\partner-content-auditoria-v3-20261203\\tests\\e2e\\ideas-chain.spec.js:14:3"
+          ],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
