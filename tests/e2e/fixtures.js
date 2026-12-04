@@ -10,17 +10,23 @@ const client = () => ({ nombre: 'Marca de prueba', md: 'Marca sintética de form
 function mockClaude({ docs, delay, sampleMode }) {
   localStorage.setItem('co-guia-v2', '1');
   const clone = x => JSON.parse(JSON.stringify(x));
-  const data = clone(docs), subscriptions = new Map(), writes = [], samples = [];
-  let reverse = false, failure = null, mode = sampleMode || 'normal';
+  const data = clone(docs), subscriptions = new Map(), writes = [], samples = [], attempts = [];
+  let reverse = false, failure = null, mode = sampleMode || 'normal', shape = 'id', planOverride = null;
+  const operationModes = {};
+  async function operation(op, p) {
+    attempts.push({ op, path: p });
+    if (operationModes[op] === 'hang') await new Promise(() => {});
+    if (operationModes[op] === 'reject' || failure === p || failure === '*') throw new Error('SIMULATED_WRITE_DENIED');
+  }
   const snap = p => ({ docs: Object.keys(data).filter(k => k.startsWith(p + '/') && !k.slice(p.length + 1).includes('/'))
-    .sort().map(k => ({ id: k.split('/').pop(), data: () => clone(data[k]) })) });
+    .sort().map(k => ({ ...(shape === 'ref' ? { ref: { id: k.split('/').pop() } } : shape === 'path' ? { path: k } : { id: k.split('/').pop() }), data: () => clone(data[k]) })) });
   function emit(p) { const s = snap(p); if (reverse) s.docs.reverse(); for (const fn of subscriptions.get(p) || []) fn(s); }
   const notify = p => setTimeout(() => emit(p.slice(0, p.lastIndexOf('/'))), 0);
   const db = {
     collection(p) { return { onSnapshot(fn) { if (!subscriptions.has(p)) subscriptions.set(p, new Set()); subscriptions.get(p).add(fn); const t = setTimeout(() => { if (subscriptions.get(p).has(fn)) fn(snap(p)); }, delay || 0); return () => { clearTimeout(t); subscriptions.get(p).delete(fn); }; } }; },
     doc(p) { return {
-      async set(v) { if (failure === p || failure === '*') throw new Error('SIMULATED_WRITE_DENIED'); data[p] = clone(v); writes.push({ op: 'set', path: p, value: clone(v) }); notify(p); },
-      async update(v) { if (failure === p || failure === '*') throw new Error('SIMULATED_WRITE_DENIED'); if (!data[p]) throw new Error('SIMULATED_NOT_FOUND'); data[p] = { ...data[p], ...clone(v) }; writes.push({ op: 'update', path: p, value: clone(v) }); notify(p); },
+      async set(v) { await operation('set', p); data[p] = clone(v); writes.push({ op: 'set', path: p, value: clone(v) }); notify(p); },
+      async update(v) { await operation('update', p); if (!data[p]) throw new Error('SIMULATED_NOT_FOUND'); data[p] = { ...data[p], ...clone(v) }; writes.push({ op: 'update', path: p, value: clone(v) }); notify(p); },
       async delete() { delete data[p]; writes.push({ op: 'delete', path: p }); notify(p); },
       async get() { return { id: p.split('/').pop(), exists: !!data[p], data: () => data[p] && clone(data[p]) }; },
     }; },
@@ -29,14 +35,24 @@ function mockClaude({ docs, delay, sampleMode }) {
     samples.push(prompt);
     if (mode === 'hang') return new Promise(() => {});
     if (mode === 'reject') throw new Error('SIMULATED_SAMPLE_FAILURE');
-    if (prompt.includes('agente de aprendizaje')) return { text: 'No usar emojis.' };
-    if (prompt.includes('Responde SOLO JSON')) return { text: JSON.stringify(/<pedido>\s*no uses emojis\s*<\/pedido>/.test(prompt) ? { plan: [], respuesta: 'Entendido' } : { plan: [{ agente: 'guion', instruccion: 'Escribe tres ideas' }], aviso: 'Preparando las ideas' }) };
+    if (prompt.includes('agente de aprendizaje')) return { text: mode === 'already' ? 'YA: No usar emojis.' : 'No usar emojis.' };
+    if (prompt.includes('Responde SOLO JSON')) return { text: JSON.stringify(/<pedido>\s*no uses emojis\s*<\/pedido>/.test(prompt) ? { plan: [], respuesta: 'Entendido' } : { plan: planOverride || [{ agente: 'guion', instruccion: 'Escribe tres ideas' }], aviso: 'Preparando las ideas 😄' }) };
     if (prompt.includes('Rehaz esta pieza')) return { text: 'Idea revisada para formación\nGancho revisado.\nDesarrollo claro.\nCierre revisado.' };
-    if (prompt.startsWith('Eres Director')) return { text: 'Las ideas están en tu Bandeja para revisar.' };
+    if (prompt.startsWith('Eres Director') || prompt.startsWith('Eres el Director de operaciones')) return { text: 'Las ideas están en tu Bandeja para revisar. 😄' };
     return { text: '1. Formación práctica\nGancho para aprender una habilidad.\nDesarrollo y cierre propios.\n\n2. Taller creativo\nGancho para crear un proyecto.\nDesarrollo y cierre propios.\n\n3. Aprendizaje compartido\nGancho para estudiar en equipo.\nDesarrollo y cierre propios.' };
   }
   window.claude = { use: async name => name === 'db' ? db : name === 'sample' ? sample : null };
-  window.__qa = { data, writes, samples, put(p, v) { data[p] = clone(v); notify(p); }, reorder() { reverse = !reverse; for (const p of subscriptions.keys()) emit(p); }, fail(p) { failure = p; }, sampleMode(v) { mode = v; }, subscriptions };
+  window.__qa = { data, writes, samples, attempts, put(p, v) { data[p] = clone(v); notify(p); }, reorder() { reverse = !reverse; for (const p of subscriptions.keys()) emit(p); }, fail(p) { failure = p; }, sampleMode(v) { mode = v; }, operationMode(op, value) { operationModes[op] = value; }, setPlan(value) { planOverride = value; }, snapshotShape(value) { shape = value; for (const p of subscriptions.keys()) emit(p); }, subscriptions };
+}
+function measureBabel() {
+  window.__qaPerf = { babel: [] };
+  let babel;
+  Object.defineProperty(window, 'Babel', { configurable: true, get: () => babel, set(value) {
+    babel = value; let transform = value.transform;
+    Object.defineProperty(value, 'transform', { configurable: true, enumerable: true, set(fn) { transform = fn; }, get() {
+      return function (...args) { const start = performance.now(); try { return transform.apply(this, args); } finally { window.__qaPerf.babel.push({ filename: args[1]?.filename || '', ms: performance.now() - start, chars: args[0]?.length || 0 }); } };
+    } });
+  } });
 }
 const test = base.extend({
   qa: async ({ page }, use, info) => {
@@ -69,7 +85,19 @@ const test = base.extend({
     });
     const qa = {
       consoleErrors, pageErrors, external,
+      async engine({ docs = { [CP]: client() }, sampleMode = 'normal' } = {}) {
+        await page.route('**/qa-engine.html', route => route.fulfill({ contentType: 'text/html', body: '<meta name="creator-os:cid" content="cliente-test"><pre id="state"></pre>' }));
+        await page.goto('/qa-engine.html'); await page.evaluate(mockClaude, { docs, sampleMode });
+        await page.addScriptTag({ path: path.join(__dirname, '../../plataforma/v2/co-motor.js') });
+        await page.waitForFunction(() => window.__coMotor?.ok);
+        await page.evaluate(() => {
+          window.__avisos = []; window.addEventListener('co-aviso', e => window.__avisos.push(e.detail.texto));
+          window.__comp = { state: { chat: [], floors: {} }, setState(next) { Object.assign(this.state, typeof next === 'function' ? next(this.state) : next); document.querySelector('#state').textContent = JSON.stringify(this.state, null, 2); }, addMsg(m) { this.state.chat.push(m); this.setState({}); }, walk() {} };
+          window.__coMotor.attach(window.__comp);
+        });
+      },
       async boot({ real = true, docs = { [CP]: client() }, delay = 0, sampleMode = 'normal' } = {}) {
+        await page.addInitScript(measureBabel);
         await page.addInitScript(mockClaude, { docs, delay, sampleMode });
         if (real) await page.route('**/Creator%20OS%20v2.dc.html', async route => {
           const response = await route.fetch();
