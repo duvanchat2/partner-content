@@ -1,0 +1,4486 @@
+
+Running 1 test using 1 worker
+
+(node:5896) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5896) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 reality.spec.js:10:1 › R02-real-agent-chat-does-not-invent-progress (49.4s)
+
+
+  1) reality.spec.js:10:1 › R02-real-agent-chat-does-not-invent-progress ───────────────────────────
+
+    Error: expect(locator).not.toContainText(expected) failed
+
+    Locator: locator('body')
+    Expected substring: not "Leer los temas que pegaron"
+    Received string: "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          3/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Escribir el guion del reel
+                  Haciendo ahora…
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Falta
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «escribir el guion del reel».
+
+
+
+
+
+
+
+
+
+              Escribir el guion del reel…
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "soft not toContainText" with timeout 10000ms
+      - waiting for locator('body')
+        4 × locator resolved to <body>…</body>
+          - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          2/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+
+
+
+
+                  Elegir las 3 mejores
+                  Haciendo ahora…
+
+
+
+
+
+
+
+
+
+                  Escribir el guion del reel
+                  Falta
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Falta
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+              forum
+
+
+                    Quiero ideas
+
+                    Edita mi video
+
+                    ¿Mi mejor video?
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+
+                        Pensando…expand_more
+
+
+                        Me quedo con las que empiezan con una pregunta que la gente sí se hace.
+
+
+
+
+
+
+
+
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          3/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Escribir el guion del reel
+                  Haciendo ahora…
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Falta
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+
+                        Pensando…expand_more
+
+
+                        Me quedo con las que empiezan con una pregunta que la gente sí se hace.
+
+
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+
+                        Pensando…expand_more
+
+
+                        Gancho: «¿Duele el blanqueamiento?». Respuesta corta y cierre invitando a agendar.
+
+
+
+
+
+
+
+
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          3/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Escribir el guion del reel
+                  Haciendo ahora…
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Falta
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir la
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+
+                        Pensando…expand_more
+
+
+                        Gancho: «¿Duele el blanqueamiento?». Respuesta corta y cierre invitando a agendar.
+
+
+
+
+
+
+
+
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        2 × locator resolved to <body>…</body>
+          - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          3/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Escribir el guion del reel
+                  Haciendo ahora…
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Falta
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+
+                        Pensando…expand_more
+
+
+                        Gancho: «¿Duele el blanqueamiento?». Respuesta corta y cierre invitando a agendar.
+
+
+
+
+
+
+
+
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          3/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Escribir el guion del reel
+                  Haciendo ahora…
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Falta
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «escribir el gu
+
+
+
+
+
+
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          3/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Escribir el guion del reel
+                  Haciendo ahora…
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Falta
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «escribir el guion del reel».
+
+
+
+
+
+
+
+
+
+              Escribir el guion del reel…
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+
+
+      14 |   await expect(page.locator('[data-sc-name="Chat Agente"] .sc-placeholder')).toHaveCount(0);
+      15 |   await page.waitForTimeout(1500);
+    > 16 |   await expect.soft(page.locator('body')).not.toContainText('Leer los temas que pegaron');
+         |                                               ^
+      17 |   await page.clock.install(); await page.clock.fastForward(180000);
+      18 |   await expect.soft(page.locator('body')).not.toContainText('Terminé:');
+      19 |   await expect(page.locator('body')).not.toContainText('Ya está en tu Bandeja');
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\reality.spec.js:16:47
+
+    Error: expect(locator).not.toContainText(expected) failed
+
+    Locator: locator('body')
+    Expected substring: not "Terminé:"
+    Received string: "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          4/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+                  check
+
+
+
+                  Escribir el guion del reel
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Haciendo ahora…
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «escribir el guion del reel».
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Escribir el guion del reel
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «pasarlo a producción».
+
+
+
+
+
+
+
+
+
+              Pasarlo a Producción…
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "soft not toContainText" with timeout 10000ms
+      - waiting for locator('body')
+        5 × locator resolved to <body>…</body>
+          - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          4/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+                  check
+
+
+
+                  Escribir el guion del reel
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Haciendo ahora…
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «escribir el guion del reel».
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Escribir el guion del reel
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+
+                        Pensando…expand_more
+
+
+                        Le dejo el guion y las tomas que necesita.
+
+
+
+
+
+
+
+
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          4/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+                  check
+
+
+
+                  Escribir el guion del reel
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Haciendo ahora…
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «escribir el guion del reel».
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Escribir el guion del reel
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «pasarlo a producción
+
+
+
+
+
+
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          4/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+                  check
+
+
+
+                  Escribir el guion del reel
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Haciendo ahora…
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «escribir el guion del reel».
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Escribir el guion del reel
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «pasarlo a producción».
+
+
+
+
+
+
+
+
+
+              Pasarlo a Producción…
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+
+
+      16 |   await expect.soft(page.locator('body')).not.toContainText('Leer los temas que pegaron');
+      17 |   await page.clock.install(); await page.clock.fastForward(180000);
+    > 18 |   await expect.soft(page.locator('body')).not.toContainText('Terminé:');
+         |                                               ^
+      19 |   await expect(page.locator('body')).not.toContainText('Ya está en tu Bandeja');
+      20 | });
+      21 |
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\reality.spec.js:18:47
+
+    Error Context: test-results\reality-R02-real-agent-chat-does-not-invent-progress\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\reality-R02-real-agent-chat-does-not-invent-progress\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\reality-R02-real-agent-chat-does-not-invent-progress\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    reality.spec.js:10:1 › R02-real-agent-chat-does-not-invent-progress ────────────────────────────

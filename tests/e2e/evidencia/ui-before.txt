@@ -1,0 +1,249 @@
+
+Running 24 tests using 1 worker
+
+node : (node:7320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+En línea: 2 Carácter: 1
++ node node_modules/@playwright/test/cli.js test revision.spec.js calen ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:7320) War... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   1 calendar.spec.js:7:1 › C01-calendar-contract-statuses (42.7s)
+(node:8168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8168) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   2 calendar.spec.js:13:1 › C02-calendar-blocks-unsafe-permalink (32.2s)
+(node:32548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  3 calendar.spec.js:20:1 › C03-calendar-opens-https-permalink (37.6s)
+  x   4 revision.spec.js:3:1 › 01-demo-all-screens (1.7m)
+(node:37964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  5 revision.spec.js:16:1 › 02-real-empty-all-screens (1.6m)
+  ok  6 revision.spec.js:29:1 › 03-piece-lifecycle-and-stable-identity (31.3s)
+  ok  7 revision.spec.js:55:1 › 04-chat-learning-double-send-and-timeout (55.2s)
+  ok  8 revision.spec.js:70:1 › 05-late-data-all-projections (1.8m)
+  ok  9 revision.spec.js:90:1 › 06-calendar-count-updates-on-piece-snapshot (26.8s)
+  ok 10 revision.spec.js:96:1 › 07-winners-real-null-and-permalink (33.1s)
+  ok 11 revision.spec.js:109:1 › 08-brain-forget-undo-and-edit (1.5m)
+  ok 12 revision.spec.js:127:1 › 09-meta-invalid-links (40.8s)
+  ok 13 revision.spec.js:142:1 › 10-floors-expire (30.3s)
+  ok 14 revision.spec.js:150:1 › 11-webgl-recovery-and-navigation (42.2s)
+  x  15 revision.spec.js:160:1 › 12-speed-and-renderer-budget (35.9s)
+(node:7948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 16 revision.spec.js:177:1 › 13-mobile-all-screens (31.8s)
+  ok 17 revision.spec.js:186:1 › 15-real-approved-piece-has-no-demo-poster (14.1s)
+  ok 18 revision.spec.js:193:1 › 16-recording-write-failure-does-not-mark-done (12.1s)
+  ok 19 revision.spec.js:202:1 › 17-winners-invalid-permalink-does-not-open (16.7s)
+  ok 20 revision.spec.js:212:1 › 18-real-missing-client-does-not-show-demo (16.7s)
+  ok 21 revision.spec.js:218:1 › 19-three-materials-are-disposed-on-navigation (12.1s)
+  ok 22 revision.spec.js:231:1 › 20-rewrite-sample-failure-is-visible (14.3s)
+  x  23 revision.spec.js:240:1 › 21-real-reference-does-not-load-demo-video (25.2s)
+(node:18580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18580) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 24 revision.spec.js:247:1 › 14-approval-failure-is-visible-and-not-success (30.0s)
+
+
+  1) calendar.spec.js:7:1 › C01-calendar-contract-statuses ─────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-thumb="c0"]').first()
+    Timeout: 10000ms
+    - Expected substring  -  1
+    + Received string     + 12
+
+    - Publicado
+    +
+    +
+    +
+    +
+    +
+    +                 10:00 am
+    +                 photo_cameraReel
+    +                 Programado
+    +
+    +
+    +
+    +
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for locator('[data-thumb="c0"]').first()
+        13 × locator resolved to <div tabindex="0" class="scp1" role="button" data-thumb="c0" data-dc-tpl="81" title="Agenda 0, jueves 10:00 am" aria-label="Agenda 0, jueves 10:00 am">…</div>
+           - unexpected value "
+
+
+
+
+                    10:00 am
+                    photo_cameraReel
+                    Programado
+
+
+
+                "
+
+
+       8 |   await calendar(page, qa, ['publicado', 'fallido', 'idea', 'programado'].map(estado => ({ estado })));
+       9 |   for (const [id, label] of ['Publicado', 'No se pudo', 'Idea', 'Programado'].entries()) {
+    > 10 |     await expect(page.locator(`[data-thumb="c${id}"]`).first()).toContainText(label);
+         |                                                                 ^
+      11 |   }
+      12 | });
+      13 | test('C02-calendar-blocks-unsafe-permalink', async ({ page, qa }) => {
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\calendar.spec.js:10:65
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\calendar-C01-calendar-contract-statuses\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\calendar-C01-calendar-contract-statuses\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\calendar-C01-calendar-contract-statuses\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\calendar-C01-calendar-contract-statuses\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) calendar.spec.js:13:1 › C02-calendar-blocks-unsafe-permalink ──────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "javascript:alert(1)",
+    + ]
+
+      16 |   await page.locator('[data-thumb="c0"]').first().click();
+      17 |   await page.getByRole('button', { name: /Ver en Instagram/ }).last().click();
+    > 18 |   expect(await page.evaluate(() => window.__opened)).toEqual([]);
+         |                                                      ^
+      19 | });
+      20 | test('C03-calendar-opens-https-permalink', async ({ page, qa }) => {
+      21 |   await calendar(page, qa, [{ estado: 'publicada', permalink: 'https://www.instagram.com/p/synthetic/' }]);
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\calendar.spec.js:18:54
+
+    Error Context: test-results\calendar-C02-calendar-blocks-unsafe-permalink\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\calendar-C02-calendar-blocks-unsafe-permalink\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\calendar-C02-calendar-blocks-unsafe-permalink\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) revision.spec.js:3:1 › 01-demo-all-screens ────────────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "Failed to load resource: the server responded with a status of 404 (File not found)",
+    +   "Failed to load resource: the server responded with a status of 404 (File not found)",
+    + ]
+
+      11 |   await qa.capture('01-demo-reference');
+      12 |   expect(qa.pageErrors).toEqual([]);
+    > 13 |   expect(qa.consoleErrors).toEqual([]);
+         |                            ^
+      14 | });
+      15 |
+      16 | test('02-real-empty-all-screens', async ({ page, qa }) => {
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\revision.spec.js:13:28
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revision-01-demo-all-screens\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revision-01-demo-all-screens\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revision-01-demo-all-screens\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revision-01-demo-all-screens\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) revision.spec.js:160:1 › 12-speed-and-renderer-budget ─────────────────────────────────────────
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      166 |   const renderer = await page.evaluate(() => { const h = window.__coMotor.comps[0].h3d; return { memory: h.r.info.memory, render: h.r.info.render, canvases: document.querySelectorAll('canvas').length }; });
+      167 |   const babel = await page.evaluate(() => window.__qaPerf.babel);
+    > 168 |   expect(babel.length).toBeGreaterThan(0);
+          |                        ^
+      169 |   const perf = { usableMs: usable, threeMs: three, babel, babelMs: babel.reduce((n, x) => n + x.ms, 0), before, after, renderer, environment: 'headless Chromium; SwiftShader; fonts omitted; localhost; mock Claude' };
+      170 |   require('node:fs').writeFileSync(require('node:path').join(__dirname, 'evidencia/performance-v3.json'), JSON.stringify(perf, null, 2));
+      171 |   await info.attach('performance', { body: JSON.stringify(perf, null, 2), contentType: 'application/json' });
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\revision.spec.js:168:24
+
+    Error Context: test-results\revision-12-speed-and-renderer-budget\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revision-12-speed-and-renderer-budget\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revision-12-speed-and-renderer-budget\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) revision.spec.js:240:1 › 21-real-reference-does-not-load-demo-video ───────────────────────────
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /demo\.mp4/
+    Received string:      "demo.mp4"
+
+      242 |   await qa.go('porhacer'); await page.getByRole('button', { name: /^Ver la referencia:/ }).first().click();
+      243 |   await expect(page.locator('video').last()).toBeVisible(); await page.waitForTimeout(500);
+    > 244 |   expect((await page.locator('video').last().getAttribute('src')) || '').not.toMatch(/demo\.mp4/);
+          |                                                                              ^
+      245 | });
+      246 |
+      247 | test('14-approval-failure-is-visible-and-not-success', async ({ page, qa }) => {
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\revision.spec.js:244:78
+
+    Error Context: test-results\revision-21-real-reference-does-not-load-demo-video\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revision-21-real-reference-does-not-load-demo-video\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revision-21-real-reference-does-not-load-demo-video\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    calendar.spec.js:7:1 › C01-calendar-contract-statuses ──────────────────────────────────────────
+    calendar.spec.js:13:1 › C02-calendar-blocks-unsafe-permalink ───────────────────────────────────
+    revision.spec.js:3:1 › 01-demo-all-screens ─────────────────────────────────────────────────────
+    revision.spec.js:160:1 › 12-speed-and-renderer-budget ──────────────────────────────────────────
+    revision.spec.js:240:1 › 21-real-reference-does-not-load-demo-video ────────────────────────────
+  19 passed (17.1m)

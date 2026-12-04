@@ -1,0 +1,26 @@
+FF                                                                       [100%]
+================================== FAILURES ===================================
+_______ test_preview_stalled_process_has_bound_and_domain_error[probe] ________
+tests\test_vista_previa_timeout.py:23: in test_preview_stalled_process_has_bound_and_domain_error
+    vista_previa.sondear(Path("synthetic.mp4"))
+app\render\vista_previa.py:40: in sondear
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries",
+tests\test_vista_previa_timeout.py:17: in stalled
+    assert 0 < kwargs.get("timeout", 0) <= 1800
+E   AssertionError: assert 0 < 0
+E    +  where 0 = <built-in method get of dict object at 0x0000020721A95C00>('timeout', 0)
+E    +    where <built-in method get of dict object at 0x0000020721A95C00> = {'capture_output': True, 'text': True}.get
+_______ test_preview_stalled_process_has_bound_and_domain_error[encode] _______
+tests\test_vista_previa_timeout.py:25: in test_preview_stalled_process_has_bound_and_domain_error
+    vista_previa.generar(Path("synthetic.mp4"), tmp_path / "preview.mp4")
+app\render\vista_previa.py:72: in generar
+    r = subprocess.run(cmd, capture_output=True, text=True)
+tests\test_vista_previa_timeout.py:17: in stalled
+    assert 0 < kwargs.get("timeout", 0) <= 1800
+E   AssertionError: assert 0 < 0
+E    +  where 0 = <built-in method get of dict object at 0x0000020721A9F5C0>('timeout', 0)
+E    +    where <built-in method get of dict object at 0x0000020721A9F5C0> = {'capture_output': True, 'text': True}.get
+=========================== short test summary info ===========================
+FAILED tests/test_vista_previa_timeout.py::test_preview_stalled_process_has_bound_and_domain_error[probe]
+FAILED tests/test_vista_previa_timeout.py::test_preview_stalled_process_has_bound_and_domain_error[encode]
+2 failed in 2.80s

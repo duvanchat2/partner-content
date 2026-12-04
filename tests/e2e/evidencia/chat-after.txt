@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:8548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8548) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 reality.spec.js:10:1 › R02-real-agent-chat-does-not-invent-progress (28.0s)
+  ok 2 reality.spec.js:23:1 › R03-demo-agent-keeps-its-scripted-progress (16.8s)
+
+  2 passed (49.9s)

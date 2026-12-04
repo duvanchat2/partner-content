@@ -1,0 +1,93 @@
+
+Running 5 tests using 1 worker
+
+(node:29320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 contracts.spec.js:3:1 › V05-template-poster-does-not-request-literal-expression (1.1m)
+(node:31300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 contracts.spec.js:9:1 › V01-reject-only-selected-card-persists (31.3s)
+(node:41524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:41524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 3 contracts.spec.js:21:1 › V02-api-and-browser-network-transitions (19.7s)
+  ok 4 contracts.spec.js:35:1 › V03-agent-sheet-late-real-steps (14.3s)
+  ok 5 contracts.spec.js:43:1 › V04-piece-content-is-text-not-html (11.4s)
+
+
+  1) contracts.spec.js:3:1 › V05-template-poster-does-not-request-literal-expression ───────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "status": 404,
+    +     "url": "http://127.0.0.1:8766/%7B%7B%20refV.poster%20%7D%7D",
+    +   },
+    + ]
+
+      4 |   await qa.boot({ real: false });
+      5 |   await page.waitForTimeout(500);
+    > 6 |   expect(qa.failedRequests.filter(r => decodeURIComponent(r.url).includes('{{'))).toEqual([]);
+        |                                                                                   ^
+      7 | });
+      8 |
+      9 | test('V01-reject-only-selected-card-persists', async ({ page, qa }) => {
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\contracts.spec.js:6:83
+
+    Error Context: test-results\contracts-V05-template-pos-5e661--request-literal-expression\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contracts-V05-template-pos-5e661--request-literal-expression\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contracts-V05-template-pos-5e661--request-literal-expression\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) contracts.spec.js:9:1 › V01-reject-only-selected-card-persists ────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "rechazado"
+    Received: "descartada"
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      15 |   await expect(page.getByRole('alertdialog', { name: 'Confirmar rechazo' })).toHaveCount(1);
+      16 |   await page.getByRole('button', { name: 'Sí, rechazar', exact: true }).click();
+    > 17 |   await expect.poll(() => page.evaluate(cp => window.__qa.data[cp + '/piezas/one'].aprobacion, CP)).toBe('rechazado');
+         |   ^
+      18 |   expect(await page.evaluate(cp => window.__qa.data[cp + '/piezas/two'].aprobacion, CP)).toBe('pendiente');
+      19 | });
+      20 |
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\contracts.spec.js:17:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\contracts-V01-reject-only-selected-card-persists\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\contracts-V01-reject-only-selected-card-persists\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\contracts-V01-reject-only-selected-card-persists\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\contracts-V01-reject-only-selected-card-persists\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    contracts.spec.js:3:1 › V05-template-poster-does-not-request-literal-expression ────────────────
+    contracts.spec.js:9:1 › V01-reject-only-selected-card-persists ─────────────────────────────────
+  3 passed (2.7m)

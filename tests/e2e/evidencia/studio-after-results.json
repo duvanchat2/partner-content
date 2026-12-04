@@ -1,0 +1,32 @@
+{
+  "stats": {
+    "startTime": "2026-12-04T06:21:41.049Z",
+    "duration": 26725.311999999998,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "R01-real-studio-does-not-simulate-upload",
+      "file": "reality.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 22637,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

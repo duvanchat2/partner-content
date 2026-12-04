@@ -1,0 +1,225 @@
+
+Running 14 tests using 1 worker
+
+node : (node:7904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+En línea: 2 Carácter: 1
++ node node_modules/@playwright/test/cli.js test motor.spec.js > eviden ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:7904) War... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 motor.spec.js:6:40 › M01-set-succeeds-when-update-reject (3.1s)
+  ok  2 motor.spec.js:6:40 › M01-set-succeeds-when-update-hang (785ms)
+  ok  3 motor.spec.js:16:1 › M02-update-fallback-after-set-error (598ms)
+  ok  4 motor.spec.js:23:1 › M03-both-write-errors-are-visible (677ms)
+  ok  5 motor.spec.js:30:1 › M04-hung-update-times-out-after-set-error (748ms)
+  ok  6 motor.spec.js:43:1 › M05-two-hung-attempts-have-a-24-second-bound (594ms)
+  ok  7 motor.spec.js:56:38 › M06-snapshot-without-id-uses-ref (708ms)
+  ok  8 motor.spec.js:56:38 › M06-snapshot-without-id-uses-path (1.1s)
+  x   9 motor.spec.js:63:59 › M07-office-flag-routes-analista-to-queue (10.0s)
+(node:40644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 motor.spec.js:63:59 › M07-office-flag-routes-referentes-to-queue (10.2s)
+(node:32684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  11 motor.spec.js:63:59 › M07-office-flag-routes-comunidad-to-queue (10.4s)
+(node:28752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28752) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  12 motor.spec.js:71:1 › M08-designer-produces-pieces-and-rewrites-with-the-same-agent (10.7s)
+(node:16880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  13 motor.spec.js:84:1 › M09-colliding-card-ids-stay-stable-after-snapshot-reorder (1.2s)
+(node:27536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 14 motor.spec.js:94:1 › M10-already-learned-and-no-emojis (1.1s)
+
+
+  1) motor.spec.js:63:59 › M07-office-flag-routes-analista-to-queue ────────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      65 |   await qa.engine({ docs: { [CP]: c } });
+      66 |   await page.evaluate(id => { window.__qa.setPlan([{ agente: id, instruccion: 'Revisa los datos de prueba' }]); window.__coMotor.reply(window.__comp, 'Revisa mi cuenta'); }, id);
+    > 67 |   await expect.poll(() => page.evaluate(([cp, id]) => Object.entries(window.__qa.data).some(([path, value]) => path.startsWith(cp + '/pedidos/') && value.agente === id && value.destino === 'oficina' && value.estado === 'nuevo'), [CP, id])).toBe(true);
+         |   ^
+      68 |   expect(await page.evaluate(() => window.__qa.samples.length)).toBe(1);
+      69 | });
+      70 |
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\motor.spec.js:67:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\motor-M07-office-flag-routes-analista-to-queue\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\motor-M07-office-flag-routes-analista-to-queue\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\motor-M07-office-flag-routes-analista-to-queue\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\motor-M07-office-flag-routes-analista-to-queue\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) motor.spec.js:63:59 › M07-office-flag-routes-referentes-to-queue ──────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      65 |   await qa.engine({ docs: { [CP]: c } });
+      66 |   await page.evaluate(id => { window.__qa.setPlan([{ agente: id, instruccion: 'Revisa los datos de prueba' }]); window.__coMotor.reply(window.__comp, 'Revisa mi cuenta'); }, id);
+    > 67 |   await expect.poll(() => page.evaluate(([cp, id]) => Object.entries(window.__qa.data).some(([path, value]) => path.startsWith(cp + '/pedidos/') && value.agente === id && value.destino === 'oficina' && value.estado === 'nuevo'), [CP, id])).toBe(true);
+         |   ^
+      68 |   expect(await page.evaluate(() => window.__qa.samples.length)).toBe(1);
+      69 | });
+      70 |
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\motor.spec.js:67:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\motor-M07-office-flag-routes-referentes-to-queue\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\motor-M07-office-flag-routes-referentes-to-queue\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\motor-M07-office-flag-routes-referentes-to-queue\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\motor-M07-office-flag-routes-referentes-to-queue\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) motor.spec.js:63:59 › M07-office-flag-routes-comunidad-to-queue ───────────────────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      65 |   await qa.engine({ docs: { [CP]: c } });
+      66 |   await page.evaluate(id => { window.__qa.setPlan([{ agente: id, instruccion: 'Revisa los datos de prueba' }]); window.__coMotor.reply(window.__comp, 'Revisa mi cuenta'); }, id);
+    > 67 |   await expect.poll(() => page.evaluate(([cp, id]) => Object.entries(window.__qa.data).some(([path, value]) => path.startsWith(cp + '/pedidos/') && value.agente === id && value.destino === 'oficina' && value.estado === 'nuevo'), [CP, id])).toBe(true);
+         |   ^
+      68 |   expect(await page.evaluate(() => window.__qa.samples.length)).toBe(1);
+      69 | });
+      70 |
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\motor.spec.js:67:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\motor-M07-office-flag-routes-comunidad-to-queue\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\motor-M07-office-flag-routes-comunidad-to-queue\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\motor-M07-office-flag-routes-comunidad-to-queue\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\motor-M07-office-flag-routes-comunidad-to-queue\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) motor.spec.js:71:1 › M08-designer-produces-pieces-and-rewrites-with-the-same-agent ────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 3
+    Received: 0
+
+    Call Log:
+    - Timeout 10000ms exceeded while waiting on the predicate
+
+      73 |   await qa.engine({ docs: { [CP]: c } });
+      74 |   await page.evaluate(() => { window.__qa.setPlan([{ agente: 'disenador', instruccion: 'Diseña tres piezas' }]); window.__coMotor.reply(window.__comp, 'Diseña piezas para formación'); });
+    > 75 |   await expect.poll(() => page.evaluate(() => window.__coMotor.piezas.length)).toBe(3);
+         |   ^
+      76 |   expect(await page.evaluate(() => window.__coMotor.piezas.every(p => p.formato === 'estatica'))).toBe(true);
+      77 |   const p = await page.evaluate(() => ({ pid: window.__coMotor.piezas[0].pid, title: window.__coMotor.piezas[0].titulo }));
+      78 |   await page.evaluate(() => window.__coMotor.rehacer(window.__coMotor.piezas[0].n, 'Más claro'));
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\motor.spec.js:75:3
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\motor-M08-designer-produce-1d2ff-ewrites-with-the-same-agent\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\motor-M08-designer-produce-1d2ff-ewrites-with-the-same-agent\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\motor-M08-designer-produce-1d2ff-ewrites-with-the-same-agent\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\motor-M08-designer-produce-1d2ff-ewrites-with-the-same-agent\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) motor.spec.js:84:1 › M09-colliding-card-ids-stay-stable-after-snapshot-reorder ────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 2
+    + Received  + 2
+
+      Object {
+    -   "paaB": 88097215,
+    -   "paba": 88097216,
+    +   "paaB": 88097216,
+    +   "paba": 88097215,
+      }
+
+      87 |   expect(new Set(Object.values(before)).size).toBe(2);
+      88 |   await page.evaluate(() => window.__qa.reorder());
+    > 89 |   expect(await page.evaluate(() => Object.fromEntries(window.__coMotor.piezas.map(p => [p.pid, p.n])))).toEqual(before);
+         |                                                                                                         ^
+      90 |   await page.evaluate(n => window.__coMotor.marcarPieza(n, { aprobacion: 'aprobado' }), before.paaB);
+      91 |   expect(await page.evaluate(cp => window.__qa.data[cp + '/piezas/paaB'].aprobacion, CP)).toBe('aprobado');
+      92 | });
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\motor.spec.js:89:105
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\motor-M09-colliding-card-i-9e736-able-after-snapshot-reorder\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\motor-M09-colliding-card-i-9e736-able-after-snapshot-reorder\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\motor-M09-colliding-card-i-9e736-able-after-snapshot-reorder\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\motor-M09-colliding-card-i-9e736-able-after-snapshot-reorder\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5 failed
+    motor.spec.js:63:59 › M07-office-flag-routes-analista-to-queue ─────────────────────────────────
+    motor.spec.js:63:59 › M07-office-flag-routes-referentes-to-queue ───────────────────────────────
+    motor.spec.js:63:59 › M07-office-flag-routes-comunidad-to-queue ────────────────────────────────
+    motor.spec.js:71:1 › M08-designer-produces-pieces-and-rewrites-with-the-same-agent ─────────────
+    motor.spec.js:84:1 › M09-colliding-card-ids-stay-stable-after-snapshot-reorder ─────────────────
+  9 passed (1.4m)

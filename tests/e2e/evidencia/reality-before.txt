@@ -1,0 +1,2615 @@
+
+Running 2 tests using 1 worker
+
+(node:39444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 reality.spec.js:3:1 › R01-real-studio-does-not-simulate-upload (1.1m)
+(node:24140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 2 reality.spec.js:10:1 › R02-real-agent-chat-does-not-invent-progress (52.8s)
+
+
+  1) reality.spec.js:3:1 › R01-real-studio-does-not-simulate-upload ────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('body')
+    Timeout: 10000ms
+    - Expected substring  -   1
+    + Received string     + 232
+
+    - todavía no sube archivos
+    +
+    +
+    +
+    +   Saltar al contenido
+    +
+    +
+    +
+    +
+    +
+    +         K&Co
+    +
+    +
+    +
+    +           apartment
+    +           Edificio
+    +
+    +
+    +
+    +
+    +           inbox
+    +           Bandeja
+    +
+    +
+    +
+    +
+    +           checklist
+    +           Por hacer
+    +
+    +
+    +
+    +
+    +           calendar_month
+    +           Calendario
+    +
+    +
+    +
+    +
+    +           monitoring
+    +           Métricas
+    +
+    +
+    +
+    +
+    +
+    +         more_horiz
+    +         Más
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +         Estudio de video
+    +
+    +
+    +             M
+    +             Marca de prueba
+    +
+    +
+    +
+    +               pending_actions
+    +               0
+    +               Por aprobarAprobar
+    +
+    +
+    +
+    +               videocam
+    +               0
+    +               Por grabarGrabar
+    +
+    +
+    +
+    +               autorenew
+    +               0
+    +               En procesoProceso
+    +
+    +
+    +
+    +               calendar_month
+    +               0
+    +               En marchaEn marcha
+    +
+    +
+    +
+    +
+    +
+    +             notifications
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +         Tus videos
+    +
+    +
+    +
+    +             Todos1
+    +
+    +             En proceso1
+    +
+    +             Por aprobar0
+    +
+    +             Listos0
+    +
+    +
+    +         movie_editAbrir editor
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +               attach_file
+    +
+    +                 Subir video nuevo
+    +                 Arrastra y suelta aquí
+    +
+    +
+    +
+    +               ¿Qué quieres que hagamos?
+    +
+    +
+    +             uploadElegir video
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +                   video-sintetico
+    +                   movieVideo 01
+    +
+    +                   play_arrow
+    +
+    +
+    +                     auto_fix_highEn edición 20%
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +                 movieEdita mi video
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +           attach_file
+    +
+    +
+    +           mic
+    +
+    +             Enviarsend
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for locator('body')
+        4 × locator resolved to <body>…</body>
+          - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      progress_activity
+
+
+                        uploadSubiendo 70%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      progress_activity
+
+
+                        uploadSubiendo 84%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      progress_activity
+
+
+                        uploadSubiendo 98%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      play_arrow
+
+
+                        auto_fix_highEn edición 6%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      play_arrow
+
+
+                        auto_fix_highEn edición 8%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      play_arrow
+
+
+                        auto_fix_highEn edición 11%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      play_arrow
+
+
+                        auto_fix_highEn edición 13%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      play_arrow
+
+
+                        auto_fix_highEn edición 15%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      play_arrow
+
+
+                        auto_fix_highEn edición 18%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      play_arrow
+
+
+                        auto_fix_highEn edición 20%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+
+
+       5 |   await page.locator('input[type=file]').first().setInputFiles({ name: 'video-sintetico.mp4', mimeType: 'video/mp4', buffer: Buffer.from('synthetic-test-not-a-real-video') });
+       6 |   await expect(page.locator('body')).not.toContainText('Subiendo tu video');
+    >  7 |   await expect(page.locator('body')).toContainText('todavía no sube archivos');
+         |                                      ^
+       8 | });
+       9 |
+      10 | test('R02-real-agent-chat-does-not-invent-progress', async ({ page, qa }) => {
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\reality.spec.js:7:38
+
+    Error Context: test-results\reality-R01-real-studio-does-not-simulate-upload\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\reality-R01-real-studio-does-not-simulate-upload\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\reality-R01-real-studio-does-not-simulate-upload\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    reality.spec.js:3:1 › R01-real-studio-does-not-simulate-upload ─────────────────────────────────
+  1 passed (2.4m)

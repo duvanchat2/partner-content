@@ -1,0 +1,18 @@
+
+Running 3 tests using 1 worker
+
+node : (node:35520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+En línea: 2 Carácter: 1
++ node node_modules/@playwright/test/cli.js test motor.spec.js --grep M ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ((node:35520) Wa... env being set.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35520) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 motor.spec.js:63:59 › M07-office-flag-routes-analista-to-queue (1.7s)
+  ok 2 motor.spec.js:63:59 › M07-office-flag-routes-referentes-to-queue (897ms)
+  ok 3 motor.spec.js:63:59 › M07-office-flag-routes-comunidad-to-queue (840ms)
+
+  3 passed (11.7s)

@@ -1,0 +1,1073 @@
+
+Running 1 test using 1 worker
+
+(node:14992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 calendar.spec.js:28:1 › C04-real-calendar-detail-has-no-demo-or-invented-metrics (30.0s)
+
+
+  1) calendar.spec.js:28:1 › C04-real-calendar-detail-has-no-demo-or-invented-metrics ──────────────
+
+    Error: expect(locator).not.toContainText(expected) failed
+
+    Locator: locator('body')
+    Expected substring: not "@dralaura"
+    Received string: "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Calendario
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          Tu calendario
+
+            chevron_left
+
+              Diciembre 2026
+              30 nov – 6 dic
+
+            chevron_right
+
+
+
+
+              Semana
+
+              Mes
+
+
+
+
+
+
+
+
+                0
+                programados
+
+
+
+                0
+                por aprobar
+
+
+
+                1
+                publicados este mes
+
+
+
+
+
+
+
+                Instagram
+
+
+
+
+                TikTok
+
+
+
+
+                YouTube
+
+
+
+
+                Facebook
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    Lun
+                    30
+
+
+
+
+
+                    Mar
+                    1
+
+
+
+
+
+                    Mié
+                    2
+
+
+
+
+
+                    JueHoy
+                    3
+
+
+
+
+
+                    Vie
+                    4
+
+
+
+
+
+                    Sáb
+                    5
+
+
+
+
+
+                    Dom
+                    6
+
+
+
+
+
+
+                8 am
+
+                9 am
+
+                10 am
+
+                11 am
+
+                12 pm
+
+                1 pm
+
+                2 pm
+
+                3 pm
+
+                4 pm
+
+                5 pm
+
+                6 pm
+
+                7 pm
+
+                8 pm
+
+                9 pm
+
+
+
+
+
+
+
+                      edit_calendar
+                      Este día está libre
+
+
+
+
+
+
+
+                      edit_calendar
+                      Este día está libre
+
+
+
+
+
+
+
+                      edit_calendar
+                      Este día está libre
+
+
+
+
+
+
+
+
+
+
+
+                      edit_calendar
+                      Este día está libre
+
+
+
+
+
+
+
+                      edit_calendar
+                      Este día está libre
+
+
+
+
+
+
+
+                      edit_calendar
+                      Este día está libre
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                  3:40 pm
+
+
+
+
+
+
+
+
+                    10:00 am
+                    photo_cameraReel
+                    Publicado
+
+
+
+
+
+
+
+          drag_panArrastra una pieza a otro día u hora para moverla
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                  Publicado
+
+
+                  close
+
+                photo_cameraInstagram · @dralaura · Hoy 10:00 am
+
+
+                  photo_cameraReel
+
+
+
+                downloadDescargar video
+
+                  Agenda 0
+
+
+                    ver todo
+
+
+
+                  RedInstagram
+                  FechaJue 3 dic
+                  Hora10:00 am
+
+
+
+
+
+
+                        favorite
+                        0
+                        me gusta
+
+
+
+                        bookmark
+                        0
+                        guardados
+
+
+
+                        share
+                        0
+                        compartidos
+
+
+
+                  open_in_newVer en Instagram
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    today¿Qué sale hoy?
+
+
+
+                    calendar_monthArma mi calendario del mes
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "not toContainText" with timeout 10000ms
+      - waiting for locator('body')
+        13 × locator resolved to <body>…</body>
+           - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Calendario
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+          Tu calendario
+
+            chevron_left
+
+              Diciembre 2026
+              30 nov – 6 dic
+
+            chevron_right
+
+
+
+
+              Semana
+
+              Mes
+
+
+
+
+
+
+
+
+                0
+                programados
+
+
+
+                0
+                por aprobar
+
+
+
+                1
+                publicados este mes
+
+
+
+
+
+
+
+                Instagram
+
+
+
+
+                TikTok
+
+
+
+
+                YouTube
+
+
+
+
+                Facebook
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    Lun
+                    30
+
+
+
+
+
+                    Mar
+                    1
+
+
+
+
+
+                    Mié
+                    2
+
+
+
+
+
+                    JueHoy
+                    3
+
+
+
+
+
+                    Vie
+                    4
+
+
+
+
+
+                    Sáb
+                    5
+
+
+
+
+
+                    Dom
+                    6
+
+
+
+
+
+
+                8 am
+
+                9 am
+
+                10 am
+
+                11 am
+
+                12 pm
+
+                1 pm
+
+                2 pm
+
+                3 pm
+
+                4 pm
+
+                5 pm
+
+                6 pm
+
+                7 pm
+
+                8 pm
+
+                9 pm
+
+
+
+
+
+
+
+                      edit_calendar
+                      Este día está libre
+
+
+
+
+
+
+
+                      edit_calendar
+                      Este día está libre
+
+
+
+
+
+
+
+                      edit_calendar
+                      Este día está libre
+
+
+
+
+
+
+
+
+
+
+
+                      edit_calendar
+                      Este día está libre
+
+
+
+
+
+
+
+                      edit_calendar
+                      Este día está libre
+
+
+
+
+
+
+
+                      edit_calendar
+                      Este día está libre
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                  3:40 pm
+
+
+
+
+
+
+
+
+                    10:00 am
+                    photo_cameraReel
+                    Publicado
+
+
+
+
+
+
+
+          drag_panArrastra una pieza a otro día u hora para moverla
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                  Publicado
+
+
+                  close
+
+                photo_cameraInstagram · @dralaura · Hoy 10:00 am
+
+
+                  photo_cameraReel
+
+
+
+                downloadDescargar video
+
+                  Agenda 0
+
+
+                    ver todo
+
+
+
+                  RedInstagram
+                  FechaJue 3 dic
+                  Hora10:00 am
+
+
+
+
+
+
+                        favorite
+                        0
+                        me gusta
+
+
+
+                        bookmark
+                        0
+                        guardados
+
+
+
+                        share
+                        0
+                        compartidos
+
+
+
+                  open_in_newVer en Instagram
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    today¿Qué sale hoy?
+
+
+
+                    calendar_monthArma mi calendario del mes
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+
+
+      29 |   await calendar(page, qa, [{ estado: 'publicado' }]);
+      30 |   await page.locator('[data-thumb="c0"]').first().click();
+    > 31 |   await expect(page.locator('body')).not.toContainText('@dralaura');
+         |                                          ^
+      32 |   expect(await page.locator('[src*="demo"],[href*="demo.mp4"],[poster*="demo"]').count()).toBe(0);
+      33 |   await expect(page.locator('body')).toContainText('—');
+      34 | });
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\calendar.spec.js:31:42
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\calendar-C04-real-calendar-4a0b2-no-demo-or-invented-metrics\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\calendar-C04-real-calendar-4a0b2-no-demo-or-invented-metrics\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\calendar-C04-real-calendar-4a0b2-no-demo-or-invented-metrics\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\calendar-C04-real-calendar-4a0b2-no-demo-or-invented-metrics\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    calendar.spec.js:28:1 › C04-real-calendar-detail-has-no-demo-or-invented-metrics ───────────────
