@@ -1,13 +1,13 @@
 # Auditoría Creator OS v3
 
-Base: `partner-content/main` en `2326f933464701e1433dc86e52fdc5ab4c1bf366` (PR #105). Rama `codex/auditoria-v3`; [PR borrador #106](https://github.com/duvanchat2/partner-content/pull/106). Se siguió el adjunto v3: el archivo nombrado no estaba en la raíz de main. Líneas referidas al código de este PR; Git conserva cada cambio por separado.
+Base inicial: `2326f933464701e1433dc86e52fdc5ab4c1bf366` (#105); integrada con `main` en `8e61150` (#109) mediante `100becf`. Rama `codex/auditoria-v3`; [PR borrador #111](https://github.com/duvanchat2/partner-content/pull/111). El PR #106 se fusionó con solo el primer commit de pruebas (`58eb562`); las correcciones posteriores se entregan en #111. Se leyó el adjunto v3 y se contrastó con `docs/creator-os/BRIEF-CODEX-AUDITORIA-V3.md` incorporado por main. Las referencias describen el código integrado; cada arreglo conserva su commit.
 
 ## 1. Resumen (5 líneas)
 
 1. No recomiendo todavía habilitar publicación autónoma para nuevos clientes: falta cerrar el contrato entre plataforma, oficina y servicio de Meta.
 2. Se reprodujeron y corrigieron fallos de enrutamiento, piezas, identidad de tarjetas, Calendario, referencias y bloqueo de vista previa.
-3. Python pasó 120 pruebas; Playwright pasó 46/47 y falla únicamente por el MP4 de demo ausente.
-4. Se desactivaron las simulaciones de Estudio y Chat Agente en modo real; su integración completa queda propuesta.
+3. Python pasó 120 pruebas; la pasada previa de Playwright dio 46/47. Revalidación integrada en curso; el MP4 de demo está ausente.
+4. Estudio real ya no simula subidas; se conserva el chat real de #107 y se corrige su actualización con pasos tardíos.
 5. La carga menor de 3 segundos y las integraciones de Claude, extensión, ronda y VPS requieren validación en producción.
 
 ## 2. Tabla de pruebas
@@ -16,8 +16,8 @@ Datos exclusivamente sintéticos. Claude y la base están simulados; las solicit
 
 | Caso | Resultado | Evidencia en `tests/e2e/evidencia/` |
 |---|---|---|
-| Playwright final completo | 46 pasan, 1 falla, 0 omitidos, 0 flaky; 12 min 47,5 s | `final.txt`, `final-results.json` |
-| Python final | Pasa: 120 en 84,23 s, sin warnings | `pytest-final.txt` |
+| Playwright sobre base #105 (histórico) | 46 pasan, 1 falla, 0 omitidos, 0 flaky; 12 min 47,5 s | `final.txt`, `final-results.json` |
+| Python final | Pasa: 120 en 84,23 s, sin warnings; app/scripts/templates/tests Python no cambiaron al integrar #109 | `pytest-final.txt` |
 | Python, base después de #105 | Pasa: 118 | `pytest-v3.txt` |
 | FFprobe/FFmpeg bloqueados | Fallaban 2; pasan junto a 16 pruebas CLI | `preview-before.txt`, `preview-after.txt` |
 | `set` con `update` fallido/colgado, fallback, errores y timeout | Pasa | M01–M05, `motor-before.txt` |
@@ -43,11 +43,11 @@ Datos exclusivamente sintéticos. Claude y la base están simulados; las solicit
 | API/navegador, ficha tardía y HTML como texto | Pasa con mocks | V02–V04, `contracts-before-results.json` |
 | Rechazo de una sola tarjeta | Pasa: confirmación individual y descartada persistido según §8 | V01, `final-results.json` |
 | Demo: navegación y referencia | Falla comprobación de recursos: falta demo.mp4 | 01; no se ocultó ni se fabricó el recurso |
-| Estudio y Chat Agente reales | Pasan mitigaciones; demo conserva pasos | R01–R03; studio-after y chat-after |
+| Estudio y Chat Agente reales integrados | Pasan 4; R04 fallaba por pasos tardíos y ahora pasa; alias guionista → guion | R01–R04; `chat-late-red-results.json`, `chat-late-green-results.json` |
 | Patrones de claves | 0 coincidencias en 63 archivos | `security-scan.json`; no certifica ausencia de secretos |
 | Claude, ronda, extensión y VPS reales | Supuesto | No ejecutados ni publicación real |
 
-La primera tanda UI dio 19/24. Cuatro fallos eran de producto y uno del instrumento: exigir que Babel se hubiera ejecutado. En otra tanda, el test esperaba `rechazado`, pero §8 exige `descartada`, que la aplicación guardó correctamente. Se corrigieron esas expectativas. No sumar ejecuciones de regresión como si fueran casos únicos distintos. La pasada completa final dio 46/47; además se repitieron los dos casos M06 quitando también el id de los datos para comprobar realmente ref.id y path. Ambos pasaron. El código de producto no cambió entre esas ejecuciones. La primera comprobación de Chat Agente dependía del texto animado y no detectó el defecto: se reforzó para inspeccionar los pasos demo y los mensajes Terminé; `chat-before-results.json` conserva su reproducción antes del arreglo.
+La primera tanda UI dio 19/24. Cuatro fallos eran de producto y uno del instrumento: exigir que Babel se hubiera ejecutado. En otra tanda, el test esperaba `rechazado`, pero §8 exige `descartada`, que la aplicación guardó correctamente. Se corrigieron esas expectativas. No sumar ejecuciones de regresión como si fueran casos únicos distintos. La pasada completa anterior a integrar #109 dio 46/47; además se repitieron los dos casos M06 quitando también el id de los datos para comprobar realmente ref.id y path. Ambos pasaron. El código de producto no cambió entre esas dos ejecuciones históricas. La integración posterior conserva las mejoras de #107/#108 (enseñanza, división de ideas, estado y chat reales); requiere su propia pasada completa. La primera comprobación de Chat Agente dependía del texto animado y no detectó el defecto: se reforzó para inspeccionar los pasos demo y los mensajes Terminé; `chat-before-results.json` conserva su reproducción antes del arreglo.
 
 ## 3. Tabla de fallos
 
@@ -56,28 +56,28 @@ P1: riesgo de perder trabajo, actuar sobre otra pieza o afirmar acciones inexist
 | Gravedad | Archivo:línea | Qué pasa / reproducción | Estado |
 |---|---|---|---|
 | P1 | `plataforma/v2/co-motor.js:90` | Analista/referentes/comunidad usan modo texto + oficina:true; se ejecutaban en IA sin encolar trabajo. Forzar cada agente del catálogo en el plan. | Arreglado `7b80896`, M07 |
-| P1 | `plataforma/v2/co-motor.js:109,263` | Catálogo disenador frente al mapa diseno: no se crean piezas y revisión podía usar guion. | Arreglado `a2a33c1`, M08; alias antiguo conservado |
-| P1 | `plataforma/v2/co-motor.js:240–249,324` | paaB y paba colisionan; al invertir snapshot intercambiaban números de tarjeta. | Arreglado `eed446c`, M09; identidad estable durante la página |
+| P1 | `plataforma/v2/co-motor.js:109,287` | Catálogo disenador frente al mapa diseno: no se crean piezas y revisión podía usar guion. | Arreglado `a2a33c1`, M08; alias antiguo conservado |
+| P1 | `plataforma/v2/co-motor.js:264–273,348` | paaB y paba colisionan; al invertir snapshot intercambiaban números de tarjeta. | Arreglado `eed446c`, M09; identidad estable durante la página |
 | P1 | `plataforma/v2/Calendario.dc.html:426` | publicado/fallido/idea se convertían en programado: se reconocían estados de piezas, no §8 de calendario. | Arreglado `c80714b`, C01 |
 | P1 | `plataforma/v2/Calendario.dc.html:497` | permalink JavaScript se enviaba a window.open. Test intercepta llamada; no demuestra ejecución en el host Claude. | Arreglado `e874344`, C02–C03; HTTPS sin credenciales |
 | P1 | `plataforma/v2/Estudio de video.dc.html:407,443,447` | Seleccionar archivo solo conserva nombre; timers simulan subir, editar y programar sin bytes ni pedido. | Mitigado af477ea, R01; integración propuesta D1 |
-| P1 | `plataforma/v2/Chat Agente.dc.html:218–246` | Constructor y advance usan PLANS demo en real y prometen entrega. El guard de send no detiene timers. | Mitigado a922bf6, R02–R03; estado real propuesto D1 |
-| P1 | `plugin/agents/community.md:3,21`; `plugin/skills/ronda-oficina/SKILL.md:87–93` | Community permite programar desde Chrome; ronda define navegador de solo lectura. | Propuesto D2; no se ejecutó Community |
-| P1 | `plugin/agents/community.md:30`; `plugin/agents/referenciador.md:29`; `plataforma/v2/co-motor.js:250–259` | Escriben borradores/referentes en vivo/bandeja; la UI v2 pinta desde piezas. Entrega invisible. Son esquemas diferentes: no basta cambiar ruta. | Propuesto D3 |
-| P1 | `plataforma/v2/co-motor.js:281–304` | set(full) usa último snapshot: puede pisar permalink/estado concurrente. Dos intentos de 12 s permiten hasta 24 s; timeout no cancela escritura remota. | Propuesto D4; concurrencia SDK no ejecutada |
-| P1 | `plugin/skills/ronda-oficina/SKILL.md:74–79`; `docs/creator-os/CONTRATO-DATOS.md:191–207` | fechaHora no está definida en §8. Aprobación no fija un hash/version consumido obligatoriamente por todos los publicadores. | Propuesto D2/D4; idempotencia VPS declarada, no comprobada |
+| P2 | `plataforma/v2/Chat Agente.dc.html:238–252` | El chat de #107 leía pasos solo al construir: abrir vacío y después recibir vivo/estado dejaba el plan y saludo antiguos. | Arreglado `179cb24`, R04 rojo/verde. Se conserva la solución de main a los pasos ficticios; R02–R03 la protegen |
+| P1 | `plugin/agents/community.md:3,21`; `plugin/skills/ronda-oficina/SKILL.md:93–100` | Community permite programar desde Chrome; ronda define navegador de solo lectura. | Propuesto D2; no se ejecutó Community |
+| P1 | `plugin/agents/community.md:30`; `plugin/agents/referenciador.md:29`; `plataforma/v2/co-motor.js:274–283` | Escriben borradores/referentes en vivo/bandeja; la UI v2 pinta desde piezas. Entrega invisible. Son esquemas diferentes: no basta cambiar ruta. | Propuesto D3 |
+| P1 | `plataforma/v2/co-motor.js:121–129,305–328` | set(full) usa último snapshot: puede pisar permalink/estado concurrente. Dos intentos de 12 s permiten hasta 24 s; timeout no cancela escritura remota. | Propuesto D4; concurrencia SDK no ejecutada |
+| P1 | `plugin/skills/ronda-oficina/SKILL.md:80–85`; `docs/creator-os/CONTRATO-DATOS.md:191–207` | fechaHora no está definida en §8. Aprobación no fija un hash/version consumido obligatoriamente por todos los publicadores. | Propuesto D2/D4; idempotencia VPS declarada, no comprobada |
 | P2 | `plataforma/v2/Calendario.dc.html:429,542,616,629` | Detalle real sin cuenta muestra cuenta demo, reproduce/descarga demo y presenta ceros no medidos; mes usa posters demo. | Arreglado `df4efed`, C04 |
 | P2 | `plataforma/v2/Creator OS v2.dc.html:667` | Referencia real asignaba demo.mp4 al video. | Arreglado `0e5e4a6`, 21; reproductor real propuesto D1 |
 | P2 | `plataforma/v2/Creator OS v2.dc.html:586,1110` | Petición literal de refV.poster antes de compilar provoca 404. | Arreglado `6056fad`, V05 |
 | P2 | `plataforma/v2/Creator OS v2.dc.html:668`; `plataforma/v2/Estudio de video.dc.html:370` | demo.mp4 falta en checkout. No demuestra que el artefacto publicado carezca de un asset externo. | Propuesto D5 |
 | P2 | `app/render/vista_previa.py:40,75` | Sondeo/codificación sin timeout podían bloquear indefinidamente. | Arreglado `f51cbe4`; 60 s sondeo, 1800 s por codificación; no limita ronda global |
-| P2 | `plugin/skills/ronda-oficina/SKILL.md:31,88–91,107`; `app/render/service.py:46,237,266` | 3/15/25 minutos son instrucciones, no supervisor; un proceso admite 30 min. Login/permisos/extensión pueden bloquear; dos lecturas no cubren todas las comprobaciones pedidas. | Propuesto D6 |
+| P2 | `plugin/skills/ronda-oficina/SKILL.md:36,94–97,114`; `app/render/service.py:46,237,266` | Main #108 fija 20 min globales, 15 por pedido y 2 por red, pero la última regla todavía dice 25. Son instrucciones, no supervisor; video permite 30 min por proceso. La ronda vacía ahora prescribe 3 lecturas: el hallazgo anterior de dos lecturas queda descartado. | Propuesto D6 |
 | P2 | `plugin/agents/editor.md:20–24` | Plantilla demo fija y archivos T/R compartidos: estilo del MD no garantizado y dos instancias pueden mezclar trabajos. | Propuesto D6 |
-| P2 | `plataforma/v2/co-motor.js:35,237`; `plugin/skills/ronda-oficina/SKILL.md:91` | 75 min de conexión en UI frente a 60 en ronda; syncNets solo reevalúa al recibir cliente. | Propuesto D7 |
+| P2 | `plataforma/v2/co-motor.js:35,261`; `plugin/skills/ronda-oficina/SKILL.md:97` | Main amplió la caducidad a 24 h 15 min en UI frente a 24 h en ronda; syncNets solo reevalúa al recibir cliente. Sin snapshot nuevo la UI no vence por reloj. | Propuesto D7 |
 | P2 | `plataforma/v2/Mis redes.dc.html:127,232`; `plataforma/v2/Creator OS v2.dc.html:1036` | Mensajes prometen publicación por navegador incluso en redes de lectura. | Propuesto D2/D7 |
 | P2 | `plugin/commands/instalar.md:46`; `plugin/commands/respaldo.md:9` | k de conexión persiste en URL de cliente y puede entrar a respaldos. No es la clave de servicio, pero sí una capacidad sensible. | Solo propuesto D8, depende VPS |
-| P2 | `plataforma/v2/co-motor.js:73–98,170` | Etiquetas ayudan, pero a.sys desde DB y aprendizaje interpolado fuera de frontera son superficies de inyección. No se demostró evasión del modelo con mocks. | Propuesto D9 |
-| P3 | `plataforma/v2/co-motor.js:237,314–357`; `plataforma/v2/Creator OS v2.dc.html:783` | Suscripciones/registro de componentes/intervalo sin cierre explícito; errores de snapshot vacíos y listener de visibilidad anónimo. | Propuesto D10; no fuga medida por navegación normal |
+| P2 | `plataforma/v2/co-motor.js:73–98,187` | Etiquetas ayudan, pero a.sys desde DB y aprendizaje interpolado fuera de frontera son superficies de inyección. No se demostró evasión del modelo con mocks. | Propuesto D9 |
+| P3 | `plataforma/v2/co-motor.js:261,338–357`; `plataforma/v2/Creator OS v2.dc.html:783` | Suscripciones/registro de componentes/intervalo sin cierre explícito; errores de snapshot vacíos y listener de visibilidad anónimo. | Propuesto D10; no fuga medida por navegación normal |
 | P3 | `plataforma/v2/Mi cerebro.dc.html:500`, flushOlvido | Escrituras de array desde snapshots distintos pueden restaurar una regla borrada; flush al salir acorta deshacer. Flujo simple sí pasa. | Propuesto D4; concurrencia no probada |
 | P3 | `app/jobs.py:31`; `app/render/subs.py:87–88` | Cola sin máximo y regex de receta sin presupuesto: agotamiento si entradas no confiables. | Propuesto D6; DoS no reproducido; Compose exige clave y localhost |
 
@@ -93,12 +93,12 @@ Son propuestas de contrato/diseño, no APIs existentes ni parches listos para el
 @@ Formato v2
 +Una subida solo termina tras almacenar bytes y recibir un asset verificable.
 +El pedido referencia asset y pieza; el progreso viene de vivo/estado.
-+Chat Agente recibe agent_id estable y lee pasos reales, no PLANS.
++Subidas y reproductor deben usar el mismo pedido/asset verificable.
 +Sin medio, mostrar «Aún no hay video» y ocultar reproducir/descargar.
 +Separar poster, video y permalink: preview puede ser un MP4, no una imagen.
 ```
 
-Acordar carga, cuotas y permisos con el runtime; no se inventó upload() para el navegador. Probar reinicio de página y recuperación desde base de subidas, notas y aprobaciones.
+Chat Agente ya recibe agent-id y lee pasos reales en main; este PR añade su actualización tardía y retira el listener al desmontar. No se propone rehacer esa integración. Acordar carga, cuotas y permisos con el runtime; no se inventó upload() para el navegador. Probar reinicio de página y recuperación desde base de subidas, notas y aprobaciones.
 
 ### D2. Una autoridad de publicación
 
@@ -153,7 +153,7 @@ Aplicar a Community; no convertir referentes en reels ficticios para hacerlos ap
 +no reemplazo de arrays desde copias potencialmente antiguas.
 ```
 
-No asumir set({merge:true}), transacciones o cancelación en window.claude. El if_version de herramientas de oficina no demuestra que exista en el SDK de pantalla. Esta dependencia impide sustituir hoy set por una API inventada.
+El nuevo `marcarAgente` de main también reemplaza vivo/estado desde una copia cacheada (`EST`), y no espera la escritura de inicio; dos actores pueden perder pasos o restaurar un estado viejo. Probar dos agentes y escritura inicial que termina después de la final antes de elegir una solución de concurrencia. No asumir set({merge:true}), transacciones o cancelación en window.claude. El if_version de herramientas de oficina no demuestra que exista en el SDK de pantalla. Esta dependencia impide sustituir hoy set por una API inventada.
 
 ### D5. Assets de demo
 
@@ -174,6 +174,7 @@ Confirmar si el publicador adjunta ese MP4 fuera de Git. Mantener la regresión 
 --- plugin/skills/ronda-oficina/SKILL.md
 +++ plugin/skills/ronda-oficina/SKILL.md
 @@ Ejecución propuesta
++Unificar el límite global en 20 min; retirar la regla final que aún dice 25.
 +Supervisor externo aplica deadline global, lease y recuperación tras cierre.
 +Cada herramienta recibe presupuesto restante. Login/permiso ausente marca
 +esperando_cliente y permite otros trabajos. Cerrar pestaña propia en finally.
@@ -298,6 +299,7 @@ No se cambió support.js ni se aplicó optimización especulativa. Chrome DevToo
 
 - Mantener set primario: tests con update roto/colgado pasan y usuario confirmó escrituras reales. Resolver concurrencia sin regresar al bug anterior.
 - Mantener docId tolerante, rejAsk:null, ids pedido-n, conteo de piezas guardadas y título estable al rehacer.
+- Conservar las mejoras de main #107/#108: división de ideas, M.ensenar, alias de agentes, pasos reales y conexión Chrome/Brave con plazo ampliado. No se modificó plugin respecto de main.
 - Cerebro recibe datos tardíos y usa 17 campos; flush al salir y aviso de fallo mejoran persistencia.
 - Métricas/Ganadores ya leen vivo/metricas; Ganadores respeta null y valida permalink. No rellenar con ceros ni multiplicadores demo.
 - Recuperación 3D y liberación de materiales ya existían; pruebas sintéticas pasan. No confundir con minimizar Windows realmente.
@@ -307,7 +309,7 @@ No se cambió support.js ni se aplicó optimización especulativa. Chrome DevToo
 
 ## 8. Supuestos y producción
 
-La re-prueba suministrada sobre 1219ef9 confirma aprobar/cambios/rechazar/grabado, tres piezas y restauración 3D. Es evidencia del usuario, no ejecución nueva de Codex. Falta validar en producción: contratos SDK/permisos por cid, snapshots/error real, concurrencia y escritura tardía, OAuth/state/caducidad, extensión/login/captcha, cierre de pestañas en error, cuatro redes, publicación idempotente, permalink, plazos de ronda, reinicio del PC y rendimiento frío/caliente.
+El contexto incorporado por #109 registra además confirmación del usuario de aprendizaje/sin emojis y TikTok conectado; no sustituye una ejecución nueva de Codex. Ronda <20 min y Crudos → Editor siguen pendientes según ese documento. La re-prueba suministrada sobre 1219ef9 confirma aprobar/cambios/rechazar/grabado, tres piezas y restauración 3D. Es evidencia del usuario, no ejecución nueva de Codex. Falta validar en producción: contratos SDK/permisos por cid, snapshots/error real, concurrencia y escritura tardía, OAuth/state/caducidad, extensión/login/captcha, cierre de pestañas en error, cuatro redes, publicación idempotente, permalink, plazos de ronda, reinicio del PC y rendimiento frío/caliente.
 
 collection('clientes') se filtra en cliente: el host debe impedir leer otros clientes. No se verificó esa política ni se declara fuga comprobada. Mocks no certifican resistencia del modelo a inyección. El escaneo cubre solo patrones y archivos listados, no historial Git ni servicios externos.
 
@@ -324,7 +326,7 @@ python -m pytest -q tests -p no:cacheprovider --basetemp=.qa-pytest-final --tb=s
 Set-Location tests/e2e
 npm.cmd ci
 npx.cmd playwright install chromium
-node run-audit.cjs final
+node run-audit.cjs integrated-final
 node security-scan.cjs
 ```
 
@@ -335,7 +337,7 @@ python3 -m pytest -q tests -p no:cacheprovider --basetemp=.qa-pytest-final --tb=
 cd tests/e2e
 npm ci
 npx playwright install --with-deps chromium
-node run-audit.cjs final
+node run-audit.cjs integrated-final
 node security-scan.cjs
 ```
 

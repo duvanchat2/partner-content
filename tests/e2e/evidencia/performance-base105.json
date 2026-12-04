@@ -1,0 +1,318 @@
+{
+  "usableMs": 4052,
+  "threeMs": 4107,
+  "babelLoaded": false,
+  "babel": [],
+  "babelMs": 0,
+  "before": {
+    "metrics": [
+      {
+        "name": "Timestamp",
+        "value": 734066.765229
+      },
+      {
+        "name": "AudioHandlers",
+        "value": 0
+      },
+      {
+        "name": "AudioWorkletProcessors",
+        "value": 0
+      },
+      {
+        "name": "Documents",
+        "value": 3
+      },
+      {
+        "name": "Frames",
+        "value": 1
+      },
+      {
+        "name": "JSEventListeners",
+        "value": 467
+      },
+      {
+        "name": "LayoutObjects",
+        "value": 257
+      },
+      {
+        "name": "MediaKeySessions",
+        "value": 0
+      },
+      {
+        "name": "MediaKeys",
+        "value": 0
+      },
+      {
+        "name": "Nodes",
+        "value": 9300
+      },
+      {
+        "name": "Resources",
+        "value": 15
+      },
+      {
+        "name": "ContextLifecycleStateObservers",
+        "value": 16
+      },
+      {
+        "name": "V8PerContextDatas",
+        "value": 2
+      },
+      {
+        "name": "WorkerGlobalScopes",
+        "value": 0
+      },
+      {
+        "name": "UACSSResources",
+        "value": 0
+      },
+      {
+        "name": "RTCPeerConnections",
+        "value": 0
+      },
+      {
+        "name": "ResourceFetchers",
+        "value": 3
+      },
+      {
+        "name": "AdSubframes",
+        "value": 0
+      },
+      {
+        "name": "DetachedScriptStates",
+        "value": 0
+      },
+      {
+        "name": "ArrayBufferContents",
+        "value": 1962
+      },
+      {
+        "name": "LayoutCount",
+        "value": 0
+      },
+      {
+        "name": "RecalcStyleCount",
+        "value": 0
+      },
+      {
+        "name": "LayoutDuration",
+        "value": 0
+      },
+      {
+        "name": "RecalcStyleDuration",
+        "value": 0
+      },
+      {
+        "name": "DevToolsCommandDuration",
+        "value": 0.000468
+      },
+      {
+        "name": "ScriptDuration",
+        "value": 0
+      },
+      {
+        "name": "V8CompileDuration",
+        "value": 0
+      },
+      {
+        "name": "TaskDuration",
+        "value": 0.000474
+      },
+      {
+        "name": "TaskOtherDuration",
+        "value": 0.000006
+      },
+      {
+        "name": "ThreadTime",
+        "value": 0.000271
+      },
+      {
+        "name": "ProcessTime",
+        "value": 1.534086
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 12887328
+      },
+      {
+        "name": "JSHeapTotalSize",
+        "value": 24207360
+      },
+      {
+        "name": "FirstMeaningfulPaint",
+        "value": 0
+      },
+      {
+        "name": "DomContentLoaded",
+        "value": 734062.824148
+      },
+      {
+        "name": "NavigationStart",
+        "value": 734062.668816
+      }
+    ]
+  },
+  "after": {
+    "metrics": [
+      {
+        "name": "Timestamp",
+        "value": 734069.783784
+      },
+      {
+        "name": "AudioHandlers",
+        "value": 0
+      },
+      {
+        "name": "AudioWorkletProcessors",
+        "value": 0
+      },
+      {
+        "name": "Documents",
+        "value": 3
+      },
+      {
+        "name": "Frames",
+        "value": 1
+      },
+      {
+        "name": "JSEventListeners",
+        "value": 467
+      },
+      {
+        "name": "LayoutObjects",
+        "value": 257
+      },
+      {
+        "name": "MediaKeySessions",
+        "value": 0
+      },
+      {
+        "name": "MediaKeys",
+        "value": 0
+      },
+      {
+        "name": "Nodes",
+        "value": 9300
+      },
+      {
+        "name": "Resources",
+        "value": 15
+      },
+      {
+        "name": "ContextLifecycleStateObservers",
+        "value": 16
+      },
+      {
+        "name": "V8PerContextDatas",
+        "value": 2
+      },
+      {
+        "name": "WorkerGlobalScopes",
+        "value": 0
+      },
+      {
+        "name": "UACSSResources",
+        "value": 0
+      },
+      {
+        "name": "RTCPeerConnections",
+        "value": 0
+      },
+      {
+        "name": "ResourceFetchers",
+        "value": 3
+      },
+      {
+        "name": "AdSubframes",
+        "value": 0
+      },
+      {
+        "name": "DetachedScriptStates",
+        "value": 0
+      },
+      {
+        "name": "ArrayBufferContents",
+        "value": 1962
+      },
+      {
+        "name": "LayoutCount",
+        "value": 0
+      },
+      {
+        "name": "RecalcStyleCount",
+        "value": 10
+      },
+      {
+        "name": "LayoutDuration",
+        "value": 0
+      },
+      {
+        "name": "RecalcStyleDuration",
+        "value": 0.001717
+      },
+      {
+        "name": "DevToolsCommandDuration",
+        "value": 0.003875
+      },
+      {
+        "name": "ScriptDuration",
+        "value": 0.923203
+      },
+      {
+        "name": "V8CompileDuration",
+        "value": 0
+      },
+      {
+        "name": "TaskDuration",
+        "value": 0.950523
+      },
+      {
+        "name": "TaskOtherDuration",
+        "value": 0.021728
+      },
+      {
+        "name": "ThreadTime",
+        "value": 0.159809
+      },
+      {
+        "name": "ProcessTime",
+        "value": 1.81766
+      },
+      {
+        "name": "JSHeapUsedSize",
+        "value": 15997596
+      },
+      {
+        "name": "JSHeapTotalSize",
+        "value": 29712384
+      },
+      {
+        "name": "FirstMeaningfulPaint",
+        "value": 734063.112707
+      },
+      {
+        "name": "DomContentLoaded",
+        "value": 734062.824148
+      },
+      {
+        "name": "NavigationStart",
+        "value": 734062.668816
+      }
+    ]
+  },
+  "renderer": {
+    "memory": {
+      "geometries": 410,
+      "textures": 10
+    },
+    "render": {
+      "frame": 11,
+      "calls": 739,
+      "triangles": 128244,
+      "points": 0,
+      "lines": 480
+    },
+    "canvases": 1
+  },
+  "environment": "headless Chromium; SwiftShader; fonts omitted; localhost; mock Claude"
+}

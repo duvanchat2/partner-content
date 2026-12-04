@@ -1,6 +1,6 @@
 {
   "branch": "codex/auditoria-v3",
-  "base": "2326f933464701e1433dc86e52fdc5ab4c1bf366",
+  "base": "8e61150f652e9fcd3370e93a6f9321563d3332b6",
   "sourceFiles": [
     "app/render/vista_previa.py",
     "plataforma/v2/Calendario.dc.html",
@@ -9,5 +9,7 @@
     "plataforma/v2/Estudio de video.dc.html",
     "plataforma/v2/co-motor.js"
   ],
-  "protectedPathsChanged": []
+  "protectedPathsChanged": [],
+  "pythonChangedByMainIntegration": false,
+  "pluginDeltaAgainstMain": []
 }
