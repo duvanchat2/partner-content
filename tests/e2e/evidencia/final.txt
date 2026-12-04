@@ -1,0 +1,101 @@
+
+Running 47 tests using 1 worker
+
+(node:38360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 calendar.spec.js:7:1 › C01-calendar-contract-statuses (13.3s)
+  ok  2 calendar.spec.js:13:1 › C02-calendar-blocks-unsafe-permalink (10.6s)
+  ok  3 calendar.spec.js:20:1 › C03-calendar-opens-https-permalink (10.2s)
+  ok  4 calendar.spec.js:28:1 › C04-real-calendar-detail-has-no-demo-or-invented-metrics (11.3s)
+  ok  5 contracts.spec.js:3:1 › V05-template-poster-does-not-request-literal-expression (14.5s)
+  ok  6 contracts.spec.js:11:1 › V01-reject-only-selected-card-persists (10.5s)
+  ok  7 contracts.spec.js:23:1 › V02-api-and-browser-network-transitions (13.0s)
+  ok  8 contracts.spec.js:37:1 › V03-agent-sheet-late-real-steps (15.0s)
+  ok  9 contracts.spec.js:45:1 › V04-piece-content-is-text-not-html (13.6s)
+  ok 10 motor.spec.js:6:40 › M01-set-succeeds-when-update-reject (3.0s)
+  ok 11 motor.spec.js:6:40 › M01-set-succeeds-when-update-hang (762ms)
+  ok 12 motor.spec.js:16:1 › M02-update-fallback-after-set-error (661ms)
+  ok 13 motor.spec.js:23:1 › M03-both-write-errors-are-visible (575ms)
+  ok 14 motor.spec.js:30:1 › M04-hung-update-times-out-after-set-error (704ms)
+  ok 15 motor.spec.js:43:1 › M05-two-hung-attempts-have-a-24-second-bound (625ms)
+  ok 16 motor.spec.js:56:38 › M06-snapshot-without-id-uses-ref (650ms)
+  ok 17 motor.spec.js:56:38 › M06-snapshot-without-id-uses-path (582ms)
+  ok 18 motor.spec.js:63:59 › M07-office-flag-routes-analista-to-queue (635ms)
+  ok 19 motor.spec.js:63:59 › M07-office-flag-routes-referentes-to-queue (736ms)
+  ok 20 motor.spec.js:63:59 › M07-office-flag-routes-comunidad-to-queue (722ms)
+  ok 21 motor.spec.js:71:1 › M08-designer-produces-pieces-and-rewrites-with-the-same-agent (797ms)
+  ok 22 motor.spec.js:84:1 › M09-colliding-card-ids-stay-stable-after-snapshot-reorder (649ms)
+  ok 23 motor.spec.js:94:1 › M10-already-learned-and-no-emojis (720ms)
+  ok 24 reality.spec.js:3:1 › R01-real-studio-does-not-simulate-upload (9.9s)
+  ok 25 reality.spec.js:10:1 › R02-real-agent-chat-does-not-invent-progress (30.7s)
+  ok 26 reality.spec.js:23:1 › R03-demo-agent-keeps-its-scripted-progress (17.6s)
+  x  27 revision.spec.js:3:1 › 01-demo-all-screens (1.2m)
+(node:7236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 28 revision.spec.js:17:1 › 02-real-empty-all-screens (52.6s)
+  ok 29 revision.spec.js:30:1 › 03-piece-lifecycle-and-stable-identity (22.0s)
+  ok 30 revision.spec.js:56:1 › 04-chat-learning-double-send-and-timeout (24.3s)
+  ok 31 revision.spec.js:71:1 › 05-late-data-all-projections (54.1s)
+  ok 32 revision.spec.js:91:1 › 06-calendar-count-updates-on-piece-snapshot (16.1s)
+  ok 33 revision.spec.js:97:1 › 07-winners-real-null-and-permalink (12.5s)
+  ok 34 revision.spec.js:110:1 › 08-brain-forget-undo-and-edit (43.1s)
+  ok 35 revision.spec.js:128:1 › 09-meta-invalid-links (16.1s)
+  ok 36 revision.spec.js:143:1 › 10-floors-expire (14.2s)
+  ok 37 revision.spec.js:151:1 › 11-webgl-recovery-and-navigation (33.9s)
+  ok 38 revision.spec.js:161:1 › 12-speed-and-renderer-budget (26.7s)
+  ok 39 revision.spec.js:178:1 › 13-mobile-all-screens (23.3s)
+  ok 40 revision.spec.js:187:1 › 15-real-approved-piece-has-no-demo-poster (12.3s)
+  ok 41 revision.spec.js:194:1 › 16-recording-write-failure-does-not-mark-done (11.0s)
+  ok 42 revision.spec.js:203:1 › 17-winners-invalid-permalink-does-not-open (13.1s)
+  ok 43 revision.spec.js:213:1 › 18-real-missing-client-does-not-show-demo (16.0s)
+  ok 44 revision.spec.js:219:1 › 19-three-materials-are-disposed-on-navigation (10.5s)
+  ok 45 revision.spec.js:232:1 › 20-rewrite-sample-failure-is-visible (12.4s)
+  ok 46 revision.spec.js:241:1 › 21-real-reference-does-not-load-demo-video (14.1s)
+  ok 47 revision.spec.js:248:1 › 14-approval-failure-is-visible-and-not-success (12.2s)
+
+
+  1) revision.spec.js:3:1 › 01-demo-all-screens ────────────────────────────────────────────────────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 6
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "status": 404,
+    +     "url": "http://127.0.0.1:8766/demo.mp4",
+    +   },
+    + ]
+
+      11 |   await qa.capture('01-demo-reference');
+      12 |   expect(qa.pageErrors).toEqual([]);
+    > 13 |   expect(qa.failedRequests).toEqual([]);
+         |                             ^
+      14 |   expect(qa.consoleErrors).toEqual([]);
+      15 | });
+      16 |
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\revision.spec.js:13:29
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\revision-01-demo-all-screens\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\revision-01-demo-all-screens\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\revision-01-demo-all-screens\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\revision-01-demo-all-screens\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    revision.spec.js:3:1 › 01-demo-all-screens ─────────────────────────────────────────────────────
+  46 passed (12.8m)

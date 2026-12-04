@@ -22,18 +22,18 @@ Running 5 tests using 1 worker
 
   1) contracts.spec.js:3:1 › V05-template-poster-does-not-request-literal-expression ───────────────
 
-    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoEqual[2m([22m[32mexpected[39m[2m) // deep equality[22m
+    Error: expect(received).toEqual(expected) // deep equality
 
-    [32m- Expected  - 1[39m
-    [31m+ Received  + 6[39m
+    - Expected  - 1
+    + Received  + 6
 
-    [32m- Array [][39m
-    [31m+ Array [[39m
-    [31m+   Object {[39m
-    [31m+     "status": 404,[39m
-    [31m+     "url": "http://127.0.0.1:8766/%7B%7B%20refV.poster%20%7D%7D",[39m
-    [31m+   },[39m
-    [31m+ ][39m
+    - Array []
+    + Array [
+    +   Object {
+    +     "status": 404,
+    +     "url": "http://127.0.0.1:8766/%7B%7B%20refV.poster%20%7D%7D",
+    +   },
+    + ]
 
       4 |   await qa.boot({ real: false });
       5 |   await page.waitForTimeout(500);
@@ -56,10 +56,10 @@ Running 5 tests using 1 worker
 
   2) contracts.spec.js:9:1 › V01-reject-only-selected-card-persists ────────────────────────────────
 
-    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+    Error: expect(received).toBe(expected) // Object.is equality
 
-    Expected: [32m"[7mrechaz[27mad[7mo[27m"[39m
-    Received: [31m"[7mdescart[27mad[7ma[27m"[39m
+    Expected: "rechazado"
+    Received: "descartada"
 
     Call Log:
     - Timeout 10000ms exceeded while waiting on the predicate

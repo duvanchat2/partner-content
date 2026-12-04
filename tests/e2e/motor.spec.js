@@ -54,7 +54,8 @@ test('M05-two-hung-attempts-have-a-24-second-bound', async ({ page, qa }) => {
 });
 
 for (const shape of ['ref', 'path']) test(`M06-snapshot-without-id-uses-${shape}`, async ({ page, qa }) => {
-  await qa.engine({ docs: docs() }); await page.evaluate(shape => window.__qa.snapshotShape(shape), shape);
+  const seed = docs(); delete seed[CP + '/piezas/p1'].id;
+  await qa.engine({ docs: seed }); await page.evaluate(shape => window.__qa.snapshotShape(shape), shape);
   expect(await page.evaluate(() => window.__coMotor.piezas[0].pid)).toBe('p1');
   await page.evaluate(() => window.__coMotor.marcarPieza(window.__coMotor.piezas[0].n, { aprobacion: 'aprobado' }));
   expect(await page.evaluate(() => window.__qa.writes.at(-1).path)).toBe(CP + '/piezas/p1');

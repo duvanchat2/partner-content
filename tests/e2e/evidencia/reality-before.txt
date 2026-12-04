@@ -15,2580 +15,2580 @@ Running 2 tests using 1 worker
 
   1) reality.spec.js:3:1 › R01-real-studio-does-not-simulate-upload ────────────────────────────────
 
-    Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+    Error: expect(locator).toContainText(expected) failed
 
     Locator: locator('body')
     Timeout: 10000ms
-    [32m- Expected substring  -   1[39m
-    [31m+ Received string     + 232[39m
+    - Expected substring  -   1
+    + Received string     + 232
 
-    [32m- todavía no sube archivos[39m
-    [31m+[39m
-    [31m+[39m
-    [31m+ [43m  [49m[39m
-    [31m+   Saltar al contenido[39m
-    [31m+[39m
-    [31m+ [43m  [49m[39m
-    [31m+ [43m    [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+         K&Co[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+           apartment[39m
-    [31m+           Edificio[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+           inbox[39m
-    [31m+           Bandeja[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+           checklist[39m
-    [31m+           Por hacer[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+           calendar_month[39m
-    [31m+           Calendario[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+           monitoring[39m
-    [31m+           Métricas[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+         more_horiz[39m
-    [31m+         Más[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m    [49m[39m
-    [31m+ [43m  [49m[39m
-    [31m+[39m
-    [31m+ [43m  [49m[39m
-    [31m+ [43m    [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+         Estudio de video[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+             M[39m
-    [31m+             Marca de prueba[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m            [49m[39m
-    [31m+               pending_actions[39m
-    [31m+               0[39m
-    [31m+               Por aprobarAprobar[39m
-    [31m+ [43m            [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m            [49m[39m
-    [31m+               videocam[39m
-    [31m+               0[39m
-    [31m+               Por grabarGrabar[39m
-    [31m+ [43m            [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m            [49m[39m
-    [31m+               autorenew[39m
-    [31m+               0[39m
-    [31m+               En procesoProceso[39m
-    [31m+ [43m            [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m            [49m[39m
-    [31m+               calendar_month[39m
-    [31m+               0[39m
-    [31m+               En marchaEn marcha[39m
-    [31m+ [43m            [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+             notifications[39m
-    [31m+ [43m            [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m    [49m[39m
-    [31m+[39m
-    [31m+ [43m    [49m[39m
-    [31m+[39m
-    [31m+ [43m    [49m[39m
-    [31m+[39m
-    [31m+ [43m      [49m[39m
-    [31m+[39m
-    [31m+ [43m      [49m[39m
-    [31m+[39m
-    [31m+ [43m      [49m[39m
-    [31m+[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m  [49m[39m
-    [31m+[39m
-    [31m+ [43m  [49m[39m
-    [31m+ [43m    [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+         Tus videos[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+             Todos1[39m
-    [31m+ [43m          [49m[39m
-    [31m+             En proceso1[39m
-    [31m+ [43m          [49m[39m
-    [31m+             Por aprobar0[39m
-    [31m+ [43m          [49m[39m
-    [31m+             Listos0[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+         movie_editAbrir editor[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m            [49m[39m
-    [31m+               attach_file[39m
-    [31m+ [43m              [49m[39m
-    [31m+                 Subir video nuevo[39m
-    [31m+                 Arrastra y suelta aquí[39m
-    [31m+ [43m              [49m[39m
-    [31m+ [43m            [49m[39m
-    [31m+ [43m            [49m[39m
-    [31m+               ¿Qué quieres que hagamos?[39m
-    [31m+ [43m              [49m[39m
-    [31m+ [43m            [49m[39m
-    [31m+             uploadElegir video[39m
-    [31m+ [43m            [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m            [49m[39m
-    [31m+ [43m              [49m[39m
-    [31m+ [43m                [49m[39m
-    [31m+ [43m                  [49m[39m
-    [31m+                   video-sintetico[39m
-    [31m+                   movieVideo 01[39m
-    [31m+ [43m                  [49m[39m
-    [31m+                   play_arrow[39m
-    [31m+ [43m                  [49m[39m
-    [31m+ [43m                  [49m[39m
-    [31m+                     auto_fix_highEn edición 20%[39m
-    [31m+ [43m                    [49m[39m
-    [31m+ [43m                    [49m[39m
-    [31m+ [43m                  [49m[39m
-    [31m+ [43m                  [49m[39m
-    [31m+ [43m                [49m[39m
-    [31m+ [43m              [49m[39m
-    [31m+ [43m            [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m    [49m[39m
-    [31m+ [43m  [49m[39m
-    [31m+[39m
-    [31m+ [43m  [49m[39m
-    [31m+[39m
-    [31m+ [43m  [49m[39m
-    [31m+[39m
-    [31m+ [43m  [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m    [49m[39m
-    [31m+[39m
-    [31m+ [43m    [49m[39m
-    [31m+ [43m    [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m            [49m[39m
-    [31m+ [43m              [49m[39m
-    [31m+                 movieEdita mi video[39m
-    [31m+ [43m              [49m[39m
-    [31m+ [43m            [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+           attach_file[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+           mic[39m
-    [31m+ [43m          [49m[39m
-    [31m+             Enviarsend[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m          [49m[39m
-    [31m+ [43m        [49m[39m
-    [31m+ [43m      [49m[39m
-    [31m+ [43m    [49m[39m
-    [31m+[39m
-    [31m+ [43m    [49m[39m
-    [31m+ [43m    [49m[39m
-    [31m+ [43m  [49m[39m
-    [31m+[39m
-    [31m+ [43m  [49m[39m
-    [31m+[39m
-    [31m+ [43m  [49m[39m
-    [31m+[39m
-    [31m+ [43m  [49m[39m
-    [31m+ [43m  [49m[39m
-    [31m+ [43m  [49m[39m
-    [31m+[39m
-    [31m+[39m
-    [31m+[39m
-    [31m+[39m
+    - todavía no sube archivos
+    +
+    +
+    +
+    +   Saltar al contenido
+    +
+    +
+    +
+    +
+    +
+    +         K&Co
+    +
+    +
+    +
+    +           apartment
+    +           Edificio
+    +
+    +
+    +
+    +
+    +           inbox
+    +           Bandeja
+    +
+    +
+    +
+    +
+    +           checklist
+    +           Por hacer
+    +
+    +
+    +
+    +
+    +           calendar_month
+    +           Calendario
+    +
+    +
+    +
+    +
+    +           monitoring
+    +           Métricas
+    +
+    +
+    +
+    +
+    +
+    +         more_horiz
+    +         Más
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +         Estudio de video
+    +
+    +
+    +             M
+    +             Marca de prueba
+    +
+    +
+    +
+    +               pending_actions
+    +               0
+    +               Por aprobarAprobar
+    +
+    +
+    +
+    +               videocam
+    +               0
+    +               Por grabarGrabar
+    +
+    +
+    +
+    +               autorenew
+    +               0
+    +               En procesoProceso
+    +
+    +
+    +
+    +               calendar_month
+    +               0
+    +               En marchaEn marcha
+    +
+    +
+    +
+    +
+    +
+    +             notifications
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +         Tus videos
+    +
+    +
+    +
+    +             Todos1
+    +
+    +             En proceso1
+    +
+    +             Por aprobar0
+    +
+    +             Listos0
+    +
+    +
+    +         movie_editAbrir editor
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +               attach_file
+    +
+    +                 Subir video nuevo
+    +                 Arrastra y suelta aquí
+    +
+    +
+    +
+    +               ¿Qué quieres que hagamos?
+    +
+    +
+    +             uploadElegir video
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +                   video-sintetico
+    +                   movieVideo 01
+    +
+    +                   play_arrow
+    +
+    +
+    +                     auto_fix_highEn edición 20%
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +                 movieEdita mi video
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +           attach_file
+    +
+    +
+    +           mic
+    +
+    +             Enviarsend
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
 
     Call log:
-    [2m  - Expect "toContainText" with timeout 10000ms[22m
-    [2m  - waiting for locator('body')[22m
-    [2m    4 × locator resolved to <body>…</body>[22m
-    [2m      - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Estudio de video[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Tus videos[22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            Todos1[22m
-    [2m          [22m
-    [2m            En proceso1[22m
-    [2m          [22m
-    [2m            Por aprobar0[22m
-    [2m          [22m
-    [2m            Listos0[22m
-    [2m          [22m
-    [2m        [22m
-    [2m        movie_editAbrir editor[22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              attach_file[22m
-    [2m              [22m
-    [2m                Subir video nuevo[22m
-    [2m                Arrastra y suelta aquí[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              ¿Qué quieres que hagamos?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            uploadElegir video[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                  video-sintetico[22m
-    [2m                  movieVideo 01[22m
-    [2m                  [22m
-    [2m                  progress_activity[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    uploadSubiendo 70%[22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Estudio de video[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Tus videos[22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            Todos1[22m
-    [2m          [22m
-    [2m            En proceso1[22m
-    [2m          [22m
-    [2m            Por aprobar0[22m
-    [2m          [22m
-    [2m            Listos0[22m
-    [2m          [22m
-    [2m        [22m
-    [2m        movie_editAbrir editor[22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              attach_file[22m
-    [2m              [22m
-    [2m                Subir video nuevo[22m
-    [2m                Arrastra y suelta aquí[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              ¿Qué quieres que hagamos?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            uploadElegir video[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                  video-sintetico[22m
-    [2m                  movieVideo 01[22m
-    [2m                  [22m
-    [2m                  progress_activity[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    uploadSubiendo 84%[22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Estudio de video[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Tus videos[22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            Todos1[22m
-    [2m          [22m
-    [2m            En proceso1[22m
-    [2m          [22m
-    [2m            Por aprobar0[22m
-    [2m          [22m
-    [2m            Listos0[22m
-    [2m          [22m
-    [2m        [22m
-    [2m        movie_editAbrir editor[22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              attach_file[22m
-    [2m              [22m
-    [2m                Subir video nuevo[22m
-    [2m                Arrastra y suelta aquí[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              ¿Qué quieres que hagamos?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            uploadElegir video[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                  video-sintetico[22m
-    [2m                  movieVideo 01[22m
-    [2m                  [22m
-    [2m                  progress_activity[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    uploadSubiendo 98%[22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Estudio de video[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Tus videos[22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            Todos1[22m
-    [2m          [22m
-    [2m            En proceso1[22m
-    [2m          [22m
-    [2m            Por aprobar0[22m
-    [2m          [22m
-    [2m            Listos0[22m
-    [2m          [22m
-    [2m        [22m
-    [2m        movie_editAbrir editor[22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              attach_file[22m
-    [2m              [22m
-    [2m                Subir video nuevo[22m
-    [2m                Arrastra y suelta aquí[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              ¿Qué quieres que hagamos?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            uploadElegir video[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                  video-sintetico[22m
-    [2m                  movieVideo 01[22m
-    [2m                  [22m
-    [2m                  play_arrow[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    auto_fix_highEn edición 6%[22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Estudio de video[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Tus videos[22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            Todos1[22m
-    [2m          [22m
-    [2m            En proceso1[22m
-    [2m          [22m
-    [2m            Por aprobar0[22m
-    [2m          [22m
-    [2m            Listos0[22m
-    [2m          [22m
-    [2m        [22m
-    [2m        movie_editAbrir editor[22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              attach_file[22m
-    [2m              [22m
-    [2m                Subir video nuevo[22m
-    [2m                Arrastra y suelta aquí[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              ¿Qué quieres que hagamos?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            uploadElegir video[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                  video-sintetico[22m
-    [2m                  movieVideo 01[22m
-    [2m                  [22m
-    [2m                  play_arrow[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    auto_fix_highEn edición 8%[22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Estudio de video[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Tus videos[22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            Todos1[22m
-    [2m          [22m
-    [2m            En proceso1[22m
-    [2m          [22m
-    [2m            Por aprobar0[22m
-    [2m          [22m
-    [2m            Listos0[22m
-    [2m          [22m
-    [2m        [22m
-    [2m        movie_editAbrir editor[22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              attach_file[22m
-    [2m              [22m
-    [2m                Subir video nuevo[22m
-    [2m                Arrastra y suelta aquí[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              ¿Qué quieres que hagamos?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            uploadElegir video[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                  video-sintetico[22m
-    [2m                  movieVideo 01[22m
-    [2m                  [22m
-    [2m                  play_arrow[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    auto_fix_highEn edición 11%[22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Estudio de video[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Tus videos[22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            Todos1[22m
-    [2m          [22m
-    [2m            En proceso1[22m
-    [2m          [22m
-    [2m            Por aprobar0[22m
-    [2m          [22m
-    [2m            Listos0[22m
-    [2m          [22m
-    [2m        [22m
-    [2m        movie_editAbrir editor[22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              attach_file[22m
-    [2m              [22m
-    [2m                Subir video nuevo[22m
-    [2m                Arrastra y suelta aquí[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              ¿Qué quieres que hagamos?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            uploadElegir video[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                  video-sintetico[22m
-    [2m                  movieVideo 01[22m
-    [2m                  [22m
-    [2m                  play_arrow[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    auto_fix_highEn edición 13%[22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Estudio de video[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Tus videos[22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            Todos1[22m
-    [2m          [22m
-    [2m            En proceso1[22m
-    [2m          [22m
-    [2m            Por aprobar0[22m
-    [2m          [22m
-    [2m            Listos0[22m
-    [2m          [22m
-    [2m        [22m
-    [2m        movie_editAbrir editor[22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              attach_file[22m
-    [2m              [22m
-    [2m                Subir video nuevo[22m
-    [2m                Arrastra y suelta aquí[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              ¿Qué quieres que hagamos?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            uploadElegir video[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                  video-sintetico[22m
-    [2m                  movieVideo 01[22m
-    [2m                  [22m
-    [2m                  play_arrow[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    auto_fix_highEn edición 15%[22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Estudio de video[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Tus videos[22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            Todos1[22m
-    [2m          [22m
-    [2m            En proceso1[22m
-    [2m          [22m
-    [2m            Por aprobar0[22m
-    [2m          [22m
-    [2m            Listos0[22m
-    [2m          [22m
-    [2m        [22m
-    [2m        movie_editAbrir editor[22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              attach_file[22m
-    [2m              [22m
-    [2m                Subir video nuevo[22m
-    [2m                Arrastra y suelta aquí[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              ¿Qué quieres que hagamos?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            uploadElegir video[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                  video-sintetico[22m
-    [2m                  movieVideo 01[22m
-    [2m                  [22m
-    [2m                  play_arrow[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    auto_fix_highEn edición 18%[22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Estudio de video[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Tus videos[22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            Todos1[22m
-    [2m          [22m
-    [2m            En proceso1[22m
-    [2m          [22m
-    [2m            Por aprobar0[22m
-    [2m          [22m
-    [2m            Listos0[22m
-    [2m          [22m
-    [2m        [22m
-    [2m        movie_editAbrir editor[22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              attach_file[22m
-    [2m              [22m
-    [2m                Subir video nuevo[22m
-    [2m                Arrastra y suelta aquí[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              ¿Qué quieres que hagamos?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            uploadElegir video[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                  video-sintetico[22m
-    [2m                  movieVideo 01[22m
-    [2m                  [22m
-    [2m                  play_arrow[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    auto_fix_highEn edición 20%[22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for locator('body')
+        4 × locator resolved to <body>…</body>
+          - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      progress_activity
+
+
+                        uploadSubiendo 70%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      progress_activity
+
+
+                        uploadSubiendo 84%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      progress_activity
+
+
+                        uploadSubiendo 98%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      play_arrow
+
+
+                        auto_fix_highEn edición 6%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      play_arrow
+
+
+                        auto_fix_highEn edición 8%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      play_arrow
+
+
+                        auto_fix_highEn edición 11%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      play_arrow
+
+
+                        auto_fix_highEn edición 13%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      play_arrow
+
+
+                        auto_fix_highEn edición 15%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      play_arrow
+
+
+                        auto_fix_highEn edición 18%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            Tus videos
+
+
+
+                Todos1
+
+                En proceso1
+
+                Por aprobar0
+
+                Listos0
+
+
+            movie_editAbrir editor
+
+
+
+
+
+
+
+                  attach_file
+
+                    Subir video nuevo
+                    Arrastra y suelta aquí
+
+
+
+                  ¿Qué quieres que hagamos?
+
+
+                uploadElegir video
+
+
+
+
+
+
+
+                      video-sintetico
+                      movieVideo 01
+
+                      play_arrow
+
+
+                        auto_fix_highEn edición 20%
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
 
 
        5 |   await page.locator('input[type=file]').first().setInputFiles({ name: 'video-sintetico.mp4', mimeType: 'video/mp4', buffer: Buffer.from('synthetic-test-not-a-real-video') });

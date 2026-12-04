@@ -2,10 +2,13 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const root = __dirname;
+const dest = process.argv[2] || 'suite-results.json';
+if (!/^[\w-]+\.json$/.test(dest)) throw new Error('Use a simple JSON filename');
 for (const name of fs.readdirSync(path.join(root, 'evidencia'))) {
-  if (!name.endsWith('.txt')) continue;
+  if (name !== dest.replace(/-results\.json$/, '.txt')) continue;
   const file = path.join(root, 'evidencia', name), data = fs.readFileSync(file);
-  if (data[0] === 0xff && data[1] === 0xfe) fs.writeFileSync(file, data.toString('utf16le').replace(/^\uFEFF/, ''));
+  const decoded = data.toString(data[0] === 0xff && data[1] === 0xfe ? 'utf16le' : 'utf8');
+  fs.writeFileSync(file, decoded.replace(/^\uFEFF/, '').replace(/\x1b\[[0-9;]*m/g, '').replace(/\r\n/g, '\n').replace(/[ \t]+$/gm, ''));
 }
 const report = JSON.parse(fs.readFileSync(path.join(root, 'test-results/results.json'), 'utf8'));
 const tests = [];
@@ -18,7 +21,5 @@ function walk(s) {
   for (const child of s.suites || []) walk(child);
 }
 walk(report);
-const dest = process.argv[2] || 'suite-results.json';
-if (!/^[\w-]+\.json$/.test(dest)) throw new Error('Use a simple JSON filename');
 fs.writeFileSync(path.join(root, 'evidencia', dest), JSON.stringify({ stats: report.stats, tests }, null, 2));
 console.log(JSON.stringify(report.stats));

@@ -1,29 +1,43 @@
-# Pruebas locales de Creator OS v2
+﻿# Pruebas locales de Creator OS v3
 
-Requieren Node.js, Python, Chromium de Playwright y las dependencias Python del proyecto. No usan credenciales ni leen archivos de clientes. Los documentos `clientes/cliente-test/*` existen solamente en memoria del navegador. Todas las peticiones externas se interceptan o bloquean; no se publica nada en redes.
+Usan la plataforma y el motor reales con `window.claude` simulado. Los documentos `clientes/cliente-test/*` solo existen en memoria. No leen archivos de clientes ni usan claves. Dependencias externas interceptadas y demás solicitudes externas bloqueadas.
+
+Requisitos: Python 3.12, dependencias de requirements.txt, pytest, FFmpeg/FFprobe, Node compatible con Playwright 1.58.2 y Chromium. Instalar dependencias faltantes en un entorno QA separado, sin modificar .venv del cliente.
+
+Windows, desde la raíz:
 
 ```powershell
-# Desde la raíz de partner-content
-python -m pytest -q tests --basetemp=.qa-pytest-baseline --tb=short
+python -m pytest -q tests -p no:cacheprovider --basetemp=.qa-pytest-final --tb=short
 Set-Location tests/e2e
 npm.cmd ci
 npx.cmd playwright install chromium
-npm.cmd test
+node run-audit.cjs final
+node security-scan.cjs
 ```
 
-La instalación necesita red; la ejecución no. Si Chromium ya está instalado, se omite su instalación. El servidor Python en `127.0.0.1:8766` lo inicia y termina Playwright. No ejecutar dos suites simultáneamente en ese puerto.
+Linux (documentado, no ejecutado en esta sesión):
 
-```powershell
-node node_modules/@playwright/test/cli.js test --grep '07-|15-|16-'
-npx.cmd playwright show-trace test-results/<caso>/trace.zip
+```bash
+python3 -m pytest -q tests -p no:cacheprovider --basetemp=.qa-pytest-final --tb=short
+cd tests/e2e
+npm ci
+npx playwright install --with-deps chromium
+node run-audit.cjs final
+node security-scan.cjs
 ```
 
-`vendor/` contiene React, ReactDOM, Babel y Three.js con versiones fijadas, licencias y manifiesto SHA-256. `npm.cmd run vendor` regenera esas copias desde `node_modules`. Los módulos de controles/geometría se adaptan en la interceptación para resolver el mismo Three.js local. No se cambia el runtime de producción.
+Si Linux no tiene `python`, usar un entorno QA que lo provea o ajustar `webServer.command` a `python3`. Playwright gestiona el servidor local 127.0.0.1:8766: no correr dos suites a la vez. La instalación requiere red; la ejecución de las pruebas no necesita servicios externos.
 
-`fixtures.js` simula `window.claude` antes de arrancar la página. El mock entrega snapshots asíncronos, permite fallar escrituras, reordenar snapshots y colgar la IA. Su semántica no certifica la del SDK real: especialmente permisos, transacciones, concurrencia y errores de red.
+Solo motor: `node run-audit.cjs motor motor.spec.js`. Solo calendario: `node run-audit.cjs calendario calendar.spec.js`. El runner conserva el código de salida de Playwright y guarda logs UTF-8 y un resumen JSON fuera de test-results, que se sobrescribe en cada ejecución.
 
-Las capturas de cada caso se guardan en `capturas/`; las últimas capturan el viewport, no toda la página. Se comprueba el ancho del documento completo para detectar desbordamiento. `qa.go` utiliza el evento de navegación de la aplicación y espera el contenido del componente, no solo su placeholder. Esto no es una prueba exhaustiva de todos los botones de navegación.
+`motor.spec.js` usa co-motor.js y un componente mínimo: prueba lógica y persistencia simulada, no UI. Los otros archivos cargan support.js y las pantallas. El mock permite escrituras fallidas/colgadas, snapshots tardíos, reordenados o sin id y respuestas IA con errores/emojis. No certifica permisos, concurrencia, transacciones ni comportamiento del SDK/modelo reales.
 
-Las fuentes externas se omiten: los iconos pueden verse como texto y las medidas tipográficas difieren de producción. Excepto en la medici?n de rendimiento (animaci?n normal), se usa movimiento reducido para evitar que los nodos animados impidan un clic accesible. Chromium usa SwiftShader. Las mediciones de velocidad y de `renderer.info` son observaciones locales, no un SLA ni memoria GPU física. No se simula minimizar Windows mediante un simple cambio de viewport.
+Capturas del viewport mediante CDP en `capturas/`; `qa.go` utiliza el evento real de navegación y espera el dc-import, pero no verifica cada botón. La ficha usa el callback real, no raycast por coordenadas. Las fuentes externas se omiten: los iconos pueden verse como palabras. SwiftShader y movimiento reducido salvo el caso de rendimiento. La pérdida sintética de WebGL no equivale a minimizar Windows. La velocidad local no es un SLA de producción.
 
-`evidencia/` conserva logs de las ejecuciones y resultados antes de los arreglos. Los fallos iniciales de captura/tiempo del harness están diferenciados de los defectos de aplicación en el informe. `test-results/` contiene el JSON completo y las trazas de la última ejecución y está ignorado por Git.
+`vendor/` contiene versiones fijadas, licencias y manifiesto SHA-256 de React, ReactDOM, Babel y Three. `npm run vendor` regenera desde node_modules. Los módulos auxiliares se adaptan al mismo Three en la interceptación. El runtime de producción no se modifica.
+
+`evidencia/` conserva reproducciones, regresiones y resultados finales. Las expectativas corregidas del arnés se explican en el informe. El caso demo mantiene su fallo si falta demo.mp4: no se descarga contenido ajeno ni se salta el error. `test-results/` (ignorado) conserva trazas de la última ejecución; abrir con `npx playwright show-trace test-results/<caso>/trace.zip`.
+
+El escáner de claves solo informa tipo, archivo y línea; nunca valores. Sus patrones no garantizan ausencia de secretos ni incluyen historial, datos privados o servicios externos.
+
+Se incluyen capturas seleccionadas en Git; las demás se regeneran al correr la suite y quedan ignoradas.

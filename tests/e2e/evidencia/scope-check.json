@@ -1,0 +1,13 @@
+{
+  "branch": "codex/auditoria-v3",
+  "base": "2326f933464701e1433dc86e52fdc5ab4c1bf366",
+  "sourceFiles": [
+    "app/render/vista_previa.py",
+    "plataforma/v2/Calendario.dc.html",
+    "plataforma/v2/Chat Agente.dc.html",
+    "plataforma/v2/Creator OS v2.dc.html",
+    "plataforma/v2/Estudio de video.dc.html",
+    "plataforma/v2/co-motor.js"
+  ],
+  "protectedPathsChanged": []
+}

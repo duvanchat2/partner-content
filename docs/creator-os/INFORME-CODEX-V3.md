@@ -1,14 +1,14 @@
-﻿# Auditoría Creator OS v3
+# Auditoría Creator OS v3
 
 Base: `partner-content/main` en `2326f933464701e1433dc86e52fdc5ab4c1bf366` (PR #105). Rama `codex/auditoria-v3`; [PR borrador #106](https://github.com/duvanchat2/partner-content/pull/106). Se siguió el adjunto v3: el archivo nombrado no estaba en la raíz de main. Líneas referidas al código de este PR; Git conserva cada cambio por separado.
 
 ## 1. Resumen (5 líneas)
 
-No recomiendo todavía habilitar publicación autónoma para nuevos clientes: falta cerrar el contrato entre plataforma, oficina y servicio de Meta.
-Se reprodujeron y corrigieron fallos de enrutamiento, piezas, identidad de tarjetas, Calendario, referencias y bloqueo de vista previa.
-La base pasó 118 pruebas Python; la validación final de navegador y sus resultados consolidados están en curso.
-Estudio y Chat Agente necesitan integración real; sus simulaciones no deben presentarse al cliente como trabajo realizado.
-La carga menor de 3 segundos y las integraciones de Claude, extensión, ronda y VPS requieren validación en producción.
+1. No recomiendo todavía habilitar publicación autónoma para nuevos clientes: falta cerrar el contrato entre plataforma, oficina y servicio de Meta.
+2. Se reprodujeron y corrigieron fallos de enrutamiento, piezas, identidad de tarjetas, Calendario, referencias y bloqueo de vista previa.
+3. Python pasó 120 pruebas; Playwright pasó 46/47 y falla únicamente por el MP4 de demo ausente.
+4. Se desactivaron las simulaciones de Estudio y Chat Agente en modo real; su integración completa queda propuesta.
+5. La carga menor de 3 segundos y las integraciones de Claude, extensión, ronda y VPS requieren validación en producción.
 
 ## 2. Tabla de pruebas
 
@@ -16,10 +16,12 @@ Datos exclusivamente sintéticos. Claude y la base están simulados; las solicit
 
 | Caso | Resultado | Evidencia en `tests/e2e/evidencia/` |
 |---|---|---|
+| Playwright final completo | 46 pasan, 1 falla, 0 omitidos, 0 flaky; 12 min 47,5 s | `final.txt`, `final-results.json` |
+| Python final | Pasa: 120 en 84,23 s, sin warnings | `pytest-final.txt` |
 | Python, base después de #105 | Pasa: 118 | `pytest-v3.txt` |
 | FFprobe/FFmpeg bloqueados | Fallaban 2; pasan junto a 16 pruebas CLI | `preview-before.txt`, `preview-after.txt` |
 | `set` con `update` fallido/colgado, fallback, errores y timeout | Pasa | M01–M05, `motor-before.txt` |
-| Snapshots sin id, con ref.id o path | Pasa | M06 |
+| Snapshots sin id, con ref.id o path | Pasa; repetido sin id también en los datos | M06, `snapshot-final-results.json` |
 | Agentes oficina:true | Fallaban 3; pasan | M07, `motor-office-after.txt` |
 | Diseñador, piezas estáticas y revisión con mismo agente/título | Fallaba; pasa | M08, `motor-designer-after.txt` |
 | Colisión de ids, reordenamiento y aprobación correcta | Fallaba; pasa | M09, `motor-identity-after.txt` |
@@ -39,13 +41,13 @@ Datos exclusivamente sintéticos. Claude y la base están simulados; las solicit
 | Referencia real sin demo.mp4 | Fallaba; pasa | 21, `reference-after.txt` |
 | Poster sin petición literal y poster demo conservado | Fallaba; pasa | V05, `poster-after.txt` |
 | API/navegador, ficha tardía y HTML como texto | Pasa con mocks | V02–V04, `contracts-before-results.json` |
-| Rechazo de una sola tarjeta | Aplicación guarda descartada; expectativa del arnés corregida según §8; pendiente de pasada final | V01 |
+| Rechazo de una sola tarjeta | Pasa: confirmación individual y descartada persistido según §8 | V01, `final-results.json` |
 | Demo: navegación y referencia | Falla comprobación de recursos: falta demo.mp4 | 01; no se ocultó ni se fabricó el recurso |
-| Estudio y Chat Agente reales | Mitigación y regresión en curso | R01–R02 |
+| Estudio y Chat Agente reales | Pasan mitigaciones; demo conserva pasos | R01–R03; studio-after y chat-after |
 | Patrones de claves | 0 coincidencias en 63 archivos | `security-scan.json`; no certifica ausencia de secretos |
 | Claude, ronda, extensión y VPS reales | Supuesto | No ejecutados ni publicación real |
 
-La primera tanda UI dio 19/24. Cuatro fallos eran de producto y uno del instrumento: exigir que Babel se hubiera ejecutado. En otra tanda, el test esperaba `rechazado`, pero §8 exige `descartada`, que la aplicación guardó correctamente. Se corrigieron esas expectativas. No sumar ejecuciones de regresión como si fueran casos únicos distintos.
+La primera tanda UI dio 19/24. Cuatro fallos eran de producto y uno del instrumento: exigir que Babel se hubiera ejecutado. En otra tanda, el test esperaba `rechazado`, pero §8 exige `descartada`, que la aplicación guardó correctamente. Se corrigieron esas expectativas. No sumar ejecuciones de regresión como si fueran casos únicos distintos. La pasada completa final dio 46/47; además se repitieron los dos casos M06 quitando también el id de los datos para comprobar realmente ref.id y path. Ambos pasaron. El código de producto no cambió entre esas ejecuciones. La primera comprobación de Chat Agente dependía del texto animado y no detectó el defecto: se reforzó para inspeccionar los pasos demo y los mensajes Terminé; `chat-before-results.json` conserva su reproducción antes del arreglo.
 
 ## 3. Tabla de fallos
 
@@ -58,8 +60,8 @@ P1: riesgo de perder trabajo, actuar sobre otra pieza o afirmar acciones inexist
 | P1 | `plataforma/v2/co-motor.js:240–249,324` | paaB y paba colisionan; al invertir snapshot intercambiaban números de tarjeta. | Arreglado `eed446c`, M09; identidad estable durante la página |
 | P1 | `plataforma/v2/Calendario.dc.html:426` | publicado/fallido/idea se convertían en programado: se reconocían estados de piezas, no §8 de calendario. | Arreglado `c80714b`, C01 |
 | P1 | `plataforma/v2/Calendario.dc.html:497` | permalink JavaScript se enviaba a window.open. Test intercepta llamada; no demuestra ejecución en el host Claude. | Arreglado `e874344`, C02–C03; HTTPS sin credenciales |
-| P1 | `plataforma/v2/Estudio de video.dc.html:407,443,447` | Seleccionar archivo solo conserva nombre; timers simulan subir, editar y programar sin bytes ni pedido. | Mitigación en curso; integración propuesta D1 |
-| P1 | `plataforma/v2/Chat Agente.dc.html:218–246` | Constructor y advance usan PLANS demo en real y prometen entrega. El guard de send no detiene timers. | Mitigación en curso; D1 |
+| P1 | `plataforma/v2/Estudio de video.dc.html:407,443,447` | Seleccionar archivo solo conserva nombre; timers simulan subir, editar y programar sin bytes ni pedido. | Mitigado af477ea, R01; integración propuesta D1 |
+| P1 | `plataforma/v2/Chat Agente.dc.html:218–246` | Constructor y advance usan PLANS demo en real y prometen entrega. El guard de send no detiene timers. | Mitigado a922bf6, R02–R03; estado real propuesto D1 |
 | P1 | `plugin/agents/community.md:3,21`; `plugin/skills/ronda-oficina/SKILL.md:87–93` | Community permite programar desde Chrome; ronda define navegador de solo lectura. | Propuesto D2; no se ejecutó Community |
 | P1 | `plugin/agents/community.md:30`; `plugin/agents/referenciador.md:29`; `plataforma/v2/co-motor.js:250–259` | Escriben borradores/referentes en vivo/bandeja; la UI v2 pinta desde piezas. Entrega invisible. Son esquemas diferentes: no basta cambiar ruta. | Propuesto D3 |
 | P1 | `plataforma/v2/co-motor.js:281–304` | set(full) usa último snapshot: puede pisar permalink/estado concurrente. Dos intentos de 12 s permiten hasta 24 s; timeout no cancela escritura remota. | Propuesto D4; concurrencia SDK no ejecutada |
@@ -71,12 +73,12 @@ P1: riesgo de perder trabajo, actuar sobre otra pieza o afirmar acciones inexist
 | P2 | `app/render/vista_previa.py:40,75` | Sondeo/codificación sin timeout podían bloquear indefinidamente. | Arreglado `f51cbe4`; 60 s sondeo, 1800 s por codificación; no limita ronda global |
 | P2 | `plugin/skills/ronda-oficina/SKILL.md:31,88–91,107`; `app/render/service.py:46,237,266` | 3/15/25 minutos son instrucciones, no supervisor; un proceso admite 30 min. Login/permisos/extensión pueden bloquear; dos lecturas no cubren todas las comprobaciones pedidas. | Propuesto D6 |
 | P2 | `plugin/agents/editor.md:20–24` | Plantilla demo fija y archivos T/R compartidos: estilo del MD no garantizado y dos instancias pueden mezclar trabajos. | Propuesto D6 |
-| P2 | `plataforma/v2/co-motor.js:35,237`; ronda:91 | 75 min de conexión en UI frente a 60 en ronda; syncNets solo reevalúa al recibir cliente. | Propuesto D7 |
-| P2 | `plataforma/v2/Mis redes.dc.html:127,232`; raíz:1036 | Mensajes prometen publicación por navegador incluso en redes de lectura. | Propuesto D2/D7 |
-| P2 | `plugin/commands/instalar.md:46`; respaldo:9 | k de conexión persiste en URL de cliente y puede entrar a respaldos. No es la clave de servicio, pero sí una capacidad sensible. | Solo propuesto D8, depende VPS |
+| P2 | `plataforma/v2/co-motor.js:35,237`; `plugin/skills/ronda-oficina/SKILL.md:91` | 75 min de conexión en UI frente a 60 en ronda; syncNets solo reevalúa al recibir cliente. | Propuesto D7 |
+| P2 | `plataforma/v2/Mis redes.dc.html:127,232`; `plataforma/v2/Creator OS v2.dc.html:1036` | Mensajes prometen publicación por navegador incluso en redes de lectura. | Propuesto D2/D7 |
+| P2 | `plugin/commands/instalar.md:46`; `plugin/commands/respaldo.md:9` | k de conexión persiste en URL de cliente y puede entrar a respaldos. No es la clave de servicio, pero sí una capacidad sensible. | Solo propuesto D8, depende VPS |
 | P2 | `plataforma/v2/co-motor.js:73–98,170` | Etiquetas ayudan, pero a.sys desde DB y aprendizaje interpolado fuera de frontera son superficies de inyección. No se demostró evasión del modelo con mocks. | Propuesto D9 |
-| P3 | `plataforma/v2/co-motor.js:237,314–357`; raíz componentWillUnmount | Suscripciones/registro de componentes/intervalo sin cierre explícito; errores de snapshot vacíos y listener de visibilidad anónimo. | Propuesto D10; no fuga medida por navegación normal |
-| P3 | `plataforma/v2/Mi cerebro.dc.html`, flushOlvido | Escrituras de array desde snapshots distintos pueden restaurar una regla borrada; flush al salir acorta deshacer. Flujo simple sí pasa. | Propuesto D4; concurrencia no probada |
+| P3 | `plataforma/v2/co-motor.js:237,314–357`; `plataforma/v2/Creator OS v2.dc.html:783` | Suscripciones/registro de componentes/intervalo sin cierre explícito; errores de snapshot vacíos y listener de visibilidad anónimo. | Propuesto D10; no fuga medida por navegación normal |
+| P3 | `plataforma/v2/Mi cerebro.dc.html:500`, flushOlvido | Escrituras de array desde snapshots distintos pueden restaurar una regla borrada; flush al salir acorta deshacer. Flujo simple sí pasa. | Propuesto D4; concurrencia no probada |
 | P3 | `app/jobs.py:31`; `app/render/subs.py:87–88` | Cola sin máximo y regex de receta sin presupuesto: agotamiento si entradas no confiables. | Propuesto D6; DoS no reproducido; Compose exige clave y localhost |
 
 ## 4. Diffs propuestos, no aplicados
@@ -208,13 +210,13 @@ Añadir límites de cola/tamaño y prueba de recuperación de lease. Para regex 
 --- plugin/commands/instalar.md
 +++ plugin/commands/instalar.md
 @@ Requiere cambio coordinado del VPS
--Guardar URL con k reutilizable en cliente.
+-Guardar la URL con k en el documento del cliente.
 +Generar enlace efímero de un uso, alcance conectar, ligado a cid/sesión/state.
 +Canjear antes de redirigir; no persistir capacidad en DB ni respaldos.
 +Excluir parámetros sensibles de logs y usar Referrer-Policy: no-referrer.
 ```
 
-No se cambió endpoint ni se probó/reveló ninguna clave. No se afirma que k permita publicar: el instalador distingue conexión y servicio.
+No se verificaron caducidad, revocación ni uso único del VPS. No se cambió endpoint ni se probó/reveló ninguna clave. No se afirma que k permita publicar: el instalador distingue conexión y servicio.
 
 ### D9. Datos no son instrucciones
 
@@ -246,7 +248,21 @@ No eliminar todos los catch vacíos indiscriminadamente: algunos protegen avisos
 
 ## 5. Velocidad
 
-La medición final está pendiente: interfaz utilizable, renderer disponible, draw calls, geometrías/texturas y deltas CDP durante 3 s. Headless Chromium, SwiftShader, localhost, fuentes omitidas y Claude simulado no equivalen al artefacto real. La tanda final de medición se hará sin pytest concurrente.
+Medición del caso 12, sin pytest concurrente; evidencia `tests/e2e/evidencia/performance-v3.json`. Es una observación en un contexto nuevo, no una distribución estadística ni una medición LCP. El tiempo hasta interfaz incluye el arnés de arranque.
+
+| Medida | Resultado local |
+|---|---:|
+| Interfaz utilizable | 4.052 ms |
+| Renderer 3D disponible | 4.107 ms |
+| Babel cargado / compilaciones / duración | No / 0 / 0 ms |
+| Draw calls en el frame observado | 739 |
+| Geometrías / texturas / canvases | 410 / 10 / 1 |
+| Triángulos por frame | 128.244 |
+| Ventana CDP | 3.019 ms |
+| TaskDuration / ScriptDuration en esa ventana | 950 / 923 ms |
+| LayoutDuration / nuevos layouts | 0 ms / 0 |
+
+La meta <3 s **no se alcanzó**. Chromium headless con SwiftShader, fuentes omitidas, localhost y Claude simulado no representa el host de producción. No comparar estos 4,05 s con los 10–18 s del usuario como si fueran una mejora antes/después: entornos y métodos son diferentes. No se aplicó un cambio de rendimiento que permita atribuir una reducción medible.
 
 Hallazgo: support.js:842 evalúa lógica .dc.html directamente; ensureBabel:1176 solo se usa para kind=jsx:1200–1211. Se observaron cero transformaciones en el arranque, por lo que no hay evidencia de que Babel explique los 10–18 s reportados. La recomendación general de [precompilar Babel](https://babeljs.io/docs/babel-standalone) aplica cuando está efectivamente en esa ruta.
 

@@ -10,2718 +10,2718 @@ Running 1 test using 1 worker
 
   1) reality.spec.js:10:1 › R02-real-agent-chat-does-not-invent-progress ───────────────────────────
 
-    Error: [2mexpect([22m[31mlocator[39m[2m).not.[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+    Error: expect(locator).not.toContainText(expected) failed
 
     Locator: locator('body')
-    Expected substring: not [32m"Leer los temas que pegaron"[39m
-    Received string: [31m"[39m
-    [31m[39m
-    [31m  [39m
-    [31m  Saltar al contenido[39m
-    [31m[39m
-    [31m  [39m
-    [31m    [39m
-    [31m      [39m
-    [31m        [39m
-    [31m        K&Co[39m
-    [31m      [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          apartment[39m
-    [31m          Edificio[39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          inbox[39m
-    [31m          Bandeja[39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          checklist[39m
-    [31m          Por hacer[39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          calendar_month[39m
-    [31m          Calendario[39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          monitoring[39m
-    [31m          Métricas[39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m      [39m
-    [31m      [39m
-    [31m        more_horiz[39m
-    [31m        Más[39m
-    [31m      [39m
-    [31m    [39m
-    [31m  [39m
-    [31m[39m
-    [31m  [39m
-    [31m    [39m
-    [31m      [39m
-    [31m        Mi edificio[39m
-    [31m        [39m
-    [31m          [39m
-    [31m            M[39m
-    [31m            Marca de prueba[39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              pending_actions[39m
-    [31m              0[39m
-    [31m              Por aprobarAprobar[39m
-    [31m            [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              videocam[39m
-    [31m              0[39m
-    [31m              Por grabarGrabar[39m
-    [31m            [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              autorenew[39m
-    [31m              0[39m
-    [31m              En procesoProceso[39m
-    [31m            [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              calendar_month[39m
-    [31m              0[39m
-    [31m              En marchaEn marcha[39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m        [39m
-    [31m          [39m
-    [31m            notifications[39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m    [39m
-    [31m[39m
-    [31m    [39m
-    [31m[39m
-    [31m    [39m
-    [31m[39m
-    [31m      [39m
-    [31m        [39m
-    [31m          [39m
-    [31m          [39m
-    [31m          [39m
-    [31m          [39m
-    [31m          [39m
-    [31m          CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes[39m
-    [31m          [39m
-    [31m          [39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              wb_twilightMañana[39m
-    [31m            [39m
-    [31m              wb_sunnyTarde[39m
-    [31m            [39m
-    [31m              dark_modeNoche[39m
-    [31m            [39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              keyboard_arrow_up[39m
-    [31m              keyboard_arrow_left[39m
-    [31m              keyboard_arrow_right[39m
-    [31m              keyboard_arrow_down[39m
-    [31m            [39m
-    [31m            [39m
-    [31m              add[39m
-    [31m              remove[39m
-    [31m            [39m
-    [31m          [39m
-    [31m          360Arrastra para girar · toca a alguien del equipo[39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              [39m
-    [31m                [39m
-    [31m[39m
-    [31m  [39m
-    [31m    [39m
-    [31m      G[39m
-    [31m      [39m
-    [31m        Guionista[39m
-    [31m        Trabajando ahora[39m
-    [31m      [39m
-    [31m      [39m
-    [31m    [39m
-    [31m[39m
-    [31m    [39m
-    [31m      [39m
-    [31m        Lista de tareas[39m
-    [31m        [39m
-    [31m      [39m
-    [31m      3/5[39m
-    [31m      [39m
-    [31m    [39m
-    [31m    [39m
-    [31m[39m
-    [31m    [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              check[39m
-    [31m              [39m
-    [31m            [39m
-    [31m            [39m
-    [31m              [7mLeer los temas que pegaron[27m[39m
-    [31m              Hecho · hace 12 min[39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              check[39m
-    [31m              [39m
-    [31m            [39m
-    [31m            [39m
-    [31m              Pensar 10 ideas[39m
-    [31m              Hecho · hace 4 min[39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              check[39m
-    [31m              [39m
-    [31m            [39m
-    [31m            [39m
-    [31m              Elegir las 3 mejores[39m
-    [31m              Hecho · ahora[39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              [39m
-    [31m              [39m
-    [31m            [39m
-    [31m            [39m
-    [31m              Escribir el guion del reel[39m
-    [31m              Haciendo ahora…[39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              [39m
-    [31m              [39m
-    [31m            [39m
-    [31m            [39m
-    [31m              Pasarlo a Producción[39m
-    [31m              Falta[39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m      [39m
-    [31m      [39m
-    [31m        pausePausar[39m
-    [31m        Ver en su secciónarrow_forward[39m
-    [31m      [39m
-    [31m    [39m
-    [31m  [39m
-    [31m[39m
-    [31m  [39m
-    [31m    [39m
-    [31m      [39m
-    [31m        Chat con Guionista[39m
-    [31m        close[39m
-    [31m      [39m
-    [31m    [39m
-    [31m    [39m
-    [31m        [39m
-    [31m      [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              G[39m
-    [31m              [39m
-    [31m                [39m
-    [31m                  [39m
-    [31m                    [39m
-    [31m                    psychology[39m
-    [31m                    Lo que pensóexpand_more[39m
-    [31m                  [39m
-    [31m                  [39m
-    [31m                [39m
-    [31m                [39m
-    [31m                  Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.[39m
-    [31m                [39m
-    [31m                [39m
-    [31m              [39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              G[39m
-    [31m              [39m
-    [31m                [39m
-    [31m                [39m
-    [31m                [39m
-    [31m                  check_circleTerminé: Elegir las 3 mejores[39m
-    [31m                [39m
-    [31m              [39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              G[39m
-    [31m              [39m
-    [31m                [39m
-    [31m                  [39m
-    [31m                    [39m
-    [31m                    psychology[39m
-    [31m                    Lo que pensóexpand_more[39m
-    [31m                  [39m
-    [31m                  [39m
-    [31m                [39m
-    [31m                [39m
-    [31m                  Sigo con «escribir el guion del reel».[39m
-    [31m                [39m
-    [31m                [39m
-    [31m              [39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          Escribir el guion del reel…[39m
-    [31m        [39m
-    [31m      [39m
-    [31m    [39m
-    [31m    [39m
-    [31m      [39m
-    [31m        ¿Qué te falta?[39m
-    [31m      [39m
-    [31m        ¿Por qué haces eso?[39m
-    [31m      [39m
-    [31m        Pausa un momento[39m
-    [31m      [39m
-    [31m    [39m
-    [31m    [39m
-    [31m      [39m
-    [31m      attach_file[39m
-    [31m      [39m
-    [31m      [39m
-    [31m      mic[39m
-    [31m      arrow_upward[39m
-    [31m    [39m
-    [31m  [39m
-    [31m              [39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m[39m
-    [31m      [39m
-    [31m[39m
-    [31m      [39m
-    [31m[39m
-    [31m      [39m
-    [31m      [39m
-    [31m      [39m
-    [31m      [39m
-    [31m      [39m
-    [31m      [39m
-    [31m      [39m
-    [31m    [39m
-    [31m[39m
-    [31m    [39m
-    [31m    [39m
-    [31m      [39m
-    [31m        [39m
-    [31m        [39m
-    [31m        [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              [39m
-    [31m                lightbulbQuiero ideas[39m
-    [31m              [39m
-    [31m            [39m
-    [31m              [39m
-    [31m                movieEdita mi video[39m
-    [31m              [39m
-    [31m            [39m
-    [31m              [39m
-    [31m                monitoring¿Mi mejor video?[39m
-    [31m              [39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m        [39m
-    [31m          [39m
-    [31m          [39m
-    [31m          attach_file[39m
-    [31m          [39m
-    [31m          [39m
-    [31m          mic[39m
-    [31m          [39m
-    [31m            Enviarsend[39m
-    [31m          [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m    [39m
-    [31m[39m
-    [31m    [39m
-    [31m    [39m
-    [31m  [39m
-    [31m[39m
-    [31m  [39m
-    [31m[39m
-    [31m  [39m
-    [31m[39m
-    [31m  [39m
-    [31m  [39m
-    [31m  [39m
-    [31m[39m
-    [31m[39m
-    [31m[39m
-    [31m"[39m
+    Expected substring: not "Leer los temas que pegaron"
+    Received string: "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          3/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Escribir el guion del reel
+                  Haciendo ahora…
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Falta
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «escribir el guion del reel».
+
+
+
+
+
+
+
+
+
+              Escribir el guion del reel…
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
     Timeout: 10000ms
 
     Call log:
-    [2m  - Expect "soft not toContainText" with timeout 10000ms[22m
-    [2m  - waiting for locator('body')[22m
-    [2m    4 × locator resolved to <body>…</body>[22m
-    [2m      - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Mi edificio[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              wb_twilightMañana[22m
-    [2m            [22m
-    [2m              wb_sunnyTarde[22m
-    [2m            [22m
-    [2m              dark_modeNoche[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              keyboard_arrow_up[22m
-    [2m              keyboard_arrow_left[22m
-    [2m              keyboard_arrow_right[22m
-    [2m              keyboard_arrow_down[22m
-    [2m            [22m
-    [2m            [22m
-    [2m              add[22m
-    [2m              remove[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          360Arrastra para girar · toca a alguien del equipo[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      G[22m
-    [2m      [22m
-    [2m        Guionista[22m
-    [2m        Trabajando ahora[22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Lista de tareas[22m
-    [2m        [22m
-    [2m      [22m
-    [2m      2/5[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Leer los temas que pegaron[22m
-    [2m              Hecho · hace 12 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pensar 10 ideas[22m
-    [2m              Hecho · hace 4 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Elegir las 3 mejores[22m
-    [2m              Haciendo ahora…[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Escribir el guion del reel[22m
-    [2m              Falta[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pasarlo a Producción[22m
-    [2m              Falta[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        pausePausar[22m
-    [2m        Ver en su secciónarrow_forward[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Chat con Guionista[22m
-    [2m        close[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m        [22m
-    [2m          forum[22m
-    [2m            [22m
-    [2m              [22m
-    [2m                Quiero ideas[22m
-    [2m              [22m
-    [2m                Edita mi video[22m
-    [2m              [22m
-    [2m                ¿Mi mejor video?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                    Pensando…expand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    Me quedo con las que empiezan con una pregunta que la gente sí se hace.[22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        ¿Qué te falta?[22m
-    [2m      [22m
-    [2m        ¿Por qué haces eso?[22m
-    [2m      [22m
-    [2m        Pausa un momento[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m      attach_file[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      mic[22m
-    [2m      arrow_upward[22m
-    [2m    [22m
-    [2m  [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                lightbulbQuiero ideas[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                monitoring¿Mi mejor video?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Mi edificio[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              wb_twilightMañana[22m
-    [2m            [22m
-    [2m              wb_sunnyTarde[22m
-    [2m            [22m
-    [2m              dark_modeNoche[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              keyboard_arrow_up[22m
-    [2m              keyboard_arrow_left[22m
-    [2m              keyboard_arrow_right[22m
-    [2m              keyboard_arrow_down[22m
-    [2m            [22m
-    [2m            [22m
-    [2m              add[22m
-    [2m              remove[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          360Arrastra para girar · toca a alguien del equipo[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      G[22m
-    [2m      [22m
-    [2m        Guionista[22m
-    [2m        Trabajando ahora[22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Lista de tareas[22m
-    [2m        [22m
-    [2m      [22m
-    [2m      3/5[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Leer los temas que pegaron[22m
-    [2m              Hecho · hace 12 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pensar 10 ideas[22m
-    [2m              Hecho · hace 4 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Elegir las 3 mejores[22m
-    [2m              Hecho · ahora[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Escribir el guion del reel[22m
-    [2m              Haciendo ahora…[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pasarlo a Producción[22m
-    [2m              Falta[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        pausePausar[22m
-    [2m        Ver en su secciónarrow_forward[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Chat con Guionista[22m
-    [2m        close[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                    Pensando…expand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    Me quedo con las que empiezan con una pregunta que la gente sí se hace.[22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  check_circleTerminé: Elegir las 3 mejores[22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                    Pensando…expand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    Gancho: «¿Duele el blanqueamiento?». Respuesta corta y cierre invitando a agendar.[22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        ¿Qué te falta?[22m
-    [2m      [22m
-    [2m        ¿Por qué haces eso?[22m
-    [2m      [22m
-    [2m        Pausa un momento[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m      attach_file[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      mic[22m
-    [2m      arrow_upward[22m
-    [2m    [22m
-    [2m  [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                lightbulbQuiero ideas[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                monitoring¿Mi mejor video?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Mi edificio[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              wb_twilightMañana[22m
-    [2m            [22m
-    [2m              wb_sunnyTarde[22m
-    [2m            [22m
-    [2m              dark_modeNoche[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              keyboard_arrow_up[22m
-    [2m              keyboard_arrow_left[22m
-    [2m              keyboard_arrow_right[22m
-    [2m              keyboard_arrow_down[22m
-    [2m            [22m
-    [2m            [22m
-    [2m              add[22m
-    [2m              remove[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          360Arrastra para girar · toca a alguien del equipo[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      G[22m
-    [2m      [22m
-    [2m        Guionista[22m
-    [2m        Trabajando ahora[22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Lista de tareas[22m
-    [2m        [22m
-    [2m      [22m
-    [2m      3/5[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Leer los temas que pegaron[22m
-    [2m              Hecho · hace 12 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pensar 10 ideas[22m
-    [2m              Hecho · hace 4 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Elegir las 3 mejores[22m
-    [2m              Hecho · ahora[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Escribir el guion del reel[22m
-    [2m              Haciendo ahora…[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pasarlo a Producción[22m
-    [2m              Falta[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        pausePausar[22m
-    [2m        Ver en su secciónarrow_forward[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Chat con Guionista[22m
-    [2m        close[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    psychology[22m
-    [2m                    Lo que pensóexpand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  Hola, soy Guionista. Estoy en «elegir la[22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  check_circleTerminé: Elegir las 3 mejores[22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                    Pensando…expand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    Gancho: «¿Duele el blanqueamiento?». Respuesta corta y cierre invitando a agendar.[22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        ¿Qué te falta?[22m
-    [2m      [22m
-    [2m        ¿Por qué haces eso?[22m
-    [2m      [22m
-    [2m        Pausa un momento[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m      attach_file[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      mic[22m
-    [2m      arrow_upward[22m
-    [2m    [22m
-    [2m  [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                lightbulbQuiero ideas[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                monitoring¿Mi mejor video?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    2 × locator resolved to <body>…</body>[22m
-    [2m      - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Mi edificio[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              wb_twilightMañana[22m
-    [2m            [22m
-    [2m              wb_sunnyTarde[22m
-    [2m            [22m
-    [2m              dark_modeNoche[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              keyboard_arrow_up[22m
-    [2m              keyboard_arrow_left[22m
-    [2m              keyboard_arrow_right[22m
-    [2m              keyboard_arrow_down[22m
-    [2m            [22m
-    [2m            [22m
-    [2m              add[22m
-    [2m              remove[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          360Arrastra para girar · toca a alguien del equipo[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      G[22m
-    [2m      [22m
-    [2m        Guionista[22m
-    [2m        Trabajando ahora[22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Lista de tareas[22m
-    [2m        [22m
-    [2m      [22m
-    [2m      3/5[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Leer los temas que pegaron[22m
-    [2m              Hecho · hace 12 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pensar 10 ideas[22m
-    [2m              Hecho · hace 4 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Elegir las 3 mejores[22m
-    [2m              Hecho · ahora[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Escribir el guion del reel[22m
-    [2m              Haciendo ahora…[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pasarlo a Producción[22m
-    [2m              Falta[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        pausePausar[22m
-    [2m        Ver en su secciónarrow_forward[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Chat con Guionista[22m
-    [2m        close[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    psychology[22m
-    [2m                    Lo que pensóexpand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.[22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  check_circleTerminé: Elegir las 3 mejores[22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                    Pensando…expand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    Gancho: «¿Duele el blanqueamiento?». Respuesta corta y cierre invitando a agendar.[22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        ¿Qué te falta?[22m
-    [2m      [22m
-    [2m        ¿Por qué haces eso?[22m
-    [2m      [22m
-    [2m        Pausa un momento[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m      attach_file[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      mic[22m
-    [2m      arrow_upward[22m
-    [2m    [22m
-    [2m  [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                lightbulbQuiero ideas[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                monitoring¿Mi mejor video?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Mi edificio[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              wb_twilightMañana[22m
-    [2m            [22m
-    [2m              wb_sunnyTarde[22m
-    [2m            [22m
-    [2m              dark_modeNoche[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              keyboard_arrow_up[22m
-    [2m              keyboard_arrow_left[22m
-    [2m              keyboard_arrow_right[22m
-    [2m              keyboard_arrow_down[22m
-    [2m            [22m
-    [2m            [22m
-    [2m              add[22m
-    [2m              remove[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          360Arrastra para girar · toca a alguien del equipo[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      G[22m
-    [2m      [22m
-    [2m        Guionista[22m
-    [2m        Trabajando ahora[22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Lista de tareas[22m
-    [2m        [22m
-    [2m      [22m
-    [2m      3/5[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Leer los temas que pegaron[22m
-    [2m              Hecho · hace 12 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pensar 10 ideas[22m
-    [2m              Hecho · hace 4 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Elegir las 3 mejores[22m
-    [2m              Hecho · ahora[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Escribir el guion del reel[22m
-    [2m              Haciendo ahora…[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pasarlo a Producción[22m
-    [2m              Falta[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        pausePausar[22m
-    [2m        Ver en su secciónarrow_forward[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Chat con Guionista[22m
-    [2m        close[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    psychology[22m
-    [2m                    Lo que pensóexpand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.[22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  check_circleTerminé: Elegir las 3 mejores[22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    psychology[22m
-    [2m                    Lo que pensóexpand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  Sigo con «escribir el gu[22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        ¿Qué te falta?[22m
-    [2m      [22m
-    [2m        ¿Por qué haces eso?[22m
-    [2m      [22m
-    [2m        Pausa un momento[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m      attach_file[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      mic[22m
-    [2m      arrow_upward[22m
-    [2m    [22m
-    [2m  [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                lightbulbQuiero ideas[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                monitoring¿Mi mejor video?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Mi edificio[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              wb_twilightMañana[22m
-    [2m            [22m
-    [2m              wb_sunnyTarde[22m
-    [2m            [22m
-    [2m              dark_modeNoche[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              keyboard_arrow_up[22m
-    [2m              keyboard_arrow_left[22m
-    [2m              keyboard_arrow_right[22m
-    [2m              keyboard_arrow_down[22m
-    [2m            [22m
-    [2m            [22m
-    [2m              add[22m
-    [2m              remove[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          360Arrastra para girar · toca a alguien del equipo[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      G[22m
-    [2m      [22m
-    [2m        Guionista[22m
-    [2m        Trabajando ahora[22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Lista de tareas[22m
-    [2m        [22m
-    [2m      [22m
-    [2m      3/5[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Leer los temas que pegaron[22m
-    [2m              Hecho · hace 12 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pensar 10 ideas[22m
-    [2m              Hecho · hace 4 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Elegir las 3 mejores[22m
-    [2m              Hecho · ahora[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Escribir el guion del reel[22m
-    [2m              Haciendo ahora…[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pasarlo a Producción[22m
-    [2m              Falta[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        pausePausar[22m
-    [2m        Ver en su secciónarrow_forward[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Chat con Guionista[22m
-    [2m        close[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    psychology[22m
-    [2m                    Lo que pensóexpand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.[22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  check_circleTerminé: Elegir las 3 mejores[22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    psychology[22m
-    [2m                    Lo que pensóexpand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  Sigo con «escribir el guion del reel».[22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          Escribir el guion del reel…[22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        ¿Qué te falta?[22m
-    [2m      [22m
-    [2m        ¿Por qué haces eso?[22m
-    [2m      [22m
-    [2m        Pausa un momento[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m      attach_file[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      mic[22m
-    [2m      arrow_upward[22m
-    [2m    [22m
-    [2m  [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                lightbulbQuiero ideas[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                monitoring¿Mi mejor video?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
+      - Expect "soft not toContainText" with timeout 10000ms
+      - waiting for locator('body')
+        4 × locator resolved to <body>…</body>
+          - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          2/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+
+
+
+
+                  Elegir las 3 mejores
+                  Haciendo ahora…
+
+
+
+
+
+
+
+
+
+                  Escribir el guion del reel
+                  Falta
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Falta
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+              forum
+
+
+                    Quiero ideas
+
+                    Edita mi video
+
+                    ¿Mi mejor video?
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+
+                        Pensando…expand_more
+
+
+                        Me quedo con las que empiezan con una pregunta que la gente sí se hace.
+
+
+
+
+
+
+
+
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          3/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Escribir el guion del reel
+                  Haciendo ahora…
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Falta
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+
+                        Pensando…expand_more
+
+
+                        Me quedo con las que empiezan con una pregunta que la gente sí se hace.
+
+
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+
+                        Pensando…expand_more
+
+
+                        Gancho: «¿Duele el blanqueamiento?». Respuesta corta y cierre invitando a agendar.
+
+
+
+
+
+
+
+
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          3/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Escribir el guion del reel
+                  Haciendo ahora…
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Falta
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir la
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+
+                        Pensando…expand_more
+
+
+                        Gancho: «¿Duele el blanqueamiento?». Respuesta corta y cierre invitando a agendar.
+
+
+
+
+
+
+
+
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        2 × locator resolved to <body>…</body>
+          - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          3/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Escribir el guion del reel
+                  Haciendo ahora…
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Falta
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+
+                        Pensando…expand_more
+
+
+                        Gancho: «¿Duele el blanqueamiento?». Respuesta corta y cierre invitando a agendar.
+
+
+
+
+
+
+
+
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          3/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Escribir el guion del reel
+                  Haciendo ahora…
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Falta
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «escribir el gu
+
+
+
+
+
+
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          3/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Escribir el guion del reel
+                  Haciendo ahora…
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Falta
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «escribir el guion del reel».
+
+
+
+
+
+
+
+
+
+              Escribir el guion del reel…
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
 
 
       14 |   await expect(page.locator('[data-sc-name="Chat Agente"] .sc-placeholder')).toHaveCount(0);
@@ -2733,1734 +2733,1734 @@ Running 1 test using 1 worker
       19 |   await expect(page.locator('body')).not.toContainText('Ya está en tu Bandeja');
         at C:\Users\duvan\AppData\Local\Temp\partner-content-auditoria-v3-20261203\tests\e2e\reality.spec.js:16:47
 
-    Error: [2mexpect([22m[31mlocator[39m[2m).not.[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m failed
+    Error: expect(locator).not.toContainText(expected) failed
 
     Locator: locator('body')
-    Expected substring: not [32m"Terminé:"[39m
-    Received string: [31m"[39m
-    [31m[39m
-    [31m  [39m
-    [31m  Saltar al contenido[39m
-    [31m[39m
-    [31m  [39m
-    [31m    [39m
-    [31m      [39m
-    [31m        [39m
-    [31m        K&Co[39m
-    [31m      [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          apartment[39m
-    [31m          Edificio[39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          inbox[39m
-    [31m          Bandeja[39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          checklist[39m
-    [31m          Por hacer[39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          calendar_month[39m
-    [31m          Calendario[39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          monitoring[39m
-    [31m          Métricas[39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m      [39m
-    [31m      [39m
-    [31m        more_horiz[39m
-    [31m        Más[39m
-    [31m      [39m
-    [31m    [39m
-    [31m  [39m
-    [31m[39m
-    [31m  [39m
-    [31m    [39m
-    [31m      [39m
-    [31m        Mi edificio[39m
-    [31m        [39m
-    [31m          [39m
-    [31m            M[39m
-    [31m            Marca de prueba[39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              pending_actions[39m
-    [31m              0[39m
-    [31m              Por aprobarAprobar[39m
-    [31m            [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              videocam[39m
-    [31m              0[39m
-    [31m              Por grabarGrabar[39m
-    [31m            [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              autorenew[39m
-    [31m              0[39m
-    [31m              En procesoProceso[39m
-    [31m            [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              calendar_month[39m
-    [31m              0[39m
-    [31m              En marchaEn marcha[39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m        [39m
-    [31m          [39m
-    [31m            notifications[39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m    [39m
-    [31m[39m
-    [31m    [39m
-    [31m[39m
-    [31m    [39m
-    [31m[39m
-    [31m      [39m
-    [31m        [39m
-    [31m          [39m
-    [31m          [39m
-    [31m          [39m
-    [31m          [39m
-    [31m          [39m
-    [31m          CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes[39m
-    [31m          [39m
-    [31m          [39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              wb_twilightMañana[39m
-    [31m            [39m
-    [31m              wb_sunnyTarde[39m
-    [31m            [39m
-    [31m              dark_modeNoche[39m
-    [31m            [39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              keyboard_arrow_up[39m
-    [31m              keyboard_arrow_left[39m
-    [31m              keyboard_arrow_right[39m
-    [31m              keyboard_arrow_down[39m
-    [31m            [39m
-    [31m            [39m
-    [31m              add[39m
-    [31m              remove[39m
-    [31m            [39m
-    [31m          [39m
-    [31m          360Arrastra para girar · toca a alguien del equipo[39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              [39m
-    [31m                [39m
-    [31m[39m
-    [31m  [39m
-    [31m    [39m
-    [31m      G[39m
-    [31m      [39m
-    [31m        Guionista[39m
-    [31m        Trabajando ahora[39m
-    [31m      [39m
-    [31m      [39m
-    [31m    [39m
-    [31m[39m
-    [31m    [39m
-    [31m      [39m
-    [31m        Lista de tareas[39m
-    [31m        [39m
-    [31m      [39m
-    [31m      4/5[39m
-    [31m      [39m
-    [31m    [39m
-    [31m    [39m
-    [31m[39m
-    [31m    [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              check[39m
-    [31m              [39m
-    [31m            [39m
-    [31m            [39m
-    [31m              Leer los temas que pegaron[39m
-    [31m              Hecho · hace 12 min[39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              check[39m
-    [31m              [39m
-    [31m            [39m
-    [31m            [39m
-    [31m              Pensar 10 ideas[39m
-    [31m              Hecho · hace 4 min[39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              check[39m
-    [31m              [39m
-    [31m            [39m
-    [31m            [39m
-    [31m              Elegir las 3 mejores[39m
-    [31m              Hecho · ahora[39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              check[39m
-    [31m              [39m
-    [31m            [39m
-    [31m            [39m
-    [31m              Escribir el guion del reel[39m
-    [31m              Hecho · ahora[39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              [39m
-    [31m              [39m
-    [31m            [39m
-    [31m            [39m
-    [31m              Pasarlo a Producción[39m
-    [31m              Haciendo ahora…[39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m      [39m
-    [31m      [39m
-    [31m        pausePausar[39m
-    [31m        Ver en su secciónarrow_forward[39m
-    [31m      [39m
-    [31m    [39m
-    [31m  [39m
-    [31m[39m
-    [31m  [39m
-    [31m    [39m
-    [31m      [39m
-    [31m        Chat con Guionista[39m
-    [31m        close[39m
-    [31m      [39m
-    [31m    [39m
-    [31m    [39m
-    [31m        [39m
-    [31m      [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              G[39m
-    [31m              [39m
-    [31m                [39m
-    [31m                  [39m
-    [31m                    [39m
-    [31m                    psychology[39m
-    [31m                    Lo que pensóexpand_more[39m
-    [31m                  [39m
-    [31m                  [39m
-    [31m                [39m
-    [31m                [39m
-    [31m                  Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.[39m
-    [31m                [39m
-    [31m                [39m
-    [31m              [39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              G[39m
-    [31m              [39m
-    [31m                [39m
-    [31m                [39m
-    [31m                [39m
-    [31m                  check_circle[7mTerminé:[27m Elegir las 3 mejores[39m
-    [31m                [39m
-    [31m              [39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              G[39m
-    [31m              [39m
-    [31m                [39m
-    [31m                  [39m
-    [31m                    [39m
-    [31m                    psychology[39m
-    [31m                    Lo que pensóexpand_more[39m
-    [31m                  [39m
-    [31m                  [39m
-    [31m                [39m
-    [31m                [39m
-    [31m                  Sigo con «escribir el guion del reel».[39m
-    [31m                [39m
-    [31m                [39m
-    [31m              [39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              G[39m
-    [31m              [39m
-    [31m                [39m
-    [31m                [39m
-    [31m                [39m
-    [31m                  check_circleTerminé: Escribir el guion del reel[39m
-    [31m                [39m
-    [31m              [39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              G[39m
-    [31m              [39m
-    [31m                [39m
-    [31m                  [39m
-    [31m                    [39m
-    [31m                    psychology[39m
-    [31m                    Lo que pensóexpand_more[39m
-    [31m                  [39m
-    [31m                  [39m
-    [31m                [39m
-    [31m                [39m
-    [31m                  Sigo con «pasarlo a producción».[39m
-    [31m                [39m
-    [31m                [39m
-    [31m              [39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m      [39m
-    [31m        [39m
-    [31m          Pasarlo a Producción…[39m
-    [31m        [39m
-    [31m      [39m
-    [31m    [39m
-    [31m    [39m
-    [31m      [39m
-    [31m        ¿Qué te falta?[39m
-    [31m      [39m
-    [31m        ¿Por qué haces eso?[39m
-    [31m      [39m
-    [31m        Pausa un momento[39m
-    [31m      [39m
-    [31m    [39m
-    [31m    [39m
-    [31m      [39m
-    [31m      attach_file[39m
-    [31m      [39m
-    [31m      [39m
-    [31m      mic[39m
-    [31m      arrow_upward[39m
-    [31m    [39m
-    [31m  [39m
-    [31m              [39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m[39m
-    [31m      [39m
-    [31m[39m
-    [31m      [39m
-    [31m[39m
-    [31m      [39m
-    [31m      [39m
-    [31m      [39m
-    [31m      [39m
-    [31m      [39m
-    [31m      [39m
-    [31m      [39m
-    [31m    [39m
-    [31m[39m
-    [31m    [39m
-    [31m    [39m
-    [31m      [39m
-    [31m        [39m
-    [31m        [39m
-    [31m        [39m
-    [31m          [39m
-    [31m            [39m
-    [31m              [39m
-    [31m                lightbulbQuiero ideas[39m
-    [31m              [39m
-    [31m            [39m
-    [31m              [39m
-    [31m                movieEdita mi video[39m
-    [31m              [39m
-    [31m            [39m
-    [31m              [39m
-    [31m                monitoring¿Mi mejor video?[39m
-    [31m              [39m
-    [31m            [39m
-    [31m          [39m
-    [31m        [39m
-    [31m        [39m
-    [31m          [39m
-    [31m          [39m
-    [31m          attach_file[39m
-    [31m          [39m
-    [31m          [39m
-    [31m          mic[39m
-    [31m          [39m
-    [31m            Enviarsend[39m
-    [31m          [39m
-    [31m          [39m
-    [31m        [39m
-    [31m      [39m
-    [31m    [39m
-    [31m[39m
-    [31m    [39m
-    [31m    [39m
-    [31m  [39m
-    [31m[39m
-    [31m  [39m
-    [31m[39m
-    [31m  [39m
-    [31m[39m
-    [31m  [39m
-    [31m  [39m
-    [31m  [39m
-    [31m[39m
-    [31m[39m
-    [31m[39m
-    [31m"[39m
+    Expected substring: not "Terminé:"
+    Received string: "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          4/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+                  check
+
+
+
+                  Escribir el guion del reel
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Haciendo ahora…
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «escribir el guion del reel».
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Escribir el guion del reel
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «pasarlo a producción».
+
+
+
+
+
+
+
+
+
+              Pasarlo a Producción…
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
     Timeout: 10000ms
 
     Call log:
-    [2m  - Expect "soft not toContainText" with timeout 10000ms[22m
-    [2m  - waiting for locator('body')[22m
-    [2m    5 × locator resolved to <body>…</body>[22m
-    [2m      - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Mi edificio[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              wb_twilightMañana[22m
-    [2m            [22m
-    [2m              wb_sunnyTarde[22m
-    [2m            [22m
-    [2m              dark_modeNoche[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              keyboard_arrow_up[22m
-    [2m              keyboard_arrow_left[22m
-    [2m              keyboard_arrow_right[22m
-    [2m              keyboard_arrow_down[22m
-    [2m            [22m
-    [2m            [22m
-    [2m              add[22m
-    [2m              remove[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          360Arrastra para girar · toca a alguien del equipo[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      G[22m
-    [2m      [22m
-    [2m        Guionista[22m
-    [2m        Trabajando ahora[22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Lista de tareas[22m
-    [2m        [22m
-    [2m      [22m
-    [2m      4/5[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Leer los temas que pegaron[22m
-    [2m              Hecho · hace 12 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pensar 10 ideas[22m
-    [2m              Hecho · hace 4 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Elegir las 3 mejores[22m
-    [2m              Hecho · ahora[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Escribir el guion del reel[22m
-    [2m              Hecho · ahora[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pasarlo a Producción[22m
-    [2m              Haciendo ahora…[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        pausePausar[22m
-    [2m        Ver en su secciónarrow_forward[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Chat con Guionista[22m
-    [2m        close[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    psychology[22m
-    [2m                    Lo que pensóexpand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.[22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  check_circleTerminé: Elegir las 3 mejores[22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    psychology[22m
-    [2m                    Lo que pensóexpand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  Sigo con «escribir el guion del reel».[22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  check_circleTerminé: Escribir el guion del reel[22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    [22m
-    [2m                    Pensando…expand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                    Le dejo el guion y las tomas que necesita.[22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        ¿Qué te falta?[22m
-    [2m      [22m
-    [2m        ¿Por qué haces eso?[22m
-    [2m      [22m
-    [2m        Pausa un momento[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m      attach_file[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      mic[22m
-    [2m      arrow_upward[22m
-    [2m    [22m
-    [2m  [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                lightbulbQuiero ideas[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                monitoring¿Mi mejor video?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Mi edificio[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              wb_twilightMañana[22m
-    [2m            [22m
-    [2m              wb_sunnyTarde[22m
-    [2m            [22m
-    [2m              dark_modeNoche[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              keyboard_arrow_up[22m
-    [2m              keyboard_arrow_left[22m
-    [2m              keyboard_arrow_right[22m
-    [2m              keyboard_arrow_down[22m
-    [2m            [22m
-    [2m            [22m
-    [2m              add[22m
-    [2m              remove[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          360Arrastra para girar · toca a alguien del equipo[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      G[22m
-    [2m      [22m
-    [2m        Guionista[22m
-    [2m        Trabajando ahora[22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Lista de tareas[22m
-    [2m        [22m
-    [2m      [22m
-    [2m      4/5[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Leer los temas que pegaron[22m
-    [2m              Hecho · hace 12 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pensar 10 ideas[22m
-    [2m              Hecho · hace 4 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Elegir las 3 mejores[22m
-    [2m              Hecho · ahora[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Escribir el guion del reel[22m
-    [2m              Hecho · ahora[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pasarlo a Producción[22m
-    [2m              Haciendo ahora…[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        pausePausar[22m
-    [2m        Ver en su secciónarrow_forward[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Chat con Guionista[22m
-    [2m        close[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    psychology[22m
-    [2m                    Lo que pensóexpand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.[22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  check_circleTerminé: Elegir las 3 mejores[22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    psychology[22m
-    [2m                    Lo que pensóexpand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  Sigo con «escribir el guion del reel».[22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  check_circleTerminé: Escribir el guion del reel[22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    psychology[22m
-    [2m                    Lo que pensóexpand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  Sigo con «pasarlo a producción[22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        ¿Qué te falta?[22m
-    [2m      [22m
-    [2m        ¿Por qué haces eso?[22m
-    [2m      [22m
-    [2m        Pausa un momento[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m      attach_file[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      mic[22m
-    [2m      arrow_upward[22m
-    [2m    [22m
-    [2m  [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                lightbulbQuiero ideas[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                monitoring¿Mi mejor video?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
-    [2m    - locator resolved to <body>…</body>[22m
-    [2m    - unexpected value "[22m
-    [2m[22m
-    [2m  [22m
-    [2m  Saltar al contenido[22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        K&Co[22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          apartment[22m
-    [2m          Edificio[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          inbox[22m
-    [2m          Bandeja[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          checklist[22m
-    [2m          Por hacer[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          calendar_month[22m
-    [2m          Calendario[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          monitoring[22m
-    [2m          Métricas[22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        more_horiz[22m
-    [2m        Más[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Mi edificio[22m
-    [2m        [22m
-    [2m          [22m
-    [2m            M[22m
-    [2m            Marca de prueba[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              pending_actions[22m
-    [2m              0[22m
-    [2m              Por aprobarAprobar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              videocam[22m
-    [2m              0[22m
-    [2m              Por grabarGrabar[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              autorenew[22m
-    [2m              0[22m
-    [2m              En procesoProceso[22m
-    [2m            [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              calendar_month[22m
-    [2m              0[22m
-    [2m              En marchaEn marcha[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            notifications[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m[22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              wb_twilightMañana[22m
-    [2m            [22m
-    [2m              wb_sunnyTarde[22m
-    [2m            [22m
-    [2m              dark_modeNoche[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              keyboard_arrow_up[22m
-    [2m              keyboard_arrow_left[22m
-    [2m              keyboard_arrow_right[22m
-    [2m              keyboard_arrow_down[22m
-    [2m            [22m
-    [2m            [22m
-    [2m              add[22m
-    [2m              remove[22m
-    [2m            [22m
-    [2m          [22m
-    [2m          360Arrastra para girar · toca a alguien del equipo[22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      G[22m
-    [2m      [22m
-    [2m        Guionista[22m
-    [2m        Trabajando ahora[22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Lista de tareas[22m
-    [2m        [22m
-    [2m      [22m
-    [2m      4/5[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Leer los temas que pegaron[22m
-    [2m              Hecho · hace 12 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pensar 10 ideas[22m
-    [2m              Hecho · hace 4 min[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Elegir las 3 mejores[22m
-    [2m              Hecho · ahora[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              check[22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Escribir el guion del reel[22m
-    [2m              Hecho · ahora[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m              [22m
-    [2m            [22m
-    [2m            [22m
-    [2m              Pasarlo a Producción[22m
-    [2m              Haciendo ahora…[22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        pausePausar[22m
-    [2m        Ver en su secciónarrow_forward[22m
-    [2m      [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        Chat con Guionista[22m
-    [2m        close[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    psychology[22m
-    [2m                    Lo que pensóexpand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.[22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  check_circleTerminé: Elegir las 3 mejores[22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    psychology[22m
-    [2m                    Lo que pensóexpand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  Sigo con «escribir el guion del reel».[22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  check_circleTerminé: Escribir el guion del reel[22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              G[22m
-    [2m              [22m
-    [2m                [22m
-    [2m                  [22m
-    [2m                    [22m
-    [2m                    psychology[22m
-    [2m                    Lo que pensóexpand_more[22m
-    [2m                  [22m
-    [2m                  [22m
-    [2m                [22m
-    [2m                [22m
-    [2m                  Sigo con «pasarlo a producción».[22m
-    [2m                [22m
-    [2m                [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m      [22m
-    [2m        [22m
-    [2m          Pasarlo a Producción…[22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        ¿Qué te falta?[22m
-    [2m      [22m
-    [2m        ¿Por qué haces eso?[22m
-    [2m      [22m
-    [2m        Pausa un momento[22m
-    [2m      [22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m      attach_file[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      mic[22m
-    [2m      arrow_upward[22m
-    [2m    [22m
-    [2m  [22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m[22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m      [22m
-    [2m        [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                lightbulbQuiero ideas[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                movieEdita mi video[22m
-    [2m              [22m
-    [2m            [22m
-    [2m              [22m
-    [2m                monitoring¿Mi mejor video?[22m
-    [2m              [22m
-    [2m            [22m
-    [2m          [22m
-    [2m        [22m
-    [2m        [22m
-    [2m          [22m
-    [2m          [22m
-    [2m          attach_file[22m
-    [2m          [22m
-    [2m          [22m
-    [2m          mic[22m
-    [2m          [22m
-    [2m            Enviarsend[22m
-    [2m          [22m
-    [2m          [22m
-    [2m        [22m
-    [2m      [22m
-    [2m    [22m
-    [2m[22m
-    [2m    [22m
-    [2m    [22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m[22m
-    [2m  [22m
-    [2m  [22m
-    [2m  [22m
-    [2m[22m
-    [2m[22m
-    [2m[22m
-    [2m"[22m
+      - Expect "soft not toContainText" with timeout 10000ms
+      - waiting for locator('body')
+        5 × locator resolved to <body>…</body>
+          - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          4/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+                  check
+
+
+
+                  Escribir el guion del reel
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Haciendo ahora…
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «escribir el guion del reel».
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Escribir el guion del reel
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+
+                        Pensando…expand_more
+
+
+                        Le dejo el guion y las tomas que necesita.
+
+
+
+
+
+
+
+
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          4/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+                  check
+
+
+
+                  Escribir el guion del reel
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Haciendo ahora…
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «escribir el guion del reel».
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Escribir el guion del reel
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «pasarlo a producción
+
+
+
+
+
+
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+        - locator resolved to <body>…</body>
+        - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+          G
+
+            Guionista
+            Trabajando ahora
+
+
+
+
+
+
+            Lista de tareas
+
+
+          4/5
+
+
+
+
+
+
+
+
+
+                  check
+
+
+
+                  Leer los temas que pegaron
+                  Hecho · hace 12 min
+
+
+
+
+
+                  check
+
+
+
+                  Pensar 10 ideas
+                  Hecho · hace 4 min
+
+
+
+
+
+                  check
+
+
+
+                  Elegir las 3 mejores
+                  Hecho · ahora
+
+
+
+
+
+                  check
+
+
+
+                  Escribir el guion del reel
+                  Hecho · ahora
+
+
+
+
+
+
+
+
+
+                  Pasarlo a Producción
+                  Haciendo ahora…
+
+
+
+
+
+
+            pausePausar
+            Ver en su secciónarrow_forward
+
+
+
+
+
+
+
+            Chat con Guionista
+            close
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Hola, soy Guionista. Estoy en «elegir las 3 mejores». Ya hice 2 de 5 pasos.
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Elegir las 3 mejores
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «escribir el guion del reel».
+
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                      check_circleTerminé: Escribir el guion del reel
+
+
+
+
+
+
+
+
+
+
+                  G
+
+
+
+
+                        psychology
+                        Lo que pensóexpand_more
+
+
+
+
+                      Sigo con «pasarlo a producción».
+
+
+
+
+
+
+
+
+
+              Pasarlo a Producción…
+
+
+
+
+
+            ¿Qué te falta?
+
+            ¿Por qué haces eso?
+
+            Pausa un momento
+
+
+
+
+          attach_file
+
+
+          mic
+          arrow_upward
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
 
 
       16 |   await expect.soft(page.locator('body')).not.toContainText('Leer los temas que pegaron');
