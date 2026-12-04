@@ -1,0 +1,528 @@
+{
+  "stats": {
+    "startTime": "2026-12-04T00:05:03.888Z",
+    "duration": 1028947.606,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 5,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "C01-calendar-contract-statuses",
+      "file": "calendar.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 42685,
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-thumb=\"c0\"]').first()\nTimeout: 10000ms\n\u001b[32m- Expected substring  -  1\u001b[39m\n\u001b[31m+ Received string     + 12\u001b[39m\n\n\u001b[32m- Publicado\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ \u001b[43m              \u001b[49m\u001b[39m\n\u001b[31m+ \u001b[43m                \u001b[49m\u001b[39m\n\u001b[31m+ \u001b[43m              \u001b[49m\u001b[39m\n\u001b[31m+ \u001b[43m              \u001b[49m\u001b[39m\n\u001b[31m+                 10:00 am\u001b[39m\n\u001b[31m+                 photo_cameraReel\u001b[39m\n\u001b[31m+                 Programado\u001b[39m\n\u001b[31m+ \u001b[43m              \u001b[49m\u001b[39m\n\u001b[31m+ \u001b[43m              \u001b[49m\u001b[39m\n\u001b[31m+ \u001b[43m              \u001b[49m\u001b[39m\n\u001b[31m+ \u001b[43m            \u001b[49m\u001b[39m\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-thumb=\"c0\"]').first()\u001b[22m\n\u001b[2m    13 × locator resolved to <div tabindex=\"0\" class=\"scp1\" role=\"button\" data-thumb=\"c0\" data-dc-tpl=\"81\" title=\"Agenda 0, jueves 10:00 am\" aria-label=\"Agenda 0, jueves 10:00 am\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"\u001b[22m\n\u001b[2m              \u001b[22m\n\u001b[2m                \u001b[22m\n\u001b[2m              \u001b[22m\n\u001b[2m              \u001b[22m\n\u001b[2m                10:00 am\u001b[22m\n\u001b[2m                photo_cameraReel\u001b[22m\n\u001b[2m                Programado\u001b[22m\n\u001b[2m              \u001b[22m\n\u001b[2m              \u001b[22m\n\u001b[2m              \u001b[22m\n\u001b[2m            \"\u001b[22m\n\n\n   8 |   await calendar(page, qa, ['publicado', 'fallido', 'idea', 'programado'].map(estado => ({ estado })));\n   9 |   for (const [id, label] of ['Publicado', 'No se pudo', 'Idea', 'Programado'].entries()) {\n> 10 |     await expect(page.locator(`[data-thumb=\"c${id}\"]`).first()).toContainText(label);\n     |                                                                 ^\n  11 |   }\n  12 | });\n  13 | test('C02-calendar-blocks-unsafe-permalink', async ({ page, qa }) => {\n    at C:\\Users\\duvan\\AppData\\Local\\Temp\\partner-content-auditoria-v3-20261203\\tests\\e2e\\calendar.spec.js:10:65"
+          ],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C02-calendar-blocks-unsafe-permalink",
+      "file": "calendar.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 32187,
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"javascript:alert(1)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  16 |   await page.locator('[data-thumb=\"c0\"]').first().click();\n  17 |   await page.getByRole('button', { name: /Ver en Instagram/ }).last().click();\n> 18 |   expect(await page.evaluate(() => window.__opened)).toEqual([]);\n     |                                                      ^\n  19 | });\n  20 | test('C03-calendar-opens-https-permalink', async ({ page, qa }) => {\n  21 |   await calendar(page, qa, [{ estado: 'publicada', permalink: 'https://www.instagram.com/p/synthetic/' }]);\n    at C:\\Users\\duvan\\AppData\\Local\\Temp\\partner-content-auditoria-v3-20261203\\tests\\e2e\\calendar.spec.js:18:54"
+          ],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "C03-calendar-opens-https-permalink",
+      "file": "calendar.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 37637,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "01-demo-all-screens",
+      "file": "revision.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 104015,
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 4\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (File not found)\",\u001b[39m\n\u001b[31m+   \"Failed to load resource: the server responded with a status of 404 (File not found)\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  11 |   await qa.capture('01-demo-reference');\n  12 |   expect(qa.pageErrors).toEqual([]);\n> 13 |   expect(qa.consoleErrors).toEqual([]);\n     |                            ^\n  14 | });\n  15 |\n  16 | test('02-real-empty-all-screens', async ({ page, qa }) => {\n    at C:\\Users\\duvan\\AppData\\Local\\Temp\\partner-content-auditoria-v3-20261203\\tests\\e2e\\revision.spec.js:13:28"
+          ],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)",
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "02-real-empty-all-screens",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 94942,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "03-piece-lifecycle-and-stable-identity",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 31253,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "04-chat-learning-double-send-and-timeout",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 55194,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "05-late-data-all-projections",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 105631,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "06-calendar-count-updates-on-piece-snapshot",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 26806,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "07-winners-real-null-and-permalink",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 33121,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "08-brain-forget-undo-and-edit",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 89768,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "09-meta-invalid-links",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 40803,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "10-floors-expire",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 30293,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "11-webgl-recovery-and-navigation",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 42242,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "12-speed-and-renderer-budget",
+      "file": "revision.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 35851,
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThan\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: > \u001b[32m0\u001b[39m\nReceived:   \u001b[31m0\u001b[39m\n\n  166 |   const renderer = await page.evaluate(() => { const h = window.__coMotor.comps[0].h3d; return { memory: h.r.info.memory, render: h.r.info.render, canvases: document.querySelectorAll('canvas').length }; });\n  167 |   const babel = await page.evaluate(() => window.__qaPerf.babel);\n> 168 |   expect(babel.length).toBeGreaterThan(0);\n      |                        ^\n  169 |   const perf = { usableMs: usable, threeMs: three, babel, babelMs: babel.reduce((n, x) => n + x.ms, 0), before, after, renderer, environment: 'headless Chromium; SwiftShader; fonts omitted; localhost; mock Claude' };\n  170 |   require('node:fs').writeFileSync(require('node:path').join(__dirname, 'evidencia/performance-v3.json'), JSON.stringify(perf, null, 2));\n  171 |   await info.attach('performance', { body: JSON.stringify(perf, null, 2), contentType: 'application/json' });\n    at C:\\Users\\duvan\\AppData\\Local\\Temp\\partner-content-auditoria-v3-20261203\\tests\\e2e\\revision.spec.js:168:24"
+          ],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "13-mobile-all-screens",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 31783,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "15-real-approved-piece-has-no-demo-poster",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 14144,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "16-recording-write-failure-does-not-mark-done",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 12093,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "17-winners-invalid-permalink-does-not-open",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 16671,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "18-real-missing-client-does-not-show-demo",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 16709,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "19-three-materials-are-disposed-on-navigation",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 12131,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "20-rewrite-sample-failure-is-visible",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 14310,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "21-real-reference-does-not-load-demo-video",
+      "file": "revision.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 25156,
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/demo\\.mp4/\u001b[39m\nReceived string:      \u001b[31m\"\u001b[7mdemo.mp4\u001b[27m\"\u001b[39m\n\n  242 |   await qa.go('porhacer'); await page.getByRole('button', { name: /^Ver la referencia:/ }).first().click();\n  243 |   await expect(page.locator('video').last()).toBeVisible(); await page.waitForTimeout(500);\n> 244 |   expect((await page.locator('video').last().getAttribute('src')) || '').not.toMatch(/demo\\.mp4/);\n      |                                                                              ^\n  245 | });\n  246 |\n  247 | test('14-approval-failure-is-visible-and-not-success', async ({ page, qa }) => {\n    at C:\\Users\\duvan\\AppData\\Local\\Temp\\partner-content-auditoria-v3-20261203\\tests\\e2e\\revision.spec.js:244:78"
+          ],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)",
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "14-approval-failure-is-visible-and-not-success",
+      "file": "revision.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 29986,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
