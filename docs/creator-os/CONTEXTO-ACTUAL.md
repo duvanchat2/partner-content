@@ -90,3 +90,11 @@ Léelo completo antes de tocar algo:
 1. **Re-prueba 6:** Duvan ya tiene el mensaje para el agente local. Cuando llegue `INFORME-PRUEBAS-V2-6.md`, arregla lo que falle.
 2. **En el PC de Duvan:** liberar el disco C: (estaba en 0 GB), abrir Instagram en Brave con su sesión y aprobar los permisos de la ronda con «Permitir siempre».
 3. **Detalle:** la regla vieja «El cliente pide que la marca no use emojis.» quedó escrita así. No la cambies sin preguntarle.
+
+## Fase A preparada (03-12-2026, noche)
+- `MENSAJE-PRUEBA-7.md`: mensaje para el agente local con la prueba agente por agente y el flujo de video completo (puntos 2 y 3). Se manda después del informe 6.
+- `META-APP-REVIEW.md`: lista del VPS (claves, clave del enlace D8) y guion del video de App Review (punto 4).
+- `PEDIDOS-CODEX.md`: los 7 pedidos de la Fase B, listos para pegar (punto 5).
+- Fallos encontrados leyendo el código (van en el pedido 3 de Codex):
+  - el Diseñador se busca como `diseno`, pero su id es `disenador`: no llega a la Bandeja;
+  - `oficina(a)` ignora `oficina: true`: Referenciador, Analizador y Community corren en el navegador sin datos reales.
