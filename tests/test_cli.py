@@ -246,3 +246,12 @@ def test_cargar_env_local_no_pisa_y_limpia_cache(tmp_path, monkeypatch):
 def test_cargar_env_local_sin_archivo(tmp_path):
     from app import cli
     assert cli.cargar_env_local(tmp_path / "no-existe.env") == []
+
+
+def test_se_puede_llamar_por_ruta_desde_otra_carpeta(tmp_path):
+    """La ronda llama «<python> <motor>/app/cli.py --trabajo …» sin cd ni PYTHONPATH (otro comando pediría permiso)."""
+    cli = Path(__file__).resolve().parent.parent / "app" / "cli.py"
+    r = subprocess.run([sys.executable, str(cli), "--trabajo", str(tmp_path / "tmp"), "transcribir", "--help"],
+                       cwd=tmp_path, capture_output=True, text=True, timeout=120)
+    assert r.returncode == 0, r.stderr
+    assert "--video" in r.stdout
