@@ -61,7 +61,8 @@ for (const shape of ['ref', 'path']) test(`M06-snapshot-without-id-uses-${shape}
   expect(await page.evaluate(() => window.__qa.writes.at(-1).path)).toBe(CP + '/piezas/p1');
 });
 
-for (const id of ['analista', 'referentes', 'comunidad']) test(`M07-office-flag-keeps-${id}-in-browser`, async ({ page, qa }) => {
+// Desde 0.3.10 el Referenciador va a la oficina (necesita mirar Instagram): lo cubre P02 en prueba9.spec.js
+for (const id of ['analista', 'comunidad']) test(`M07-office-flag-keeps-${id}-in-browser`, async ({ page, qa }) => {
   const c = client(); c.equipo = catalog;
   await qa.engine({ docs: { [CP]: c } });
   await page.evaluate(id => { window.__qa.setPlan([{ agente: id, instruccion: 'Revisa los datos de prueba' }]); window.__coMotor.reply(window.__comp, 'Revisa mi cuenta'); }, id);
