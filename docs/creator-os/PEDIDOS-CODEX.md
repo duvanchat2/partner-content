@@ -1,3 +1,5 @@
+> **Desactualizado (05-12-2026).** No uses este archivo: lo pendiente para Codex está en [`PEDIDO-CODEX-FINAL.md`](PEDIDO-CODEX-FINAL.md). Varios de estos pedidos ya se hicieron (PR #111 y 0.3.5 a 0.3.16).
+
 # Pedidos para Codex · Fase B
 
 Fase A, punto 5 de `PLAN-SIGUIENTE.md`. Listos para pegar, **uno a la vez y en este orden**. Cada pedido es un PR. Antes de pegar cada uno, Duvan pega también el bloque «Reglas para todos los pedidos».
