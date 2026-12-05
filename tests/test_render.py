@@ -380,3 +380,20 @@ def test_los_temporales_se_borran_a_las_24_horas(entorno):
     assert sweep(entorno.work_dir, entorno.temp_ttl_hours, now=time.time() + 23 * 3600) == 0 and carpeta.exists()
     assert sweep(entorno.work_dir, entorno.temp_ttl_hours, now=time.time() + 25 * 3600) == 1
     assert c.get(job["estado_url"]).status_code == 404
+
+
+def test_el_inicio_no_retrocede_hasta_la_muletilla_quitada(tmp_path):
+    # voz continua 0-2,5 s: «Entonces» (0-0,8) pegada a «te cuento» (0,8-2,4). El tramo empieza en 0,8 s
+    # (se quitó «Entonces»): el corte no puede volver a meterse dentro de la muletilla.
+    db = _db(tmp_path, [(2.5, .3), (1.0, 0)])
+    c = Cortador(db, [("Entonces", 0.0, 0.8), ("te", 0.8, 1.0), ("cuento", 1.0, 2.4)], TPL.cortes, TPL.cortes.reglas["v1"])
+    (ini, _), = c.calcular([(0.8, 2.4)])
+    assert ini >= 0.8 - 1e-6, ini
+
+
+def test_un_inicio_tardio_dentro_de_la_primera_palabra_no_la_salta(tmp_path):
+    # la primera palabra del tramo es larga y el tramo arranca un poco dentro de ella: no es «la anterior»
+    db = _db(tmp_path, [(1, 0), (2, .3), (1, 0)])
+    c = Cortador(db, [("hola", 1.0, 2.5)], TPL.cortes, TPL.cortes.reglas["v1"])
+    (ini, _), = c.calcular([(1.1, 2.5)])
+    assert ini <= 1.1, ini
