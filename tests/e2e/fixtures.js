@@ -37,6 +37,7 @@ function mockClaude({ docs, delay, sampleMode }) {
     if (mode === 'reject') throw new Error('SIMULATED_SAMPLE_FAILURE');
     if (prompt.includes('agente de aprendizaje')) return { text: mode === 'already' ? 'YA: No usar emojis.' : 'No usar emojis.' };
     if (prompt.includes('Responde SOLO JSON')) return { text: JSON.stringify(/<pedido>\s*no uses emojis\s*<\/pedido>/.test(prompt) ? { plan: [], respuesta: 'Entendido' } : { plan: planOverride || [{ agente: 'guion', instruccion: 'Escribe tres ideas' }], aviso: 'Preparando las ideas 😄' }) };
+    if (window.__qa && typeof window.__qa.custom === 'function') { const t = window.__qa.custom(prompt); if (t != null) return { text: t }; }
     if (prompt.includes('Rehaz esta pieza')) return { text: 'Idea revisada para formación\nGancho revisado.\nDesarrollo claro.\nCierre revisado.' };
     if (prompt.startsWith('Eres Director') || prompt.startsWith('Eres el Director de operaciones')) return { text: 'Las ideas están en tu Bandeja para revisar. 😄' };
     return { text: '1. Formación práctica\nGancho para aprender una habilidad.\nDesarrollo y cierre propios.\n\n2. Taller creativo\nGancho para crear un proyecto.\nDesarrollo y cierre propios.\n\n3. Aprendizaje compartido\nGancho para estudiar en equipo.\nDesarrollo y cierre propios.' };
