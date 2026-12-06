@@ -186,3 +186,9 @@ def test_paginas_legales(env):
         r = client.get("/legal/" + p)
         assert r.status_code == 200 and "Creator OS" in r.text and "{CORREO}" not in r.text
     assert client.get("/legal/otra").status_code == 404
+
+
+def test_los_permisos_por_defecto_son_los_6_que_se_piden_a_meta():
+    from meta_api.config import DEFAULT_SCOPES
+    assert set(DEFAULT_SCOPES) == {"instagram_basic", "instagram_content_publish", "instagram_manage_insights",
+                                   "pages_show_list", "pages_read_engagement", "pages_manage_posts"}
