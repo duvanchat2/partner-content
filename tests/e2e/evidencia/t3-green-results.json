@@ -1,0 +1,132 @@
+{
+  "stats": {
+    "startTime": "2026-12-06T14:35:34.943Z",
+    "duration": 267198.373,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "T3-youtube-complete",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 12590,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-instagram-followers-only",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 17963,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-null-api-values",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 19040,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-older-than-24h",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 61209,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-no-reading",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 88862,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-reading-arrives-while-screen-open",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 46244,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

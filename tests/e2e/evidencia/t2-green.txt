@@ -1,0 +1,14 @@
+
+Running 5 tests using 1 worker
+
+(node:28112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 estudio-final.spec.js:11:1 › T2-upload-waits-for-storage-before-queueing-editor (7.1s)
+  ok 2 estudio-final.spec.js:22:1 › T2-upload-failure-does-not-create-pedido (9.8s)
+  ok 3 estudio-final.spec.js:27:1 › T2-large-file-is-rejected-before-upload (9.4s)
+  ok 4 estudio-final.spec.js:33:1 › T2-late-preview-progress-approve-and-changes (14.8s)
+  ok 5 estudio-final.spec.js:54:1 › T2-database-failure-does-not-confirm-approval (10.1s)
+
+  5 passed (56.4s)

@@ -1,0 +1,456 @@
+
+Running 3 tests using 1 worker
+
+(node:24044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 inicio-final.spec.js:2:1 › T1-precompiled-real-imports-and-hidden-renderer (24.7s)
+  ok 2 inicio-final.spec.js:21:1 › T1-demo-keeps-original-template-and-navigation (15.0s)
+  x  3 inicio-final.spec.js:27:1 › T1-template-edit-falls-back-instead-of-stale-build (36.8s)
+
+
+  1) inicio-final.spec.js:27:1 › T1-template-edit-falls-back-instead-of-stale-build ────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('body')
+    Timeout: 10000ms
+    - Expected substring  -   1
+    + Received string     + 201
+
+    - Mi edificio actualizado
+    +
+    +
+    +
+    +   Saltar al contenido
+    +
+    +
+    +
+    +
+    +
+    +         K&Co
+    +
+    +
+    +
+    +           apartment
+    +           Edificio
+    +
+    +
+    +
+    +
+    +           inbox
+    +           Bandeja
+    +
+    +
+    +
+    +
+    +           checklist
+    +           Por hacer
+    +
+    +
+    +
+    +
+    +           calendar_month
+    +           Calendario
+    +
+    +
+    +
+    +
+    +           monitoring
+    +           Métricas
+    +
+    +
+    +
+    +
+    +
+    +         more_horiz
+    +         Más
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +         Mi edificio
+    +
+    +
+    +             M
+    +             Marca de prueba
+    +
+    +
+    +
+    +               pending_actions
+    +               0
+    +               Por aprobarAprobar
+    +
+    +
+    +
+    +               videocam
+    +               0
+    +               Por grabarGrabar
+    +
+    +
+    +
+    +               autorenew
+    +               0
+    +               En procesoProceso
+    +
+    +
+    +
+    +               calendar_month
+    +               0
+    +               En marchaEn marcha
+    +
+    +
+    +
+    +
+    +
+    +             notifications
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +           CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+    +
+    +
+    +
+    +
+    +
+    +               wb_twilightMañana
+    +
+    +               wb_sunnyTarde
+    +
+    +               dark_modeNoche
+    +
+    +
+    +
+    +
+    +               keyboard_arrow_up
+    +               keyboard_arrow_left
+    +               keyboard_arrow_right
+    +               keyboard_arrow_down
+    +
+    +
+    +               add
+    +               remove
+    +
+    +
+    +           360Arrastra para girar · toca a alguien del equipo
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +                 lightbulbQuiero ideas
+    +
+    +
+    +
+    +                 movieEdita mi video
+    +
+    +
+    +
+    +                 monitoring¿Mi mejor video?
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +           attach_file
+    +
+    +
+    +           mic
+    +
+    +             Enviarsend
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for locator('body')
+        12 × locator resolved to <body>…</body>
+           - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Mi edificio
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  0
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  0
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+
+
+
+
+
+                  wb_twilightMañana
+
+                  wb_sunnyTarde
+
+                  dark_modeNoche
+
+
+
+
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+
+
+                  add
+                  remove
+
+
+              360Arrastra para girar · toca a alguien del equipo
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    lightbulbQuiero ideas
+
+
+
+                    movieEdita mi video
+
+
+
+                    monitoring¿Mi mejor video?
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+
+
+      30 |     const name=window.__dcRootName();window.__dcUpdate(name,'html',window.__dcTemplateSource(name).replace('Mi edificio','Mi edificio actualizado'),false);
+      31 |   });
+    > 32 |   await expect(page.locator('body')).toContainText('Mi edificio actualizado');
+         |                                      ^
+      33 |   expect(qa.pageErrors).toEqual([]);
+      34 | });
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-pendientes-final-20261205\tests\e2e\inicio-final.spec.js:32:38
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\inicio-final-T1-template-e-7bc49-back-instead-of-stale-build\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\inicio-final-T1-template-e-7bc49-back-instead-of-stale-build\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\inicio-final-T1-template-e-7bc49-back-instead-of-stale-build\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\inicio-final-T1-template-e-7bc49-back-instead-of-stale-build\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    inicio-final.spec.js:27:1 › T1-template-edit-falls-back-instead-of-stale-build ─────────────────
+  2 passed (1.4m)

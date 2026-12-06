@@ -1,0 +1,1255 @@
+
+Running 1 test using 1 worker
+
+(node:21824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 metricas-final.spec.js:9:25 › T3-instagram-followers-only (40.7s)
+
+
+  1) metricas-final.spec.js:9:25 › T3-instagram-followers-only ─────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-sc-name="Metricas"]')
+    Timeout: 10000ms
+    - Expected substring  -   1
+    + Received string     + 240
+
+    - Leído desde tu navegador
+    +
+    +
+    +
+    +
+    +
+    +
+    +          · Instagram
+    +         Marca de prueba · Métricas
+    +         chat_bubble¿Cuál fue mi mejor video?
+    +         En los últimos 30 días Instagram sumó 0 seguidores nuevos, se fueron 0 y el neto fue 0. Tus publicaciones juntaron 0 guardados y 0 compartidos.
+    +
+    +
+    +         Datos de hace 3 h · Instagram · por la conexión oficial
+    +
+    +
+    +
+    +               Instagram
+    +
+    +
+    +
+    +
+    +               Conectar TikTok
+    +
+    +
+    +
+    +
+    +               Conectar YouTube
+    +
+    +
+    +
+    +
+    +               Conectar Facebook
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +           Seguidores
+    +           4.321
+    +           Total ahora mismo
+    +
+    +
+    +
+    +           Ganados
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Guardados
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Compartidos
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Vistas
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Alcance
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +
+    +
+    +
+    +         Seguidores nuevos por día en Instagram
+    +         Personas que empezaron a seguirte cada día · últimos 30 días
+    +
+    +
+    +
+    +
+    +             10
+    +
+    +             5
+    +
+    +             0
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +           Promedio 0 al día
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +             27 de oct
+    +
+    +             1 de nov
+    +
+    +             6 de nov
+    +
+    +             11 de nov
+    +
+    +             16 de nov
+    +
+    +             21 de nov
+    +
+    +             25 de nov
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +             Top 5 por guardados
+    +             Lo que la gente guarda para volver a verlo
+    +
+    +
+    +
+    +
+    +
+    +
+    +             Top 5 por compartidos
+    +             Lo que más se envía y se reposta
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +         Ranking de publicaciones
+    +         Toca una columna para ordenar ·  top 3
+    +
+    +
+    +
+    +
+    +             Publicación
+    +             Tipo
+    +             Fecha
+    +
+    +               Vistas
+    +
+    +               Alcance
+    +
+    +               Me gusta
+    +
+    +               Guardados ↓
+    +
+    +               Compartidos
+    +
+    +               Seguidores
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for locator('[data-sc-name="Metricas"]')
+        - locator resolved to <div class="sc-host" data-dc-tpl="363" data-sc-name="Metricas">…</div>
+        - unexpected value "
+
+
+
+
+
+             · Instagram
+            Marca de prueba · Métricas
+            chat_bubble¿Cuál fue mi mejor video?
+            En los últimos 30 días Instagram sumó 0 seguidores nuevos, se fueron 0 y el neto fue 0. Tus publicaciones juntaron 0 guardados y 0 compartidos.
+
+
+            Datos de hace 3 h · Instagram · por la conexión oficial
+
+
+
+                  Instagram
+
+
+
+
+                  Conectar TikTok
+
+
+
+
+                  Conectar YouTube
+
+
+
+
+                  Conectar Facebook
+
+
+
+
+
+
+
+
+
+
+
+
+              Seguidores
+              3.973
+              Total ahora mismo
+
+
+
+              Ganados
+              —
+              Sin dato todavía
+
+
+
+              Guardados
+              —
+              Sin dato todavía
+
+
+
+              Compartidos
+              —
+              Sin dato todavía
+
+
+
+              Vistas
+              —
+              Sin dato todavía
+
+
+
+              Alcance
+              —
+              Sin dato todavía
+
+
+
+
+
+
+            Seguidores nuevos por día en Instagram
+            Personas que empezaron a seguirte cada día · últimos 30 días
+
+
+
+
+                10
+
+                5
+
+                0
+
+
+
+
+
+
+
+
+
+
+              Promedio 0 al día
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                27 de oct
+
+                1 de nov
+
+                6 de nov
+
+                11 de nov
+
+                16 de nov
+
+                21 de nov
+
+                25 de nov
+
+
+
+
+
+
+
+
+
+                Top 5 por guardados
+                Lo que la gente guarda para volver a verlo
+
+
+
+
+
+
+                Top 5 por compartidos
+                Lo que más se envía y se reposta
+
+
+
+
+
+
+
+
+            Ranking de publicaciones
+            Toca una columna para ordenar ·  top 3
+
+
+
+
+                Publicación
+                Tipo
+                Fecha
+
+                  Vistas
+
+                  Alcance
+
+                  Me gusta
+
+                  Guardados ↓
+
+                  Compartidos
+
+                  Seguidores
+
+
+
+
+
+
+      "
+        - locator resolved to <div class="sc-host" data-dc-tpl="363" data-sc-name="Metricas">…</div>
+        - unexpected value "
+
+
+
+
+
+             · Instagram
+            Marca de prueba · Métricas
+            chat_bubble¿Cuál fue mi mejor video?
+            En los últimos 30 días Instagram sumó 0 seguidores nuevos, se fueron 0 y el neto fue 0. Tus publicaciones juntaron 0 guardados y 0 compartidos.
+
+
+            Datos de hace 3 h · Instagram · por la conexión oficial
+
+
+
+                  Instagram
+
+
+
+
+                  Conectar TikTok
+
+
+
+
+                  Conectar YouTube
+
+
+
+
+                  Conectar Facebook
+
+
+
+
+
+
+
+
+
+
+
+
+              Seguidores
+              4.031
+              Total ahora mismo
+
+
+
+              Ganados
+              —
+              Sin dato todavía
+
+
+
+              Guardados
+              —
+              Sin dato todavía
+
+
+
+              Compartidos
+              —
+              Sin dato todavía
+
+
+
+              Vistas
+              —
+              Sin dato todavía
+
+
+
+              Alcance
+              —
+              Sin dato todavía
+
+
+
+
+
+
+            Seguidores nuevos por día en Instagram
+            Personas que empezaron a seguirte cada día · últimos 30 días
+
+
+
+
+                10
+
+                5
+
+                0
+
+
+
+
+
+
+
+
+
+
+              Promedio 0 al día
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                27 de oct
+
+                1 de nov
+
+                6 de nov
+
+                11 de nov
+
+                16 de nov
+
+                21 de nov
+
+                25 de nov
+
+
+
+
+
+
+
+
+
+                Top 5 por guardados
+                Lo que la gente guarda para volver a verlo
+
+
+
+
+
+
+                Top 5 por compartidos
+                Lo que más se envía y se reposta
+
+
+
+
+
+
+
+
+            Ranking de publicaciones
+            Toca una columna para ordenar ·  top 3
+
+
+
+
+                Publicación
+                Tipo
+                Fecha
+
+                  Vistas
+
+                  Alcance
+
+                  Me gusta
+
+                  Guardados ↓
+
+                  Compartidos
+
+                  Seguidores
+
+
+
+
+
+
+      "
+        - locator resolved to <div class="sc-host" data-dc-tpl="363" data-sc-name="Metricas">…</div>
+        - unexpected value "
+
+
+
+
+
+             · Instagram
+            Marca de prueba · Métricas
+            chat_bubble¿Cuál fue mi mejor video?
+            En los últimos 30 días Instagram sumó 0 seguidores nuevos, se fueron 0 y el neto fue 0. Tus publicaciones juntaron 0 guardados y 0 compartidos.
+
+
+            Datos de hace 3 h · Instagram · por la conexión oficial
+
+
+
+                  Instagram
+
+
+
+
+                  Conectar TikTok
+
+
+
+
+                  Conectar YouTube
+
+
+
+
+                  Conectar Facebook
+
+
+
+
+
+
+
+
+
+
+
+
+              Seguidores
+              4.298
+              Total ahora mismo
+
+
+
+              Ganados
+              —
+              Sin dato todavía
+
+
+
+              Guardados
+              —
+              Sin dato todavía
+
+
+
+              Compartidos
+              —
+              Sin dato todavía
+
+
+
+              Vistas
+              —
+              Sin dato todavía
+
+
+
+              Alcance
+              —
+              Sin dato todavía
+
+
+
+
+
+
+            Seguidores nuevos por día en Instagram
+            Personas que empezaron a seguirte cada día · últimos 30 días
+
+
+
+
+                10
+
+                5
+
+                0
+
+
+
+
+
+
+
+
+
+
+              Promedio 0 al día
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                27 de oct
+
+                1 de nov
+
+                6 de nov
+
+                11 de nov
+
+                16 de nov
+
+                21 de nov
+
+                25 de nov
+
+
+
+
+
+
+
+
+
+                Top 5 por guardados
+                Lo que la gente guarda para volver a verlo
+
+
+
+
+
+
+                Top 5 por compartidos
+                Lo que más se envía y se reposta
+
+
+
+
+
+
+
+
+            Ranking de publicaciones
+            Toca una columna para ordenar ·  top 3
+
+
+
+
+                Publicación
+                Tipo
+                Fecha
+
+                  Vistas
+
+                  Alcance
+
+                  Me gusta
+
+                  Guardados ↓
+
+                  Compartidos
+
+                  Seguidores
+
+
+
+
+
+
+      "
+        10 × locator resolved to <div class="sc-host" data-dc-tpl="363" data-sc-name="Metricas">…</div>
+           - unexpected value "
+
+
+
+
+
+             · Instagram
+            Marca de prueba · Métricas
+            chat_bubble¿Cuál fue mi mejor video?
+            En los últimos 30 días Instagram sumó 0 seguidores nuevos, se fueron 0 y el neto fue 0. Tus publicaciones juntaron 0 guardados y 0 compartidos.
+
+
+            Datos de hace 3 h · Instagram · por la conexión oficial
+
+
+
+                  Instagram
+
+
+
+
+                  Conectar TikTok
+
+
+
+
+                  Conectar YouTube
+
+
+
+
+                  Conectar Facebook
+
+
+
+
+
+
+
+
+
+
+
+
+              Seguidores
+              4.321
+              Total ahora mismo
+
+
+
+              Ganados
+              —
+              Sin dato todavía
+
+
+
+              Guardados
+              —
+              Sin dato todavía
+
+
+
+              Compartidos
+              —
+              Sin dato todavía
+
+
+
+              Vistas
+              —
+              Sin dato todavía
+
+
+
+              Alcance
+              —
+              Sin dato todavía
+
+
+
+
+
+
+            Seguidores nuevos por día en Instagram
+            Personas que empezaron a seguirte cada día · últimos 30 días
+
+
+
+
+                10
+
+                5
+
+                0
+
+
+
+
+
+
+
+
+
+
+              Promedio 0 al día
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                27 de oct
+
+                1 de nov
+
+                6 de nov
+
+                11 de nov
+
+                16 de nov
+
+                21 de nov
+
+                25 de nov
+
+
+
+
+
+
+
+
+
+                Top 5 por guardados
+                Lo que la gente guarda para volver a verlo
+
+
+
+
+
+
+                Top 5 por compartidos
+                Lo que más se envía y se reposta
+
+
+
+
+
+
+
+
+            Ranking de publicaciones
+            Toca una columna para ordenar ·  top 3
+
+
+
+
+                Publicación
+                Tipo
+                Fecha
+
+                  Vistas
+
+                  Alcance
+
+                  Me gusta
+
+                  Guardados ↓
+
+                  Compartidos
+
+                  Seguidores
+
+
+
+
+
+
+      "
+
+
+      11 |  const data=item.name==='no-reading'?{}:{...item.data,al:Date.now()-(item.age||3*3600000)};
+      12 |  await qa.boot({docs:{[CP]:c,[CP+'/vivo/metricas']:{[item.net]:data}}});await qa.go('metricas');
+    > 13 |  const metrics=page.locator('[data-sc-name="Metricas"]');await expect(metrics).toContainText(item.source);
+         |                                                                                ^
+      14 |  if(item.empty)await expect(metrics).toContainText(item.empty);
+      15 |  if(item.old)await expect(metrics).toContainText('más de 24 h');
+      16 |  if(item.name==='null-api-values')await expect(metrics).toContainText('—');
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-pendientes-final-20261205\tests\e2e\metricas-final.spec.js:13:80
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\metricas-final-T3-instagram-followers-only\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\metricas-final-T3-instagram-followers-only\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\metricas-final-T3-instagram-followers-only\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\metricas-final-T3-instagram-followers-only\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    metricas-final.spec.js:9:25 › T3-instagram-followers-only ──────────────────────────────────────

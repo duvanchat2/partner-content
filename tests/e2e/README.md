@@ -41,3 +41,14 @@ Capturas del viewport mediante CDP en `capturas/`; `qa.go` utiliza el evento rea
 El escáner de claves solo informa tipo, archivo y línea; nunca valores. Sus patrones no garantizan ausencia de secretos ni incluyen historial, datos privados o servicios externos.
 
 Se incluyen capturas seleccionadas en Git; las demás se regeneran al correr la suite y quedan ignoradas.
+
+## Inicio precompilado (T1)
+`node scripts/precompilar-inicio.cjs` desde la raíz regenera `plataforma/v2/inicio.precompiled.js` usando Chromium y el runtime local. Requiere `npm.cmd ci` en tests/e2e. No usa datos de clientes. Regenerar después de editar el template del Inicio. El runtime verifica su huella y usa el compilador original ante cambios, streaming o editor; la demo conserva el compilador original. El hook local de support.js debe preservarse al actualizar el runtime upstream (su fuente dc-runtime no está en este repo).
+
+Solo el Inicio se precompila; los dc-import mantienen su contrato y compilador. Las mediciones velocidad-antes/despues usan CPU ×4, 150 ms y 1.600.000 bytes/s de descarga; CDN simulado añade el coste de transferencia porque route.fulfill evita el transporte CDP. Fuentes omitidas, Claude simulado y GPU SwiftShader: no es producción. Antes/después: clic 1.411/1.779 ms, 3D 9.206/9.051 ms; no se afirma una aceleración del clic. El artefacto compilado añade bytes, pero ambas observaciones cumplen <3 s.
+
+Paquete comprobado con Git Bash: `bash scripts/paquete-cliente.sh <carpeta-temporal-qa>`. Con `CO_PLATFORM` apuntando a su plataforma/v2, ejecutar `node tests/e2e/run-audit.cjs paquete inicio-final.spec.js`. Dos casos del paquete pasaron inicialmente; el tercero cambiaba un atributo y esperaba texto visible: corregido y repetido aisladamente, pasa. Logs t1-package y t1-fallback-retest. No se publicó el paquete.
+
+## Estudio real (T2)
+Usa `window.claude.use('assets').upload(file)`, ya utilizado en plataforma/creator-os.html; su ejecución real y el límite efectivo del host quedan como supuestos. No se inventa callback de bytes: el progreso es indeterminado hasta que upload resuelve y luego espera la escritura del pedido. 20 MB es un límite preventivo de esta UI, no una capacidad del servicio certificada. El MP4 `vendor/preview-test.mp4` es negro, sintético, generado localmente con FFmpeg, sin contenido ajeno.
+Las cinco pruebas cubren espera de upload, fallo, tamaño antes de subir, snapshot tardío, reproducción real del MP4 sintético, aprobación/cambios y error de base. La demo conserva el layout original. El estado del Editor es por agente según §8; no hay relación por pedido en vivo/estado, por eso se etiqueta como actividad del Editor.

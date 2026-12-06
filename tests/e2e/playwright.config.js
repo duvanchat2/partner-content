@@ -10,7 +10,7 @@ module.exports = defineConfig({
     trace: 'retain-on-failure', screenshot: 'only-on-failure',
   },
   webServer: {
-    command: 'python -m http.server 8766 --bind 127.0.0.1 --directory ../../plataforma/v2',
+    command: 'python -m http.server 8766 --bind 127.0.0.1 --directory ' + JSON.stringify(process.env.CO_PLATFORM || '../../plataforma/v2'),
     url: 'http://127.0.0.1:8766/support.js', reuseExistingServer: false,
     timeout: 30000, stdout: 'ignore', stderr: 'ignore',
   },

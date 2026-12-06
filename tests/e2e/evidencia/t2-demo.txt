@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:18940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18940) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 estudio-final.spec.js:63:1 › T2-demo-keeps-video-studio (24.4s)
+  ok 2 reality.spec.js:3:1 › R01-real-studio-does-not-simulate-upload (19.8s)
+
+  2 passed (48.9s)
