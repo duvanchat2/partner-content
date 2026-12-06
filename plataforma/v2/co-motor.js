@@ -384,6 +384,17 @@
         var c = card(x); return Object.assign(c, { col: x.grabado ? 'listo' : 'ideas', shares: '', acct: '', guion: lineas(x.texto), notes: Array.isArray(x.notas) ? x.notas : [] }); })
     });
   }
+  M.estadoOficina = function () {
+    var r = (M.vivo || {}).resumen || {}, at = r.at, now = Date.now();
+    if (typeof at !== 'number' || !isFinite(at) || at <= 0 || at > now) return 'Todavía no llega una señal de tu oficina. Revisa que la app de Claude esté abierta en tu computador.';
+    var age = now - at;
+    if (age <= 3 * 3600000) return 'Tu oficina está encendida';
+    var time = Math.floor(age / 3600000) + ' h';
+    var reason = r.motivo === 'limite_uso'
+      ? 'La oficina informó que llegó al límite de uso de Claude. Vuelve sola cuando se renueve; deja la app de Claude abierta en tu computador.'
+      : 'Revisa que la app de Claude esté abierta en tu computador; si usaste mucho Claude hoy, puede que llegaste al límite de uso y vuelve sola cuando se renueve.';
+    return 'Tu oficina no da señal desde hace ' + time + '. ' + reason;
+  };
   M.estadoMetricas = function (red) {
     var r = (M.metricas || {})[red] || {}, at = r.al;
     var leido = typeof at === 'number' && isFinite(at) && at > 0 && at <= Date.now();

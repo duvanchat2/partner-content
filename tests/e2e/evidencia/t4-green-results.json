@@ -1,0 +1,114 @@
+{
+  "stats": {
+    "startTime": "2026-12-06T19:33:45.129Z",
+    "duration": 322149.31200000003,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "T4-online",
+      "file": "oficina-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 43984,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T4-offline",
+      "file": "oficina-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 39298,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T4-usage-limit",
+      "file": "oficina-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 63066,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T4-unknown-reason",
+      "file": "oficina-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 56192,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T4-late-heartbeat-updates-and-demo-unchanged",
+      "file": "oficina-final.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 82984,
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByTestId('office-status')\nExpected: \u001b[32m0\u001b[39m\nReceived: \u001b[31m1\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('office-status')\u001b[22m\n\u001b[2m    6 × locator resolved to 1 element\u001b[22m\n\u001b[2m      - unexpected value \"1\"\u001b[22m\n\n\n  15 |  await qa.boot();await expect(page.getByTestId('office-status')).toContainText('Todavía no llega una señal');\n  16 |  await qa.put(CP+'/vivo/resumen',{at:Date.now()});await expect(page.getByTestId('office-status')).toContainText('Tu oficina está encendida');\n> 17 | });\n     |    ^\n  18 | test('T4-demo-unchanged',async({page,qa})=>{\n  19 |  await qa.boot({real:false});await expect(page.getByTestId('office-status')).toHaveCount(0);\n  20 | });\n    at C:\\Users\\duvan\\AppData\\Local\\Temp\\partner-content-pendientes-final-20261205\\tests\\e2e\\oficina-final.spec.js:17:78"
+          ],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

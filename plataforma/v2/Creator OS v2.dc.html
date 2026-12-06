@@ -132,6 +132,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
 
     <main id="co-main" tabindex="-1" style="outline:none; flex:1; min-height:0; overflow:auto; padding:{{ L.pad }}; display:flex; flex-direction:column">
 
+      <sc-if value="{{ officeStatus }}"><p data-testid="office-status" role="status" style="margin:0 0 16px; padding:12px 16px; color:#d6d6d6; background:#191919; border-radius:12px; font-size:13px; line-height:1.5">{{ officeStatus }}</p></sc-if>
       <sc-if value="{{ isEdificio }}" hint-placeholder-val="{{ true }}">
         <section data-screen-label="Mi edificio" style="position:relative; flex:1; min-height:{{ L.sceneMin }}; border-radius:30px; overflow:hidden; box-shadow:{{ ringScene }}; transition:box-shadow 360ms cubic-bezier(.2,.8,.2,1); animation:co-screen 260ms cubic-bezier(.2,.8,.2,1)">
           <sc-if value="{{ day }}" hint-placeholder-val="{{ true }}"><div style="position:absolute; inset:0; background:linear-gradient(180deg,#5FA8E8 0%,#CFE8FA 100%)"></div></sc-if>
@@ -1065,7 +1066,7 @@ class Component extends DCLogic {
       bellTop: m ? '64px' : '80px', bellRight: m ? '12px' : '24px', bellW: m ? 'calc(100% - 24px)' : '380px'
     };
 
-    return { marca, marcaIni: (String(marca).replace(/^(dra?\.?|doctora?|doctor)\s+/i, '').trim().charAt(0) || 'K').toUpperCase(),
+    return { officeStatus: window.__coReal && window.__coMotor ? window.__coMotor.estadoOficina() : '', marca, marcaIni: (String(marca).replace(/^(dra?\.?|doctora?|doctor)\s+/i, '').trim().charAt(0) || 'K').toUpperCase(),
       accent, m, d, L, bgFx, mHead: m && !(s.full && s.screen === 'estudio'), showDock: !(m && s.full && s.screen === 'estudio'), title: SCREENS[s.screen],
       skipToMain: () => { const el = document.getElementById('co-main'); if (el) el.focus(); },
       isAyuda: s.screen === 'ayuda', faqs,

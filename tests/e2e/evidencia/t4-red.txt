@@ -1,0 +1,45 @@
+
+Running 1 test using 1 worker
+
+(node:18628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 oficina-final.spec.js:7:4 › T4-offline (1.9m)
+
+
+  1) oficina-final.spec.js:7:4 › T4-offline ────────────────────────────────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('office-status')
+    Expected substring: "puede que llegaste al límite de uso"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for getByTestId('office-status')
+
+
+       7 | ]) test('T4-'+name,async({page,qa})=>{
+       8 |  await qa.boot({docs:{[CP]:client(),[CP+'/vivo/resumen']:{at:Date.now()-age,...(motivo?{motivo}:{})}}});
+    >  9 |  const status=page.getByTestId('office-status');await expect(status).toContainText(expected);
+         |                                                                      ^
+      10 |  if(age>3*3600000){await expect(status).toContainText('hace 4 h');await expect(status).toContainText('Claude');}
+      11 |  if(name==='unknown-reason')await expect(status).not.toContainText('untrusted');
+      12 |  expect(qa.pageErrors).toEqual([]);
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-pendientes-final-20261205\tests\e2e\oficina-final.spec.js:9:70
+
+    Error Context: test-results\oficina-final-T4-offline\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\oficina-final-T4-offline\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\oficina-final-T4-offline\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    oficina-final.spec.js:7:4 › T4-offline ─────────────────────────────────────────────────────────

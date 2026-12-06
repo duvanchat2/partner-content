@@ -1,0 +1,52 @@
+
+Running 5 tests using 1 worker
+
+(node:9488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 oficina-final.spec.js:7:4 › T4-online (44.0s)
+  ok 2 oficina-final.spec.js:7:4 › T4-offline (39.3s)
+  ok 3 oficina-final.spec.js:7:4 › T4-usage-limit (1.1m)
+  ok 4 oficina-final.spec.js:7:4 › T4-unknown-reason (56.2s)
+  x  5 oficina-final.spec.js:14:1 › T4-late-heartbeat-updates-and-demo-unchanged (1.4m)
+
+
+  1) oficina-final.spec.js:14:1 › T4-late-heartbeat-updates-and-demo-unchanged ─────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('office-status')
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 10000ms
+      - waiting for getByTestId('office-status')
+        6 × locator resolved to 1 element
+          - unexpected value "1"
+
+
+      15 |  await qa.boot();await expect(page.getByTestId('office-status')).toContainText('Todavía no llega una señal');
+      16 |  await qa.put(CP+'/vivo/resumen',{at:Date.now()});await expect(page.getByTestId('office-status')).toContainText('Tu oficina está encendida');
+    > 17 | });
+         |    ^
+      18 | test('T4-demo-unchanged',async({page,qa})=>{
+      19 |  await qa.boot({real:false});await expect(page.getByTestId('office-status')).toHaveCount(0);
+      20 | });
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-pendientes-final-20261205\tests\e2e\oficina-final.spec.js:17:78
+
+    Error Context: test-results\oficina-final-T4-late-heartbeat-updates-and-demo-unchanged\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\oficina-final-T4-late-heartbeat-updates-and-demo-unchanged\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\oficina-final-T4-late-heartbeat-updates-and-demo-unchanged\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    oficina-final.spec.js:14:1 › T4-late-heartbeat-updates-and-demo-unchanged ──────────────────────
+  4 passed (5.4m)

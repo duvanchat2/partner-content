@@ -1,0 +1,34 @@
+{
+  "stats": {
+    "startTime": "2026-12-06T19:31:00.777Z",
+    "duration": 132748.688,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "T4-offline",
+      "file": "oficina-final.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 116219,
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('office-status')\nExpected substring: \u001b[32m\"puede que llegaste al límite de uso\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('office-status')\u001b[22m\n\n\n   7 | ]) test('T4-'+name,async({page,qa})=>{\n   8 |  await qa.boot({docs:{[CP]:client(),[CP+'/vivo/resumen']:{at:Date.now()-age,...(motivo?{motivo}:{})}}});\n>  9 |  const status=page.getByTestId('office-status');await expect(status).toContainText(expected);\n     |                                                                      ^\n  10 |  if(age>3*3600000){await expect(status).toContainText('hace 4 h');await expect(status).toContainText('Claude');}\n  11 |  if(name==='unknown-reason')await expect(status).not.toContainText('untrusted');\n  12 |  expect(qa.pageErrors).toEqual([]);\n    at C:\\Users\\duvan\\AppData\\Local\\Temp\\partner-content-pendientes-final-20261205\\tests\\e2e\\oficina-final.spec.js:9:70"
+          ],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

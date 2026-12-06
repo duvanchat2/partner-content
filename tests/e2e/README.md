@@ -52,3 +52,8 @@ Paquete comprobado con Git Bash: `bash scripts/paquete-cliente.sh <carpeta-tempo
 ## Estudio real (T2)
 Usa `window.claude.use('assets').upload(file)`, ya utilizado en plataforma/creator-os.html; su ejecución real y el límite efectivo del host quedan como supuestos. No se inventa callback de bytes: el progreso es indeterminado hasta que upload resuelve y luego espera la escritura del pedido. 20 MB es un límite preventivo de esta UI, no una capacidad del servicio certificada. El MP4 `vendor/preview-test.mp4` es negro, sintético, generado localmente con FFmpeg, sin contenido ajeno.
 Las cinco pruebas cubren espera de upload, fallo, tamaño antes de subir, snapshot tardío, reproducción real del MP4 sintético, aprobación/cambios y error de base. La demo conserva el layout original. El estado del Editor es por agente según §8; no hay relación por pedido en vivo/estado, por eso se etiqueta como actividad del Editor.
+
+### T3 y T4: lecturas y señal de oficina
+`metricas-final.spec.js` cubre fuente/edad, Instagram sin publicaciones, null, lectura vencida y llegada tardía. `oficina-final.spec.js` cubre señal reciente, ausencia de señal, >3 h, motivo explícito y motivo desconocido (no se interpreta), actualización tardía y demo. Solo usan datos sintéticos.
+
+T4 consume opcionalmente `vivo/resumen.motivo === "limite_uso"`; es una propuesta de ampliación del contrato, no escribe ese campo ni modifica la ronda. Sin motivo, el límite de uso es una posibilidad, no un diagnóstico. El reloj del cliente debe ser correcto; fechas ausentes/futuras se presentan como señal pendiente.
