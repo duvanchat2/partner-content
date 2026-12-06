@@ -1,0 +1,32 @@
+{
+  "stats": {
+    "startTime": "2026-12-06T03:49:34.843Z",
+    "duration": 28009.682999999997,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "T1-fast4g-cpu4-before-after",
+      "file": "velocidad.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 18726,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -78,6 +78,7 @@ const test = base.extend({
       if (file) {
         let body = fs.readFileSync(path.join(__dirname, 'vendor', file), 'utf8');
         if (file === 'OrbitControls.js' || file === 'RoundedBoxGeometry.js') body = body.replace("from 'three'", "from 'https://cdn.jsdelivr.net/npm/three@0.160.0/+esm'");
+        if (qa.transferDelay) await new Promise(resolve => setTimeout(resolve, 150 + Buffer.byteLength(body) / 1600));
         return route.fulfill({ contentType: 'application/javascript', body, headers: { 'access-control-allow-origin': '*' } });
       }
       // Fonts are deliberately absent; no network is allowed. Geometry differs from production.
