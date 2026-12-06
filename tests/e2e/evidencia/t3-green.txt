@@ -1,0 +1,15 @@
+
+Running 6 tests using 1 worker
+
+(node:40572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:40572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 metricas-final.spec.js:9:25 › T3-youtube-complete (12.6s)
+  ok 2 metricas-final.spec.js:9:25 › T3-instagram-followers-only (18.0s)
+  ok 3 metricas-final.spec.js:9:25 › T3-null-api-values (19.0s)
+  ok 4 metricas-final.spec.js:9:25 › T3-older-than-24h (1.0m)
+  ok 5 metricas-final.spec.js:9:25 › T3-no-reading (1.5m)
+  ok 6 metricas-final.spec.js:22:1 › T3-reading-arrives-while-screen-open (46.2s)
+
+  6 passed (4.5m)

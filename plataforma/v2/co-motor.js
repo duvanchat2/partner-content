@@ -384,6 +384,18 @@
         var c = card(x); return Object.assign(c, { col: x.grabado ? 'listo' : 'ideas', shares: '', acct: '', guion: lineas(x.texto), notes: Array.isArray(x.notas) ? x.notas : [] }); })
     });
   }
+  M.estadoMetricas = function (red) {
+    var r = (M.metricas || {})[red] || {}, at = r.al;
+    var leido = typeof at === 'number' && isFinite(at) && at > 0 && at <= Date.now();
+    var age = leido ? Math.max(0, Date.now() - at) : 0;
+    var ago = age < 60000 ? 'ahora' : age < 3600000 ? 'hace ' + Math.floor(age / 60000) + ' min' : 'hace ' + Math.floor(age / 3600000) + ' h';
+    var source = r.fuente === 'navegador' ? 'Leído desde tu navegador' : r.fuente === 'api' ? 'Desde la API de Meta' : 'Fuente no informada';
+    var pubs = Array.isArray(r.publicaciones) ? r.publicaciones : [];
+    var summary = leido ? source + ' · ' + ago : 'Leyendo tus números…';
+    var stale = leido && age > 24 * 3600000 ? 'Esta lectura tiene más de 24 h. Esperando la próxima lectura del equipo.' : '';
+    var empty = !leido ? 'Leyendo tus números…' : red === 'instagram' && r.fuente === 'navegador' ? 'Instagram por navegador solo deja ver tus seguidores; los números de cada publicación llegan cuando se active la conexión oficial con Meta.' : 'No hay publicaciones medidas todavía. Tu equipo las añadirá cuando pueda leer sus números.';
+    return { summary: summary, stale: stale, empty: pubs.length ? '' : empty, hasPosts: pubs.length > 0 };
+  };
   // The existing assets.upload(File) API has no verified byte-progress callback.
   M.videoMaxBytes = 20 * 1024 * 1024; // Conservative UI limit already used by the original composer.
   M.subirVideo = async function (file, onStored) {
