@@ -32,8 +32,8 @@ DEFAULT_SCOPES = (
     "pages_show_list",
     "pages_read_engagement",
     "pages_manage_posts",
-    "business_management",
-)
+)  # sin business_management: el código no lo usa y Meta lo revisa más duro (se puede sumar con META_SCOPES)
+
 
 
 def load(env: dict[str, str] | None = None) -> Settings:

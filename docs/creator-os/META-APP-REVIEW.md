@@ -11,7 +11,7 @@ Fase A, punto 4 de `PLAN-SIGUIENTE.md`. Se usa en la Fase C. El servicio está e
 | 2 | Llenar `/opt/creatoros-meta/.env` (`chmod 600`) con `META_APP_ID` y `META_APP_SECRET` (Meta → la app → Configuración → Básica) | Duvan | El archivo existe y no está en el repo |
 | 3 | Generar en el VPS `TOKEN_KEY` y `SERVICE_SECRET` (los comandos están en `env.example`) | Duvan | — |
 | 4 | `META_REDIRECT_URI=https://metaos.kennypartnerclub.com/creatoros-meta/meta/callback`, `MEDIA_BASE`, `LEGAL_CORREO`, `LEGAL_EMPRESA` | Duvan | — |
-| 5 | **Quitar `business_management`** con `META_SCOPES=instagram_basic,instagram_content_publish,instagram_manage_insights,pages_show_list,pages_read_engagement,pages_manage_posts` (el código no lo usa y Meta lo revisa más duro). Ver decisión abajo. | Duvan decide | — |
+| 5 | **Permisos:** el servicio ya pide solo los 6 (sin `business_management`). Si el VPS tiene `META_SCOPES` en el `.env`, quítalo o déjalo con exactamente esos 6. | Duvan | El enlace «Conectar» pide solo 6 permisos |
 | 6 | Recrear el contenedor: `docker compose -f meta_api/docker-compose.yml up -d --force-recreate` | Duvan | `/salud` responde |
 | 7 | Carpeta de archivos públicos (`/var/www/creatoros-media`) y su ruta en el servidor web | Duvan | Un archivo de prueba abre por https |
 | 8 | Cron diario de `/interno/renovar` | Duvan | `crontab -l` |
