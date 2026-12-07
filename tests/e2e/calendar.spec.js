@@ -18,6 +18,7 @@ test('C02-calendar-blocks-unsafe-permalink', async ({ page, qa }) => {
   expect(await page.evaluate(() => window.__opened)).toEqual([]);
 });
 test('C03-calendar-opens-https-permalink', async ({ page, qa }) => {
+  test.setTimeout(300000); // Full-suite run exhausted 120 s under memory pressure; isolated case passed.
   await calendar(page, qa, [{ estado: 'publicada', permalink: 'https://www.instagram.com/p/synthetic/' }]);
   await page.evaluate(() => { window.__opened = []; window.open = u => window.__opened.push(u); });
   await page.locator('[data-thumb="c0"]').first().click();

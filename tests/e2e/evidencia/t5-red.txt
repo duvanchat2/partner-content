@@ -1,0 +1,42 @@
+
+Running 1 test using 1 worker
+
+(node:16796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16796) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 fixtures-final.spec.js:2:1 › T5-demo-video-fixture-and-other-404-still-visible (2.8s)
+
+
+  1) fixtures-final.spec.js:2:1 › T5-demo-video-fixture-and-other-404-still-visible ────────────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 200
+    Received: 404
+
+      3 |  await qa.engine();
+      4 |  const response=await page.evaluate(async()=>{const r=await fetch('/demo.mp4');return {status:r.status,type:r.headers.get('content-type')};});
+    > 5 |  expect(response.status).toBe(200);expect(response.type).toContain('video/mp4');
+        |                          ^
+      6 |  await page.evaluate(async()=>{const v=document.createElement('video');v.muted=true;v.src='/demo.mp4';document.body.append(v);await v.play();});
+      7 |  await expect.poll(()=>page.locator('video').evaluate(v=>v.currentTime)).toBeGreaterThan(0);
+      8 |  await page.evaluate(()=>fetch('/qa-missing-video.mp4'));
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-pendientes-final-20261205\tests\e2e\fixtures-final.spec.js:5:26
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\fixtures-final-T5-demo-vid-7e5df-and-other-404-still-visible\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\fixtures-final-T5-demo-vid-7e5df-and-other-404-still-visible\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\fixtures-final-T5-demo-vid-7e5df-and-other-404-still-visible\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\fixtures-final-T5-demo-vid-7e5df-and-other-404-still-visible\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    fixtures-final.spec.js:2:1 › T5-demo-video-fixture-and-other-404-still-visible ─────────────────

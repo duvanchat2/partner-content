@@ -1,0 +1,25 @@
+{
+  "stats": {
+    "startTime": "2026-12-07T02:37:05.575Z",
+    "duration": 11613.179,
+    "expected": 1,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "T6-cli-huella-is-content-based-and-works-outside-repo",
+      "file": "huella-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4769,
+          "errors": [],
+          "observations": []
+        }
+      ]
+    }
+  ]
+}

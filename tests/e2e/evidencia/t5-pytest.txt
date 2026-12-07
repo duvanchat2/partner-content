@@ -1,0 +1,24 @@
+.......................................................................F [ 58%]
+...................................................                      [100%]
+================================== FAILURES ===================================
+_________ test_render_en_dos_llamadas_duracion_loudness_y_temporales __________
+
+entorno = Settings(media_dir=WindowsPath('D:/Temp/pytest-of-duvan/pytest-14/test_render_en_dos_llamadas_du0/media'), work_dir=Wi...pe='int8', whisper_language='es', api_key='', transcriber='whisper', assemblyai_api_key='', assemblyai_timeout_s=600.0)
+tmp_path = WindowsPath('D:/Temp/pytest-of-duvan/pytest-14/test_render_en_dos_llamadas_du0')
+
+    @needs_ffmpeg
+    def test_render_en_dos_llamadas_duracion_loudness_y_temporales(entorno, tmp_path):
+        _video(entorno.media_dir / "v.mp4", [(4, .3)], 4)
+        c = TestClient(app)
+        job, d = _correr(c, receta={"nombre": "prueba", "piezas": [[0.5, 3.0]]}, palabras=PALABRAS_E2E)
+>       assert d["estado"] == "listo", d
+E       AssertionError: {'advertencias': [], 'creado': '2026-12-07T00:48:50+00:00', 'error': 'El trabajo se interrumpio (el servidor se reinicio). Vuelve a enviarlo.', 'estado': 'error', ...}
+E       assert 'error' == 'listo'
+E         
+E         - listo
+E         + error
+
+tests\test_render.py:317: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_render.py::test_render_en_dos_llamadas_duracion_loudness_y_temporales
+1 failed, 122 passed in 67.13s (0:01:07)

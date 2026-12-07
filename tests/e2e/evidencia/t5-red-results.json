@@ -1,0 +1,41 @@
+{
+  "stats": {
+    "startTime": "2026-12-06T19:42:03.420Z",
+    "duration": 21709.346,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "T5-demo-video-fixture-and-other-404-still-visible",
+      "file": "fixtures-final.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 2826,
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m200\u001b[39m\nReceived: \u001b[31m404\u001b[39m\n\n  3 |  await qa.engine();\n  4 |  const response=await page.evaluate(async()=>{const r=await fetch('/demo.mp4');return {status:r.status,type:r.headers.get('content-type')};});\n> 5 |  expect(response.status).toBe(200);expect(response.type).toContain('video/mp4');\n    |                          ^\n  6 |  await page.evaluate(async()=>{const v=document.createElement('video');v.muted=true;v.src='/demo.mp4';document.body.append(v);await v.play();});\n  7 |  await expect.poll(()=>page.locator('video').evaluate(v=>v.currentTime)).toBeGreaterThan(0);\n  8 |  await page.evaluate(()=>fetch('/qa-missing-video.mp4'));\n    at C:\\Users\\duvan\\AppData\\Local\\Temp\\partner-content-pendientes-final-20261205\\tests\\e2e\\fixtures-final.spec.js:5:26"
+          ],
+          "observations": [
+            {
+              "consoleErrors": [
+                "Failed to load resource: the server responded with a status of 404 (File not found)"
+              ],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": [
+                {
+                  "url": "http://127.0.0.1:8766/demo.mp4",
+                  "status": 404
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

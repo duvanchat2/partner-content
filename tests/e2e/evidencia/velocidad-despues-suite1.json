@@ -1,0 +1,14 @@
+{
+  "textMs": 2085.5,
+  "clickStart": 2085.5,
+  "clickMs": 2190.5,
+  "threeMs": 24087.399999976158,
+  "babelMs": 0,
+  "babelCalls": 0,
+  "precompiled": true,
+  "cpu": 4,
+  "latencyMs": 150,
+  "downloadBytesPerSecond": 1600000,
+  "uploadBytesPerSecond": 750000,
+  "environment": "Chromium SwiftShader; cold context; local HTTP; simulated Claude; CDN fixtures with transfer delay; fonts omitted. Not production/LCP."
+}

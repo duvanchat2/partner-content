@@ -63,6 +63,11 @@ const test = base.extend({
     page.on('pageerror', e => pageErrors.push(e.message));
     await page.route('**/*', async route => {
       const url = new URL(route.request().url());
+      // The published demo references an MP4 absent from this repository. Supply only
+      // that exact URL with a synthetic black clip; every other HTTP error stays visible.
+      if (url.hostname === '127.0.0.1' && url.pathname === '/demo.mp4') return route.fulfill({
+        contentType: 'video/mp4', path: path.join(__dirname, 'vendor', 'preview-test.mp4'),
+      });
       if (url.hostname === '127.0.0.1') return route.continue();
       let file;
       if (url.hostname === 'unpkg.com') {

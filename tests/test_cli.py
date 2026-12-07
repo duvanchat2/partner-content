@@ -255,3 +255,71 @@ def test_se_puede_llamar_por_ruta_desde_otra_carpeta(tmp_path):
                        cwd=tmp_path, capture_output=True, text=True, timeout=120)
     assert r.returncode == 0, r.stderr
     assert "--video" in r.stdout
+
+# ---------- huella ----------
+def test_huella_lee_por_bloques_sin_configuracion(tmp_path, monkeypatch, capsys):
+    import hashlib
+    import io
+
+    datos = b"video sintetico\x00" * 150000
+    video = tmp_path / "clip.mp4"
+    video.write_bytes(datos)
+    lecturas = []
+
+    class LecturaAcotada(io.BytesIO):
+        def read(self, n=-1):
+            assert 0 < n <= 1024 * 1024, "No debe cargar el video entero"
+            lecturas.append(n)
+            return super().read(n)
+
+    abrir = Path.open
+
+    def abrir_video(p, *args, **kwargs):
+        return LecturaAcotada(datos) if p == video else abrir(p, *args, **kwargs)
+
+    def no_configuracion(*args, **kwargs):
+        pytest.fail("huella no necesita leer configuracion ni claves")
+
+    monkeypatch.setattr(Path, "open", abrir_video)
+    monkeypatch.setattr(cli, "cargar_env_local", no_configuracion)
+    monkeypatch.setattr(cli, "ajustes", no_configuracion)
+    assert cli.main(["huella", "--video", str(video)]) == 0
+    assert capsys.readouterr().out.strip() == hashlib.sha256(datos).hexdigest()
+    assert len(lecturas) >= 3
+
+
+def test_huella_contenido_igual_con_otro_nombre_y_cambio_detectado(tmp_path, capsys):
+    import hashlib
+
+    video = tmp_path / "original.mp4"
+    video.write_bytes(b"contenido sintetico")
+    assert cli.main(["huella", "--video", str(video)]) == 0
+    huella = capsys.readouterr().out.strip()
+    renombrado = video.rename(tmp_path / "renombrado.mp4")
+    assert cli.main(["huella", "--video", str(renombrado)]) == 0
+    assert capsys.readouterr().out.strip() == huella
+    renombrado.write_bytes(b"contenido modificado")
+    assert cli.main(["huella", "--video", str(renombrado)]) == 0
+    nueva = capsys.readouterr().out.strip()
+    assert nueva != huella
+    assert nueva == hashlib.sha256(b"contenido modificado").hexdigest()
+
+
+def test_huella_archivo_inexistente_o_carpeta(tmp_path, capsys):
+    for video in (tmp_path / "no-existe.mp4", tmp_path):
+        assert cli.main(["huella", "--video", str(video)]) == 1
+        salida = capsys.readouterr()
+        assert not salida.out and "Video no encontrado" in salida.err
+
+
+def test_huella_error_de_lectura_no_imprime_huella(tmp_path, monkeypatch, capsys):
+    video = tmp_path / "sin-permiso.mp4"
+    video.write_bytes(b"sintetico")
+
+    def denegado(*args, **kwargs):
+        raise PermissionError("lectura denegada simulada")
+
+    monkeypatch.setattr(Path, "open", denegado)
+    assert cli.main(["huella", "--video", str(video)]) == 1
+    salida = capsys.readouterr()
+    assert not salida.out and "No se pudo leer el video" in salida.err
