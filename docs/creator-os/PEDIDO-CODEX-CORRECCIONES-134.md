@@ -75,6 +75,15 @@ Decide y deja constancia en el PR, en uno de estos dos sentidos:
 
 **Hecho cuando:** pruebas verdes, demo igual, y la guía y la tira usables con teclado (orden de tabulación y `aria-label` de cada paso).
 
+## T13 · Pruebas del estado de la ronda y del icono (cliente real)
+**Hoy:** Claude cambió el aviso de «oficina encendida» por un estado de la ronda con contador (`M.estadoRonda()` en `co-motor.js`; etiqueta `data-testid="office-level"` dentro de `office-status`), y la app instalada fija un icono con la marca (`appIcon()` en `Creator OS v2.dc.html`, vía `desktop.app.dock.setIcon`). Nadie corrió el E2E con esto.
+1. Casos con `window.__coMotor` simulado (`clientes/{cid}.ronda.intervalo_min` y `vivo/resumen.{at, rondas_total, rondas_hoy, rondas_dia}`): **activa** (última ronda hace 7 min, cada 30 → «Activa», «Última ronda hace 7 minutos», «12 rondas hoy · 48 en total»), **falta ronda** (hace 80 min → «Falta ronda»), **inactiva** (hace 5 h → «Inactiva» y el texto de siempre), **preparándose** (cliente de 4 min sin `at`), **en pausa** (`ronda.activa: false`), **intervalo de 10 min** (a los 14 min ya es «Activa»; a los 25 min, «Falta ronda»), **sin `ronda`** (usa 30) y **`rondas_dia` de ayer** (no cuenta «hoy»).
+2. Las pruebas T4 existentes («señal tardía», `limite_uso`, motivo desconocido) siguen en verde: el texto de «encendida» ahora trae «· Última ronda …» después de «Tu oficina está encendida»; ajusta las aserciones exactas (`toHaveText`) a `toContainText` si hace falta.
+3. Icono: con `claude.use('desktop')` simulado (`app.dock.setIcon`), se llama una vez con un PNG `data:` de menos de 256 KB; sin `app` (navegador) no hace nada ni falla; con `tema` ausente usa los colores por defecto; la demo no lo llama.
+4. Accesibilidad: `office-status` sigue con `role="status"`; la etiqueta de nivel se lee antes del texto.
+
+**Hecho cuando:** pruebas verdes y la demo igual.
+
 ---
 
 ## Fuera de alcance de Codex (lo hace Claude o el equipo)
