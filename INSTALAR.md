@@ -27,8 +27,18 @@ No pidas ni muestres claves en el chat. Mide el tiempo de cada paso.
    - Windows: `powershell -ExecutionPolicy Bypass -File instalador/instalar.ps1`
    - Mac: `bash "instalador/Instalar Creator OS.command"`
 
+   El instalador revisa Git, Python y ffmpeg y **instala solo lo que falte** (winget en Windows; Homebrew en Mac), crea el
+   entorno, instala Whisper y descarga su modelo (unos 500 MB, una sola vez). Con el «sí» del cliente del paso 1 puedes añadir
+   `-SinPreguntar` (Windows) o `--sin-preguntar` (Mac) para que no vuelva a preguntar. Windows o el Mac pueden pedir un permiso
+   de administrador o la contraseña del Mac: lo aprueba el cliente, tú no.
+
    Cuando pregunte cómo transcribir, explica las dos opciones y usa la elección del cliente
-   (1 = gratis en su PC; 2 = AssemblyAI: la clave la escribe él en la ventana, nunca en el chat).
+   (1 = gratis en su PC; 2 = AssemblyAI). Con la 2, el instalador **le explica en 3 pasos cómo crear su cuenta y su clave**,
+   le abre la página de AssemblyAI (assemblyai.com) y una **ventana con el botón «Pegar clave»** (en Mac, una ventana para
+   pegarla con Cmd+V); comprueba la clave y la guarda solo en su PC. **La clave nunca se pide ni se muestra en el chat.**
+   Antes de lanzar el instalador avísale: «Se va a abrir una ventana y una página de AssemblyAI; ahí pegas tu clave.
+   Si prefieres no usarla, toca “Usar mi computador (gratis)”». Si el instalador queda esperando en una pestaña de
+   terminal, dile al cliente dónde mirar; no lo dejes parado sin avisar. AssemblyAI cobra por uso: no prometas que es gratis.
 4. **Plugin.** `claude plugin marketplace add <ruta de Documentos/CreatorOS>` y `claude plugin install creator-os@kennyco`.
    Comprueba con `claude plugin details creator-os` que aparecen `instalar`, `ronda` y `actualizar`.
 5. **Carpeta del cliente.** Crea `Documentos/CreatorOS/clientes/<marca>/` con su `MD.md`
