@@ -1,3 +1,5 @@
+> **Desactualizado (06-12-2026).** Ese guion usaba Creator OS, y el revisor de Meta no puede entrar a su plataforma. El vigente, con SocialDrop, está en [`META-APP-REVIEW-SOCIALDROP.md`](META-APP-REVIEW-SOCIALDROP.md). La lista del VPS de este archivo sigue valiendo para Creator OS.
+
 # Meta · lista del VPS y guion del video de App Review
 
 Fase A, punto 4 de `PLAN-SIGUIENTE.md`. Se usa en la Fase C. El servicio está en `meta_api/` (ver su `README.md`) y la app de Meta es la de «SocialDrop».
