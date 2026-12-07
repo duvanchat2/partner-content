@@ -84,6 +84,21 @@ Decide y deja constancia en el PR, en uno de estos dos sentidos:
 
 **Hecho cuando:** pruebas verdes y la demo igual.
 
+## T14 · Nada de la demo en un cliente real, respuestas legibles y verdad sobre las redes
+**Hoy:** Claude corrigió esto tras ver un cliente real (commit de esta rama). Nadie corrió el E2E con ello:
+1. **Vista previa** (`Vista previa.dc.html`) siempre cargaba `demo.mp4` y `posters/demo-1.jpg`, aunque la pieza fuera del cliente. Ahora: con clip propio (`preview` = `/_blob/…`) lo reproduce; **sin clip** muestra el guion (texto) y **no hay `<video>`**; los carruseles reales muestran su texto (no las láminas de la demo). `co-motor.js` pasa `preview` en cada tarjeta real y `pvData` manda `real`, `src` y `texto`.
+2. **Demo mezclada con lo real:** `SLIDES[x.id]` y `FULL_SCRIPT[x.id]` (ids 2, 6, 11–14) podían aplicarse a una pieza real con ese número; ahora solo si no es real. Las listas iniciales (`aprobar`, `proceso`, `listo`, `ideas`) arrancan vacías con `window.__coReal` (antes parpadeaba la demo).
+3. **Métricas:** al abrir una publicación real ya no se abre un modal con `demo.mp4`; se abre su enlace (solo `https://`).
+4. **Texto legible:** la burbuja del chat respeta los saltos de línea (`white-space: pre-line`) y los agentes reciben la orden de escribir corto, con línea en blanco entre bloques y viñetas «• ».
+5. **Verdad sobre las redes:** el Director y los agentes reciben `<estado_redes>` (qué redes están conectadas y leídas) y la «REGLA DE VERDAD»; ya no deben decir «vamos a revisar cómo le ha ido a tu Instagram» si no está conectada. La ronda (`plugin/`) tiene la misma regla.
+Pruebas a escribir (con `window.__coMotor` simulado): reel con `preview` → `<video src="/_blob/…">` sin poster de demo; reel sin `preview` → texto y **ningún** `<video>`/`demo.mp4`/`posters/demo-`; carrusel real → texto; pieza real con `n` = 2, 6, 11–14 → no usa `SLIDES`/`FULL_SCRIPT`; Métricas con publicación real → no aparece `demo.mp4` y se abre el enlace; chat: mensaje con `
+` y «• » → `white-space: pre-line`; prompt del Director con Instagram sin conectar → contiene `<estado_redes>` y «Instagram: NO conectada». **Recorre además la plantilla buscando cualquier otro `demo`** (`datos-demo.js`, `posters/`, textos de ejemplo) que pueda llegar a un cliente real.
+
+## T15 · `inicio.precompiled.js` desactualizado
+**Hoy:** `Creator OS v2.dc.html` cambió (tira de primeros pasos, estado de la ronda, burbuja del chat) y **`inicio.precompiled.js` no se regeneró** (hace falta Playwright: `scripts/precompilar-inicio.cjs`). La página cae al modo normal y sigue funcionando, pero sin la mejora de velocidad de T1.
+1. Regenera el archivo con `scripts/precompilar-inicio.cjs` y confirma que el Inicio usa el precompilado (no Babel) con la plantilla nueva.
+2. Agrega una comprobación que **falle** si la plantilla cambia y el precompilado no se regeneró (por ejemplo, comparar un hash de la plantilla guardado dentro del precompilado), y documenta el paso en el flujo de versión (`CHANGELOG.md` / `paquete-cliente.sh`).
+
 ---
 
 ## Fuera de alcance de Codex (lo hace Claude o el equipo)
