@@ -1,0 +1,11 @@
+
+Running 2 tests using 1 worker
+
+(node:29624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29624) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 estudio-final.spec.js:11:1 › T2-upload-waits-for-storage-before-queueing-editor (7.5s)
+  ok 2 reality.spec.js:30:1 › R04-real-agent-chat-refreshes-late-steps (20.4s)
+
+  2 passed (39.8s)

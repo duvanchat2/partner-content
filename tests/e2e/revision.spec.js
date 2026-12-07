@@ -69,6 +69,7 @@ test('04-chat-learning-double-send-and-timeout', async ({ page, qa }) => {
 
 const measured = () => ({ instagram: { seguidores: 1234, al: Date.now(), totales: { guardados: 77, compartidos: null, vistas: 9876, alcance: null }, serie: [], publicaciones: [{ titulo: 'Taller publicado', formato: 'reel', permalink: 'https://www.instagram.com/p/prueba-publicacion/', publicado_en: new Date().toISOString(), metricas: { likes: 42, vistas: 9876, guardados: null, compartidos: 8 }, evaluacion: { estado: 'ganador', motivo: 'Resultado observado' } }] } });
 test('05-late-data-all-projections', async ({ page, qa }) => {
+  test.setTimeout(300000); // Multiple screens/timers under software WebGL on the local PC.
   const c = client(); c.redes = { instagram: { estado: 'conectada', cuenta: '@marca_test' } };
   await qa.boot({ docs: { [CP]: c } }); await qa.go('cerebro');
   await page.waitForTimeout(3000);
@@ -108,6 +109,7 @@ test('07-winners-real-null-and-permalink', async ({ page, qa }) => {
 });
 
 test('08-brain-forget-undo-and-edit', async ({ page, qa }) => {
+  test.setTimeout(300000); // Multiple screens/timers under software WebGL on the local PC.
   const c = client(); c.cerebro = { vende: 'Talleres', avatar: 'Personas que estudian' }; c.aprendido = [{ t: 'Regla sintética', zona: 'voz' }];
   await qa.boot({ docs: { [CP]: c } }); await qa.go('cerebro');
   await expect(page.locator('body')).toContainText(/11\s*%/);

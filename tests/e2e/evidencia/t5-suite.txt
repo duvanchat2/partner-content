@@ -1,0 +1,179 @@
+
+> test
+> playwright test
+
+
+Running 79 tests using 1 worker
+
+(node:24032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 calendar.spec.js:7:1 › C01-calendar-contract-statuses (27.3s)
+  ok  2 calendar.spec.js:13:1 › C02-calendar-blocks-unsafe-permalink (15.4s)
+  ok  3 calendar.spec.js:20:1 › C03-calendar-opens-https-permalink (13.7s)
+  ok  4 calendar.spec.js:28:1 › C04-real-calendar-detail-has-no-demo-or-invented-metrics (23.3s)
+  ok  5 contracts.spec.js:3:1 › V05-template-poster-does-not-request-literal-expression (32.1s)
+  ok  6 contracts.spec.js:11:1 › V01-reject-only-selected-card-persists (14.2s)
+  ok  7 contracts.spec.js:23:1 › V02-api-and-browser-network-transitions (11.1s)
+  ok  8 contracts.spec.js:37:1 › V03-agent-sheet-late-real-steps (31.4s)
+  ok  9 contracts.spec.js:45:1 › V04-piece-content-is-text-not-html (20.4s)
+  x  10 estudio-final.spec.js:11:1 › T2-upload-waits-for-storage-before-queueing-editor (14.8s)
+(node:17604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 11 estudio-final.spec.js:22:1 › T2-upload-failure-does-not-create-pedido (33.6s)
+  ok 12 estudio-final.spec.js:27:1 › T2-large-file-is-rejected-before-upload (24.0s)
+  ok 13 estudio-final.spec.js:33:1 › T2-late-preview-progress-approve-and-changes (27.3s)
+  ok 14 estudio-final.spec.js:54:1 › T2-database-failure-does-not-confirm-approval (13.9s)
+  ok 15 estudio-final.spec.js:63:1 › T2-demo-keeps-video-studio (20.9s)
+  ok 16 fixtures-final.spec.js:2:1 › T5-demo-video-fixture-and-other-404-still-visible (10.9s)
+  ok 17 ideas-chain.spec.js:4:1 › ideas-chain-finishes-in-browser-and-delivers-to-inbox (16.5s)
+  ok 18 inicio-final.spec.js:2:1 › T1-precompiled-real-imports-and-hidden-renderer (13.5s)
+  ok 19 inicio-final.spec.js:21:1 › T1-demo-keeps-original-template-and-navigation (15.7s)
+  ok 20 inicio-final.spec.js:27:1 › T1-template-edit-falls-back-instead-of-stale-build (45.4s)
+  ok 21 metricas-final.spec.js:9:25 › T3-youtube-complete (16.4s)
+  ok 22 metricas-final.spec.js:9:25 › T3-instagram-followers-only (8.3s)
+  ok 23 metricas-final.spec.js:9:25 › T3-null-api-values (7.5s)
+  ok 24 metricas-final.spec.js:9:25 › T3-older-than-24h (12.9s)
+  ok 25 metricas-final.spec.js:9:25 › T3-no-reading (12.2s)
+  ok 26 metricas-final.spec.js:22:1 › T3-reading-arrives-while-screen-open (6.4s)
+  ok 27 motor.spec.js:6:40 › M01-set-succeeds-when-update-reject (570ms)
+  ok 28 motor.spec.js:6:40 › M01-set-succeeds-when-update-hang (622ms)
+  ok 29 motor.spec.js:16:1 › M02-update-fallback-after-set-error (651ms)
+  ok 30 motor.spec.js:23:1 › M03-both-write-errors-are-visible (560ms)
+  ok 31 motor.spec.js:30:1 › M04-hung-update-times-out-after-set-error (592ms)
+  ok 32 motor.spec.js:43:1 › M05-two-hung-attempts-have-a-24-second-bound (409ms)
+  ok 33 motor.spec.js:56:38 › M06-snapshot-without-id-uses-ref (507ms)
+  ok 34 motor.spec.js:56:38 › M06-snapshot-without-id-uses-path (492ms)
+  ok 35 motor.spec.js:65:45 › M07-office-flag-keeps-analista-in-browser (482ms)
+  ok 36 motor.spec.js:65:45 › M07-office-flag-keeps-comunidad-in-browser (556ms)
+  ok 37 motor.spec.js:76:1 › M08-designer-produces-pieces-and-rewrites-with-the-same-agent (714ms)
+  ok 38 motor.spec.js:89:1 › M09-colliding-card-ids-stay-stable-after-snapshot-reorder (484ms)
+  ok 39 motor.spec.js:99:1 › M10-already-learned-and-no-emojis (471ms)
+  ok 40 motor.spec.js:111:1 › M11-piece-text-does-not-repeat-its-title (544ms)
+  ok 41 oficina-final.spec.js:7:4 › T4-online (10.0s)
+  ok 42 oficina-final.spec.js:7:4 › T4-offline (20.2s)
+  ok 43 oficina-final.spec.js:7:4 › T4-usage-limit (17.7s)
+  ok 44 oficina-final.spec.js:7:4 › T4-unknown-reason (15.9s)
+  ok 45 oficina-final.spec.js:14:1 › T4-late-heartbeat-updates (22.0s)
+  ok 46 oficina-final.spec.js:18:1 › T4-demo-unchanged (18.0s)
+  ok 47 prueba9.spec.js:9:1 › P01-reel-n-pieces-and-leading-notice (5.0s)
+  ok 48 prueba9.spec.js:26:1 › P02-named-agent-is-used-even-with-empty-plan (752ms)
+  ok 49 prueba9.spec.js:32:1 › P03-quality-rejection-creates-no-piece (646ms)
+  ok 50 prueba9.spec.js:44:1 › P04-quality-corrections-travel-with-the-piece (718ms)
+  ok 51 prueba9.spec.js:57:1 › P05-social-manager-goes-to-the-office (689ms)
+  ok 52 prueba9.spec.js:64:1 › P06-project-manager-sees-the-inbox (566ms)
+  ok 53 prueba9.spec.js:74:1 › P07-same-agent-twice-in-a-row-runs-once (604ms)
+  ok 54 reality.spec.js:3:1 › R01-real-studio-does-not-simulate-upload (5.3s)
+  ok 55 reality.spec.js:10:1 › R02-real-agent-chat-does-not-invent-progress (51.2s)
+  ok 56 reality.spec.js:23:1 › R03-demo-agent-keeps-its-scripted-progress (15.4s)
+  x  57 reality.spec.js:30:1 › R04-real-agent-chat-refreshes-late-steps (1.0m)
+(node:37496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 58 revision.spec.js:3:1 › 01-demo-all-screens (1.4m)
+  ok 59 revision.spec.js:17:1 › 02-real-empty-all-screens (34.5s)
+  ok 60 revision.spec.js:30:1 › 03-piece-lifecycle-and-stable-identity (20.4s)
+  ok 61 revision.spec.js:56:1 › 04-chat-learning-double-send-and-timeout (25.8s)
+  ok 62 revision.spec.js:71:1 › 05-late-data-all-projections (54.7s)
+  ok 63 revision.spec.js:92:1 › 06-calendar-count-updates-on-piece-snapshot (14.8s)
+  ok 64 revision.spec.js:98:1 › 07-winners-real-null-and-permalink (11.6s)
+  ok 65 revision.spec.js:111:1 › 08-brain-forget-undo-and-edit (31.1s)
+  ok 66 revision.spec.js:130:1 › 09-meta-invalid-links (12.1s)
+  ok 67 revision.spec.js:145:1 › 10-floors-expire (15.5s)
+  ok 68 revision.spec.js:153:1 › 11-webgl-recovery-and-navigation (32.0s)
+  ok 69 revision.spec.js:163:1 › 12-speed-and-renderer-budget (24.3s)
+  ok 70 revision.spec.js:180:1 › 13-mobile-all-screens (17.4s)
+  ok 71 revision.spec.js:189:1 › 15-real-approved-piece-has-no-demo-poster (9.3s)
+  ok 72 revision.spec.js:196:1 › 16-recording-write-failure-does-not-mark-done (9.7s)
+  ok 73 revision.spec.js:205:1 › 17-winners-invalid-permalink-does-not-open (7.3s)
+  ok 74 revision.spec.js:215:1 › 18-real-missing-client-does-not-show-demo (4.3s)
+  ok 75 revision.spec.js:221:1 › 19-three-materials-are-disposed-on-navigation (9.5s)
+  ok 76 revision.spec.js:234:1 › 20-rewrite-sample-failure-is-visible (23.5s)
+  ok 77 revision.spec.js:243:1 › 21-real-reference-does-not-load-demo-video (28.2s)
+  ok 78 revision.spec.js:250:1 › 14-approval-failure-is-visible-and-not-success (24.8s)
+  ok 79 velocidad.spec.js:3:1 › T1-fast4g-cpu4-before-after (45.5s)
+
+
+  1) estudio-final.spec.js:11:1 › T2-upload-waits-for-storage-before-queueing-editor ───────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('status')
+    Expected substring: "Subiendo"
+    Error: strict mode violation: getByRole('status') resolved to 2 elements:
+        1) <p role="status" data-dc-tpl="65" data-testid="office-status">…</p> aka getByTestId('office-status')
+        2) <p role="status">Subiendo el video…</p> aka getByText('Subiendo el video…')
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for getByRole('status')
+
+
+      12 |  await qa.boot();await qa.go('estudio');await assets(page);
+      13 |  await page.getByLabel('Elegir video').setInputFiles(file);
+    > 14 |  await expect(page.getByRole('status')).toContainText('Subiendo');
+         |                                         ^
+      15 |  expect(await page.evaluate(cp=>Object.keys(window.__qa.data).filter(k=>k.startsWith(cp+'/pedidos/')).length,CP)).toBe(0);
+      16 |  await page.evaluate(()=>window.__finishUpload());
+      17 |  await expect(page.getByRole('status')).toContainText('Pedido enviado');
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-pendientes-final-20261205\tests\e2e\estudio-final.spec.js:14:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\estudio-final-T2-upload-wa-473e5-rage-before-queueing-editor\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\estudio-final-T2-upload-wa-473e5-rage-before-queueing-editor\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\estudio-final-T2-upload-wa-473e5-rage-before-queueing-editor\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\estudio-final-T2-upload-wa-473e5-rage-before-queueing-editor\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) reality.spec.js:30:1 › R04-real-agent-chat-refreshes-late-steps ───────────────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-sc-name="Chat Agente"]').first()
+    Expected substring: "Todavía no he trabajado para ti"
+    Received string:    ""
+    Timeout: 10000ms
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for locator('[data-sc-name="Chat Agente"]').first()
+        2 × locator resolved to <div class="sc-host" data-dc-tpl="130" data-sc-name="Chat Agente">…</div>
+          - unexpected value ""
+
+
+      32 |   await page.evaluate(() => window.__coMotor.comps[0].opts3d().onDept('ideas', { id: 'guionista', name: 'Guionista', group: 'ideas' }));
+      33 |   const chat = page.locator('[data-sc-name="Chat Agente"]').first();
+    > 34 |   await expect(chat).toContainText('Todavía no he trabajado para ti');
+         |                      ^
+      35 |   await qa.put('clientes/cliente-test/vivo/estado', { items: { guion: { estado: 'libre', pasos: [{ t: 'Guion real recibido tarde', at: Date.now() }] } } });
+      36 |   await expect(chat).toContainText('Guion real recibido tarde');
+      37 |   await expect(chat).toContainText('Estos son mis últimos pasos');
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-pendientes-final-20261205\tests\e2e\reality.spec.js:34:22
+
+    Error Context: test-results\reality-R04-real-agent-chat-refreshes-late-steps\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\reality-R04-real-agent-chat-refreshes-late-steps\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\reality-R04-real-agent-chat-refreshes-late-steps\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: revision.spec.js (8.3m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  2 failed
+    estudio-final.spec.js:11:1 › T2-upload-waits-for-storage-before-queueing-editor ────────────────
+    reality.spec.js:30:1 › R04-real-agent-chat-refreshes-late-steps ────────────────────────────────
+  77 passed (22.2m)

@@ -1,0 +1,12 @@
+
+Running 3 tests using 1 worker
+
+(node:7612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 inicio-final.spec.js:2:1 › T1-precompiled-real-imports-and-hidden-renderer (1.0m)
+  ok 2 inicio-final.spec.js:21:1 › T1-demo-keeps-original-template-and-navigation (1.1m)
+  ok 3 inicio-final.spec.js:27:1 › T1-template-edit-falls-back-instead-of-stale-build (41.2s)
+
+  3 passed (3.4m)

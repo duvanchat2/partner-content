@@ -32,4 +32,6 @@ test('T1-fast4g-cpu4-before-after', async ({ page, qa }) => {
   Object.assign(result, { cpu: 4, latencyMs: 150, downloadBytesPerSecond: 1600000, uploadBytesPerSecond: 750000, environment: 'Chromium SwiftShader; cold context; local HTTP; simulated Claude; CDN fixtures with transfer delay; fonts omitted. Not production/LCP.' });
   fs.writeFileSync(path.join(__dirname,'evidencia', process.env.CO_SPEED_PHASE === 'before' ? 'velocidad-antes.json' : 'velocidad-despues.json'), JSON.stringify(result,null,2));
   expect(result.clickMs).toBeGreaterThan(0);
+  expect(result.clickMs).toBeLessThan(3000);
+  expect(result.threeMs).toBeGreaterThan(result.clickMs);
 });

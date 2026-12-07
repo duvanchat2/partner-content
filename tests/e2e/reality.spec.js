@@ -28,10 +28,11 @@ test('R03-demo-agent-keeps-its-scripted-progress', async ({ page, qa }) => {
 });
 
 test('R04-real-agent-chat-refreshes-late-steps', async ({ page, qa }) => {
+  test.setTimeout(180000); // Lazy import can exceed 10 s under software WebGL during the full suite.
   await qa.boot();
   await page.evaluate(() => window.__coMotor.comps[0].opts3d().onDept('ideas', { id: 'guionista', name: 'Guionista', group: 'ideas' }));
   const chat = page.locator('[data-sc-name="Chat Agente"]').first();
-  await expect(chat).toContainText('Todavía no he trabajado para ti');
+  await expect(chat).toContainText('Todavía no he trabajado para ti', { timeout: 60000 });
   await qa.put('clientes/cliente-test/vivo/estado', { items: { guion: { estado: 'libre', pasos: [{ t: 'Guion real recibido tarde', at: Date.now() }] } } });
   await expect(chat).toContainText('Guion real recibido tarde');
   await expect(chat).toContainText('Estos son mis últimos pasos');

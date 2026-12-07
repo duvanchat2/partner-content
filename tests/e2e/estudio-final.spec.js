@@ -11,10 +11,10 @@ const file={name:'clip.mp4',mimeType:'video/mp4',buffer:Buffer.from('synthetic-v
 test('T2-upload-waits-for-storage-before-queueing-editor',async({page,qa})=>{
  await qa.boot();await qa.go('estudio');await assets(page);
  await page.getByLabel('Elegir video').setInputFiles(file);
- await expect(page.getByRole('status')).toContainText('Subiendo');
+ await expect(page.locator('[data-sc-name="Estudio de video"]').getByRole('status')).toContainText('Subiendo');
  expect(await page.evaluate(cp=>Object.keys(window.__qa.data).filter(k=>k.startsWith(cp+'/pedidos/')).length,CP)).toBe(0);
  await page.evaluate(()=>window.__finishUpload());
- await expect(page.getByRole('status')).toContainText('Pedido enviado');
+ await expect(page.locator('[data-sc-name="Estudio de video"]').getByRole('status')).toContainText('Pedido enviado');
  const pedidos=await page.evaluate(cp=>Object.entries(window.__qa.data).filter(([k])=>k.startsWith(cp+'/pedidos/')).map(([,v])=>v),CP);
  expect(pedidos).toHaveLength(1);expect(pedidos[0]).toMatchObject({agente:'editor',destino:'oficina',estado:'nuevo',cadena:['director']});
  expect(pedidos[0].texto).toContain('Adjuntos:\n/_blob/preview-test');

@@ -1,0 +1,50 @@
+
+Running 1 test using 1 worker
+
+(node:11440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 estudio-final.spec.js:11:1 › T2-upload-waits-for-storage-before-queueing-editor (40.4s)
+
+
+  1) estudio-final.spec.js:11:1 › T2-upload-waits-for-storage-before-queueing-editor ───────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('status')
+    Expected substring: "Subiendo"
+    Error: strict mode violation: getByRole('status') resolved to 2 elements:
+        1) <p role="status" data-dc-tpl="65" data-testid="office-status">…</p> aka getByTestId('office-status')
+        2) <p role="status">Subiendo el video…</p> aka getByText('Subiendo el video…')
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for getByRole('status')
+
+
+      12 |  await qa.boot();await qa.go('estudio');await assets(page);
+      13 |  await page.getByLabel('Elegir video').setInputFiles(file);
+    > 14 |  await expect(page.getByRole('status')).toContainText('Subiendo');
+         |                                         ^
+      15 |  expect(await page.evaluate(cp=>Object.keys(window.__qa.data).filter(k=>k.startsWith(cp+'/pedidos/')).length,CP)).toBe(0);
+      16 |  await page.evaluate(()=>window.__finishUpload());
+      17 |  await expect(page.getByRole('status')).toContainText('Pedido enviado');
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-pendientes-final-20261205\tests\e2e\estudio-final.spec.js:14:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\estudio-final-T2-upload-wa-473e5-rage-before-queueing-editor\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\estudio-final-T2-upload-wa-473e5-rage-before-queueing-editor\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\estudio-final-T2-upload-wa-473e5-rage-before-queueing-editor\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\estudio-final-T2-upload-wa-473e5-rage-before-queueing-editor\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    estudio-final.spec.js:11:1 › T2-upload-waits-for-storage-before-queueing-editor ────────────────

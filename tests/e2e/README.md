@@ -57,3 +57,14 @@ Las cinco pruebas cubren espera de upload, fallo, tamaño antes de subir, snapsh
 `metricas-final.spec.js` cubre fuente/edad, Instagram sin publicaciones, null, lectura vencida y llegada tardía. `oficina-final.spec.js` cubre señal reciente, ausencia de señal, >3 h, motivo explícito y motivo desconocido (no se interpreta), actualización tardía y demo. Solo usan datos sintéticos.
 
 T4 consume opcionalmente `vivo/resumen.motivo === "limite_uso"`; es una propuesta de ampliación del contrato, no escribe ese campo ni modifica la ronda. Sin motivo, el límite de uso es una posibilidad, no un diagnóstico. El reloj del cliente debe ser correcto; fechas ausentes/futuras se presentan como señal pendiente.
+
+### T5: MP4 y tiempos del equipo local
+El arnés sirve `/demo.mp4` desde `vendor/preview-test.mp4`: clip negro sintético de 1 s, 160×90, H.264, sin audio ni datos personales. Se generó con `ffmpeg -f lavfi -i color=c=black:s=160x90:d=1 -c:v libx264 -pix_fmt yuv420p -movflags +faststart preview-test.mp4`. También verifica reproducción en T2. No se cambia el video de la plataforma ni se silencian otros errores HTTP: `fixtures-final.spec.js` comprueba reproducción y que otro 404 siga registrado.
+
+`05-late-data-all-projections` y `08-brain-forget-undo-and-edit` suben a 300 s, manteniendo sus aserciones y esperas funcionales. Los resultados completos y las repeticiones individuales se guardan en `evidencia/t5-*`.
+
+La primera suite de T5 dio 77 aprobadas y 2 fallidas (22,2 min). Se repitieron por separado: la subida falló por selector `status` ambiguo tras T4 (se limita al Estudio); R04 pasó solo y su fallo original fue el import aún vacío, no la actualización de datos. R04 espera hasta 60 s únicamente el primer texto y permite 180 s totales; las aserciones sobre los datos tardíos mantienen su plazo original. La medición T1 ahora exige explícitamente clic <3 s y 3D posterior al clic.
+
+Otra ejecución completa se interrumpió al agotar el tiempo en C03 con aproximadamente 1 GB de RAM libre. C03 pasó aislado (43,4 s); se amplía solo su plazo total a 300 s. `t5-suite-interrupted.txt` es parcial, no un resultado de suite completa. Pytest inicial: 122 aprobadas y una falla de render; esa prueba pasó aislada en 4,76 s. Se conserva la evidencia sin atribuir una causa funcional no demostrada.
+
+Resultado T5 final: `npm.cmd test`, 79/79 aprobadas en 27,1 min (`t5-suite-final.txt`). Paquete actualizado: 3/3 pruebas de Inicio aprobadas. Última medición: primer texto 1544 ms, clic 1586 ms, 3D 12406 ms, Babel 0; CPU ×4 y red simulada, no producción.
