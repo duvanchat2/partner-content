@@ -386,7 +386,12 @@
   }
   M.estadoOficina = function () {
     var r = (M.vivo || {}).resumen || {}, at = r.at, now = Date.now();
-    if (typeof at !== 'number' || !isFinite(at) || at <= 0 || at > now) return 'Todavía no llega una señal de tu oficina. Revisa que la app de Claude esté abierta en tu computador.';
+    if (typeof at !== 'number' || !isFinite(at) || at <= 0 || at > now) {
+      // Cliente recién instalado: la primera ronda corre cada 30 min, así que aún no hay señal. No es un error.
+      var nacio = Date.parse((M.c && (M.c.creado || (M.c.instalacion && M.c.instalacion.at))) || '');
+      if (isFinite(nacio) && nacio <= now && now - nacio < 3 * 3600000) return 'Tu oficina se está preparando: la primera ronda llega en unos minutos (corre cada 30 minutos). Deja la app de Claude abierta en tu computador.';
+      return 'Todavía no llega una señal de tu oficina. Revisa que la app de Claude esté abierta en tu computador.';
+    }
     var age = now - at;
     if (age <= 3 * 3600000) return 'Tu oficina está encendida';
     var time = Math.floor(age / 3600000) + ' h';

@@ -66,6 +66,15 @@ Decide y deja constancia en el PR, en uno de estos dos sentidos:
 - **Implementar:** define en `CONTRATO-DATOS.md` quién lo escribe y cuándo (una ronda que falla por límite de uso no puede escribir; probablemente lo escribe la **siguiente** ronda al ver el hueco) y escribe en el PR el texto exacto que `plugin/skills/ronda-oficina/SKILL.md` debe incluir. Claude lo aplica.
 - **Retirar:** quita el código y la prueba, y deja solo el aviso genérico «sin señal».
 
+## T12 · Pruebas del onboarding (cliente real)
+**Hoy:** Claude cambió el primer uso de un cliente real (commit de esta rama): aviso amable «Tu oficina se está preparando…» si no hay `resumen.at` y el cliente tiene menos de 3 h (`creado` o `instalacion.at`); tira «Tus primeros pasos» en el Edificio (`data-testid="primeros-pasos"`: oficina, redes, primeras ideas, primera pieza aprobada, con progreso real y botón «Ocultar», `localStorage co-primeros-v1`); guía de 4 pasos para clientes reales (3 si la tira no se muestra) y el chat **no** se abre encima del edificio mientras dura la guía. La demo no cambió. Nadie corrió el E2E con esto.
+1. Casos con `window.__coMotor` simulado: **nuevo** (sin redes, sin piezas, sin señal, `creado` de hace 5 min → mensaje «se está preparando», tira con «Conecta tus redes» como siguiente paso), **a medias** (red conectada + señal + una pieza pendiente → siguiente «Aprueba tu primera pieza»), **completo** (tira oculta, guía de 3 pasos), **instalado hace 30 h sin señal** (mensaje «Todavía no llega una señal…», no el de «preparando»), **Ocultar** (persiste al recargar) y **demo** (sin tira, guía de 3 pasos con los textos de siempre).
+2. Guía: con la guía abierta, tocar la caja de mensaje **no** abre el panel del chat; al terminar la guía, sí.
+3. Revisa que las pruebas T4 existentes del aviso de oficina («señal tardía», etc.) sigan en verde: solo cambia el caso «sin `at` y cliente de menos de 3 h».
+4. Decide si la tira necesita su versión móvil (hoy se parte en dos filas en ancho estrecho); si hay que ajustarla, hazlo en `Creator OS v2.dc.html`.
+
+**Hecho cuando:** pruebas verdes, demo igual, y la guía y la tira usables con teclado (orden de tabulación y `aria-label` de cada paso).
+
 ---
 
 ## Fuera de alcance de Codex (lo hace Claude o el equipo)
