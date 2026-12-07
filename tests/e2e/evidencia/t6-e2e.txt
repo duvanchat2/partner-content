@@ -1,0 +1,10 @@
+
+Running 1 test using 1 worker
+
+(node:28556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 huella-final.spec.js:3:1 › T6-cli-huella-is-content-based-and-works-outside-repo (4.8s)
+
+  1 passed (11.6s)

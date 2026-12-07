@@ -1,0 +1,152 @@
+
+> test
+> playwright test
+
+
+Running 80 tests using 1 worker
+
+(node:4976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 calendar.spec.js:7:1 › C01-calendar-contract-statuses (4.5s)
+  ok  2 calendar.spec.js:13:1 › C02-calendar-blocks-unsafe-permalink (6.3s)
+  ok  3 calendar.spec.js:20:1 › C03-calendar-opens-https-permalink (13.7s)
+  ok  4 calendar.spec.js:29:1 › C04-real-calendar-detail-has-no-demo-or-invented-metrics (46.2s)
+  ok  5 contracts.spec.js:3:1 › V05-template-poster-does-not-request-literal-expression (37.4s)
+  ok  6 contracts.spec.js:11:1 › V01-reject-only-selected-card-persists (16.9s)
+  ok  7 contracts.spec.js:23:1 › V02-api-and-browser-network-transitions (13.8s)
+  ok  8 contracts.spec.js:37:1 › V03-agent-sheet-late-real-steps (25.4s)
+  ok  9 contracts.spec.js:45:1 › V04-piece-content-is-text-not-html (11.8s)
+  ok 10 estudio-final.spec.js:11:1 › T2-upload-waits-for-storage-before-queueing-editor (10.1s)
+  ok 11 estudio-final.spec.js:22:1 › T2-upload-failure-does-not-create-pedido (13.7s)
+  ok 12 estudio-final.spec.js:27:1 › T2-large-file-is-rejected-before-upload (13.5s)
+  ok 13 estudio-final.spec.js:33:1 › T2-late-preview-progress-approve-and-changes (26.7s)
+  ok 14 estudio-final.spec.js:54:1 › T2-database-failure-does-not-confirm-approval (20.2s)
+  ok 15 estudio-final.spec.js:63:1 › T2-demo-keeps-video-studio (28.5s)
+  ok 16 fixtures-final.spec.js:2:1 › T5-demo-video-fixture-and-other-404-still-visible (8.6s)
+  ok 17 huella-final.spec.js:3:1 › T6-cli-huella-is-content-based-and-works-outside-repo (10.8s)
+  ok 18 ideas-chain.spec.js:4:1 › ideas-chain-finishes-in-browser-and-delivers-to-inbox (22.8s)
+  ok 19 inicio-final.spec.js:2:1 › T1-precompiled-real-imports-and-hidden-renderer (26.6s)
+  ok 20 inicio-final.spec.js:21:1 › T1-demo-keeps-original-template-and-navigation (22.9s)
+  ok 21 inicio-final.spec.js:27:1 › T1-template-edit-falls-back-instead-of-stale-build (51.9s)
+  ok 22 metricas-final.spec.js:9:25 › T3-youtube-complete (42.3s)
+  ok 23 metricas-final.spec.js:9:25 › T3-instagram-followers-only (27.2s)
+  ok 24 metricas-final.spec.js:9:25 › T3-null-api-values (24.8s)
+  ok 25 metricas-final.spec.js:9:25 › T3-older-than-24h (17.2s)
+  ok 26 metricas-final.spec.js:9:25 › T3-no-reading (18.1s)
+  ok 27 metricas-final.spec.js:22:1 › T3-reading-arrives-while-screen-open (13.4s)
+  ok 28 motor.spec.js:6:40 › M01-set-succeeds-when-update-reject (821ms)
+  ok 29 motor.spec.js:6:40 › M01-set-succeeds-when-update-hang (900ms)
+  ok 30 motor.spec.js:16:1 › M02-update-fallback-after-set-error (752ms)
+  ok 31 motor.spec.js:23:1 › M03-both-write-errors-are-visible (667ms)
+  ok 32 motor.spec.js:30:1 › M04-hung-update-times-out-after-set-error (618ms)
+  ok 33 motor.spec.js:43:1 › M05-two-hung-attempts-have-a-24-second-bound (625ms)
+  ok 34 motor.spec.js:56:38 › M06-snapshot-without-id-uses-ref (682ms)
+  ok 35 motor.spec.js:56:38 › M06-snapshot-without-id-uses-path (583ms)
+  ok 36 motor.spec.js:65:45 › M07-office-flag-keeps-analista-in-browser (662ms)
+  ok 37 motor.spec.js:65:45 › M07-office-flag-keeps-comunidad-in-browser (676ms)
+  ok 38 motor.spec.js:76:1 › M08-designer-produces-pieces-and-rewrites-with-the-same-agent (758ms)
+  ok 39 motor.spec.js:89:1 › M09-colliding-card-ids-stay-stable-after-snapshot-reorder (703ms)
+  ok 40 motor.spec.js:99:1 › M10-already-learned-and-no-emojis (756ms)
+  ok 41 motor.spec.js:111:1 › M11-piece-text-does-not-repeat-its-title (603ms)
+  ok 42 oficina-final.spec.js:7:4 › T4-online (19.8s)
+  ok 43 oficina-final.spec.js:7:4 › T4-offline (18.6s)
+  ok 44 oficina-final.spec.js:7:4 › T4-usage-limit (19.7s)
+  ok 45 oficina-final.spec.js:7:4 › T4-unknown-reason (19.4s)
+  ok 46 oficina-final.spec.js:14:1 › T4-late-heartbeat-updates (23.5s)
+  ok 47 oficina-final.spec.js:18:1 › T4-demo-unchanged (18.9s)
+  ok 48 prueba9.spec.js:9:1 › P01-reel-n-pieces-and-leading-notice (3.3s)
+  ok 49 prueba9.spec.js:26:1 › P02-named-agent-is-used-even-with-empty-plan (620ms)
+  ok 50 prueba9.spec.js:32:1 › P03-quality-rejection-creates-no-piece (624ms)
+  ok 51 prueba9.spec.js:44:1 › P04-quality-corrections-travel-with-the-piece (670ms)
+  ok 52 prueba9.spec.js:57:1 › P05-social-manager-goes-to-the-office (589ms)
+  ok 53 prueba9.spec.js:64:1 › P06-project-manager-sees-the-inbox (524ms)
+  ok 54 prueba9.spec.js:74:1 › P07-same-agent-twice-in-a-row-runs-once (480ms)
+  ok 55 reality.spec.js:3:1 › R01-real-studio-does-not-simulate-upload (9.8s)
+  ok 56 reality.spec.js:10:1 › R02-real-agent-chat-does-not-invent-progress (27.0s)
+  ok 57 reality.spec.js:23:1 › R03-demo-agent-keeps-its-scripted-progress (18.9s)
+  ok 58 reality.spec.js:30:1 › R04-real-agent-chat-refreshes-late-steps (16.9s)
+  x  59 revision.spec.js:3:1 › 01-demo-all-screens (9.3h)
+(node:35048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  60 revision.spec.js:17:1 › 02-real-empty-all-screens (70ms)
+(node:35428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:35428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  61 revision.spec.js:30:1 › 03-piece-lifecycle-and-stable-identity (14ms)
+(node:18428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18428) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  62 revision.spec.js:56:1 › 04-chat-learning-double-send-and-timeout (17ms)
+(node:18564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  63 revision.spec.js:71:1 › 05-late-data-all-projections (14ms)
+(node:30012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  64 revision.spec.js:92:1 › 06-calendar-count-updates-on-piece-snapshot (11ms)
+(node:19416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19416) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  65 revision.spec.js:98:1 › 07-winners-real-null-and-permalink (10ms)
+(node:30572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  66 revision.spec.js:111:1 › 08-brain-forget-undo-and-edit (9ms)
+(node:28144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  67 revision.spec.js:130:1 › 09-meta-invalid-links (8ms)
+(node:15672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  68 revision.spec.js:145:1 › 10-floors-expire (7ms)
+(node:26636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26636) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  69 revision.spec.js:153:1 › 11-webgl-recovery-and-navigation (7ms)
+(node:8024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  70 revision.spec.js:163:1 › 12-speed-and-renderer-budget (9ms)
+(node:25380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  71 revision.spec.js:180:1 › 13-mobile-all-screens (12ms)
+(node:11860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  72 revision.spec.js:189:1 › 15-real-approved-piece-has-no-demo-poster (10ms)
+(node:11572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11572) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  73 revision.spec.js:196:1 › 16-recording-write-failure-does-not-mark-done (8ms)
+(node:34072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  74 revision.spec.js:205:1 › 17-winners-invalid-permalink-does-not-open (12ms)
+(node:27360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  75 revision.spec.js:215:1 › 18-real-missing-client-does-not-show-demo (14ms)
+(node:16316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)

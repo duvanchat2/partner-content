@@ -1,0 +1,459 @@
+FFFF                                                                     [100%]
+================================== FAILURES ===================================
+________________ test_huella_lee_por_bloques_sin_configuracion ________________
+
+self = ArgumentParser(prog='python -m app.cli', usage=None, description='Motor de edicion sin servidor.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+args = ['huella', '--video', 'D:\\Temp\\pytest-of-duvan\\pytest-16\\test_huella_lee_por_bloques_si0\\clip.mp4']
+namespace = Namespace(trabajo=None, comando=None), intermixed = False
+
+    def _parse_known_args2(self, args, namespace, intermixed):
+        if args is None:
+            # args default to the system args
+            args = _sys.argv[1:]
+        else:
+            # make sure that args are mutable
+            args = list(args)
+    
+        # default Namespace built from parser defaults
+        if namespace is None:
+            namespace = Namespace()
+    
+        # add any action defaults that aren't present
+        for action in self._actions:
+            if action.dest is not SUPPRESS:
+                if not hasattr(namespace, action.dest):
+                    if action.default is not SUPPRESS:
+                        setattr(namespace, action.dest, action.default)
+    
+        # add any parser defaults that aren't present
+        for dest in self._defaults:
+            if not hasattr(namespace, dest):
+                setattr(namespace, dest, self._defaults[dest])
+    
+        # parse the arguments and exit if there are any errors
+        if self.exit_on_error:
+            try:
+>               namespace, args = self._parse_known_args(args, namespace, intermixed)
+
+..\..\Programs\Python\Python312\Lib\argparse.py:1943: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\Programs\Python\Python312\Lib\argparse.py:2165: in _parse_known_args
+    positionals_end_index = consume_positionals(start_index)
+..\..\Programs\Python\Python312\Lib\argparse.py:2141: in consume_positionals
+    take_action(action, args)
+..\..\Programs\Python\Python312\Lib\argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+..\..\Programs\Python\Python312\Lib\argparse.py:2523: in _get_values
+    self._check_value(action, value[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ArgumentParser(prog='python -m app.cli', usage=None, description='Motor de edicion sin servidor.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+action = _SubParsersAction(option_strings=[], dest='comando', nargs='A...', const=None, default=None, type=None, choices={'tran...ss=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)}, required=True, help=None, metavar=None)
+value = 'huella'
+
+    def _check_value(self, action, value):
+        # converted value must be one of the choices (if specified)
+        choices = action.choices
+        if choices is not None:
+            if isinstance(choices, str):
+                choices = iter(choices)
+            if value not in choices:
+                args = {'value': str(value),
+                        'choices': ', '.join(map(str, action.choices))}
+                msg = _('invalid choice: %(value)r (choose from %(choices)s)')
+>               raise ArgumentError(action, msg % args)
+E               argparse.ArgumentError: argument comando: invalid choice: 'huella' (choose from transcribir, editar, vista-previa)
+
+..\..\Programs\Python\Python312\Lib\argparse.py:2573: ArgumentError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('D:/Temp/pytest-of-duvan/pytest-16/test_huella_lee_por_bloques_si0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002043B1578C0>
+capsys = <_pytest.capture.CaptureFixture object at 0x000002043B1579E0>
+
+    def test_huella_lee_por_bloques_sin_configuracion(tmp_path, monkeypatch, capsys):
+        import hashlib
+        import io
+    
+        datos = b"video sintetico\x00" * 150000
+        video = tmp_path / "clip.mp4"
+        video.write_bytes(datos)
+        lecturas = []
+    
+        class LecturaAcotada(io.BytesIO):
+            def read(self, n=-1):
+                assert 0 < n <= 1024 * 1024, "No debe cargar el video entero"
+                lecturas.append(n)
+                return super().read(n)
+    
+        abrir = Path.open
+    
+        def abrir_video(p, *args, **kwargs):
+            return LecturaAcotada(datos) if p == video else abrir(p, *args, **kwargs)
+    
+        def no_configuracion(*args, **kwargs):
+            pytest.fail("huella no necesita leer configuracion ni claves")
+    
+        monkeypatch.setattr(Path, "open", abrir_video)
+        monkeypatch.setattr(cli, "cargar_env_local", no_configuracion)
+        monkeypatch.setattr(cli, "ajustes", no_configuracion)
+>       assert cli.main(["huella", "--video", str(video)]) == 0
+
+tests\test_cli.py:286: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\cli.py:220: in main
+    a = _parser().parse_args(argv)
+..\..\Programs\Python\Python312\Lib\argparse.py:1904: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+..\..\Programs\Python\Python312\Lib\argparse.py:1914: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+..\..\Programs\Python\Python312\Lib\argparse.py:1945: in _parse_known_args2
+    self.error(str(err))
+..\..\Programs\Python\Python312\Lib\argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ArgumentParser(prog='python -m app.cli', usage=None, description='Motor de edicion sin servidor.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = "python -m app.cli: error: argument comando: invalid choice: 'huella' (choose from transcribir, editar, vista-previa)\n"
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+..\..\Programs\Python\Python312\Lib\argparse.py:2637: SystemExit
+---------------------------- Captured stderr call -----------------------------
+usage: python -m app.cli [-h] [--trabajo TRABAJO]
+                         {transcribir,editar,vista-previa} ...
+python -m app.cli: error: argument comando: invalid choice: 'huella' (choose from transcribir, editar, vista-previa)
+_______ test_huella_contenido_igual_con_otro_nombre_y_cambio_detectado ________
+
+self = ArgumentParser(prog='python -m app.cli', usage=None, description='Motor de edicion sin servidor.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+args = ['huella', '--video', 'D:\\Temp\\pytest-of-duvan\\pytest-16\\test_huella_contenido_igual_co0\\original.mp4']
+namespace = Namespace(trabajo=None, comando=None), intermixed = False
+
+    def _parse_known_args2(self, args, namespace, intermixed):
+        if args is None:
+            # args default to the system args
+            args = _sys.argv[1:]
+        else:
+            # make sure that args are mutable
+            args = list(args)
+    
+        # default Namespace built from parser defaults
+        if namespace is None:
+            namespace = Namespace()
+    
+        # add any action defaults that aren't present
+        for action in self._actions:
+            if action.dest is not SUPPRESS:
+                if not hasattr(namespace, action.dest):
+                    if action.default is not SUPPRESS:
+                        setattr(namespace, action.dest, action.default)
+    
+        # add any parser defaults that aren't present
+        for dest in self._defaults:
+            if not hasattr(namespace, dest):
+                setattr(namespace, dest, self._defaults[dest])
+    
+        # parse the arguments and exit if there are any errors
+        if self.exit_on_error:
+            try:
+>               namespace, args = self._parse_known_args(args, namespace, intermixed)
+
+..\..\Programs\Python\Python312\Lib\argparse.py:1943: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\Programs\Python\Python312\Lib\argparse.py:2165: in _parse_known_args
+    positionals_end_index = consume_positionals(start_index)
+..\..\Programs\Python\Python312\Lib\argparse.py:2141: in consume_positionals
+    take_action(action, args)
+..\..\Programs\Python\Python312\Lib\argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+..\..\Programs\Python\Python312\Lib\argparse.py:2523: in _get_values
+    self._check_value(action, value[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ArgumentParser(prog='python -m app.cli', usage=None, description='Motor de edicion sin servidor.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+action = _SubParsersAction(option_strings=[], dest='comando', nargs='A...', const=None, default=None, type=None, choices={'tran...ss=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)}, required=True, help=None, metavar=None)
+value = 'huella'
+
+    def _check_value(self, action, value):
+        # converted value must be one of the choices (if specified)
+        choices = action.choices
+        if choices is not None:
+            if isinstance(choices, str):
+                choices = iter(choices)
+            if value not in choices:
+                args = {'value': str(value),
+                        'choices': ', '.join(map(str, action.choices))}
+                msg = _('invalid choice: %(value)r (choose from %(choices)s)')
+>               raise ArgumentError(action, msg % args)
+E               argparse.ArgumentError: argument comando: invalid choice: 'huella' (choose from transcribir, editar, vista-previa)
+
+..\..\Programs\Python\Python312\Lib\argparse.py:2573: ArgumentError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('D:/Temp/pytest-of-duvan/pytest-16/test_huella_contenido_igual_co0')
+capsys = <_pytest.capture.CaptureFixture object at 0x000002043B154F80>
+
+    def test_huella_contenido_igual_con_otro_nombre_y_cambio_detectado(tmp_path, capsys):
+        import hashlib
+    
+        video = tmp_path / "original.mp4"
+        video.write_bytes(b"contenido sintetico")
+>       assert cli.main(["huella", "--video", str(video)]) == 0
+
+tests\test_cli.py:296: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\cli.py:220: in main
+    a = _parser().parse_args(argv)
+..\..\Programs\Python\Python312\Lib\argparse.py:1904: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+..\..\Programs\Python\Python312\Lib\argparse.py:1914: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+..\..\Programs\Python\Python312\Lib\argparse.py:1945: in _parse_known_args2
+    self.error(str(err))
+..\..\Programs\Python\Python312\Lib\argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ArgumentParser(prog='python -m app.cli', usage=None, description='Motor de edicion sin servidor.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = "python -m app.cli: error: argument comando: invalid choice: 'huella' (choose from transcribir, editar, vista-previa)\n"
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+..\..\Programs\Python\Python312\Lib\argparse.py:2637: SystemExit
+---------------------------- Captured stderr call -----------------------------
+usage: python -m app.cli [-h] [--trabajo TRABAJO]
+                         {transcribir,editar,vista-previa} ...
+python -m app.cli: error: argument comando: invalid choice: 'huella' (choose from transcribir, editar, vista-previa)
+__________________ test_huella_archivo_inexistente_o_carpeta __________________
+
+self = ArgumentParser(prog='python -m app.cli', usage=None, description='Motor de edicion sin servidor.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+args = ['huella', '--video', 'D:\\Temp\\pytest-of-duvan\\pytest-16\\test_huella_archivo_inexistent0\\no-existe.mp4']
+namespace = Namespace(trabajo=None, comando=None), intermixed = False
+
+    def _parse_known_args2(self, args, namespace, intermixed):
+        if args is None:
+            # args default to the system args
+            args = _sys.argv[1:]
+        else:
+            # make sure that args are mutable
+            args = list(args)
+    
+        # default Namespace built from parser defaults
+        if namespace is None:
+            namespace = Namespace()
+    
+        # add any action defaults that aren't present
+        for action in self._actions:
+            if action.dest is not SUPPRESS:
+                if not hasattr(namespace, action.dest):
+                    if action.default is not SUPPRESS:
+                        setattr(namespace, action.dest, action.default)
+    
+        # add any parser defaults that aren't present
+        for dest in self._defaults:
+            if not hasattr(namespace, dest):
+                setattr(namespace, dest, self._defaults[dest])
+    
+        # parse the arguments and exit if there are any errors
+        if self.exit_on_error:
+            try:
+>               namespace, args = self._parse_known_args(args, namespace, intermixed)
+
+..\..\Programs\Python\Python312\Lib\argparse.py:1943: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\Programs\Python\Python312\Lib\argparse.py:2165: in _parse_known_args
+    positionals_end_index = consume_positionals(start_index)
+..\..\Programs\Python\Python312\Lib\argparse.py:2141: in consume_positionals
+    take_action(action, args)
+..\..\Programs\Python\Python312\Lib\argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+..\..\Programs\Python\Python312\Lib\argparse.py:2523: in _get_values
+    self._check_value(action, value[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ArgumentParser(prog='python -m app.cli', usage=None, description='Motor de edicion sin servidor.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+action = _SubParsersAction(option_strings=[], dest='comando', nargs='A...', const=None, default=None, type=None, choices={'tran...ss=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)}, required=True, help=None, metavar=None)
+value = 'huella'
+
+    def _check_value(self, action, value):
+        # converted value must be one of the choices (if specified)
+        choices = action.choices
+        if choices is not None:
+            if isinstance(choices, str):
+                choices = iter(choices)
+            if value not in choices:
+                args = {'value': str(value),
+                        'choices': ', '.join(map(str, action.choices))}
+                msg = _('invalid choice: %(value)r (choose from %(choices)s)')
+>               raise ArgumentError(action, msg % args)
+E               argparse.ArgumentError: argument comando: invalid choice: 'huella' (choose from transcribir, editar, vista-previa)
+
+..\..\Programs\Python\Python312\Lib\argparse.py:2573: ArgumentError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('D:/Temp/pytest-of-duvan/pytest-16/test_huella_archivo_inexistent0')
+capsys = <_pytest.capture.CaptureFixture object at 0x000002043B194770>
+
+    def test_huella_archivo_inexistente_o_carpeta(tmp_path, capsys):
+        for video in (tmp_path / "no-existe.mp4", tmp_path):
+>           assert cli.main(["huella", "--video", str(video)]) == 1
+
+tests\test_cli.py:310: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\cli.py:220: in main
+    a = _parser().parse_args(argv)
+..\..\Programs\Python\Python312\Lib\argparse.py:1904: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+..\..\Programs\Python\Python312\Lib\argparse.py:1914: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+..\..\Programs\Python\Python312\Lib\argparse.py:1945: in _parse_known_args2
+    self.error(str(err))
+..\..\Programs\Python\Python312\Lib\argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ArgumentParser(prog='python -m app.cli', usage=None, description='Motor de edicion sin servidor.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = "python -m app.cli: error: argument comando: invalid choice: 'huella' (choose from transcribir, editar, vista-previa)\n"
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+..\..\Programs\Python\Python312\Lib\argparse.py:2637: SystemExit
+---------------------------- Captured stderr call -----------------------------
+usage: python -m app.cli [-h] [--trabajo TRABAJO]
+                         {transcribir,editar,vista-previa} ...
+python -m app.cli: error: argument comando: invalid choice: 'huella' (choose from transcribir, editar, vista-previa)
+_______________ test_huella_error_de_lectura_no_imprime_huella ________________
+
+self = ArgumentParser(prog='python -m app.cli', usage=None, description='Motor de edicion sin servidor.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+args = ['huella', '--video', 'D:\\Temp\\pytest-of-duvan\\pytest-16\\test_huella_error_de_lectura_n0\\sin-permiso.mp4']
+namespace = Namespace(trabajo=None, comando=None), intermixed = False
+
+    def _parse_known_args2(self, args, namespace, intermixed):
+        if args is None:
+            # args default to the system args
+            args = _sys.argv[1:]
+        else:
+            # make sure that args are mutable
+            args = list(args)
+    
+        # default Namespace built from parser defaults
+        if namespace is None:
+            namespace = Namespace()
+    
+        # add any action defaults that aren't present
+        for action in self._actions:
+            if action.dest is not SUPPRESS:
+                if not hasattr(namespace, action.dest):
+                    if action.default is not SUPPRESS:
+                        setattr(namespace, action.dest, action.default)
+    
+        # add any parser defaults that aren't present
+        for dest in self._defaults:
+            if not hasattr(namespace, dest):
+                setattr(namespace, dest, self._defaults[dest])
+    
+        # parse the arguments and exit if there are any errors
+        if self.exit_on_error:
+            try:
+>               namespace, args = self._parse_known_args(args, namespace, intermixed)
+
+..\..\Programs\Python\Python312\Lib\argparse.py:1943: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\Programs\Python\Python312\Lib\argparse.py:2165: in _parse_known_args
+    positionals_end_index = consume_positionals(start_index)
+..\..\Programs\Python\Python312\Lib\argparse.py:2141: in consume_positionals
+    take_action(action, args)
+..\..\Programs\Python\Python312\Lib\argparse.py:2003: in take_action
+    argument_values = self._get_values(action, argument_strings)
+..\..\Programs\Python\Python312\Lib\argparse.py:2523: in _get_values
+    self._check_value(action, value[0])
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ArgumentParser(prog='python -m app.cli', usage=None, description='Motor de edicion sin servidor.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+action = _SubParsersAction(option_strings=[], dest='comando', nargs='A...', const=None, default=None, type=None, choices={'tran...ss=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)}, required=True, help=None, metavar=None)
+value = 'huella'
+
+    def _check_value(self, action, value):
+        # converted value must be one of the choices (if specified)
+        choices = action.choices
+        if choices is not None:
+            if isinstance(choices, str):
+                choices = iter(choices)
+            if value not in choices:
+                args = {'value': str(value),
+                        'choices': ', '.join(map(str, action.choices))}
+                msg = _('invalid choice: %(value)r (choose from %(choices)s)')
+>               raise ArgumentError(action, msg % args)
+E               argparse.ArgumentError: argument comando: invalid choice: 'huella' (choose from transcribir, editar, vista-previa)
+
+..\..\Programs\Python\Python312\Lib\argparse.py:2573: ArgumentError
+
+During handling of the above exception, another exception occurred:
+
+tmp_path = WindowsPath('D:/Temp/pytest-of-duvan/pytest-16/test_huella_error_de_lectura_n0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002043B194320>
+capsys = <_pytest.capture.CaptureFixture object at 0x000002043B197B30>
+
+    def test_huella_error_de_lectura_no_imprime_huella(tmp_path, monkeypatch, capsys):
+        video = tmp_path / "sin-permiso.mp4"
+        video.write_bytes(b"sintetico")
+    
+        def denegado(*args, **kwargs):
+            raise PermissionError("lectura denegada simulada")
+    
+        monkeypatch.setattr(Path, "open", denegado)
+>       assert cli.main(["huella", "--video", str(video)]) == 1
+
+tests\test_cli.py:323: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\cli.py:220: in main
+    a = _parser().parse_args(argv)
+..\..\Programs\Python\Python312\Lib\argparse.py:1904: in parse_args
+    args, argv = self.parse_known_args(args, namespace)
+..\..\Programs\Python\Python312\Lib\argparse.py:1914: in parse_known_args
+    return self._parse_known_args2(args, namespace, intermixed=False)
+..\..\Programs\Python\Python312\Lib\argparse.py:1945: in _parse_known_args2
+    self.error(str(err))
+..\..\Programs\Python\Python312\Lib\argparse.py:2650: in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = ArgumentParser(prog='python -m app.cli', usage=None, description='Motor de edicion sin servidor.', formatter_class=<class 'argparse.HelpFormatter'>, conflict_handler='error', add_help=True)
+status = 2
+message = "python -m app.cli: error: argument comando: invalid choice: 'huella' (choose from transcribir, editar, vista-previa)\n"
+
+    def exit(self, status=0, message=None):
+        if message:
+            self._print_message(message, _sys.stderr)
+>       _sys.exit(status)
+E       SystemExit: 2
+
+..\..\Programs\Python\Python312\Lib\argparse.py:2637: SystemExit
+---------------------------- Captured stderr call -----------------------------
+usage: python -m app.cli [-h] [--trabajo TRABAJO]
+                         {transcribir,editar,vista-previa} ...
+python -m app.cli: error: argument comando: invalid choice: 'huella' (choose from transcribir, editar, vista-previa)
+=========================== short test summary info ===========================
+FAILED tests/test_cli.py::test_huella_lee_por_bloques_sin_configuracion - Sys...
+FAILED tests/test_cli.py::test_huella_contenido_igual_con_otro_nombre_y_cambio_detectado
+FAILED tests/test_cli.py::test_huella_archivo_inexistente_o_carpeta - SystemE...
+FAILED tests/test_cli.py::test_huella_error_de_lectura_no_imprime_huella - Sy...
+4 failed, 17 deselected in 3.20s

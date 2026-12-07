@@ -68,3 +68,10 @@ La primera suite de T5 dio 77 aprobadas y 2 fallidas (22,2 min). Se repitieron p
 Otra ejecución completa se interrumpió al agotar el tiempo en C03 con aproximadamente 1 GB de RAM libre. C03 pasó aislado (43,4 s); se amplía solo su plazo total a 300 s. `t5-suite-interrupted.txt` es parcial, no un resultado de suite completa. Pytest inicial: 122 aprobadas y una falla de render; esa prueba pasó aislada en 4,76 s. Se conserva la evidencia sin atribuir una causa funcional no demostrada.
 
 Resultado T5 final: `npm.cmd test`, 79/79 aprobadas en 27,1 min (`t5-suite-final.txt`). Paquete actualizado: 3/3 pruebas de Inicio aprobadas. Última medición: primer texto 1544 ms, clic 1586 ms, 3D 12406 ms, Babel 0; CPU ×4 y red simulada, no producción.
+
+### T6: huella del video
+`python app/cli.py huella --video <archivo>` imprime solo el SHA-256, leyendo bloques de 1 MiB. No carga `creator-os.env`, ajustes ni modelos para este comando. El mismo contenido renombrado conserva la huella; un cambio de contenido produce otra. No escribe campos en la base ni modifica el plugin.
+
+`tests/test_cli.py -k huella` comprueba lectura acotada, independencia de configuración, renombrado/cambio y errores de archivo o permisos. `huella-final.spec.js` ejecuta el CLI desde otra carpeta con el MP4 sintético. La integración con la ronda queda para Claude.
+
+T6: cuatro pruebas específicas y una E2E aprobadas; pytest completo 127/127 (60,79 s). La ejecución final de navegador sufrió una suspensión nocturna y perdió el directorio temporal externo `D:/Temp` (`ENOENT` antes de abrir Chromium). Se conserva como ejecución interrumpida, no como regresión. La repetición usa TEMP/TMP locales al proceso en `C:/Users/duvan/AppData/Local/Temp`; el resultado definitivo se registra en el PR de cierre.
