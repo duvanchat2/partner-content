@@ -1,0 +1,12 @@
+﻿{
+    "source":  "b23ac8fd7324323a78ace4da36a934d42854214e",
+    "target":  "84a108529510864516c8210067124e6a195cb0ca",
+    "normalizedContentDiff":  [
+                                  "plataforma/v2/Estudio de video.dc.html"
+                              ],
+    "untrackedFiles":  [
+
+                       ],
+    "expected":  "Only three aria-label attributes in real Studio; no plugin or installer changes",
+    "command":  "bash scripts/paquete-cliente.sh \u003ctemporary creator-os clone\u003e"
+}
