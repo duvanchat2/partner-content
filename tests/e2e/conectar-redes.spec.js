@@ -31,3 +31,14 @@ test('demo-sigue-diciendo-abriendo', async ({ page, qa }) => {
   const host = page.locator('[data-sc-name="Mis redes"]').first();
   await expect(host.locator('[data-copiar]')).toHaveCount(0);
 });
+
+test('tocar-conectar-tiktok-avisa-el-comando-y-no-la-extension', async ({ page, qa }) => {
+  await qa.boot({ docs: { [CP]: { ...client(), redes: {} } } });
+  await qa.go('redes');
+  await page.evaluate(() => { window.__av = []; window.addEventListener('co-aviso', e => window.__av.push(e.detail.texto)); });
+  await page.locator('[data-main="tiktok"]').click();
+  await expect.poll(() => page.evaluate(() => window.__av.join(' '))).toContain('/creator-os:conectar');
+  const t = await page.evaluate(() => window.__av.join(' '));
+  expect(t).toContain('TikTok se abre en el navegador de Claude');
+  expect(t).not.toContain('extensión');
+});
