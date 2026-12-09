@@ -8,6 +8,10 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.24 · La ronda explica qué espera y qué no
+
+- `/creator-os:instalar` (paso 10 y resumen final): aclara que las ideas y los guiones se hacen al momento en la plataforma; solo videos, publicaciones y métricas esperan la ronda, y `/creator-os:ronda` evita esperar. Lo mismo en `/creator-os:frecuencia`.
+
 ## 0.3.23 · 09-12-2026
 - **Instalación sin terminal:** Claude te pregunta una sola vez en el chat cómo quieres transcribir tus videos y el instalador sigue solo; ya no te pide escribir nada en una ventana de terminal. Si eliges AssemblyAI, solo ves su página y la ventana para pegar tu clave.
 
