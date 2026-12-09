@@ -1,0 +1,21 @@
+
+Running 12 tests using 1 worker
+
+(node:6288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 estudio-134.spec.js:18:1 › T7-idle-editor-hides-46h-old-unlinked-steps (1.5s)
+  ok  2 estudio-134.spec.js:24:1 › T7-current-editor-keeps-each-orders-steps-separate (766ms)
+  ok  3 estudio-134.spec.js:33:85 › T7-working-editor-stale-timestamp-is-idle (644ms)
+  ok  4 estudio-134.spec.js:33:85 › T7-working-editor-missing-timestamp-is-idle (624ms)
+  ok  5 estudio-134.spec.js:41:1 › T7-errors-completed-without-preview-and-piece-linking (3.4s)
+  ok  6 estudio-134.spec.js:51:1 › T7-upload-controls-status-and-alert-have-accessible-names (1.2s)
+  ok  7 estudio-final.spec.js:11:1 › T2-upload-waits-for-storage-before-queueing-editor (5.4s)
+  ok  8 estudio-final.spec.js:24:1 › T2-upload-failure-does-not-create-pedido (6.1s)
+  ok  9 estudio-final.spec.js:29:1 › T2-large-file-is-rejected-before-upload (10.8s)
+  ok 10 estudio-final.spec.js:36:1 › T2-late-preview-progress-approve-and-changes (13.7s)
+  ok 11 estudio-final.spec.js:58:1 › T2-database-failure-does-not-confirm-approval (11.6s)
+  ok 12 estudio-final.spec.js:67:1 › T2-demo-keeps-video-studio (22.7s)
+
+  12 passed (1.6m)
