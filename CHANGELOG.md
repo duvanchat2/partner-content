@@ -8,6 +8,13 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.26 · Conectar redes sin esperar
+
+- Nuevo `/creator-os:conectar`: abre cada red en el navegador de la app de Claude, el cliente entra él mismo y confirma su cuenta (`confirmada: true`). Sus números llegan en la próxima ronda.
+- `/creator-os:instalar` paso 10c: conecta las redes durante la instalación. Paso 11: la explicación de los comandos es obligatoria, uno por línea con qué hace y cuándo usarlo.
+- Mis redes (cliente real): al tocar Conectar, la tarjeta dice que la oficina la abre en la próxima ronda (máximo N min, según `ronda.intervalo_min`) y ofrece «Copiar comando» con `/creator-os:conectar`. La demo no cambia.
+- Pruebas: `tests/e2e/conectar-redes.spec.js`.
+
 ## 0.3.25 · Tu plataforma como aplicación
 
 - `/creator-os:instalar` (paso 10b): pregunta si el cliente quiere la plataforma como aplicación. Con sí, crea un acceso con el icono de KENNY&CO que la abre en su propia ventana (modo aplicación de Chrome, Brave o Edge): `instalador/crear-app.ps1` (Windows: Escritorio y menú Inicio) e `instalador/crear-app-mac.sh` (Mac: Aplicaciones). Si sale «Página no encontrada», el cliente entra con la cuenta de Claude de su oficina.
