@@ -1,6 +1,6 @@
 {
-  "usableMs": 3428,
-  "threeMs": 3454,
+  "usableMs": 5855,
+  "threeMs": 5923,
   "babelLoaded": false,
   "babel": [],
   "babelMs": 0,
@@ -8,7 +8,7 @@
     "metrics": [
       {
         "name": "Timestamp",
-        "value": 736236.790836
+        "value": 1197118.808535
       },
       {
         "name": "AudioHandlers",
@@ -20,7 +20,7 @@
       },
       {
         "name": "Documents",
-        "value": 3
+        "value": 2
       },
       {
         "name": "Frames",
@@ -28,11 +28,11 @@
       },
       {
         "name": "JSEventListeners",
-        "value": 386
+        "value": 314
       },
       {
         "name": "LayoutObjects",
-        "value": 257
+        "value": 294
       },
       {
         "name": "MediaKeySessions",
@@ -44,15 +44,15 @@
       },
       {
         "name": "Nodes",
-        "value": 6612
+        "value": 2622
       },
       {
         "name": "Resources",
-        "value": 15
+        "value": 16
       },
       {
         "name": "ContextLifecycleStateObservers",
-        "value": 14
+        "value": 8
       },
       {
         "name": "V8PerContextDatas",
@@ -72,7 +72,7 @@
       },
       {
         "name": "ResourceFetchers",
-        "value": 3
+        "value": 2
       },
       {
         "name": "AdSubframes",
@@ -104,7 +104,7 @@
       },
       {
         "name": "DevToolsCommandDuration",
-        "value": 0.000505
+        "value": 0.000531
       },
       {
         "name": "ScriptDuration",
@@ -116,27 +116,27 @@
       },
       {
         "name": "TaskDuration",
-        "value": 0.000511
+        "value": 0.006295
       },
       {
         "name": "TaskOtherDuration",
-        "value": 0.000006
+        "value": 0.005764
       },
       {
         "name": "ThreadTime",
-        "value": 0.000306
+        "value": 0.002878
       },
       {
         "name": "ProcessTime",
-        "value": 1.342473
+        "value": 1.709548
       },
       {
         "name": "JSHeapUsedSize",
-        "value": 14261800
+        "value": 11303776
       },
       {
         "name": "JSHeapTotalSize",
-        "value": 24469504
+        "value": 23683072
       },
       {
         "name": "FirstMeaningfulPaint",
@@ -144,11 +144,11 @@
       },
       {
         "name": "DomContentLoaded",
-        "value": 736233.435025
+        "value": 1197112.919264
       },
       {
         "name": "NavigationStart",
-        "value": 736233.344568
+        "value": 1197112.714545
       }
     ]
   },
@@ -156,7 +156,7 @@
     "metrics": [
       {
         "name": "Timestamp",
-        "value": 736239.85975
+        "value": 1197122.102697
       },
       {
         "name": "AudioHandlers",
@@ -168,7 +168,7 @@
       },
       {
         "name": "Documents",
-        "value": 3
+        "value": 2
       },
       {
         "name": "Frames",
@@ -176,11 +176,11 @@
       },
       {
         "name": "JSEventListeners",
-        "value": 386
+        "value": 314
       },
       {
         "name": "LayoutObjects",
-        "value": 257
+        "value": 294
       },
       {
         "name": "MediaKeySessions",
@@ -192,15 +192,15 @@
       },
       {
         "name": "Nodes",
-        "value": 6612
+        "value": 2622
       },
       {
         "name": "Resources",
-        "value": 15
+        "value": 16
       },
       {
         "name": "ContextLifecycleStateObservers",
-        "value": 14
+        "value": 8
       },
       {
         "name": "V8PerContextDatas",
@@ -220,7 +220,7 @@
       },
       {
         "name": "ResourceFetchers",
-        "value": 3
+        "value": 2
       },
       {
         "name": "AdSubframes",
@@ -240,7 +240,7 @@
       },
       {
         "name": "RecalcStyleCount",
-        "value": 11
+        "value": 6
       },
       {
         "name": "LayoutDuration",
@@ -248,15 +248,15 @@
       },
       {
         "name": "RecalcStyleDuration",
-        "value": 0.001388
+        "value": 0.000662
       },
       {
         "name": "DevToolsCommandDuration",
-        "value": 0.004249
+        "value": 0.213486
       },
       {
         "name": "ScriptDuration",
-        "value": 1.011054
+        "value": 2.085966
       },
       {
         "name": "V8CompileDuration",
@@ -264,51 +264,51 @@
       },
       {
         "name": "TaskDuration",
-        "value": 1.023517
+        "value": 2.358701
       },
       {
         "name": "TaskOtherDuration",
-        "value": 0.006826
+        "value": 0.058587
       },
       {
         "name": "ThreadTime",
-        "value": 0.149975
+        "value": 0.127114
       },
       {
         "name": "ProcessTime",
-        "value": 1.599629
+        "value": 1.931467
       },
       {
         "name": "JSHeapUsedSize",
-        "value": 18216464
+        "value": 13035664
       },
       {
         "name": "JSHeapTotalSize",
-        "value": 28925952
+        "value": 27877376
       },
       {
         "name": "FirstMeaningfulPaint",
-        "value": 736233.608007
+        "value": 1197113.257941
       },
       {
         "name": "DomContentLoaded",
-        "value": 736233.435025
+        "value": 1197112.919264
       },
       {
         "name": "NavigationStart",
-        "value": 736233.344568
+        "value": 1197112.714545
       }
     ]
   },
   "renderer": {
     "memory": {
-      "geometries": 410,
+      "geometries": 415,
       "textures": 10
     },
     "render": {
       "frame": 12,
-      "calls": 738,
-      "triangles": 128076,
+      "calls": 748,
+      "triangles": 128392,
       "points": 0,
       "lines": 480
     },
