@@ -8,6 +8,9 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.23 · 09-12-2026
+- **Instalación sin terminal:** Claude te pregunta una sola vez en el chat cómo quieres transcribir tus videos y el instalador sigue solo; ya no te pide escribir nada en una ventana de terminal. Si eliges AssemblyAI, solo ves su página y la ventana para pegar tu clave.
+
 ## 0.3.22 · 09-12-2026
 - **Métricas con tus fechas reales:** la gráfica y las tarjetas muestran tus últimos 30 días, y donde aún no hay un dato ves «—» o «Aún no tengo…», nunca un 0 que no es real.
 - **Icono de KENNY&CO en la app instalada:** la «K» con el triángulo, que se reconoce incluso en tamaño pequeño (si tu cuenta de Claude permite el icono propio).
