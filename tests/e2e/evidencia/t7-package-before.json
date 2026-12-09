@@ -1,0 +1,12 @@
+{
+    "source":  "b23ac8fd7324323a78ace4da36a934d42854214e",
+    "target":  "84a108529510864516c8210067124e6a195cb0ca",
+    "command":  "bash scripts/paquete-cliente.sh \u003ctemporary creator-os clone\u003e",
+    "normalizedContentDiff":  [
+
+                              ],
+    "untrackedFiles":  [
+
+                       ],
+    "note":  "Git autocrlf=true: copied files can appear modified by stat/line endings; git diff --exit-code returned 0. No remote writes."
+}
