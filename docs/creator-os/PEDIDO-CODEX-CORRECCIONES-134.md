@@ -66,6 +66,12 @@ Decide y deja constancia en el PR, en uno de estos dos sentidos:
 - **Implementar:** define en `CONTRATO-DATOS.md` quién lo escribe y cuándo (una ronda que falla por límite de uso no puede escribir; probablemente lo escribe la **siguiente** ronda al ver el hueco) y escribe en el PR el texto exacto que `plugin/skills/ronda-oficina/SKILL.md` debe incluir. Claude lo aplica.
 - **Retirar:** quita el código y la prueba, y deja solo el aviso genérico «sin señal».
 
+## Estado al 09-12-2026
+- **T7 y T8:** hechos por Codex en esta rama (#135).
+- **T9, T10 y T11:** siguen con Codex en esta rama.
+- **T12, T13, T14 y T15: hechos por Claude** en la punta de la pila (#139, rama `fix/desktop-opcional`), porque prueban código que solo existe en #136–#138: `tests/e2e/claude-136-138.spec.js` (25 pruebas), `oficina-final.spec.js` actualizado (T4: «encendida» a los 10 min y caso nuevo «Falta una ronda» a 1 h, por el estado de la ronda de 0.3.20) e `inicio.precompiled.js` regenerado con `scripts/precompilar-inicio.cjs`. La guardia de T15 ya existía: `inicio-final.spec.js` exige `window.__coPrecompiledUsed`. Suite completa sobre la pila con T7 y T8 incluidos: **117 de 117** (`tests/e2e/evidencia/claude-t12-t15-suite.txt`). Después, el icono de la app pasó a la marca «K» de KENNY&CO y se repitieron las 12 pruebas afectadas (icono, demo, precompilado y T4): 12 de 12.
+- **Al mezclar la pila:** cada PR intermedio (#136–#138) tiene el precompilado viejo; solo #139 lo trae al día. Mezclarlos juntos o en orden hasta #139 antes de empaquetar.
+
 ## T12 · Pruebas del onboarding (cliente real)
 **Hoy:** Claude cambió el primer uso de un cliente real (commit de esta rama): aviso amable «Tu oficina se está preparando…» si no hay `resumen.at` y el cliente tiene menos de 3 h (`creado` o `instalacion.at`); tira «Tus primeros pasos» en el Edificio (`data-testid="primeros-pasos"`: oficina, redes, primeras ideas, primera pieza aprobada, con progreso real y botón «Ocultar», `localStorage co-primeros-v1`); guía de 4 pasos para clientes reales (3 si la tira no se muestra) y el chat **no** se abre encima del edificio mientras dura la guía. La demo no cambió. Nadie corrió el E2E con esto.
 1. Casos con `window.__coMotor` simulado: **nuevo** (sin redes, sin piezas, sin señal, `creado` de hace 5 min → mensaje «se está preparando», tira con «Conecta tus redes» como siguiente paso), **a medias** (red conectada + señal + una pieza pendiente → siguiente «Aprueba tu primera pieza»), **completo** (tira oculta, guía de 3 pasos), **instalado hace 30 h sin señal** (mensaje «Todavía no llega una señal…», no el de «preparando»), **Ocultar** (persiste al recargar) y **demo** (sin tira, guía de 3 pasos con los textos de siempre).
@@ -74,6 +80,30 @@ Decide y deja constancia en el PR, en uno de estos dos sentidos:
 4. Decide si la tira necesita su versión móvil (hoy se parte en dos filas en ancho estrecho); si hay que ajustarla, hazlo en `Creator OS v2.dc.html`.
 
 **Hecho cuando:** pruebas verdes, demo igual, y la guía y la tira usables con teclado (orden de tabulación y `aria-label` de cada paso).
+
+## T13 · Pruebas del estado de la ronda y del icono (cliente real)
+**Hoy:** Claude cambió el aviso de «oficina encendida» por un estado de la ronda con contador (`M.estadoRonda()` en `co-motor.js`; etiqueta `data-testid="office-level"` dentro de `office-status`), y la app instalada fija un icono con la marca (`appIcon()` en `Creator OS v2.dc.html`, vía `desktop.app.dock.setIcon`). Nadie corrió el E2E con esto.
+1. Casos con `window.__coMotor` simulado (`clientes/{cid}.ronda.intervalo_min` y `vivo/resumen.{at, rondas_total, rondas_hoy, rondas_dia}`): **activa** (última ronda hace 7 min, cada 30 → «Activa», «Última ronda hace 7 minutos», «12 rondas hoy · 48 en total»), **falta ronda** (hace 80 min → «Falta ronda»), **inactiva** (hace 5 h → «Inactiva» y el texto de siempre), **preparándose** (cliente de 4 min sin `at`), **en pausa** (`ronda.activa: false`), **intervalo de 10 min** (a los 14 min ya es «Activa»; a los 25 min, «Falta ronda»), **sin `ronda`** (usa 30) y **`rondas_dia` de ayer** (no cuenta «hoy»).
+2. Las pruebas T4 existentes («señal tardía», `limite_uso`, motivo desconocido) siguen en verde: el texto de «encendida» ahora trae «· Última ronda …» después de «Tu oficina está encendida»; ajusta las aserciones exactas (`toHaveText`) a `toContainText` si hace falta.
+3. Icono: con `claude.use('desktop')` simulado (`app.dock.setIcon`), se llama una vez con un PNG `data:` de menos de 256 KB; sin `app` (navegador) no hace nada ni falla; con `tema` ausente usa los colores por defecto; la demo no lo llama.
+4. Accesibilidad: `office-status` sigue con `role="status"`; la etiqueta de nivel se lee antes del texto.
+
+**Hecho cuando:** pruebas verdes y la demo igual.
+
+## T14 · Nada de la demo en un cliente real, respuestas legibles y verdad sobre las redes
+**Hoy:** Claude corrigió esto tras ver un cliente real (commit de esta rama). Nadie corrió el E2E con ello:
+1. **Vista previa** (`Vista previa.dc.html`) siempre cargaba `demo.mp4` y `posters/demo-1.jpg`, aunque la pieza fuera del cliente. Ahora: con clip propio (`preview` = `/_blob/…`) lo reproduce; **sin clip** muestra el guion (texto) y **no hay `<video>`**; los carruseles reales muestran su texto (no las láminas de la demo). `co-motor.js` pasa `preview` en cada tarjeta real y `pvData` manda `real`, `src` y `texto`.
+2. **Demo mezclada con lo real:** `SLIDES[x.id]` y `FULL_SCRIPT[x.id]` (ids 2, 6, 11–14) podían aplicarse a una pieza real con ese número; ahora solo si no es real. Las listas iniciales (`aprobar`, `proceso`, `listo`, `ideas`) arrancan vacías con `window.__coReal` (antes parpadeaba la demo).
+3. **Métricas:** al abrir una publicación real ya no se abre un modal con `demo.mp4`; se abre su enlace (solo `https://`).
+4. **Texto legible:** la burbuja del chat respeta los saltos de línea (`white-space: pre-line`) y los agentes reciben la orden de escribir corto, con línea en blanco entre bloques y viñetas «• ».
+5. **Verdad sobre las redes:** el Director y los agentes reciben `<estado_redes>` (qué redes están conectadas y leídas) y la «REGLA DE VERDAD»; ya no deben decir «vamos a revisar cómo le ha ido a tu Instagram» si no está conectada. La ronda (`plugin/`) tiene la misma regla.
+Pruebas a escribir (con `window.__coMotor` simulado): reel con `preview` → `<video src="/_blob/…">` sin poster de demo; reel sin `preview` → texto y **ningún** `<video>`/`demo.mp4`/`posters/demo-`; carrusel real → texto; pieza real con `n` = 2, 6, 11–14 → no usa `SLIDES`/`FULL_SCRIPT`; Métricas con publicación real → no aparece `demo.mp4` y se abre el enlace; chat: mensaje con `
+` y «• » → `white-space: pre-line`; prompt del Director con Instagram sin conectar → contiene `<estado_redes>` y «Instagram: NO conectada». **Recorre además la plantilla buscando cualquier otro `demo`** (`datos-demo.js`, `posters/`, textos de ejemplo) que pueda llegar a un cliente real.
+
+## T15 · `inicio.precompiled.js` desactualizado
+**Hoy:** `Creator OS v2.dc.html` cambió (tira de primeros pasos, estado de la ronda, burbuja del chat) y **`inicio.precompiled.js` no se regeneró** (hace falta Playwright: `scripts/precompilar-inicio.cjs`). La página cae al modo normal y sigue funcionando, pero sin la mejora de velocidad de T1.
+1. Regenera el archivo con `scripts/precompilar-inicio.cjs` y confirma que el Inicio usa el precompilado (no Babel) con la plantilla nueva.
+2. Agrega una comprobación que **falle** si la plantilla cambia y el precompilado no se regeneró (por ejemplo, comparar un hash de la plantilla guardado dentro del precompilado), y documenta el paso en el flujo de versión (`CHANGELOG.md` / `paquete-cliente.sh`).
 
 ---
 
