@@ -1,0 +1,112 @@
+{
+  "medianas": {
+    "con": {
+      "n": 5,
+      "textMs": 2326,
+      "clickMs": 2438,
+      "threeMs": 20051
+    },
+    "sin": {
+      "n": 5,
+      "textMs": 2387,
+      "clickMs": 2527,
+      "threeMs": 27761
+    }
+  },
+  "corridas": [
+    {
+      "modo": "con",
+      "rep": 1,
+      "textMs": 2718,
+      "clickMs": 2800,
+      "threeMs": 15699,
+      "babelCalls": 0,
+      "precompilado": true
+    },
+    {
+      "modo": "sin",
+      "rep": 1,
+      "textMs": 2277,
+      "clickMs": 2353,
+      "threeMs": 27761,
+      "babelCalls": 0,
+      "precompilado": false
+    },
+    {
+      "modo": "con",
+      "rep": 2,
+      "textMs": 2033,
+      "clickMs": 2111,
+      "threeMs": 20051,
+      "babelCalls": 0,
+      "precompilado": true
+    },
+    {
+      "modo": "sin",
+      "rep": 2,
+      "textMs": 1943,
+      "clickMs": 2046,
+      "threeMs": 24726,
+      "babelCalls": 0,
+      "precompilado": false
+    },
+    {
+      "modo": "con",
+      "rep": 3,
+      "textMs": 2412,
+      "clickMs": 2507,
+      "threeMs": 22639,
+      "babelCalls": 0,
+      "precompilado": true
+    },
+    {
+      "modo": "sin",
+      "rep": 3,
+      "textMs": 2530,
+      "clickMs": 2699,
+      "threeMs": 30665,
+      "babelCalls": 0,
+      "precompilado": false
+    },
+    {
+      "modo": "con",
+      "rep": 4,
+      "textMs": 2326,
+      "clickMs": 2438,
+      "threeMs": 14984,
+      "babelCalls": 0,
+      "precompilado": true
+    },
+    {
+      "modo": "sin",
+      "rep": 4,
+      "textMs": 2387,
+      "clickMs": 2527,
+      "threeMs": 29403,
+      "babelCalls": 0,
+      "precompilado": false
+    },
+    {
+      "modo": "con",
+      "rep": 5,
+      "textMs": 2176,
+      "clickMs": 2271,
+      "threeMs": 20902,
+      "babelCalls": 0,
+      "precompilado": true
+    },
+    {
+      "modo": "sin",
+      "rep": 5,
+      "textMs": 3021,
+      "clickMs": 3148,
+      "threeMs": 18748,
+      "babelCalls": 0,
+      "precompilado": false
+    }
+  ],
+  "babelCalls": [
+    0
+  ],
+  "condiciones": "CPU x4, latencia 150 ms, 1.6 MB/s bajada, contexto frío, caché desactivada, CDN simulado con demora, sin fuentes, Chromium SwiftShader. Alternando con/sin. No es producción ni LCP."
+}

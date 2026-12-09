@@ -1,0 +1,1414 @@
+
+Running 5 tests using 1 worker
+
+(node:38280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 metricas-134.spec.js:21:1 › T8-followers-only-uses-reading-dates-and-explains-unknowns (15.0s)
+(node:36532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 metricas-134.spec.js:32:1 › T8-youtube-complete-keeps-measured-zero-and-period (13.0s)
+(node:19476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 metricas-134.spec.js:41:1 › T8-all-null-falls-back-to-today-without-invented-zeros (12.5s)
+(node:30180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 4 metricas-134.spec.js:49:1 › T8-demo-keeps-original-dates-and-values (4.2s)
+  x  5 metricas-134.spec.js:56:1 › T8-sparse-series-respects-dates-across-new-year (12.8s)
+
+
+  1) metricas-134.spec.js:21:1 › T8-followers-only-uses-reading-dates-and-explains-unknowns ────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-sc-name="Metricas"]')
+    Timeout: 10000ms
+    - Expected substring  -   1
+    + Received string     + 214
+
+    - Aún no tengo todos los números de seguidores
+    +
+    +
+    +
+    +
+    +
+    +
+    +          · Instagram
+    +         Tu marca · Métricas
+    +         chat_bubble¿Cuál fue mi mejor video?
+    +         En los últimos 30 días Instagram sumó 0 seguidores nuevos, se fueron 0 y el neto fue 0. Tus publicaciones juntaron 0 guardados y 0 compartidos.
+    +
+    +
+    +         Lectura simulada
+    +
+    +
+    +
+    +               Instagram
+    +
+    +
+    +
+    +
+    +               Conectar TikTok
+    +
+    +
+    +
+    +
+    +               Conectar YouTube
+    +
+    +
+    +
+    +
+    +               Conectar Facebook
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +           Seguidores
+    +           4.321
+    +           Total ahora mismo
+    +
+    +
+    +
+    +           Ganados
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Guardados
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Compartidos
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Vistas
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Alcance
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +
+    +
+    +
+    +         Seguidores nuevos por día en Instagram
+    +         Personas que empezaron a seguirte cada día · últimos 30 días
+    +
+    +
+    +
+    +
+    +             10
+    +
+    +             5
+    +
+    +             0
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +           Promedio 0 al día
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +             27 de oct
+    +
+    +             1 de nov
+    +
+    +             6 de nov
+    +
+    +             11 de nov
+    +
+    +             16 de nov
+    +
+    +             21 de nov
+    +
+    +             25 de nov
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +             Top 5 por guardados
+    +             Lo que la gente guarda para volver a verlo
+    +
+    +
+    +
+    +
+    +
+    +
+    +             Top 5 por compartidos
+    +             Lo que más se envía y se reposta
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for locator('[data-sc-name="Metricas"]')
+        13 × locator resolved to <div class="sc-host" data-dc-tpl="0" data-sc-name="Metricas">…</div>
+           - unexpected value "
+
+
+
+
+
+             · Instagram
+            Tu marca · Métricas
+            chat_bubble¿Cuál fue mi mejor video?
+            En los últimos 30 días Instagram sumó 0 seguidores nuevos, se fueron 0 y el neto fue 0. Tus publicaciones juntaron 0 guardados y 0 compartidos.
+
+
+            Lectura simulada
+
+
+
+                  Instagram
+
+
+
+
+                  Conectar TikTok
+
+
+
+
+                  Conectar YouTube
+
+
+
+
+                  Conectar Facebook
+
+
+
+
+
+
+
+
+
+
+
+
+              Seguidores
+              4.321
+              Total ahora mismo
+
+
+
+              Ganados
+              —
+              Sin dato todavía
+
+
+
+              Guardados
+              —
+              Sin dato todavía
+
+
+
+              Compartidos
+              —
+              Sin dato todavía
+
+
+
+              Vistas
+              —
+              Sin dato todavía
+
+
+
+              Alcance
+              —
+              Sin dato todavía
+
+
+
+
+
+
+            Seguidores nuevos por día en Instagram
+            Personas que empezaron a seguirte cada día · últimos 30 días
+
+
+
+
+                10
+
+                5
+
+                0
+
+
+
+
+
+
+
+
+
+
+              Promedio 0 al día
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                27 de oct
+
+                1 de nov
+
+                6 de nov
+
+                11 de nov
+
+                16 de nov
+
+                21 de nov
+
+                25 de nov
+
+
+
+
+
+
+
+
+
+                Top 5 por guardados
+                Lo que la gente guarda para volver a verlo
+
+
+
+
+
+
+                Top 5 por compartidos
+                Lo que más se envía y se reposta
+
+
+
+
+
+
+
+
+
+      "
+
+
+      23 |  await expect(card(view,'Seguidores')).toContainText('4.321');
+      24 |  await expect(card(view,'Ganados')).toContainText('—');
+    > 25 |  await expect(view).toContainText('Aún no tengo todos los números de seguidores');
+         |                     ^
+      26 |  await expect(view).toContainText('Aún no tengo todos los números de guardados y compartidos');
+      27 |  await expect(view).toContainText('8 de nov');await expect(view).toContainText('7 de dic');
+      28 |  await expect(view).not.toContainText('27 de oct');await expect(view).not.toContainText('25 de nov');
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-correcciones-134-20261207\tests\e2e\metricas-134.spec.js:25:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\metricas-134-T8-followers--4db82-dates-and-explains-unknowns\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\metricas-134-T8-followers--4db82-dates-and-explains-unknowns\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\metricas-134-T8-followers--4db82-dates-and-explains-unknowns\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\metricas-134-T8-followers--4db82-dates-and-explains-unknowns\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) metricas-134.spec.js:32:1 › T8-youtube-complete-keeps-measured-zero-and-period ────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-sc-name="Metricas"]').getByText('Vistas', { exact: true }).locator('xpath=ancestor::div[1]').first()
+    Timeout: 10000ms
+    - Expected substring  - 1
+    + Received string     + 5
+
+    - 6 de nov – 5 de dic
+    +
+    +           Vistas
+    +           9.876
+    +           En el período
+    +
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for locator('[data-sc-name="Metricas"]').getByText('Vistas', { exact: true }).locator('xpath=ancestor::div[1]').first()
+        2 × locator resolved to <div data-dc-tpl="43">…</div>
+          - unexpected value "
+              Vistas
+              6.237
+              En el período
+            "
+        - locator resolved to <div data-dc-tpl="43">…</div>
+        - unexpected value "
+              Vistas
+              8.500
+              En el período
+            "
+        - locator resolved to <div data-dc-tpl="43">…</div>
+        - unexpected value "
+              Vistas
+              9.856
+              En el período
+            "
+        8 × locator resolved to <div data-dc-tpl="43">…</div>
+          - unexpected value "
+              Vistas
+              9.876
+              En el período
+            "
+
+
+      35 |  await expect(view).toContainText(/juntaron\s+0\s+me gusta y\s+12\s+compartidos/);
+      36 |  await expect(card(view,'Guardados').locator(':scope > span').nth(1)).toHaveText('0');
+    > 37 |  await expect(card(view,'Vistas')).toContainText('6 de nov – 5 de dic');
+         |                                    ^
+      38 |  await expect(view).toContainText('Promedio 0 al día');
+      39 |  expect(qa.pageErrors).toEqual([]);
+      40 | });
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-correcciones-134-20261207\tests\e2e\metricas-134.spec.js:37:36
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\metricas-134-T8-youtube-co-dfdbf-ps-measured-zero-and-period\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\metricas-134-T8-youtube-co-dfdbf-ps-measured-zero-and-period\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\metricas-134-T8-youtube-co-dfdbf-ps-measured-zero-and-period\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\metricas-134-T8-youtube-co-dfdbf-ps-measured-zero-and-period\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) metricas-134.spec.js:41:1 › T8-all-null-falls-back-to-today-without-invented-zeros ────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-sc-name="Metricas"]')
+    Timeout: 10000ms
+    - Expected substring  -   1
+    + Received string     + 223
+
+    - 9 de nov
+    +
+    +
+    +
+    +
+    +
+    +
+    +          · Instagram
+    +         Tu marca · Métricas
+    +         chat_bubble¿Cuál fue mi mejor video?
+    +         En los últimos 30 días Instagram sumó 0 seguidores nuevos, se fueron 0 y el neto fue 0. Tus publicaciones juntaron 0 guardados y 0 compartidos.
+    +
+    +
+    +         Lectura simulada
+    +
+    +
+    +
+    +               Instagram
+    +
+    +
+    +
+    +
+    +               Conectar TikTok
+    +
+    +
+    +
+    +
+    +               Conectar YouTube
+    +
+    +
+    +
+    +
+    +               Conectar Facebook
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +           Seguidores
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Ganados
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Guardados
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Compartidos
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Vistas
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Alcance
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +
+    +
+    +
+    +         Seguidores nuevos por día en Instagram
+    +         Personas que empezaron a seguirte cada día · últimos 30 días
+    +
+    +
+    +
+    +
+    +             10
+    +
+    +             5
+    +
+    +             0
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +           Promedio 0 al día
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +             27 de oct
+    +
+    +             1 de nov
+    +
+    +             6 de nov
+    +
+    +             11 de nov
+    +
+    +             16 de nov
+    +
+    +             21 de nov
+    +
+    +             25 de nov
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +             Top 5 por guardados
+    +             Lo que la gente guarda para volver a verlo
+    +
+    +
+    +
+    +               1
+    +
+    +               Publicación sintética · reel
+    +               0
+    +
+    +
+    +
+    +
+    +
+    +
+    +             Top 5 por compartidos
+    +             Lo que más se envía y se reposta
+    +
+    +
+    +
+    +               1
+    +
+    +               Publicación sintética · reel
+    +               0
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +         Ranking de publicaciones
+    +         Toca una columna para ordenar ·  top 3
+    +
+    +
+    +
+    +
+    +             Publicación
+    +             Tipo
+    +             Fecha
+    +
+    +               Vistas
+    +
+    +               Alcance
+    +
+    +               Me gusta
+    +
+    +               Guardados ↓
+    +
+    +               Compartidos
+    +
+    +               Seguidores
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +                 Publicación sintética
+    +
+    +               Reel
+    +
+    +
+    +                 0
+    +
+    +                 0
+    +
+    +                 0
+    +
+    +                 0
+    +
+    +                 0
+    +
+    +                 0
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for locator('[data-sc-name="Metricas"]')
+        13 × locator resolved to <div class="sc-host" data-dc-tpl="0" data-sc-name="Metricas">…</div>
+           - unexpected value "
+
+
+
+
+
+             · Instagram
+            Tu marca · Métricas
+            chat_bubble¿Cuál fue mi mejor video?
+            En los últimos 30 días Instagram sumó 0 seguidores nuevos, se fueron 0 y el neto fue 0. Tus publicaciones juntaron 0 guardados y 0 compartidos.
+
+
+            Lectura simulada
+
+
+
+                  Instagram
+
+
+
+
+                  Conectar TikTok
+
+
+
+
+                  Conectar YouTube
+
+
+
+
+                  Conectar Facebook
+
+
+
+
+
+
+
+
+
+
+
+
+              Seguidores
+              —
+              Sin dato todavía
+
+
+
+              Ganados
+              —
+              Sin dato todavía
+
+
+
+              Guardados
+              —
+              Sin dato todavía
+
+
+
+              Compartidos
+              —
+              Sin dato todavía
+
+
+
+              Vistas
+              —
+              Sin dato todavía
+
+
+
+              Alcance
+              —
+              Sin dato todavía
+
+
+
+
+
+
+            Seguidores nuevos por día en Instagram
+            Personas que empezaron a seguirte cada día · últimos 30 días
+
+
+
+
+                10
+
+                5
+
+                0
+
+
+
+
+
+
+
+
+
+
+              Promedio 0 al día
+
+
+
+
+
+
+
+
+
+                27 de oct
+
+                1 de nov
+
+                6 de nov
+
+                11 de nov
+
+                16 de nov
+
+                21 de nov
+
+                25 de nov
+
+
+
+
+
+
+
+
+
+                Top 5 por guardados
+                Lo que la gente guarda para volver a verlo
+
+
+
+                  1
+
+                  Publicación sintética · reel
+                  0
+
+
+
+
+
+
+                Top 5 por compartidos
+                Lo que más se envía y se reposta
+
+
+
+                  1
+
+                  Publicación sintética · reel
+                  0
+
+
+
+
+
+
+
+
+
+
+
+            Ranking de publicaciones
+            Toca una columna para ordenar ·  top 3
+
+
+
+
+                Publicación
+                Tipo
+                Fecha
+
+                  Vistas
+
+                  Alcance
+
+                  Me gusta
+
+                  Guardados ↓
+
+                  Compartidos
+
+                  Seguidores
+
+
+
+
+
+
+
+                    Publicación sintética
+
+                  Reel
+
+
+                    0
+
+                    0
+
+                    0
+
+                    0
+
+                    0
+
+                    0
+
+
+
+
+
+
+
+      "
+
+
+      42 |  const view=await metrics(page,{data:{al:null,seguidores:null,totales:{seguidores_ganados:null,seguidores_perdidos:null,guardados:null,compartidos:null,vistas:null,alcance:null},serie:[{seguidores_ganados:null}],publicaciones:[{titulo:'Publicación sintética',formato:'reel',metricas:{vistas:null,guardados:null,compartidos:null}}]}});
+      43 |  for(const label of ['Seguidores','Ganados','Guardados','Compartidos','Vistas','Alcance'])await expect(card(view,label).first()).toContainText('—');
+    > 44 |  await expect(view).toContainText('9 de nov');await expect(view).toContainText('8 de dic');
+         |                     ^
+      45 |  await expect(view).not.toContainText(/sumó\s+0|neto fue\s+0|Promedio 0/);
+      46 |  await expect(view.locator('[title="0 seguidores"]')).toHaveCount(0);
+      47 |  expect(qa.pageErrors).toEqual([]);
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-correcciones-134-20261207\tests\e2e\metricas-134.spec.js:44:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\metricas-134-T8-all-null-f-6574c-oday-without-invented-zeros\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\metricas-134-T8-all-null-f-6574c-oday-without-invented-zeros\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\metricas-134-T8-all-null-f-6574c-oday-without-invented-zeros\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\metricas-134-T8-all-null-f-6574c-oday-without-invented-zeros\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) metricas-134.spec.js:56:1 › T8-sparse-series-respects-dates-across-new-year ───────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-sc-name="Metricas"]')
+    Timeout: 10000ms
+    - Expected substring  -   1
+    + Received string     + 160
+
+    - 5 de dic
+    +
+    +
+    +
+    +
+    +
+    +
+    +          · Instagram
+    +         Tu marca · Métricas
+    +         chat_bubble¿Cuál fue mi mejor video?
+    +         En los últimos 30 días Instagram sumó 0 seguidores nuevos, se fueron 0 y el neto fue 0. Tus publicaciones juntaron 0 guardados y 0 compartidos.
+    +
+    +
+    +         Lectura simulada
+    +
+    +
+    +
+    +               Instagram
+    +
+    +
+    +
+    +
+    +               Conectar TikTok
+    +
+    +
+    +
+    +
+    +               Conectar YouTube
+    +
+    +
+    +
+    +
+    +               Conectar Facebook
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +           Seguidores
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Ganados
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Guardados
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Compartidos
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Vistas
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +           Alcance
+    +           —
+    +           Sin dato todavía
+    +
+    +
+    +
+    +
+    +
+    +
+    +         Seguidores nuevos por día en Instagram
+    +         Personas que empezaron a seguirte cada día · últimos 30 días
+    +
+    +
+    +
+    +
+    +             1.000
+    +
+    +             500
+    +
+    +             0
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +           Promedio 334 al día
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +             27 de oct
+    +
+    +             1 de nov
+    +
+    +             6 de nov
+    +
+    +             11 de nov
+    +
+    +             16 de nov
+    +
+    +             21 de nov
+    +
+    +             25 de nov
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +             Top 5 por guardados
+    +             Lo que la gente guarda para volver a verlo
+    +
+    +
+    +
+    +
+    +
+    +
+    +             Top 5 por compartidos
+    +             Lo que más se envía y se reposta
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for locator('[data-sc-name="Metricas"]')
+        13 × locator resolved to <div class="sc-host" data-dc-tpl="0" data-sc-name="Metricas">…</div>
+           - unexpected value "
+
+
+
+
+
+             · Instagram
+            Tu marca · Métricas
+            chat_bubble¿Cuál fue mi mejor video?
+            En los últimos 30 días Instagram sumó 0 seguidores nuevos, se fueron 0 y el neto fue 0. Tus publicaciones juntaron 0 guardados y 0 compartidos.
+
+
+            Lectura simulada
+
+
+
+                  Instagram
+
+
+
+
+                  Conectar TikTok
+
+
+
+
+                  Conectar YouTube
+
+
+
+
+                  Conectar Facebook
+
+
+
+
+
+
+
+
+
+
+
+
+              Seguidores
+              —
+              Sin dato todavía
+
+
+
+              Ganados
+              —
+              Sin dato todavía
+
+
+
+              Guardados
+              —
+              Sin dato todavía
+
+
+
+              Compartidos
+              —
+              Sin dato todavía
+
+
+
+              Vistas
+              —
+              Sin dato todavía
+
+
+
+              Alcance
+              —
+              Sin dato todavía
+
+
+
+
+
+
+            Seguidores nuevos por día en Instagram
+            Personas que empezaron a seguirte cada día · últimos 30 días
+
+
+
+
+                1.000
+
+                500
+
+                0
+
+
+
+
+
+
+
+
+
+
+              Promedio 334 al día
+
+
+
+
+
+
+
+
+
+
+
+
+
+                27 de oct
+
+                1 de nov
+
+                6 de nov
+
+                11 de nov
+
+                16 de nov
+
+                21 de nov
+
+                25 de nov
+
+
+
+
+
+
+
+
+
+                Top 5 por guardados
+                Lo que la gente guarda para volver a verlo
+
+
+
+
+
+
+                Top 5 por compartidos
+                Lo que más se envía y se reposta
+
+
+
+
+
+
+
+
+
+      "
+
+
+      56 | test('T8-sparse-series-respects-dates-across-new-year',async({page,qa})=>{
+      57 |  const view=await metrics(page,{data:{al:Date.parse('2026-01-03T17:00:00Z'),serie:[{fecha:'2026-01-03',seguidores_ganados:0},{fecha:'2025-12-05',seguidores_ganados:4},{fecha:'2025-12-04',seguidores_ganados:999}]}});
+    > 58 |  await expect(view).toContainText('5 de dic');await expect(view).toContainText('3 de ene');
+         |                     ^
+      59 |  await expect(view.locator('[title="Sin dato"]')).toHaveCount(28);
+      60 |  await expect(view.locator('[title="4 seguidores"]')).toHaveCount(1);
+      61 |  await expect(view.locator('[title="0 seguidores"]')).toHaveCount(1);
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-correcciones-134-20261207\tests\e2e\metricas-134.spec.js:58:21
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\metricas-134-T8-sparse-series-respects-dates-across-new-year\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\metricas-134-T8-sparse-series-respects-dates-across-new-year\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\metricas-134-T8-sparse-series-respects-dates-across-new-year\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\metricas-134-T8-sparse-series-respects-dates-across-new-year\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    metricas-134.spec.js:21:1 › T8-followers-only-uses-reading-dates-and-explains-unknowns ─────────
+    metricas-134.spec.js:32:1 › T8-youtube-complete-keeps-measured-zero-and-period ─────────────────
+    metricas-134.spec.js:41:1 › T8-all-null-falls-back-to-today-without-invented-zeros ─────────────
+    metricas-134.spec.js:56:1 › T8-sparse-series-respects-dates-across-new-year ────────────────────
+  1 passed (1.3m)

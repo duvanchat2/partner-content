@@ -8,6 +8,69 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.22 · 09-12-2026
+- **Métricas con tus fechas reales:** la gráfica y las tarjetas muestran tus últimos 30 días, y donde aún no hay un dato ves «—» o «Aún no tengo…», nunca un 0 que no es real.
+- **Icono de KENNY&CO en la app instalada:** la «K» con el triángulo, que se reconoce incluso en tamaño pequeño (si tu cuenta de Claude permite el icono propio).
+- **Estudio de video más accesible:** los avisos de subida y de error se leen bien con lector de pantalla.
+
+## 0.3.21 · 09-12-2026
+- **Instalar y actualizar no se traban por el icono:** si tu cuenta de Claude no permite el icono propio de la app, la plataforma se publica igual, sin él.
+
+## 0.3.20 · 07-12-2026
+- **Primer día más claro:** al instalar, tu plataforma te dice «Tu oficina se está preparando» en vez de mostrar un aviso de error, te muestra tus primeros pasos (conectar tus redes, pedir tus primeras ideas, aprobar tu primera pieza) y la guía ya no se tapa con el chat.
+- **La ronda, explicada y a tu medida:** al instalar te explicamos qué es la ronda (la revisión automática de tu oficina) y eliges cada cuánto corre: cada 30 minutos es lo recomendado; más seguido responde más rápido pero gasta más de tu uso de Claude. Puedes cambiarlo cuando quieras con `/creator-os:frecuencia`.
+- **Sabes si tu oficina está trabajando:** arriba en tu plataforma ves si está Activa, si falta una ronda o si está Inactiva, cuándo fue la última ronda y cuántas lleva.
+- **Nada de ejemplos en tu plataforma:** ya no ves videos ni láminas de la demo; ves tus propios clips o tu guion.
+- **Mensajes fáciles de leer:** tu Director escribe corto, con espacios y viñetas.
+- **Sin inventos sobre tus redes:** si una red no está conectada, tu Director te lo dice y te explica cómo conectarla, en vez de decir que la revisó.
+- **Instalación sin pasos técnicos:** ya no tienes que tocar archivos de configuración; te pedimos solo lo que te toca hacer a ti.
+
+## 0.3.19 · 07-12-2026
+- **Estudio de video por video:** cada video que subes tiene su propio bloque con su estado, sus pasos y su vista previa; ya no ves pasos viejos como si fueran de ahora.
+
+## 0.3.18 · 07-12-2026
+- **Tu oficina lee tus redes con el navegador de la app de Claude:** ya no hace falta la extensión de Chrome si no la tienes; tú inicias sesión en tus redes y la oficina solo lee.
+- **El instalador pone lo que falta:** si a tu computador le falta Git, Python o ffmpeg, el instalador los instala; y si eliges AssemblyAI, te explica cómo crear tu clave y te abre una ventana para pegarla (nunca en el chat).
+
+## 0.3.17 · 07-12-2026
+- **Estudio de video real:** subes tu video (hasta 20 MB), llega solo al Editor y ahí ves sus pasos, la vista previa y puedes aprobar o pedir cambios.
+- **Métricas y Ganadores honestos:** dicen de dónde salen los datos y de hace cuánto son; si no hay datos, lo explican.
+- **Aviso de oficina sin señal:** si tu oficina lleva más de 3 horas sin dar señal, Inicio te avisa y te dice qué revisar.
+- **Sin videos repetidos:** el motor puede reconocer un video que ya procesó.
+
+## 0.3.16 · 05-12-2026
+- **Windows más estable:** la ronda encuentra el motor de video aunque la ruta tenga espacios o barras distintas.
+- **Lo ya programado no se repite:** la ronda no vuelve a trabajar en lo que ya está en tu calendario.
+
+## 0.3.15 · 05-12-2026
+- **Un guion aprobado sin video va a «Por hacer»,** esperando que lo grabes, en vez de ir al calendario.
+- **Clips con nombre fijo,** fáciles de encontrar en tu carpeta.
+
+## 0.3.14 · 05-12-2026
+- **Cortes más limpios:** el editor no vuelve a la muletilla que ya quitó.
+- **Aviso de video en baja resolución,** para que sepas que se verá menos nítido.
+
+## 0.3.13 · 05-12-2026
+- **Lo que apruebas siempre se programa,** y los clips salen sin muletillas.
+
+## 0.3.12 · 05-12-2026
+- **La oficina no se queda esperando permisos** y hace tu respaldo diario sin excusas.
+
+## 0.3.11 · 05-12-2026
+- **La ronda retoma lo que quedó a medias** y no te pide permisos de más.
+
+## 0.3.10 · 04-12-2026
+- **Arreglos de la prueba 9:** piezas con su número, puedes pedirle algo a un agente por su nombre, y mejoras en Calidad, el PM y el Gerente de redes.
+
+## 0.3.9 · 04-12-2026
+- **Ronda más rápida cuando no hay trabajo** y piezas que no repiten su título.
+
+## 0.3.8 · 04-12-2026
+- **Cada agente cuenta lo que hizo él,** y las ideas llegan sin «IDEA 1» al inicio.
+
+## 0.3.7 · 04-12-2026
+- **Tus redes al conectarlas:** la oficina lee tus números apenas conectas una red y te pregunta si es tu cuenta; TikTok y YouTube ya muestran tus seguidores.
+
 ## 0.3.6 · 04-12-2026
 - **Publicar por el navegador (con tu permiso):** mientras llega la conexión oficial, tu oficina publica lo que apruebes a la hora del Calendario, usando tu sesión abierta. Máximo 2 por red al día. Si no puede subir el archivo, la deja lista y solo tocas Publicar.
 

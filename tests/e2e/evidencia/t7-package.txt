@@ -1,0 +1,15 @@
+
+Running 6 tests using 1 worker
+
+(node:3688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 estudio-134.spec.js:18:1 › T7-idle-editor-hides-46h-old-unlinked-steps (1.2s)
+  ok 2 estudio-134.spec.js:24:1 › T7-current-editor-keeps-each-orders-steps-separate (871ms)
+  ok 3 estudio-134.spec.js:33:85 › T7-working-editor-stale-timestamp-is-idle (741ms)
+  ok 4 estudio-134.spec.js:33:85 › T7-working-editor-missing-timestamp-is-idle (781ms)
+  ok 5 estudio-134.spec.js:41:1 › T7-errors-completed-without-preview-and-piece-linking (3.0s)
+  ok 6 estudio-134.spec.js:51:1 › T7-upload-controls-status-and-alert-have-accessible-names (1.3s)
+
+  6 passed (13.9s)
