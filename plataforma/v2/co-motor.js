@@ -395,9 +395,8 @@
     var age = now - at;
     if (age <= 3 * 3600000) return 'Tu oficina está encendida';
     var time = Math.floor(age / 3600000) + ' h';
-    var reason = r.motivo === 'limite_uso'
-      ? 'La oficina informó que llegó al límite de uso de Claude. Vuelve sola cuando se renueve; deja la app de Claude abierta en tu computador.'
-      : 'Revisa que la app de Claude esté abierta en tu computador; si usaste mucho Claude hoy, puede que llegaste al límite de uso y vuelve sola cuando se renueve.';
+    // T11: no hay campo «motivo»: ninguna ronda puede escribirlo (una ronda sin uso no corre). El aviso general cubre el límite de uso.
+    var reason = 'Revisa que la app de Claude esté abierta en tu computador; si usaste mucho Claude hoy, puede que llegaste al límite de uso y vuelve sola cuando se renueve.';
     return 'Tu oficina no da señal desde hace ' + time + '. ' + reason;
   };
   M.estadoMetricas = function (red) {
