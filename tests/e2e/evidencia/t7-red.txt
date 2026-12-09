@@ -1,0 +1,429 @@
+
+Running 7 tests using 1 worker
+
+(node:36772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 estudio-134.spec.js:18:1 › T7-idle-editor-hides-46h-old-unlinked-steps (1.3s)
+  ok 2 estudio-134.spec.js:24:1 › T7-current-editor-keeps-each-orders-steps-separate (952ms)
+  ok 3 estudio-134.spec.js:33:85 › T7-working-editor-stale-timestamp-is-idle (793ms)
+  ok 4 estudio-134.spec.js:33:85 › T7-working-editor-missing-timestamp-is-idle (783ms)
+  ok 5 estudio-134.spec.js:41:1 › T7-errors-completed-without-preview-and-piece-linking (3.5s)
+  x  6 estudio-134.spec.js:51:1 › T7-upload-controls-status-and-alert-have-accessible-names (11.4s)
+(node:33972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33972) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  7 estudio-final.spec.js:33:1 › T2-late-preview-progress-approve-and-changes (13.2s)
+
+
+  1) estudio-134.spec.js:51:1 › T7-upload-controls-status-and-alert-have-accessible-names ──────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-sc-name="Estudio de video"]').getByRole('status', { name: 'Estado de subida', exact: true })
+    Expected substring: "Subiendo"
+    Timeout: 10000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for locator('[data-sc-name="Estudio de video"]').getByRole('status', { name: 'Estado de subida', exact: true })
+
+
+      56 |  await (await chooserEvent).setFiles({name:'clip.mp4',mimeType:'video/mp4',buffer:Buffer.from('synthetic')});
+      57 |  await expect(view.getByRole('button',{name:'Subiendo…',exact:true})).toBeDisabled();
+    > 58 |  await expect(view.getByRole('status',{name:'Estado de subida',exact:true})).toContainText('Subiendo');
+         |                                                                              ^
+      59 |  await page.evaluate(()=>window.__finishUpload());
+      60 |  await expect(view.getByRole('status',{name:'Estado de subida',exact:true})).toContainText('Pedido enviado');
+      61 |  await expect(choose).toBeEnabled();
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-correcciones-134-20261207\tests\e2e\estudio-134.spec.js:58:78
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\estudio-134-T7-upload-cont-f55d2-alert-have-accessible-names\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\estudio-134-T7-upload-cont-f55d2-alert-have-accessible-names\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\estudio-134-T7-upload-cont-f55d2-alert-have-accessible-names\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\estudio-134-T7-upload-cont-f55d2-alert-have-accessible-names\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) estudio-final.spec.js:33:1 › T2-late-preview-progress-approve-and-changes ─────────────────────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('body')
+    Timeout: 10000ms
+    - Expected substring  -   1
+    + Received string     + 164
+
+    - Subtítulos reales
+    +
+    +
+    +
+    +   Saltar al contenido
+    +
+    +
+    +
+    +
+    +
+    +         K&Co
+    +
+    +
+    +
+    +           apartment
+    +           Edificio
+    +
+    +
+    +
+    +
+    +           inbox
+    +           Bandeja
+    +
+    +             1
+    +
+    +
+    +
+    +
+    +           checklist
+    +           Por hacer
+    +
+    +
+    +
+    +
+    +           calendar_month
+    +           Calendario
+    +
+    +
+    +
+    +
+    +           monitoring
+    +           Métricas
+    +
+    +
+    +
+    +
+    +
+    +         more_horiz
+    +         Más
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +         Estudio de video
+    +
+    +
+    +             M
+    +             Marca de prueba
+    +
+    +
+    +
+    +               pending_actions
+    +               1
+    +               Por aprobarAprobar
+    +
+    +
+    +
+    +               videocam
+    +               0
+    +               Por grabarGrabar
+    +
+    +
+    +
+    +               autorenew
+    +               0
+    +               En procesoProceso
+    +
+    +
+    +
+    +               calendar_month
+    +               1
+    +               En marchaEn marcha
+    +
+    +
+    +
+    +
+    +
+    +             notifications
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +       Todavía no llega una señal de tu oficina. Revisa que la app de Claude esté abierta en tu computador.
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +           Estudio de videoSube un video de hasta 20 MB. El Editor preparará una vista previa para que la revises.Elegir videoEditorEl Editor aún no ha trabajado para ti.Aquí aparecerán tus videos y sus vistas previas. Los guiones sin video siguen en Por hacer.
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +                 movieEdita mi video
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +           attach_file
+    +
+    +
+    +           mic
+    +
+    +             Enviarsend
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+    +
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for locator('body')
+        13 × locator resolved to <body>…</body>
+           - unexpected value "
+
+
+      Saltar al contenido
+
+
+
+
+
+            K&Co
+
+
+
+              apartment
+              Edificio
+
+
+
+
+              inbox
+              Bandeja
+
+                1
+
+
+
+
+              checklist
+              Por hacer
+
+
+
+
+              calendar_month
+              Calendario
+
+
+
+
+              monitoring
+              Métricas
+
+
+
+
+
+            more_horiz
+            Más
+
+
+
+
+
+
+
+            Estudio de video
+
+
+                M
+                Marca de prueba
+
+
+
+                  pending_actions
+                  1
+                  Por aprobarAprobar
+
+
+
+                  videocam
+                  0
+                  Por grabarGrabar
+
+
+
+                  autorenew
+                  0
+                  En procesoProceso
+
+
+
+                  calendar_month
+                  1
+                  En marchaEn marcha
+
+
+
+
+
+                notifications
+
+
+
+
+
+
+
+
+
+
+          Todavía no llega una señal de tu oficina. Revisa que la app de Claude esté abierta en tu computador.
+
+
+
+
+
+
+
+
+
+
+
+
+              Estudio de videoSube un video de hasta 20 MB. El Editor preparará una vista previa para que la revises.Elegir videoEditorEl Editor aún no ha trabajado para ti.Aquí aparecerán tus videos y sus vistas previas. Los guiones sin video siguen en Por hacer.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    movieEdita mi video
+
+
+
+
+
+
+
+              attach_file
+
+
+              mic
+
+                Enviarsend
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    "
+
+
+      36 |  await expect(page.locator('[data-sc-name="Estudio de video"]')).not.toContainText('Solo guion');
+      37 |  await qa.put(CP+'/vivo/estado',{items:{editor:{estado:'trabajando',hecho:2,total:4,pasos:[{t:'Subtítulos reales'}]}}});
+    > 38 |  await expect(page.locator('body')).toContainText('Subtítulos reales');await expect(page.locator('body')).toContainText('2 de 4');
+         |                                     ^
+      39 |  const piece={titulo:'Vista propia',formato:'reel',preview:'/_blob/preview-test',aprobacion:'pendiente',origen:'oficina',version:1};
+      40 |  await qa.put(CP+'/piezas/video',piece);
+      41 |  const card=page.getByRole('article').filter({hasText:'Vista propia'});
+        at C:\Users\duvan\AppData\Local\Temp\partner-content-correcciones-134-20261207\tests\e2e\estudio-final.spec.js:38:37
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\estudio-final-T2-late-preview-progress-approve-and-changes\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\estudio-final-T2-late-preview-progress-approve-and-changes\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\estudio-final-T2-late-preview-progress-approve-and-changes\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\estudio-final-T2-late-preview-progress-approve-and-changes\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    estudio-134.spec.js:51:1 › T7-upload-controls-status-and-alert-have-accessible-names ───────────
+    estudio-final.spec.js:33:1 › T2-late-preview-progress-approve-and-changes ──────────────────────
+  5 passed (43.1s)

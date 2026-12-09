@@ -1,0 +1,14 @@
+
+Running 5 tests using 1 worker
+
+(node:2728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 metricas-134.spec.js:21:1 › T8-followers-only-uses-reading-dates-and-explains-unknowns (3.0s)
+  ok 2 metricas-134.spec.js:32:1 › T8-youtube-complete-keeps-measured-zero-and-period (2.2s)
+  ok 3 metricas-134.spec.js:41:1 › T8-all-null-falls-back-to-today-without-invented-zeros (1.9s)
+  ok 4 metricas-134.spec.js:49:1 › T8-demo-keeps-original-dates-and-values (2.6s)
+  ok 5 metricas-134.spec.js:56:1 › T8-sparse-series-respects-dates-across-new-year (2.4s)
+
+  5 passed (16.9s)

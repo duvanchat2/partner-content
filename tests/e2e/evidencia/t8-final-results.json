@@ -1,0 +1,112 @@
+{
+  "stats": {
+    "startTime": "2026-12-09T12:48:16.697Z",
+    "duration": 16901.291,
+    "expected": 5,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "T8-followers-only-uses-reading-dates-and-explains-unknowns",
+      "file": "metricas-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2999,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T8-youtube-complete-keeps-measured-zero-and-period",
+      "file": "metricas-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2232,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T8-all-null-falls-back-to-today-without-invented-zeros",
+      "file": "metricas-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 1882,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T8-demo-keeps-original-dates-and-values",
+      "file": "metricas-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2617,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T8-sparse-series-respects-dates-across-new-year",
+      "file": "metricas-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 2441,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

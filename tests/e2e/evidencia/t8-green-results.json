@@ -1,0 +1,238 @@
+{
+  "stats": {
+    "startTime": "2026-12-09T12:43:17.176Z",
+    "duration": 194920.675,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 3,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "T8-followers-only-uses-reading-dates-and-explains-unknowns",
+      "file": "metricas-134.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 13346,
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-sc-name=\"Metricas\"]').getByText('Seguidores', { exact: true }).locator('..')\nExpected substring: \u001b[32m\"4.321\"\u001b[39m\nReceived string:    \u001b[31m\"Seguidores\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-sc-name=\"Metricas\"]').getByText('Seguidores', { exact: true }).locator('..')\u001b[22m\n\u001b[2m    13 × locator resolved to <span data-dc-tpl=\"44\">…</span>\u001b[22m\n\u001b[2m       - unexpected value \"Seguidores\"\u001b[22m\n\n\n  21 | test('T8-followers-only-uses-reading-dates-and-explains-unknowns',async({page,qa})=>{\n  22 |  const view=await metrics(page,{data:{al:Date.parse('2026-12-07T17:00:00Z'),fuente:'navegador',seguidores:4321,totales:{publicaciones:12}}});\n> 23 |  await expect(card(view,'Seguidores')).toContainText('4.321');\n     |                                        ^\n  24 |  await expect(card(view,'Ganados')).toContainText('—');\n  25 |  await expect(view).toContainText('Aún no tengo todos los números de seguidores');\n  26 |  await expect(view).toContainText('Aún no tengo todos los números de guardados y compartidos');\n    at C:\\Users\\duvan\\AppData\\Local\\Temp\\partner-content-correcciones-134-20261207\\tests\\e2e\\metricas-134.spec.js:23:40"
+          ],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T8-youtube-complete-keeps-measured-zero-and-period",
+      "file": "metricas-134.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 15379,
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-sc-name=\"Metricas\"]').getByText('Guardados', { exact: true }).locator('..').locator('span').nth(1)\nExpected: \u001b[32m\"0\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-sc-name=\"Metricas\"]').getByText('Guardados', { exact: true }).locator('..').locator('span').nth(1)\u001b[22m\n\n\n  34 |  await expect(view).toContainText(/YouTube sumó\\s+80\\s+seguidores nuevos, se fueron\\s+10\\s+y el neto fue\\s+70/);\n  35 |  await expect(view).toContainText(/juntaron\\s+0\\s+me gusta y\\s+12\\s+compartidos/);\n> 36 |  await expect(card(view,'Guardados').locator('span').nth(1)).toHaveText('0');\n     |                                                              ^\n  37 |  await expect(card(view,'Vistas')).toContainText('6 de nov – 5 de dic');\n  38 |  await expect(view).toContainText('Promedio 0 al día');\n  39 |  expect(qa.pageErrors).toEqual([]);\n    at C:\\Users\\duvan\\AppData\\Local\\Temp\\partner-content-correcciones-134-20261207\\tests\\e2e\\metricas-134.spec.js:36:62"
+          ],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T8-all-null-falls-back-to-today-without-invented-zeros",
+      "file": "metricas-134.spec.js",
+      "status": "unexpected",
+      "results": [
+        {
+          "status": "failed",
+          "durationMs": 16422,
+          "errors": [
+            "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-sc-name=\"Metricas\"]').getByText('Seguidores', { exact: true }).locator('..').first()\nExpected substring: \u001b[32m\"—\"\u001b[39m\nReceived string:    \u001b[31m\"Seguidores\"\u001b[39m\nTimeout: 10000ms\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-sc-name=\"Metricas\"]').getByText('Seguidores', { exact: true }).locator('..').first()\u001b[22m\n\u001b[2m    12 × locator resolved to <span data-dc-tpl=\"44\">…</span>\u001b[22m\n\u001b[2m       - unexpected value \"Seguidores\"\u001b[22m\n\n\n  41 | test('T8-all-null-falls-back-to-today-without-invented-zeros',async({page,qa})=>{\n  42 |  const view=await metrics(page,{data:{al:null,seguidores:null,totales:{seguidores_ganados:null,seguidores_perdidos:null,guardados:null,compartidos:null,vistas:null,alcance:null},serie:[{seguidores_ganados:null}],publicaciones:[{titulo:'Publicación sintética',formato:'reel',metricas:{vistas:null,guardados:null,compartidos:null}}]}});\n> 43 |  for(const label of ['Seguidores','Ganados','Guardados','Compartidos','Vistas','Alcance'])await expect(card(view,label).first()).toContainText('—');\n     |                                                                                                                                  ^\n  44 |  await expect(view).toContainText('9 de nov');await expect(view).toContainText('8 de dic');\n  45 |  await expect(view).not.toContainText(/sumó\\s+0|neto fue\\s+0|Promedio 0/);\n  46 |  await expect(view.locator('[title=\"0 seguidores\"]')).toHaveCount(0);\n    at C:\\Users\\duvan\\AppData\\Local\\Temp\\partner-content-correcciones-134-20261207\\tests\\e2e\\metricas-134.spec.js:43:130"
+          ],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T8-demo-keeps-original-dates-and-values",
+      "file": "metricas-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 4524,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T8-sparse-series-respects-dates-across-new-year",
+      "file": "metricas-134.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 3971,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-youtube-complete",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 23557,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-instagram-followers-only",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 15416,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-null-api-values",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 20136,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-older-than-24h",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 19077,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-no-reading",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 20327,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "T3-reading-arrives-while-screen-open",
+      "file": "metricas-final.spec.js",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "durationMs": 15576,
+          "errors": [],
+          "observations": [
+            {
+              "consoleErrors": [],
+              "pageErrors": [],
+              "external": [],
+              "failedRequests": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
