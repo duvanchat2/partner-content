@@ -2,7 +2,6 @@ const { test, expect, CP, client } = require('./fixtures');
 for (const [name,age,motivo,expected] of [
  ['online',3600000,null,'Tu oficina está encendida'],
  ['offline',4*3600000,null,'puede que llegaste al límite de uso'],
- ['usage-limit',4*3600000,'limite_uso','La oficina informó que llegó al límite de uso'],
  ['unknown-reason',4*3600000,'<script>untrusted</script>','puede que llegaste al límite de uso'],
 ]) test('T4-'+name,async({page,qa})=>{
  await qa.boot({docs:{[CP]:client(),[CP+'/vivo/resumen']:{at:Date.now()-age,...(motivo?{motivo}:{})}}});

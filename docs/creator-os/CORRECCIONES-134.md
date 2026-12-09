@@ -32,6 +32,36 @@ El arnés aislado de las pruebas nuevas necesitó dos ajustes: estado de red `ok
 
 Resultados: cuatro fallos reproducidos en el código anterior y demo aprobada (`t8-baseline-valid`). Con la corrección: **5/5 casos nuevos aprobados** (`t8-final`). Las seis pruebas existentes de métricas, incluidos snapshots tardíos, pasaron en `t8-green`; esa corrida conserva tres fallos del selector del arnés nuevo, ya corregido en `t8-final`. La suite completa se volverá a ejecutar al terminar T11.
 
+## T9 · Velocidad del Inicio con y sin precompilado (Claude, 09-12-2026)
+
+Codex se detuvo por el límite de su sesión tras T8; T9–T11 los terminó Claude en esta rama.
+
+Medición nueva `tests/e2e/velocidad-t9.spec.js` (solo corre con `CO_T9=1`; no toca `velocidad-*.json`): 5 cargas en frío con y 5 sin `inicio.precompiled.js`, alternando, CPU ×4, latencia 150 ms, 1,6 MB/s, caché desactivada, CDN simulado con demora, Chromium SwiftShader. Evidencia: `evidencia/t9-velocidad.json`.
+
+| Mediana | Con precompilado | Sin precompilado |
+|---|---:|---:|
+| Primer texto | 2326 ms | 2387 ms |
+| Clic respondido | 2438 ms | 2527 ms |
+| 3D disponible | 20051 ms | 27761 ms |
+
+- **Babel no se ejecuta en ningún caso** (0 llamadas): los scripts `text/x-dc` no traen JSX, así que la premisa de T1 («el JSX se compila con Babel») no aplicaba. El precompilado solo evita armar la plantilla del Inicio en el navegador.
+- **Primer texto y clic:** la diferencia es de ~3 %, menor que la variación entre corridas (texto: 2033–2718 ms con; 1943–3021 ms sin). **No hay una mejora demostrable.**
+- **3D:** la mediana fue menor con precompilado, pero varía de 15 a 31 s en ambos casos y el precompilado no toca la carga del 3D: no se afirma.
+- Ambos cumplen «clic en menos de 3 s» en el arnés.
+- **Decisión:** se conserva el precompilado (no empeora nada y `inicio-final.spec.js` exige que esté al día), pero **no se promete velocidad** en `CHANGELOG.md` ni en textos al cliente. Lo que sí movería la experiencia es el 3D (15–31 s con CPU ×4): cargarlo más liviano o más tarde.
+
+## T10 · CHANGELOG
+
+`CHANGELOG.md` tenía hasta 0.3.6. Se agregaron 0.3.7 a 0.3.21 en lenguaje simple, reconstruidas desde los commits de `creator-os` y los PR #116–#124 de este repo. La 0.3.17 ya no dice «Inicio más rápido» (ver T9).
+
+## T11 · `resumen.motivo`: retirado
+
+Nadie escribía `vivo/resumen.motivo`, y no hay forma fiable de hacerlo: una ronda que se quedó sin uso de Claude no corre para avisarlo, y la siguiente no sabe por qué hubo un hueco. Se retira la lectura de `motivo` en `co-motor.js` y el caso `usage-limit` de `oficina-final.spec.js`; queda solo el aviso general, que ya menciona el límite de uso como causa posible. `CONTRATO-DATOS.md` no lo documentaba, así que no cambia. El caso `unknown-reason` se conserva: un `motivo` cualquiera sigue sin mostrarse.
+
+## T12–T15
+
+Hechos por Claude en la pila (#136–#138), porque prueban código que solo existe ahí. Ver el comentario de #138.
+
 ## Validaciones externas pendientes
 
 - Claude real, subida real y ronda con navegador integrado o extensión.
