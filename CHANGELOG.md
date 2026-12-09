@@ -8,6 +8,11 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.25 · Tu plataforma como aplicación
+
+- `/creator-os:instalar` (paso 10b): pregunta si el cliente quiere la plataforma como aplicación. Con sí, crea un acceso con el icono de KENNY&CO que la abre en su propia ventana (modo aplicación de Chrome, Brave o Edge): `instalador/crear-app.ps1` (Windows: Escritorio y menú Inicio) e `instalador/crear-app-mac.sh` (Mac: Aplicaciones). Si sale «Página no encontrada», el cliente entra con la cuenta de Claude de su oficina.
+- Icono en `instalador/icono/` (.ico y .png).
+
 ## 0.3.24 · La ronda explica qué espera y qué no
 
 - `/creator-os:instalar` (paso 10 y resumen final): aclara que las ideas y los guiones se hacen al momento en la plataforma; solo videos, publicaciones y métricas esperan la ronda, y `/creator-os:ronda` evita esperar. Lo mismo en `/creator-os:frecuencia`.
