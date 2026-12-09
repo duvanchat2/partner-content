@@ -1,6 +1,8 @@
 const { test, expect, CP, client } = require('./fixtures');
 for (const [name,age,motivo,expected] of [
- ['online',3600000,null,'Tu oficina está encendida'],
+ // 0.3.20: «encendida» solo dentro del intervalo de la ronda (30 min por defecto) más un margen; a 1 h ya es «Falta una ronda».
+ ['online',10*60000,null,'Tu oficina está encendida'],
+ ['missed-round',3600000,null,'Falta una ronda'],
  ['offline',4*3600000,null,'puede que llegaste al límite de uso'],
  ['unknown-reason',4*3600000,'<script>untrusted</script>','puede que llegaste al límite de uso'],
 ]) test('T4-'+name,async({page,qa})=>{

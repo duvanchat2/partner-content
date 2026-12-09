@@ -8,6 +8,11 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.22 · 09-12-2026
+- **Métricas con tus fechas reales:** la gráfica y las tarjetas muestran tus últimos 30 días, y donde aún no hay un dato ves «—» o «Aún no tengo…», nunca un 0 que no es real.
+- **Icono de KENNY&CO en la app instalada:** la «K» con el triángulo, que se reconoce incluso en tamaño pequeño (si tu cuenta de Claude permite el icono propio).
+- **Estudio de video más accesible:** los avisos de subida y de error se leen bien con lector de pantalla.
+
 ## 0.3.21 · 09-12-2026
 - **Instalar y actualizar no se traban por el icono:** si tu cuenta de Claude no permite el icono propio de la app, la plataforma se publica igual, sin él.
 
