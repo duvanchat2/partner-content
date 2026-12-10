@@ -533,6 +533,14 @@
   };
   // The existing assets.upload(File) API has no verified byte-progress callback.
   M.videoMaxBytes = 20 * 1024 * 1024; // Conservative UI limit already used by the original composer.
+  // Videos largos o pesados: no se suben (el almacén de claude.ai no los acepta). Se quedan en el PC y el Editor toma el más reciente de CONTENIDO/Crudos.
+  M.editarCrudo = async function () {
+    if (!window.__coReal || !M.ok) throw new Error('Tu plataforma todavía se está conectando. Inténtalo de nuevo.');
+    var id = nid(), texto = 'Edita mi video más reciente de la carpeta CONTENIDO/Crudos según el cerebro de marca. No se subió a la plataforma: está en el PC.';
+    try { await setDoc(cp() + '/pedidos/' + id, { agente: 'editor', texto: texto, pedido: texto, resumen: 'Editar mi último video de Crudos', estado: 'nuevo', destino: 'oficina', cadena: ['director'], origen_video: 'crudos', creado: new Date().toISOString() }); }
+    catch (_) { throw new Error('No pude enviar el pedido. Revisa la conexión e inténtalo otra vez.'); }
+    return { id: id };
+  };
   M.subirVideo = async function (file, onStored) {
     if (!window.__coReal || !M.ok) throw new Error('Tu plataforma todavía se está conectando. Inténtalo de nuevo.');
     if (!file || file.size > M.videoMaxBytes) throw new Error('Máximo 20 MB en el Estudio. Déjalo en tu carpeta CONTENIDO/Crudos y pídele al Director que lo edite.');

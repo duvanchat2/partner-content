@@ -490,8 +490,18 @@ class Component extends DCLogic {
     this.toast('upload', '#5EB8FF', 'Subiendo tu video…');
     if (this.railRef.current) this.railRef.current.scrollLeft = 0;
   }
+  async editarCrudo() {
+    if (this.crudoBusy) return; this.crudoBusy = true;
+    this.setState({ crudoState: 'Enviando el pedido al Editor…', crudoError: '' });
+    try { await window.__coMotor.editarCrudo(); if (!this.realGone) this.setState({ crudoState: 'Pedido enviado. El Editor toma tu video más reciente de CONTENIDO/Crudos en la próxima ronda (para no esperar, escribe /creator-os:ronda en Claude Code). Abajo verás cómo va.', grande: null }); }
+    catch (e) { if (!this.realGone) this.setState({ crudoState: '', crudoError: e.message }); }
+    finally { this.crudoBusy = false; }
+  }
   async uploadReal(file) {
     if (!file || this.uploading) return;
+    // Un video grande no se sube: se explica el camino de la carpeta, sin error seco
+    const max = (window.__coMotor && window.__coMotor.videoMaxBytes) || 20 * 1024 * 1024;
+    if (file.size > max) { const gb = file.size / 1073741824; this.setState({ grande: { peso: gb >= 1 ? gb.toFixed(1).replace('.', ',') + ' GB' : Math.round(file.size / 1048576) + ' MB', nombre: String(file.name || 'tu video').slice(0, 80) }, uploadError: '', uploadState: '' }); return; }
     this.uploading = true;
     this.setState({ uploadState: 'Subiendo el video…', uploadError: '', uploading: true });
     try {
@@ -543,10 +553,18 @@ class Component extends DCLogic {
     const vacio = !E.grupos.length && !E.sueltas.length;
     return h('section', { style: { padding: 24, color: '#fff', background: '#000', minHeight: '100%', boxSizing: 'border-box', fontFamily: F, display: 'flex', flexDirection: 'column', gap: 20 } },
       h('div', null, h('h2', { style: { ...U.h3, fontSize: 28 } }, 'Estudio de video'),
-        h('p', { style: { ...U.muted, marginTop: 6 } }, 'Sube un video de hasta 20 MB. El Editor preparará una vista previa para que la revises.')),
+        h('p', { style: { ...U.muted, marginTop: 6 } }, 'Videos largos, de cualquier peso o duración: déjalos en la carpeta CONTENIDO/Crudos de tu PC y toca «Editar mi último video de Crudos». Videos cortos (hasta 20 MB): también puedes subirlos aquí. El Editor te deja una vista previa para revisar.')),
       h('div', { style: U.card },
         h('input', { ref: this.realFileRef, type: 'file', accept: 'video/*', 'aria-label': 'Elegir video', disabled: !!s.uploading, style: { display: 'none' }, onChange: e => { const file = e.target.files[0]; e.target.value = ''; this.uploadReal(file); } }),
-        h('button', { type: 'button', style: U.btn(!!s.uploading), disabled: !!s.uploading, onClick: () => this.realFileRef.current && this.realFileRef.current.click() }, s.uploading ? 'Subiendo…' : 'Elegir video'),
+        h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 8 } },
+          h('button', { type: 'button', 'data-crudos': '1', style: U.btn(!!this.crudoBusy), disabled: !!this.crudoBusy, onClick: () => this.editarCrudo() }, 'Editar mi último video de Crudos'),
+          h('button', { type: 'button', style: U.btn2(!!s.uploading), disabled: !!s.uploading, onClick: () => this.realFileRef.current && this.realFileRef.current.click() }, s.uploading ? 'Subiendo…' : 'Subir video corto')),
+        s.grande ? h('div', { role: 'status', 'aria-label': 'Video grande', 'data-grande': '1', style: { display: 'flex', flexDirection: 'column', gap: 6, padding: 14, borderRadius: 14, background: 'rgba(94,184,255,.10)', boxShadow: 'inset 0 0 0 1px rgba(94,184,255,.3)', fontSize: 14, lineHeight: 1.5 } },
+          h('strong', null, '«' + s.grande.nombre + '» pesa ' + s.grande.peso + ': no cabe aquí (máximo 20 MB), pero tu Editor puede con él.'),
+          h('span', null, '1. Cópialo a la carpeta CONTENIDO/Crudos de tu marca, en tu PC.'),
+          h('span', null, '2. Cuando termine de copiarse, toca «Editar mi último video de Crudos».')) : null,
+        s.crudoState ? h('p', { role: 'status', 'aria-label': 'Pedido de Crudos', style: U.muted }, s.crudoState) : null,
+        s.crudoError ? h('p', { role: 'alert', style: { ...U.muted, color: '#FF8A90' } }, s.crudoError) : null,
         s.uploadState ? h('p', { role: 'status', 'aria-label': 'Estado de subida', style: U.muted }, s.uploadState) : null,
         s.uploading ? h('progress', { 'aria-label': 'Subida en curso', style: { width: '100%' } }) : null,
         s.uploadError ? h('p', { role: 'alert', 'aria-label': 'Error de subida', style: { ...U.muted, color: '#FF8A90' } }, s.uploadError) : null),

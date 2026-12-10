@@ -26,11 +26,14 @@ test('T2-upload-failure-does-not-create-pedido',async({page,qa})=>{
  await expect(page.getByRole('alert',{name:'Error de subida'})).toContainText('No se pudo subir');
  expect(await page.evaluate(cp=>Object.keys(window.__qa.data).filter(k=>k.startsWith(cp+'/pedidos/')).length,CP)).toBe(0);
 });
-test('T2-large-file-is-rejected-before-upload',async({page,qa})=>{
+test('T2-large-file-is-not-uploaded-and-explains-the-folder',async({page,qa})=>{
  await qa.boot();await qa.go('estudio');await assets(page,'ok');
  await page.getByLabel('Elegir video').evaluate(el=>{const f=new File(['x'],'big.mp4',{type:'video/mp4'});Object.defineProperty(f,'size',{value:21*1024*1024});const dt=new DataTransfer();dt.items.add(f);el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}));});
- await expect(page.getByRole('alert',{name:'Error de subida'})).toContainText('Máximo 20 MB');
- await expect(page.getByRole('alert',{name:'Error de subida'})).toContainText('CONTENIDO/Crudos');
+ const g=page.getByRole('status',{name:'Video grande'});
+ await expect(g).toContainText('pesa 21 MB');
+ await expect(g).toContainText('CONTENIDO/Crudos');
+ await expect(g).toContainText('Editar mi último video de Crudos');
+ await expect(page.getByRole('alert',{name:'Error de subida'})).toHaveCount(0);
  expect(await page.evaluate(()=>window.__uploadCalls)).toBe(0);
 });
 test('T2-late-preview-progress-approve-and-changes',async({page,qa})=>{
@@ -68,5 +71,14 @@ test('T2-demo-keeps-video-studio',async({page,qa})=>{
  await qa.boot({real:false});await qa.go('estudio');
  await expect(page.locator('[data-sc-name="Estudio de video"]')).toContainText('Un día en el consultorio');
  await expect(page.locator('[data-sc-name="Estudio de video"]')).not.toContainText('hasta 20 MB');
+ expect(qa.pageErrors).toEqual([]);
+});
+
+test('T9-editar-el-ultimo-video-de-crudos-sin-subir-nada',async({page,qa})=>{
+ await qa.boot();await qa.go('estudio');
+ await page.locator('[data-crudos]').click();
+ await expect(page.getByRole('status',{name:'Pedido de Crudos'})).toContainText('Pedido enviado');
+ await expect.poll(()=>page.evaluate(cp=>Object.keys(window.__qa.data).filter(k=>k.startsWith(cp+'/pedidos/')).map(k=>window.__qa.data[k]).filter(p=>p.agente==='editor'&&p.origen_video==='crudos').length,CP)).toBe(1);
+ expect(await page.evaluate(()=>window.__uploadCalls||0)).toBe(0);
  expect(qa.pageErrors).toEqual([]);
 });

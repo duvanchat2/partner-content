@@ -51,7 +51,7 @@ test('T7-errors-completed-without-preview-and-piece-linking',async({page,qa})=>{
 test('T7-upload-controls-status-and-alert-have-accessible-names',async({page,qa})=>{
  const view=await studio(page);
  await page.evaluate(()=>{window.__coMotor.subirVideo=async()=>new Promise(resolve=>window.__finishUpload=resolve);});
- const choose=view.getByRole('button',{name:'Elegir video',exact:true});
+ const choose=view.getByRole('button',{name:'Subir video corto',exact:true});
  const chooserEvent=page.waitForEvent('filechooser');await choose.click();
  await (await chooserEvent).setFiles({name:'clip.mp4',mimeType:'video/mp4',buffer:Buffer.from('synthetic')});
  await expect(view.getByRole('button',{name:'Subiendo…',exact:true})).toBeDisabled();
