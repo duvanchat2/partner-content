@@ -15,12 +15,12 @@ test('T1-fast4g-cpu4-before-after', async ({ page, qa }) => {
       const root = document.querySelector('#dc-root');
       if (!root || !root.textContent.includes('Mi edificio')) return;
       if (!window.__speed.textMs) window.__speed.textMs = performance.now();
-      const c = window.__coMotor?.comps?.[0], b = root.querySelector('button[aria-label="Avisos"]');
+      const c = window.__coMotor?.comps?.[0], b = root.querySelector('button[aria-label^="Notificaciones"]');
       if (c && b && !window.__speed.clickStart) {
         window.__speed.clickStart = performance.now(); b.click();
       }
-      if (c?.state.bellOpen && !window.__speed.clickMs) {
-        requestAnimationFrame(() => { window.__speed.clickMs ||= performance.now(); });
+      if (c?.state.screen === 'bandeja' && c?.state.bSeg === 'notif' && !window.__speed.clickMs) {
+        requestAnimationFrame(() => { window.__speed.clickMs ||= performance.now(); c.go('edificio'); });
       }
     });
     watch.observe(document, { subtree: true, childList: true, attributes: true });
