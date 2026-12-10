@@ -41,6 +41,8 @@ audio:
   pico_max_dbtp: -1.5
   rango_lra: 9
   limitador_mezcla: 0.89
+  ducking_db: 8             # 0.3.34: la musica baja 8 dB mientras se habla y vuelve en las pausas
+  pico_real_max: -1.0       # 0.3.34: pico real medido en el MP4 final; si no queda bajo esto, se corrige
   musica:
     carpeta: musica         # relativa a templates/
     lufs_defecto: -31       # si la receta no trae mus_lufs

@@ -85,6 +85,9 @@ class Audio(_Estricto):
     rango_lra: float = Field(gt=0)
     limitador_mezcla: float = Field(gt=0, le=1)
     musica: Musica
+    # 0.3.34 (opcionales: sin ellos el audio sale igual que antes)
+    ducking_db: float | None = Field(default=None, ge=0, le=40)   # cuanto baja la musica mientras se habla
+    pico_real_max: float | None = Field(default=None, le=0)       # techo de pico real (dBTP) medido en el MP4 final
 
 
 class ReglaCorte(_Estricto):

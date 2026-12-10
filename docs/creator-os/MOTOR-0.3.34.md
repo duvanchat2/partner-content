@@ -66,3 +66,45 @@ Límites:
 - Para reparar se carga en memoria el audio entre el primer y el último tramo. Si son más de 20 minutos,
   solo se avisa.
 - El salto mide la imagen entera del recorte: no sabe dónde está la cara.
+
+## M3 · Música con ducking y control de pico real
+
+Código: `app/render/mezcla.py` (adaptado de `mix_music.py`). Opciones nuevas en `audio` de la plantilla, las
+dos opcionales:
+
+```yaml
+audio:
+  objetivo_lufs: -15     # ya existía: volumen integrado final (para Reels, -14)
+  ducking_db: 8          # cuánto baja la música mientras se habla (0 o vacío = sin ducking)
+  pico_real_max: -1.0    # techo de pico real, en dBTP, medido en el MP4 final (vacío = sin control final)
+```
+
+`demo.yaml` y `kenny.yaml` traen `ducking_db: 8` y `pico_real_max: -1.0`. El volumen objetivo sigue
+en −15.
+
+- **Ducking por palabras.** Con los tiempos de las palabras, ya pasados a tiempos del clip, se arman las
+  zonas de voz. Dos zonas a menos de 0,6 s se unen, para que la música no suba y baje entre palabras.
+  - La música baja exactamente `ducking_db` dentro de cada zona: empieza a bajar 0,15 s antes de la voz
+    y vuelve en 0,4 s después.
+  - Es un `volume=...:eval=frame` en la cadena de la música del filtro de audio. Solo actúa si la receta
+    trae `musica`.
+- **Control final.** Después de codificar el MP4 se mide el audio del archivo final (`ebur128`): volumen
+  integrado y pico real.
+  - Si el pico real no queda bajo `pico_real_max`, o el volumen se aleja más de 0,5 LU del objetivo, se
+    corrige: ganancia, y luego un limitador a 4× de frecuencia, que en la práctica limita el pico real.
+  - El audio se vuelve a codificar sin tocar el video (`-c:v copy`) y se mide otra vez, hasta 4 intentos.
+  - Si aun así no cumple: `aviso: el pico real quedó en X dBTP (máximo −1): revisa el audio antes de publicar.`
+  - Los LUFS y dBTP que imprime `editar` son los del MP4 final.
+
+Pruebas (`tests/test_mezcla.py`):
+- La envolvente baja −10 dB bajo la voz, vuelve a 0 dB en las pausas y sube en rampa.
+- Sin ducking, el filtro de audio queda idéntico al de antes.
+- De punta a punta, con `objetivo_lufs: -14`, `ducking_db: 10` y una música de 1 kHz casi a 0 dBFS, el MP4
+  mide **−14,0 LUFS** y un pico de **−5,5 dBTP**.
+- En esa prueba, la música queda **10,0 dB** más baja bajo la voz que en la pausa.
+- Un MP4 a −6,2 LUFS y +0,7 dBTP se corrige en una pasada a −13,5 LUFS y −7,1 dBTP.
+
+Límites:
+- El ducking sigue a la transcripción: si una palabra no está transcrita, la música no baja ahí.
+- El limitador sobremuestreado aproxima el medidor de pico real. Por eso se mide de nuevo y se avisa si no
+  cumple.

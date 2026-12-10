@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Callable
 
 from app.config import Settings
-from app.render import graph, revision, subs
+from app.render import graph, mezcla, revision, subs
 from app.render.cuts import Cortador, calcular_db
 from app.render.receta import TOLERANCIA_PAUSA_S, Receta
 from app.templates.loader import load_template, missing_assets
@@ -268,11 +268,15 @@ class Renderer:
         wav_audio = job / "audio_final.wav"
         objetivo = tpl.audio.objetivo_lufs
         techo_pico = tpl.audio.pico_max_dbtp
+        ducking = ""
+        if musica and tpl.audio.ducking_db:  # la musica baja mientras se habla y vuelve en las pausas
+            ducking = mezcla.filtro_ducking(mezcla.regiones_voz(words, pieces, pausas, subs.a_salida),
+                                            tpl.audio.ducking_db)
 
         def pasada(voz_lufs: float) -> tuple[float, float]:
             sc = job / "audio.txt"
             sc.write_text(graph.construir_audio(pieces_audio, receta, tpl, dur, mus_vol, g_mej, entradas, voz_lufs,
-                                                pausas), encoding="utf-8")
+                                                pausas, ducking), encoding="utf-8")
             cmd_a = graph.comando_audio(str(audio_src), str(musica) if musica else None,
                                         str(mejorada) if mejorada else None, str(sc), str(wav_audio))
             ra = subprocess.run(cmd_a, capture_output=True, text=True, timeout=1800)  # que el motor nunca se quede colgado
@@ -308,6 +312,16 @@ class Renderer:
         tiempos["ffmpeg_video_s"] = round(time.perf_counter() - t0, 2)
         if r.returncode != 0 or not out.exists():
             raise RenderError("FFmpeg fallo: " + r.stderr.strip()[-600:])
+        if tpl.audio.pico_real_max is not None:  # medicion final en el MP4 ya codificado; si no cumple, se corrige
+            t0 = time.perf_counter()
+            try:
+                lufs_f, pico_f, n_corr, avisos = mezcla.asegurar_volumen_y_pico(out, wav_audio, tpl, job)
+            except mezcla.MezclaError as e:
+                raise RenderError(str(e)) from e
+            tiempos["lufs_final"], tiempos["pico_dbtp"] = lufs_f, pico_f
+            tiempos["correcciones_pico"] = n_corr
+            tiempos["control_pico_s"] = round(time.perf_counter() - t0, 2)
+            advertencias += avisos
         tiempos["total_s"] = round(time.perf_counter() - t_total, 2)
         log.info("render %s: %d piezas, %.1fs de clip, %.1fs en total", nombre, len(pieces), dur, tiempos["total_s"])
         return Resultado(out, job, nombre, round(dur, 2), len(pieces), tiempos, advertencias)
