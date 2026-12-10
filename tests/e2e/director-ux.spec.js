@@ -9,7 +9,7 @@ const conDictado = (page, { rechazo } = {}) => page.addInitScript(rechazo => {
   const setSt = (v, reason) => { st = v; H.s.forEach(fn => fn(v === 'idle' ? { state: v, reason } : { state: v })); };
   window.__fakeDict = {
     start() { window.__dictStarts = (window.__dictStarts || 0) + 1; if (rechazo) return Promise.reject({ code: rechazo, message: 'x' }); setSt('starting'); setSt('listening'); return Promise.resolve(); },
-    stop() { setSt('idle', 'stopped'); return Promise.resolve(); }, active() { return st !== 'idle'; },
+    stop() { setSt('finishing'); window.__dictStop = () => setSt('idle', 'stopped'); return Promise.resolve(); }, active() { return st !== 'idle'; }, state(v, r) { setSt(v, r); },
     onPartial(fn) { H.p.push(fn); return () => {}; }, onFinal(fn) { H.f.push(fn); return () => {}; }, onState(fn) { H.s.push(fn); return () => {}; },
     partial(t) { H.p.forEach(fn => fn({ text: t })); }, final(t) { H.f.forEach(fn => fn({ text: t })); },
   };
@@ -111,14 +111,21 @@ test('dictado-escribe-en-el-input-y-se-detiene', async ({ page, qa }) => {
   const mic = page.getByRole('button', { name: 'Dictar con tu voz', exact: true });
   await expect(mic).toBeVisible();
   await mic.click();
-  await expect(page.getByRole('button', { name: 'Terminar dictado', exact: true })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Detener dictado', exact: true })).toBeVisible();
   await page.evaluate(() => window.__fakeDict.partial('Dame tres'));
   await expect(input(page)).toHaveValue('Dame tres');
   await page.evaluate(() => { window.__fakeDict.final('Dame tres ideas'); window.__fakeDict.final(' para reels'); });
   await expect(input(page)).toHaveValue('Dame tres ideas para reels');
-  await page.getByRole('button', { name: 'Terminar dictado', exact: true }).click();
+  await page.getByRole('button', { name: 'Detener dictado', exact: true }).click();
+  await expect(page.locator('[data-mic="procesando"]')).toHaveAttribute('aria-label', 'Terminando de escribir lo que dijiste…');
+  await page.evaluate(() => window.__dictStop());
   await expect(mic).toBeVisible();
-  expect(await page.evaluate(() => window.__dictStarts)).toBe(1);
+  // dictar otra vez después de escribir a mano: no se pegan las palabras
+  await input(page).fill('listo');
+  await mic.click();
+  await page.evaluate(() => window.__fakeDict.final('Cambia el tono'));
+  await expect(input(page)).toHaveValue('listo Cambia el tono');
+  expect(await page.evaluate(() => window.__dictStarts)).toBe(2);
   expect(qa.pageErrors).toEqual([]);
 });
 
@@ -126,15 +133,21 @@ test('dictado-sin-permiso-avisa-y-se-puede-escribir', async ({ page, qa }) => {
   await conDictado(page, { rechazo: 'not_granted' });
   await qa.boot();
   await page.getByRole('button', { name: 'Dictar con tu voz', exact: true }).click();
-  await expect(page.locator('body')).toContainText('No hay permiso para el micrófono');
-  await expect(page.getByRole('button', { name: 'Dictar con tu voz', exact: true })).toBeVisible();
+  await expect(page.locator('body')).toContainText('Micrófono bloqueado');
+  const bloq = page.locator('[data-mic="bloqueado"]');
+  await expect(bloq).toBeVisible();
+  await expect(bloq).toHaveAttribute('title', /actívalo en el menú Permisos/);
   await input(page).fill('Lo escribo');
   await expect(input(page)).toHaveValue('Lo escribo');
 });
 
-test('sin-dictado-no-hay-microfono', async ({ page, qa }) => {
+test('sin-dictado-el-microfono-explica-por-que', async ({ page, qa }) => {
   await qa.boot();
-  await expect(page.getByRole('button', { name: 'Dictar con tu voz', exact: true })).toHaveCount(0);
+  const mic = page.locator('[data-mic="nodisponible"]');
+  await expect(mic).toBeVisible();
+  await expect(mic).toHaveAttribute('title', /no está disponible en este navegador/);
+  await mic.click();
+  await expect(page.locator('body')).toContainText('Usa Chrome, Edge o la app de Claude');
 });
 
 test('la-demo-no-cambia', async ({ page, qa }) => {

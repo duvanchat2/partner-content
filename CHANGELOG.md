@@ -8,6 +8,21 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.30 · Sugerencias para continuar
+
+- Bajo la última respuesta del Director aparecen 2 o 3 chips con el siguiente paso, según lo que acaba de pasar: ideas entregadas («Desarrollar la idea 1», «Dame 3 ideas más disruptivas»), un guion («Dame 2 opciones de gancho», «Hacerlo un 30% más breve»), carrusel, historia, diseño, cambios de Calidad o rechazo, y análisis («Convertir esto en 3 ideas»). Siempre uno para avanzar («Ver en mi Bandeja») y otro para ajustar.
+- Cuando el Director responde él mismo, propone sus propias sugerencias (si no trae, unas de arranque).
+- El chip muestra una etiqueta corta en el chat y le manda al Director la instrucción completa con la pieza o el resultado (el Director no recuerda mensajes anteriores). De ese texto no se aprenden reglas.
+- Se bloquean mientras el Director responde y desaparecen al escribir otro mensaje.
+- Pruebas: `tests/e2e/sugerencias.spec.js` (5).
+
+## 0.3.29 · Dictado más claro
+
+- El micrófono queda junto a la varita (orden: estilo, varita, micrófono, enviar).
+- Estados del micrófono: reposo, dictando (rojo con pulso y «Detener dictado»), procesando (spinner mientras abre el micrófono o termina de escribir), bloqueado (sin permiso: se ve atenuado con un tooltip que explica cómo activarlo) y no disponible (navegador sin dictado: tooltip con la alternativa).
+- Dictar después de escribir a mano ya no pega las palabras («listo Cambia el tono»).
+- Pruebas: `director-ux.spec.js` cubre los estados nuevos.
+
 ## 0.3.28 · El Director: voz, varita, estilo y recorrido nuevo
 
 - Recorrido de bienvenida de 6 pasos para clientes reales (oficina, hablar con el Director, varita, estilo de respuesta, secciones, Ayuda y Claude Code), cada uno con una tarjeta de ejemplo, puntos de avance y botón Atrás. Flota sobre la escena (no la aplasta). Quien ya vio la guía de 4 pasos ve la nueva una vez (`co-guia-v3`). Ayuda: «Ver el recorrido otra vez».
