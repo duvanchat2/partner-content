@@ -496,8 +496,8 @@
     comp.setState({
       aprobar: P.filter(function (x) { return x.aprobacion === 'pendiente'; }).map(card),
       proceso: P.filter(function (x) { return x.aprobacion === 'cambios'; }).map(function (x) { var c = card(x); c.status = 'Haciendo tus cambios'; c.p = 15; c.note = x.nota || ''; return c; }),
-      listo: P.filter(function (x) { return x.aprobacion === 'aprobado'; }).map(function (x) { var c = card(x); c.estado = x.estado || 'aprobada'; c.url = x.permalink || null; return c; }),
-      ideas: P.filter(function (x) { return x.aprobacion === 'aprobado' && (x.formato === 'reel' || x.formato === 'historia'); }).map(function (x) {
+      listo: P.filter(function (x) { return x.aprobacion === 'aprobado' && x.tipo !== 'estilo'; }).map(function (x) { var c = card(x); c.estado = x.estado || 'aprobada'; c.url = x.permalink || null; return c; }),
+      ideas: P.filter(function (x) { return x.aprobacion === 'aprobado' && x.tipo !== 'estilo' && (x.formato === 'reel' || x.formato === 'historia'); }).map(function (x) {
         var c = card(x); return Object.assign(c, { col: x.grabado ? 'listo' : 'ideas', shares: '', acct: '', guion: lineas(x.texto), notes: Array.isArray(x.notas) ? x.notas : [] }); })
     });
   }
