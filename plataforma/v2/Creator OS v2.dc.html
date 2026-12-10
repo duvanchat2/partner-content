@@ -1294,7 +1294,7 @@ class Component extends DCLogic {
       if (!x.real) return { isFmt: false, legacy: true };
       const f = fmtDe(x), [fi, fl, fc] = FMT[f], base = { isFmt: true, legacy: false, fmt: f, fmtIcon: fi, fmtLabel: fl, fmtFg: fc, fmtBg: `color-mix(in oklch, ${fc} 16%, transparent)`, estadoTxt: f === 'video' ? 'Por revisar' : 'Por aprobar', isGuion: f === 'guion', isVideo: f === 'video', isCarrusel: f === 'carrusel' };
       if (f === 'guion') { const w = palabrasDe(x.texto); return { ...base, bloques: bloquesGuion(x.texto), meta: '≈ ' + mmss(Math.max(5, w / 150 * 60)) + ' min · ' + w + ' palabras' }; }
-      if (f === 'video') return { ...base, hasSrc: !!x.preview, vidRef: (el) => { if (el && x.preview && el.getAttribute('src') !== x.preview) el.setAttribute('src', x.preview); }, durTxt: x.duracion_s ? mmss(x.duracion_s) : '', propTxt: x.proporcion || '', onda: ONDA.map(h => ({ h: h + 'px' })) };
+      if (f === 'video') return { ...base, hasSrc: !!x.preview, vidRef: (el) => { if (!el) return; if (x.portada && el.getAttribute('poster') !== x.portada) el.setAttribute('poster', x.portada); if (x.preview && el.getAttribute('src') !== x.preview) el.setAttribute('src', x.preview); }, durTxt: x.duracion_s ? mmss(x.duracion_s) : '', propTxt: x.proporcion || '', onda: ONDA.map(h => ({ h: h + 'px' })) };
       const lam = laminasDe(x.texto, x.title), ix = Math.min(lam.length - 1, (s.lamina || {})[x.pid] || 0);
       return { ...base, slideN: ix + 1, slideT: lam.length, slideTitulo: lam[ix], slideTone: `color-mix(in oklch, ${fc} 22%, #141414)`,
         slideDots: lam.slice(0, 8).map((_, i) => ({ w: i === ix ? '16px' : '6px', bg: i === ix ? '#FFFFFF' : 'rgba(255,255,255,.24)' })),

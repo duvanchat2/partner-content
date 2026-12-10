@@ -485,7 +485,7 @@
   function lineas(t) { return String(t || '').split(/\n/).map(function (x) { return x.replace(/^[\s\d.)\-•*#]+/, '').replace(/^idea\s*\d+\s*[.):\-–]\s*/i, '').trim(); }).filter(Boolean); }
   function pintarPiezas(comp) {
     var P = M.piezas || []; if (!comp.setState) return;
-    var card = function (x) { return { id: x.n, pid: x.pid, title: x.titulo || 'Pieza nueva', kind: KINDP[x.formato] || 'reel', len: x.formato === 'reel' ? 'Guion' : '', texto: x.texto || '', nota: x.nota || '', preview: /^\/_blob\/[A-Za-z0-9_-]+$/.test(x.preview || '') ? x.preview : '', formato: x.formato || 'reel', duracion_s: typeof x.duracion_s === 'number' ? x.duracion_s : null, proporcion: /^\d{1,2}:\d{1,2}$/.test(String(x.proporcion || '')) ? x.proporcion : '', real: true }; };
+    var card = function (x) { return { id: x.n, pid: x.pid, title: x.titulo || 'Pieza nueva', kind: KINDP[x.formato] || 'reel', len: x.formato === 'reel' ? 'Guion' : '', texto: x.texto || '', nota: x.nota || '', preview: /^\/_blob\/[A-Za-z0-9_-]+$/.test(x.preview || '') ? x.preview : '', formato: x.formato || 'reel', duracion_s: typeof x.duracion_s === 'number' ? x.duracion_s : null, proporcion: /^\d{1,2}:\d{1,2}$/.test(String(x.proporcion || '')) ? x.proporcion : '', portada: /^\/_blob\/[A-Za-z0-9_-]+$/.test(x.portada || '') ? x.portada : '', real: true }; };
     comp.setState({
       aprobar: P.filter(function (x) { return x.aprobacion === 'pendiente'; }).map(card),
       proceso: P.filter(function (x) { return x.aprobacion === 'cambios'; }).map(function (x) { var c = card(x); c.status = 'Haciendo tus cambios'; c.p = 15; c.note = x.nota || ''; return c; }),

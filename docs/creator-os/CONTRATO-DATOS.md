@@ -237,7 +237,7 @@ Métricas usa `totales`, `serie` y `publicaciones`. Ganadores muestra solo las p
 
 El motor aplica `recortar`, `quitar` y `subtitulo` con `cli.py editar ... --cambios <json>`, pasando los tiempos del clip a tiempos del original con los tramos de la receta, y entrega una versión nueva (`version + 1`, `aprobacion: "pendiente"`, `preview` nuevo).
 
-**Portada:** `cli.py portada --video <clip> --salida <jpg> [--grid <jpg>]` escribe una portada 1080×1920 y la vista de cuadrícula 360×480. La pieza guarda `portada: "/_blob/<id>"`.
+**Portada:** `cli.py portada --video <clip> --salida <jpg> [--grid <jpg>]` escribe una portada 1080×1920 y la vista de cuadrícula 360×480. La pieza guarda `portada: "/_blob/<id>"`; la tarjeta de Video de la Bandeja la usa como imagen mientras carga el video. Las piezas del Editor guardan también `trabajo: {video, receta, transcripcion, nombre}` (rutas relativas a la carpeta del cliente) para aplicar los cambios manuales.
 
 **Sin cupo de Claude:** la ronda, cuando no puede trabajar por el límite de uso, escribe `vivo/resumen.sin_cupo = {at (ms), hasta?: ISO}`. La plataforma (`M.cupo()`) lo muestra mientras no llegue una ronda más nueva (`resumen.at > sin_cupo.at`). El chat también lo marca si `sample` responde con límite de uso. Nivel de la oficina: `sincupo`.
 

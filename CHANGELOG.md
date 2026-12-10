@@ -8,6 +8,27 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.34 · Editor manual real, Editor con acabado pro, Calendario y más
+
+**Plataforma**
+- **Estudio de video · editor manual real:** línea de tiempo del clip, notas en el segundo exacto, recortar inicio y fin, quitar un tramo y corregir una palabra de los subtítulos. Todo viaja como cambios precisos al Editor (`M.pedirCambiosVideo`), que entrega una versión nueva para aprobar.
+- **Por hacer · «Ya lo grabé»:** arranca sola la edición del video más reciente de `CONTENIDO/Crudos`.
+- **Calendario:** mover una publicación arrastrándola (semana y mes) o con «Cambiar fecha» (teclado y móvil). Lo publicado no se mueve.
+- **Sin cupo de Claude:** la franja de la oficina dice «Sin cupo» y el chat explica que se llegó al límite de uso, sin perder el pedido.
+- La tarjeta de Video muestra la portada del Reel mientras carga.
+
+**Motor de video** (ideas adaptadas de `ai-video-editor`, MIT; detalle en `docs/creator-os/MOTOR-0.3.34.md`)
+- `editar --cambios`: aplica recortar, quitar y corregir subtítulo sobre el clip entregado. `--guardar-receta` permite una segunda ronda de cambios.
+- **Revisiones del corte:** repara microcortes del micrófono cuando es seguro, no se come el final de las palabras (20 ms) y avisa de saltos de imagen bruscos. Activo en las plantillas `demo` y `kenny`.
+- **Música con ducking** (baja 8 dB bajo la voz) y control final del pico real (< −1 dBTP), con nueva medición.
+- **Subtítulos de 1 a 3 palabras y zona segura** (opcionales por plantilla; sin activarlos, el resultado no cambia).
+- `portada`: portada 1080×1920 del Reel y vista de cuadrícula 360×480, con aviso si algo queda fuera del recorte.
+
+**Ronda y agentes**
+- La ronda guarda la receta de cada pieza del Editor, aplica los pedidos de cambios manuales y sube la portada.
+
+Incluye la 0.3.33 (videos largos desde Crudos).
+
 ## 0.3.33 · Videos largos sin subir nada
 
 - Estudio de video: botón **«Editar mi último video de Crudos»**. Manda el pedido al Editor sin subir el video (sin límite de peso ni duración: el original se queda en el PC).
