@@ -214,7 +214,8 @@ def aplicar(cambios: list, receta: Receta, pieces, pausas: dict[int, float], wor
 
     hay_sub = any(isinstance(c, SubtituloCambio) for c in cambios)
     if hay_sub:
-        chunks = subs.trozos(words, receta.tramos, receta, sub.max_caracteres_bloque) if sub.activo else []
+        chunks = subs.trozos(words, receta.tramos, receta, sub.max_caracteres_bloque,
+                             sub.palabras_por_bloque) if sub.activo else []
         spans = subs.tiempos(chunks, pieces, pausas)
         for i, c in enumerate(cambios, 1):
             if isinstance(c, SubtituloCambio):

@@ -211,7 +211,9 @@ class Renderer:
         # subtitulos
         ass_path = None
         if tpl.subtitulos.activo:
-            items = subs.bloques(words, tramos, pieces, receta, tpl.subtitulos.max_caracteres_bloque, pausas)
+            items = subs.bloques(words, tramos, pieces, receta, tpl.subtitulos.max_caracteres_bloque, pausas,
+                                 tpl.subtitulos.palabras_por_bloque)
+            advertencias += subs.avisos_zona(items, tpl.subtitulos, tpl.formato.ancho)
             ass_path = job / "subs.ass"
             ass_path.write_text(
                 subs.generar_ass(items, tpl.subtitulos, tpl.formato.ancho, tpl.formato.alto, receta.margen_v),

@@ -5,7 +5,8 @@ Qué cambió en el motor (`app/`), cómo se usa y cómo se prueba. Pedido: `PEDI
 Pruebas (desde la raíz del motor, con ffmpeg y ffprobe en el PATH):
 
 ```
-python -m pytest -q tests/test_render.py tests/test_cli.py tests/test_templates.py tests/test_cambios.py
+python -m pytest -q tests/test_render.py tests/test_cli.py tests/test_templates.py tests/test_cambios.py \
+    tests/test_subtitulos.py
 ```
 
 ## M1 · Cambios manuales (`editar --cambios`)
@@ -46,3 +47,45 @@ mueven con su pieza y que la receta guardada reproduce; tiempo fuera del clip; s
 - Con `fps` en la receta (29,97) el video reparte cuadros enteros: los tiempos pueden moverse un cuadro.
 - `subtitulo` busca la palabra en el bloque de `en` y en los vecinos dentro de ±0,75 s; no corrige palabras sin
   subtítulo (plantilla con subtítulos apagados = error).
+
+## M4 · Subtítulos de 1 a 3 palabras y zona segura
+
+Dos opciones nuevas en `subtitulos:` de la plantilla (`templates/*.yaml`, validadas en `app/templates/schema.py`).
+Son **opcionales**: si no están, el resultado es exactamente el de antes (`demo` y `kenny` no las ponen; la prueba
+compara sus subtítulos y el `.ass` contra la huella de 0.3.33). `demo.yaml` las trae comentadas como ejemplo.
+
+```yaml
+subtitulos:
+  palabras_por_bloque: 3      # 1 a 3; manda sobre max_caracteres_bloque. 4 o más = error de plantilla
+  zona_segura:                # px del lienzo donde el subtítulo no entra
+    arriba: 700               # la cara
+    abajo: 380                # botones y texto de Reels/TikTok
+    izquierda: 60
+    derecha: 60
+```
+
+- `palabras_por_bloque`: cada pantalla lleva como mucho ese número de palabras («90%» cuenta como una). Se sigue
+  cortando en el fin de frase, en las comas y en los `saltos`. Cuando un bloque se llena y termina en artículo o
+  preposición («de», «la», «con»…), esas palabras pasan al bloque siguiente; si aun así un bloque se pasa, se
+  parte en bloques parejos.
+- `zona_segura`: el estilo del `.ass` toma `MarginL = max(margen_lateral, izquierda)`, `MarginR = max(margen_lateral,
+  derecha)` y, abajo (alineación 1-3), `MarginV` entre `abajo` y `alto − arriba − una línea` (arriba, 7-9, al revés).
+  Así el `margen_v` de una receta tampoco puede subir el subtítulo hasta la cara.
+- Validación de la plantilla (error claro al cargarla): la zona debe dejar ancho libre y lugar para una línea
+  (`tamano × 1,2`), y `margen_vertical` no puede meter el subtítulo en la zona opuesta; el centrado (4-6) debe quedar
+  fuera de las dos zonas. Campos extra o negativos, error.
+- Aviso nuevo (solo con `zona_segura`): `aviso: N subtitulo(s) pueden salirse de la zona segura por los lados (…)`
+  cuando un bloque se estima más ancho que el espacio libre (letras × `tamano` × 0,55).
+
+**Pruebas** (`tests/test_subtitulos.py`, 14): `demo` y `kenny` iguales que antes (textos y huella del `.ass`);
+con 1, 2 y 3 palabras ningún bloque pasa del máximo, no se pierde ni se repite ninguna palabra y con 3 ninguno
+termina en artículo; colgantes seguidos; la plantilla acepta las opciones y rechaza 4 palabras; cinco zonas
+imposibles rechazadas; márgenes movidos y acotados (también con `margen_v` de la receta y alineación arriba);
+aviso de bloque ancho.
+
+**Límites:**
+- El ancho del texto es una estimación (no mide la fuente): el aviso puede fallar por unas letras.
+- Con 1 o 2 palabras pueden quedar bloques de una sola palabra («con», «en») cuando hay preposiciones seguidas.
+- Los `fix` de la receta (expresiones regulares sobre el texto) se aplican después de partir: si un `fix` agrega
+  palabras, ese bloque puede pasarse.
+- La zona segura no detecta la cara: los márgenes se ponen en la plantilla.
