@@ -8,7 +8,7 @@ const client = () => ({ nombre: 'Marca de prueba', md: 'Marca sintética de form
   { id: 'guion', n: 'Guionista', modo: 'texto' },
 ] });
 function mockClaude({ docs, delay, sampleMode }) {
-  localStorage.setItem('co-guia-v2', '1');
+  localStorage.setItem('co-guia-v2', '1'); localStorage.setItem('co-guia-v3', '1');
   const clone = x => JSON.parse(JSON.stringify(x));
   const data = clone(docs), subscriptions = new Map(), writes = [], samples = [], attempts = [];
   let reverse = false, failure = null, mode = sampleMode || 'normal', shape = 'id', planOverride = null;

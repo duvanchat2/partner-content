@@ -19,7 +19,7 @@ const nivel = page => page.getByTestId('office-level');
 const tira = page => page.getByRole('group', { name: 'Tus primeros pasos', exact: true });
 const paso = (page, name) => page.getByRole('button', { name, exact: true });
 // La guía de primera visita: el arnés la apaga guardando co-guia-v2; aquí se deja ver.
-const conGuia = page => page.addInitScript(() => { const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'co-guia-v2') return; return set.call(this, k, v); }; });
+const conGuia = page => page.addInitScript(() => { const set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k === 'co-guia-v2' || k === 'co-guia-v3') return; return set.call(this, k, v); }; });
 const demoPedidos = page => { const urls = []; page.on('request', r => { if (/\/demo\.mp4|\/posters\/demo-/.test(r.url())) urls.push(r.url()); }); return urls; };
 
 // ---------- T12 · onboarding de un cliente real ----------
@@ -62,20 +62,19 @@ test('T12-ocultar-se-recuerda-al-recargar', async ({ page, qa }) => {
   await expect(page.getByTestId('primeros-pasos')).toHaveCount(0);
   expect(qa.pageErrors).toEqual([]);
 });
-test('T12-guia-de-4-pasos-y-el-chat-no-tapa-el-edificio', async ({ page, qa }) => {
+test('T12-guia-de-6-pasos-y-el-chat-no-tapa-el-edificio', async ({ page, qa }) => {
   await conGuia(page);
   await qa.boot({ docs: docs({ cli: { creado: new Date(Date.now() - 5 * MIN).toISOString() } }) });
   const guia = page.getByRole('dialog', { name: 'Guía rápida', exact: true });
-  await expect(guia).toContainText('Paso 1 de 4');
+  await expect(guia).toContainText('Paso 1 de 6');
   await guia.getByRole('button', { name: 'Siguiente', exact: true }).click();
-  await expect(guia).toContainText('Paso 2 de 4');
+  await expect(guia).toContainText('Paso 2 de 6');
   await page.getByRole('textbox', { name: 'Mensaje para el Director', exact: true }).click();
   await page.waitForTimeout(400);
   await expect(page.getByRole('button', { name: 'Cerrar chat', exact: true })).toHaveCount(0);
-  await guia.getByRole('button', { name: 'Siguiente', exact: true }).click();
-  await guia.getByRole('button', { name: 'Siguiente', exact: true }).click();
-  await expect(guia).toContainText('Paso 4 de 4');
-  await guia.getByRole('button', { name: 'Listo', exact: true }).click();
+  for (let i = 0; i < 4; i++) await guia.getByRole('button', { name: 'Siguiente', exact: true }).click();
+  await expect(guia).toContainText('Paso 6 de 6');
+  await guia.getByRole('button', { name: 'Empezar', exact: true }).click();
   await expect(guia).toHaveCount(0);
   await page.getByRole('textbox', { name: 'Mensaje para el Director', exact: true }).click();
   await expect(page.getByRole('button', { name: 'Cerrar chat', exact: true })).toBeVisible();
