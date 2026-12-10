@@ -8,6 +8,16 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.28 · El Director: voz, varita, estilo y recorrido nuevo
+
+- Recorrido de bienvenida de 6 pasos para clientes reales (oficina, hablar con el Director, varita, estilo de respuesta, secciones, Ayuda y Claude Code), cada uno con una tarjeta de ejemplo, puntos de avance y botón Atrás. Flota sobre la escena (no la aplasta). Quien ya vio la guía de 4 pasos ve la nueva una vez (`co-guia-v3`). Ayuda: «Ver el recorrido otra vez».
+- Micrófono en el chat del Director con el dictado de Claude (permiso `dictation`): lo que dices llega como texto al cuadro, sin enviarlo. Si el navegador no lo permite, no aparece; si el cliente no da permiso, se avisa y se escribe.
+- Estilo de respuesta (botón de ajustes en la barra): Breve o Detallado, tono Cercano, Creativo o Técnico, y formato Párrafos o Por puntos. Se guarda en el navegador y el Director lo recibe en cada pedido; con el estilo por defecto nada cambia.
+- Varita «Mejorar mi instrucción»: reescribe el borrador como una instrucción clara antes de enviarla; tocarla otra vez lo deshace. Aparece desde 3 palabras.
+- Versión instalada visible bajo «Más» y en Ayuda.
+- `instalar.md` y `actualizar.md` publican con `dictation` (opcional, como `desktop`).
+- Pruebas: `tests/e2e/director-ux.spec.js` (9); guía de 6 pasos en `claude-136-138.spec.js`.
+
 ## 0.3.27 · Aviso de actualización y «Recargar»
 
 - La campana muestra «Hay una versión nueva de Creator OS (x.y.z)» con el comando `/creator-os:actualizar` cuando la ronda la detecta (`vivo/resumen.actualizacion` distinto de `plantilla_version`). Antes la ronda lo guardaba pero la plataforma no lo mostraba.
