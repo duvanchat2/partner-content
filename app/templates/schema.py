@@ -100,6 +100,9 @@ class Audio(_Estricto):
     rango_lra: float = Field(gt=0)
     limitador_mezcla: float = Field(gt=0, le=1)
     musica: Musica
+    # 0.3.34 (opcionales: sin ellos el audio sale igual que antes)
+    ducking_db: float | None = Field(default=None, ge=0, le=40)   # cuanto baja la musica mientras se habla
+    pico_real_max: float | None = Field(default=None, le=0)       # techo de pico real (dBTP) medido en el MP4 final
 
 
 class ReglaCorte(_Estricto):
@@ -129,6 +132,15 @@ class Cortes(_Estricto):
         return self
 
 
+class Revision(_Estricto):
+    """Revisiones del corte (0.3.34). Si la plantilla no trae `revision`, no se hace ninguna."""
+    microcortes: bool                                  # busca caidas de 20-50 ms del microfono y avisa
+    reparar_microcortes: bool                          # y las repara cuando es seguro
+    fin_palabra_min_s: float = Field(ge=0, le=0.3)     # cada tramo termina al menos esto tras la ultima palabra
+    saltos_imagen: bool                                # mide la diferencia de imagen en cada union y avisa
+    salto_umbral: float = Field(gt=1)                  # veces sobre el movimiento normal que cuenta como brusco
+
+
 class Salida(_Estricto):
     codec_video: str
     preset: str
@@ -147,6 +159,7 @@ class Template(_Estricto):
     audio: Audio
     cortes: Cortes
     salida: Salida
+    revision: Revision | None = None  # 0.3.34, opcional
 
     @model_validator(mode="after")
     def _zona_segura(self):
