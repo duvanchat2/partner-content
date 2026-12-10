@@ -8,6 +8,8 @@
     python -m app.cli vista-previa --video OUT.mp4 --salida PREV.mp4
     python -m app.cli portada      --video OUT.mp4 --salida PORTADA.jpg [--grid GRID.jpg] [--transcripcion T.json]
     python -m app.cli analizar-estilo --video REF.mp4 --salida DIR   (DIR/informe.json y DIR/frames/*.jpg)
+    python -m app.cli plantilla-desde-estilo --informe DIR/informe.json [--observaciones OBS.json] [--base demo]
+                                   --salida PLANTILLA.yaml
 
 Reutiliza app/render/* y app/transcribe/*: aqui solo se leen argumentos, se arman rutas y se informa.
 Las rutas son locales (es el PC del cliente): no se limita a MEDIA_DIR como la API.
@@ -36,6 +38,7 @@ from app.render import cambios as cambios_mod  # noqa: E402
 from app.render import estilo, portada, vista_previa  # noqa: E402
 from app.render.service import Renderer, RenderError  # noqa: E402
 from app.render.validar import lineas_reporte, resumen, validar_recetas  # noqa: E402
+from app.templates import estilo as plantilla_estilo  # noqa: E402
 from app.templates.loader import TemplateError, load_template_file  # noqa: E402
 from app.transcribe.assemblyai import TranscriberConfigError, TranscriberUpstreamError  # noqa: E402
 from app.transcribe.service import AudioExtractionError, crear_transcriber  # noqa: E402
@@ -250,6 +253,23 @@ def cmd_analizar_estilo(a, s: Settings) -> int:
     return 0
 
 
+def cmd_plantilla_desde_estilo(a, s: Settings) -> int:
+    informe = _leer_json(a.informe, "Informe")
+    obs = _leer_json(a.observaciones, "Observaciones") if a.observaciones else {}
+    datos, cambios, avisos = plantilla_estilo.generar(informe, obs, a.base, s.templates_dir)
+    plantilla_estilo.escribir(datos, a.salida, a.base, cambios)
+    load_template_file(a.salida)  # la que queda en disco tambien pasa el esquema
+    f = datos["formato"]
+    print(f"Plantilla '{datos['nombre']}' desde '{a.base}': {f['ancho']}x{f['alto']}, {f['fps']:g} fps, "
+          f"{datos['audio']['objetivo_lufs']:g} LUFS, {len(cambios)} cambio(s).")
+    for c in cambios:
+        print(f"      cambio: {c}")
+    for w in avisos:
+        print(f"      aviso: {w}")
+    print(f"Guardado en {a.salida}")
+    return 0
+
+
 def cmd_huella(a, s: Settings | None = None) -> int:
     """SHA-256 del contenido, con memoria acotada y sin configuracion del cliente."""
     huella = hashlib.sha256()
@@ -308,6 +328,13 @@ def _parser() -> argparse.ArgumentParser:
     ae.add_argument("--video", type=Path, required=True)
     ae.add_argument("--salida", type=Path, required=True, help="carpeta: informe.json y frames/")
     ae.set_defaults(fn=cmd_analizar_estilo)
+
+    pe = sub.add_parser("plantilla-desde-estilo", help="informe + observaciones del Editor -> plantilla YAML valida")
+    pe.add_argument("--informe", type=Path, required=True, help="informe.json de analizar-estilo")
+    pe.add_argument("--observaciones", type=Path, help="JSON del Editor (subtitulos, zoom, gancho); ver MOTOR-0.3.35.md")
+    pe.add_argument("--base", default="demo", help="plantilla de templates/ de la que se parte (por defecto demo)")
+    pe.add_argument("--salida", type=Path, required=True, help="YAML de la plantilla nueva")
+    pe.set_defaults(fn=cmd_plantilla_desde_estilo)
 
     h = sub.add_parser("huella", help="SHA-256 del video por bloques, sin leer configuracion")
     h.add_argument("--video", type=Path, required=True)

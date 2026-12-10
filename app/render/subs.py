@@ -190,7 +190,8 @@ def generar_ass(items: list[tuple[str, float, float]], sub: Subtitulos, ancho: i
         f"{sub.grosor_borde},{sub.sombra},{sub.alineacion},{m_izq},{m_der},{m_v},1"
     )
     eventos = "\n".join(
-        f"Dialogue: 0,{_ts(t0)},{_ts(t1)},Sub,,0,0,0,,{literal_ass(texto)}" for texto, t0, t1 in items
+        f"Dialogue: 0,{_ts(t0)},{_ts(t1)},Sub,,0,0,0,,{literal_ass(texto.upper() if sub.mayusculas else texto)}"
+        for texto, t0, t1 in items
     )
     return (
         "[Script Info]\nScriptType: v4.00+\n"
