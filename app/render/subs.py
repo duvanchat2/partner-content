@@ -172,6 +172,14 @@ def avisos_zona(items: list[tuple[str, float, float]], sub: Subtitulos, ancho: i
             f"{t0:.1f}: «{texto}»). Baja el tamano o usa palabras_por_bloque en la plantilla."]
 
 
+def literal_ass(texto: str) -> str:
+    """El texto del subtitulo se dibuja tal cual: en ASS, «{...}» y «\\x» son instrucciones de formato.
+    Viene de la transcripcion y de las correcciones del cliente (datos, nunca formato), asi que llaves y
+    barras invertidas se cambian por sus versiones de ancho completo y los saltos de linea por espacios."""
+    return (str(texto).replace("\\", "＼").replace("{", "｛").replace("}", "｝")
+            .replace("\r", " ").replace("\n", " "))
+
+
 def generar_ass(items: list[tuple[str, float, float]], sub: Subtitulos, ancho: int, alto: int,
                 margen_v: int | None = None) -> str:
     alfa_sombra = round((1 - sub.opacidad_sombra) * 255)
@@ -182,7 +190,7 @@ def generar_ass(items: list[tuple[str, float, float]], sub: Subtitulos, ancho: i
         f"{sub.grosor_borde},{sub.sombra},{sub.alineacion},{m_izq},{m_der},{m_v},1"
     )
     eventos = "\n".join(
-        f"Dialogue: 0,{_ts(t0)},{_ts(t1)},Sub,,0,0,0,,{texto}" for texto, t0, t1 in items
+        f"Dialogue: 0,{_ts(t0)},{_ts(t1)},Sub,,0,0,0,,{literal_ass(texto)}" for texto, t0, t1 in items
     )
     return (
         "[Script Info]\nScriptType: v4.00+\n"

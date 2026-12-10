@@ -124,3 +124,15 @@ def test_avisa_si_un_bloque_largo_se_sale_por_los_lados():
                               sub, 1080)
     assert len(avisos) == 1 and "1 subtitulo(s)" in avisos[0] and "segundo 1.0" in avisos[0]
     assert subs.avisos_zona([("Corta", 3, 4)], sub, 1080) == []
+
+
+def test_el_texto_del_cliente_no_se_interpreta_como_formato_ass():
+    """Revision Codex 0.3.34: una correccion como «{\an7}» no debe mover ni cambiar el subtitulo."""
+    t = load_template("demo", RAIZ / "templates")
+    raro = "{" + chr(92) + "an7}Hola" + chr(92) + "N" + "{" + chr(92) + "b1}mundo\nfin"
+    ass = subs.generar_ass([(raro, 0, 1)], t.subtitulos, t.formato.ancho, t.formato.alto)
+    linea = [x for x in ass.splitlines() if x.startswith("Dialogue:")][0]
+    texto = linea.split(",,0,0,0,,", 1)[1]
+    assert "{" not in texto and "}" not in texto and chr(92) not in texto
+    assert "Hola" in texto and "mundo" in texto and "fin" in texto
+    assert len([x for x in ass.splitlines() if x.startswith("Dialogue:")]) == 1  # el salto de linea no crea otro evento
