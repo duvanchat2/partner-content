@@ -371,7 +371,7 @@
       marcarAgente(a.id, paso, false);
       var r;
       try { r = await ia(prompt(a, txt)); }
-      catch (e) { marcarAgente(a.id, 'No pude terminar: ' + paso, 'error'); M.activos = {}; pintarPisos(); await updDoc(cp() + '/pedidos/' + id, { estado: 'error', respuesta: 'La IA no respondió.' }).catch(function () {}); decir(comp, { dir: true, text: 'Se me cruzaron los cables 😅 Inténtalo otra vez.' }); return; }
+      catch (e) { marcarAgente(a.id, 'No pude terminar: ' + paso, 'error'); M.activos = {}; pintarPisos(); await updDoc(cp() + '/pedidos/' + id, { estado: 'error', respuesta: 'La IA no respondió.' }).catch(function () {}); decir(comp, { dir: true, text: M.esSinCupo(e) || M.cupo().sin ? 'Llegaste al límite de uso de Claude. Tu pedido no se perdió: vuelve a escribírmelo cuando se renueve.' : 'Se me cruzaron los cables 😅 Inténtalo otra vez.' }); return; }
       var bruto = String(r.text || '').slice(0, 20000), ent = hecho(bruto, paso), res = sinEntregue(bruto) || bruto;
       await updDoc(cp() + '/pedidos/' + id, { estado: 'hecho', respuesta: res, resumen: res.slice(0, 140) });
       await marcarAgente(a.id, ent, true);
@@ -429,15 +429,15 @@
         // Si era una preferencia, el Director confirma lo que anotó en vez de pedir más detalles
         if (regla) { say({ dir: true, text: regla.ya ? 'Eso ya lo tengo anotado: «' + reglaTxt(regla.t) + '». Tu equipo lo sigue cumpliendo.' : 'Anotado: «' + reglaTxt(regla.t) + '». Así lo hará tu equipo desde ahora.' }); return; }
         var contenido = !P.error && !!P.respuesta && (P.tipo === 'contenido' || (P.tipo !== 'charla' && esContenido(P.respuesta)));
-        say({ dir: true, text: P.respuesta || (P.error ? 'Se me cruzaron los cables 😅 Inténtalo otra vez.' : '¿Me cuentas un poco más?'), sug: P.error || contenido ? [] : sugerenciasRespuesta(P), acciones: contenido ? { q: (opts && opts.q) || texto, res: P.respuesta } : null }); return;
+        say({ dir: true, text: P.respuesta || (P.error ? (M.cupo().sin ? 'Llegaste al límite de uso de Claude. Tu pedido no se perdió: vuelve a escribírmelo cuando se renueve.' : 'Se me cruzaron los cables 😅 Inténtalo otra vez.') : '¿Me cuentas un poco más?'), sug: P.error || contenido ? [] : sugerenciasRespuesta(P), acciones: contenido ? { q: (opts && opts.q) || texto, res: P.respuesta } : null }); return;
       }
       if (regla && !regla.ya) say({ dir: true, text: 'Anotado: «' + reglaTxt(regla.t) + '».' });
       say({ dir: true, text: P.aviso || 'Ya estoy en eso 👍' });
       if (comp.walk) comp.walk('director', P.plan[0].agente);
       return correr(comp, texto, P);
-    }).catch(function () {
+    }).catch(function (e) {
       M.activos = {}; pintarPisos();
-      say({ dir: true, text: 'Algo falló en el camino 😅 Revisa la Bandeja antes de repetirlo.' });
+      say({ dir: true, text: M.esSinCupo(e) || M.cupo().sin ? 'Llegaste al límite de uso de Claude. Tu pedido no se perdió: vuelve a escribírmelo cuando se renueve.' : 'Algo falló en el camino 😅 Revisa la Bandeja antes de repetirlo.' });
     }).finally(function () { comp.setState({ dirTyping: false }); });
     return true;
   };
