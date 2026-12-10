@@ -509,6 +509,13 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
                       <span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; color:#8a8a8a; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">chevron_right</span>
                     </button>
                   </sc-if>
+                  <sc-if value="{{ msg.hasSug }}">
+                    <div role="group" aria-label="Sugerencias para continuar" data-sugerencias="1" style="display:flex; flex-wrap:wrap; gap:8px">
+                      <sc-for list="{{ msg.sug }}" as="sg" hint-placeholder-count="3">
+                        <button type="button" onClick="{{ sg.onClick }}" aria-disabled="{{ sg.dis }}" data-sug="{{ sg.label }}" style="opacity:{{ sg.op }}; cursor:{{ sg.cursor }}; min-height:40px; padding:0 14px; border:0; border-radius:999px; background:transparent; box-shadow:inset 0 0 0 1px rgba(255,255,255,.18); color:#FFFFFF; font-size:14px; font-weight:600; display:flex; align-items:center; gap:6px; text-align:left; transition:transform 150ms cubic-bezier(.23,1,.32,1), background-color 160ms cubic-bezier(.23,1,.32,1), box-shadow 160ms cubic-bezier(.23,1,.32,1)" style-hover="background:rgba(255,255,255,.08); box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff">{{ sg.label }}<sc-if value="{{ sg.isGo }}"><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; font-size:18px; width:18px; height:18px; overflow:hidden; line-height:1; color:#a6a6a6">arrow_forward</span></sc-if></button>
+                      </sc-for>
+                    </div>
+                  </sc-if>
                 </div>
               </sc-for>
               <sc-if value="{{ dirTyping }}">
@@ -1026,14 +1033,14 @@ class Component extends DCLogic {
       this.inputRef.current && this.inputRef.current.focus();
     }).catch(() => { this.setState({ mejorando: false }); this.toast('info', '#F5A524', 'No pude mejorarla ahora. Envíala así o inténtalo otra vez.'); });
   }
-  send(textArg) {
+  send(textArg, prompt) {
     const text = (textArg ?? this.state.draft).trim(); if (!text) return;
     // Cliente real: un pedido a la vez y directo al motor (sin el temporizador de la demo, que perdía mensajes)
     if (this.state.dictOn && this.dict) this.dict.stop().catch(() => {});
     if (window.__coReal && window.__coMotor && window.__coMotor.ok) {
       if (this.state.dirTyping) { this.toast('info', '#5EB8FF', 'Espera a que termine el pedido anterior'); return; }
       this.setState(s => ({ chat: [...s.chat, { me: true, text }], draft: '', prevDraft: null, mejorado: null, dictPartial: '', chatOpen: true })); this.lastText = text;
-      window.__coMotor.reply(this, text); return;
+      window.__coMotor.reply(this, prompt || text, prompt ? { chip: true } : undefined); return;
     }
     this.setState(s => ({ chat: [...s.chat, { me: true, text }], draft: '', prevDraft: null, mejorado: null, dictPartial: '', chatOpen: true }));
     this.lastText = text;
@@ -1180,7 +1187,8 @@ class Component extends DCLogic {
     const faqs = FAQ.map(([q, a], i) => ({ q, a, open: s.faq === i, rot: s.faq === i ? '180deg' : '0deg', onToggle: () => this.setState(x => ({ faq: x.faq === i ? null : i })) }));
 
     const bubble = (x) => x.me ? { align: 'flex-end', bg: accent, fg: '#000000' } : { align: 'flex-start', bg: '#1F1F1F', fg: '#FFFFFF' };
-    const chat = s.chat.map(x => ({ ...x, ...bubble(x), hasCard: !!x.card, cardIcon: x.card && x.card.icon, cardText: x.card && x.card.text, onCard: x.card ? () => this.go(x.card.go) : null }));
+    const chat = s.chat.map((x, i) => { const last = i === s.chat.length - 1, busy = !!s.dirTyping; return { ...x, ...bubble(x), hasCard: !!x.card, cardIcon: x.card && x.card.icon, cardText: x.card && x.card.text, onCard: x.card ? () => this.go(x.card.go) : null,
+      hasSug: last && !!x.dir && Array.isArray(x.sug) && x.sug.length > 0, sug: (last && Array.isArray(x.sug) ? x.sug.slice(0, 3) : []).map(o => ({ label: o.label, isGo: !!o.go, dis: busy ? 'true' : 'false', op: busy ? .5 : 1, cursor: busy ? 'default' : 'pointer', onClick: () => { if (this.state.dirTyping) return; if (o.go) { this.setState({ chatOpen: false }); this.go(o.go); } else this.send(o.label, o.prompt); } })) }; });
     const chips = [['lightbulb', 'Quiero ideas'], ['movie', 'Edita mi video'], ['monitoring', '¿Mi mejor video?']].map(([icon, text]) => ({ icon, text, onClick: () => this.send(text) }));
 
     const L = {

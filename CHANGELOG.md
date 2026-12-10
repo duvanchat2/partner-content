@@ -8,6 +8,14 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.30 · Sugerencias para continuar
+
+- Bajo la última respuesta del Director aparecen 2 o 3 chips con el siguiente paso, según lo que acaba de pasar: ideas entregadas («Desarrollar la idea 1», «Dame 3 ideas más disruptivas»), un guion («Dame 2 opciones de gancho», «Hacerlo un 30% más breve»), carrusel, historia, diseño, cambios de Calidad o rechazo, y análisis («Convertir esto en 3 ideas»). Siempre uno para avanzar («Ver en mi Bandeja») y otro para ajustar.
+- Cuando el Director responde él mismo, propone sus propias sugerencias (si no trae, unas de arranque).
+- El chip muestra una etiqueta corta en el chat y le manda al Director la instrucción completa con la pieza o el resultado (el Director no recuerda mensajes anteriores). De ese texto no se aprenden reglas.
+- Se bloquean mientras el Director responde y desaparecen al escribir otro mensaje.
+- Pruebas: `tests/e2e/sugerencias.spec.js` (5).
+
 ## 0.3.29 · Dictado más claro
 
 - El micrófono queda junto a la varita (orden: estilo, varita, micrófono, enviar).
