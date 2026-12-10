@@ -326,6 +326,7 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
                           <span aria-hidden="true" style="position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:56px; height:56px; border-radius:50%; background:rgba(0,0,0,.55); box-shadow:inset 0 0 0 1px rgba(255,255,255,.3); display:flex; align-items:center; justify-content:center; color:#FFFFFF"><span style="font-family:'Material Symbols Rounded'; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24; font-size:32px; width:32px; height:32px; font-variation-settings:'FILL' 1">play_arrow</span></span>
                           <span aria-hidden="true" style="position:absolute; left:12px; right:12px; bottom:12px; height:20px; display:flex; align-items:center; gap:3px; opacity:.7"><sc-for list="{{ it.onda }}" as="w" hint-placeholder-count="20"><span style="flex:1; height:{{ w.h }}; border-radius:2px; background:#FFFFFF"></span></sc-for></span>
                         </div>
+                        <sc-if value="{{ it.isEstilo }}"><span data-estilo-nota="" style="font-size:14px; line-height:1.45; color:#c1c1c1">Si lo apruebas, tus próximos videos saldrán con este estilo</span></sc-if>
                       </sc-if>
                       <sc-if value="{{ it.isCarrusel }}">
                         <div style="display:flex; flex-direction:column; gap:10px">
@@ -1294,6 +1295,7 @@ class Component extends DCLogic {
       if (!x.real) return { isFmt: false, legacy: true };
       const f = fmtDe(x), [fi, fl, fc] = FMT[f], base = { isFmt: true, legacy: false, fmt: f, fmtIcon: fi, fmtLabel: fl, fmtFg: fc, fmtBg: `color-mix(in oklch, ${fc} 16%, transparent)`, estadoTxt: f === 'video' ? 'Por revisar' : 'Por aprobar', isGuion: f === 'guion', isVideo: f === 'video', isCarrusel: f === 'carrusel' };
       if (f === 'guion') { const w = palabrasDe(x.texto); return { ...base, bloques: bloquesGuion(x.texto), meta: '≈ ' + mmss(Math.max(5, w / 150 * 60)) + ' min · ' + w + ' palabras' }; }
+      if (f === 'video' && x.tipo === 'estilo') Object.assign(base, { fmtIcon: 'palette', fmtLabel: 'Estilo', estadoTxt: 'Por aprobar', isEstilo: true });
       if (f === 'video') return { ...base, hasSrc: !!x.preview, vidRef: (el) => { if (!el) return; if (x.portada && el.getAttribute('poster') !== x.portada) el.setAttribute('poster', x.portada); if (x.preview && el.getAttribute('src') !== x.preview) el.setAttribute('src', x.preview); }, durTxt: x.duracion_s ? mmss(x.duracion_s) : '', propTxt: x.proporcion || '', onda: ONDA.map(h => ({ h: h + 'px' })) };
       const lam = laminasDe(x.texto, x.title), ix = Math.min(lam.length - 1, (s.lamina || {})[x.pid] || 0);
       return { ...base, slideN: ix + 1, slideT: lam.length, slideTitulo: lam[ix], slideTone: `color-mix(in oklch, ${fc} 22%, #141414)`,
