@@ -15,7 +15,7 @@ from pathlib import Path
 from typing import Callable
 
 from app.config import Settings
-from app.render import graph, subs
+from app.render import graph, revision, subs
 from app.render.cuts import Cortador, calcular_db
 from app.render.receta import TOLERANCIA_PAUSA_S, Receta
 from app.templates.loader import load_template, missing_assets
@@ -107,6 +107,33 @@ def _luts(tpl, templates_dir: Path, slog: bool) -> tuple[list[str], list[str]]:
     return [str(templates_dir / p) for p in lista], []
 
 
+def _revisar(job: Path, video: Path, receta: Receta, tpl, pieces, pausas, hay_mejorada: bool):
+    """(avisos, audio reparado o None). Una revision que falla solo se registra: nunca detiene el render."""
+    rev = tpl.revision
+    avisos: list[str] = []
+    reparado = None
+
+    def a_clip(t: float) -> float:
+        return subs.a_salida(t, pieces, pausas)
+
+    if rev.microcortes and not hay_mejorada:  # con voz mejorada el audio del bruto no se usa
+        try:
+            ra = revision.revisar_audio(video, pieces, rev.reparar_microcortes, job)
+            avisos += revision.texto_microcortes(ra, a_clip)
+            reparado = ra if ra.wav is not None else None
+        except Exception as e:  # noqa: BLE001
+            log.warning("revision de microcortes omitida: %s", e)
+    if rev.saltos_imagen and len(pieces) > 1:
+        try:
+            f = tpl.formato
+            recorte = revision.filtro_recorte(f.ancho, f.alto, 0.5 if f.recorte == "centro" else receta.cx)
+            saltos = revision.medir_saltos(video, pieces, recorte)
+            avisos += revision.texto_saltos(saltos, pieces, rev.salto_umbral, a_clip)
+        except Exception as e:  # noqa: BLE001
+            log.warning("revision de saltos de imagen omitida: %s", e)
+    return avisos, reparado
+
+
 class Renderer:
     def __init__(self, settings: Settings, transcribir: Callable[[Path], dict]):
         self._s = settings
@@ -192,9 +219,23 @@ class Renderer:
                 tramos, receta.tope, receta.piso)
         if not pieces:
             raise RenderError("Los cortes no dejaron ningun tramo")
+        rev = tpl.revision
+        if rev and not receta.piezas:  # las piezas a mano ya estan verificadas
+            pieces, _ = revision.proteger_finales(pieces, words, rev.fin_palabra_min_s, receta.tope)
         pausas = asignar_pausas(receta, pieces)
         dur = sum(q - p for p, q in pieces) + sum(pausas.values())
         tiempos["cortes_s"] = round(time.perf_counter() - t0, 2)
+
+        # revisiones del corte: microcortes del microfono y saltos de imagen (solo avisan o reparan, nunca fallan)
+        audio_src, pieces_audio = video, pieces
+        if rev:
+            t0 = time.perf_counter()
+            avisos, reparado = _revisar(job, video, receta, tpl, pieces, pausas, bool(mejorada))
+            advertencias += avisos
+            if reparado is not None:  # la pasada de audio lee el audio reparado (empieza en `inicio` del original)
+                audio_src = reparado.wav
+                pieces_audio = [(round(p - reparado.inicio, 4), round(q - reparado.inicio, 4)) for p, q in pieces]
+            tiempos["revision_s"] = round(time.perf_counter() - t0, 2)
 
         # subtitulos
         ass_path = None
@@ -230,9 +271,9 @@ class Renderer:
 
         def pasada(voz_lufs: float) -> tuple[float, float]:
             sc = job / "audio.txt"
-            sc.write_text(graph.construir_audio(pieces, receta, tpl, dur, mus_vol, g_mej, entradas, voz_lufs, pausas),
-                          encoding="utf-8")
-            cmd_a = graph.comando_audio(str(video), str(musica) if musica else None,
+            sc.write_text(graph.construir_audio(pieces_audio, receta, tpl, dur, mus_vol, g_mej, entradas, voz_lufs,
+                                                pausas), encoding="utf-8")
+            cmd_a = graph.comando_audio(str(audio_src), str(musica) if musica else None,
                                         str(mejorada) if mejorada else None, str(sc), str(wav_audio))
             ra = subprocess.run(cmd_a, capture_output=True, text=True, timeout=1800)  # que el motor nunca se quede colgado
             if ra.returncode != 0 or not wav_audio.exists():

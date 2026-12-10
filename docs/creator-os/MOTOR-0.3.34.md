@@ -1,0 +1,68 @@
+# Motor de video 0.3.34
+
+Ideas adaptadas (no copiadas) del repositorio público `duvanchat2/ai-video-editor` (MIT, autor original
+Liam Johnston). Cada archivo adaptado lleva el aviso MIT en su cabecera.
+
+Pruebas:
+
+```
+python -m pytest -q tests/test_render.py tests/test_cli.py tests/test_templates.py tests/test_revision.py
+```
+
+Todas usan audio y video sintéticos generados con numpy y ffmpeg dentro de la prueba.
+
+## M2 · Revisiones del corte
+
+Código: `app/render/revision.py` (adaptado de `find_dropouts.py`, `repair_dropout.py` y `join_jumps.py`).
+Se llama desde `app/render/service.py` solo si la plantilla trae el bloque `revision`.
+
+```yaml
+revision:
+  microcortes: true          # busca caídas de 20-50 ms del micrófono dentro del clip
+  reparar_microcortes: true  # y las repara si es seguro
+  fin_palabra_min_s: 0.02    # cada tramo termina al menos 20 ms después de la última palabra (0 = apagado)
+  saltos_imagen: true        # mide la imagen a cada lado de cada unión
+  salto_umbral: 3.0          # brusco = 3 veces o más el movimiento normal entre cuadros
+```
+
+`demo.yaml` y `kenny.yaml` ya lo traen. Sin el bloque, el render es igual que en 0.3.33.
+
+- **Microcortes del micrófono.** Envolvente de pico cada 1 ms. Un microcorte es una caída brusca (8 dB o
+  más), una bajada perfectamente lisa (el ajuste en línea recta sobre 15 ms deja menos de 0,8 dB) y una
+  vuelta brusca, con un largo de 20 a 50 ms. Solo se mira el audio de los tramos del clip.
+  - `editar` imprime `aviso: microcorte del micrófono en el segundo X del clip (N ms): reparado.`, o «no
+    se pudo reparar sin riesgo, escúchalo antes de publicar».
+  - Reparación: se quita el relleno, se unen las dos mitades reales con un fundido de 3 ms y se repone el
+    tiempo repitiendo tono de sala de la pausa anterior (hasta 1,5 s antes). El largo no cambia, así que la
+    sincronía después del microcorte queda igual.
+  - Es segura solo si ese tono está al menos 15 dB por debajo de la voz de alrededor. Si no, solo avisa.
+  - El audio reparado va a un WAV del trabajo, y la pasada de audio lo lee en lugar del audio del bruto.
+  - Con voz `mejorada` no se revisa, porque el audio del bruto no se usa.
+- **No comerse el final de las palabras.** Tras el corte automático (`keep`), cada tramo termina al menos
+  `fin_palabra_min_s` después del fin, según la transcripción, de la última palabra que empieza dentro de
+  él. No se alarga más allá del tramo siguiente ni dentro de una palabra que no es del tramo (una
+  muletilla quitada). Tampoco se tocan los cortes fijados a mano (`tope`) ni las `piezas` a mano.
+- **Saltos de imagen.** En cada unión real (el tramo siguiente no empieza donde terminó el anterior) se leen
+  0,3 s del bruto a cada lado, con el mismo recorte que el render, en gris a 64×64.
+  - salto = diferencia media en la unión ÷ mediana de la diferencia entre cuadros seguidos (mínimo 1).
+  - Con `salto_umbral` veces o más, y una diferencia de al menos 4 niveles de gris, se avisa:
+    `aviso: salto de imagen brusco en el segundo X del clip (N veces el movimiento normal): revisa esa unión.`
+  - Se mide en el bruto y no en el MP4, así los subtítulos no cuentan como salto.
+- Una revisión que falla (ffprobe raro, etc.) solo queda en el registro: nunca detiene la edición.
+
+Pruebas (`tests/test_revision.py`):
+- Detecta un microcorte de 30 ms insertado y no inventa ninguno en audio limpio.
+- La reparación lo quita sin cambiar el largo, y sin tono de sala cerca no se repara.
+- Detecta el microcorte en un MP4 con AAC; con `editar` se avisa en el segundo 1,1 y el MP4 final ya no lo
+  tiene. Una plantilla sin `revision` no avisa nada.
+- Ninguna palabra queda cortada: sin la revisión, un tramo con la regla `v1` termina antes del fin de la
+  palabra; con ella, a 20 ms o más.
+- Un salto entre dos escenas distintas da unas 26 veces y se avisa. Una unión dentro de la misma escena da
+  unas 1,8 veces y no se avisa.
+
+Límites:
+- El detector reconoce el relleno típico de los receptores inalámbricos (caída lisa). Un corte a silencio
+  digital puro (por debajo de −75 dB) no se marca.
+- Para reparar se carga en memoria el audio entre el primer y el último tramo. Si son más de 20 minutos,
+  solo se avisa.
+- El salto mide la imagen entera del recorte: no sabe dónde está la cara.

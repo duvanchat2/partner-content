@@ -114,6 +114,15 @@ class Cortes(_Estricto):
         return self
 
 
+class Revision(_Estricto):
+    """Revisiones del corte (0.3.34). Si la plantilla no trae `revision`, no se hace ninguna."""
+    microcortes: bool                                  # busca caidas de 20-50 ms del microfono y avisa
+    reparar_microcortes: bool                          # y las repara cuando es seguro
+    fin_palabra_min_s: float = Field(ge=0, le=0.3)     # cada tramo termina al menos esto tras la ultima palabra
+    saltos_imagen: bool                                # mide la diferencia de imagen en cada union y avisa
+    salto_umbral: float = Field(gt=1)                  # veces sobre el movimiento normal que cuenta como brusco
+
+
 class Salida(_Estricto):
     codec_video: str
     preset: str
@@ -132,3 +141,4 @@ class Template(_Estricto):
     audio: Audio
     cortes: Cortes
     salida: Salida
+    revision: Revision | None = None  # 0.3.34, opcional
