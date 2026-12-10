@@ -87,3 +87,20 @@ test('charla-no-trae-acciones-sino-sugerencias-y-sin-tipo-se-detecta', async ({ 
   await qa.send('Otra idea');
   await expect(acc(page)).toBeVisible({ timeout: 30000 });
 });
+
+test('cadena-con-ideas-sin-piezas-trae-acciones-y-guarda-una-por-idea', async ({ page, qa }) => {
+  const { client } = require('./fixtures');
+  const c = client(); c.equipo = [...c.equipo, { id: 'ideas', n: 'Ideas', modo: 'texto' }];
+  await qa.boot({ docs: { [CP]: c } });
+  await page.evaluate(() => window.__qa.setPlan([{ agente: 'ideas', instruccion: 'Dame 3 temas para grabar' }]));
+  await qa.send('Temas para grabar esta semana');
+  await expect(acc(page)).toBeVisible({ timeout: 40000 });
+  expect((await piezas(page)).length).toBe(0); // el agente Ideas no deja piezas solo
+  await chip(page, 'bandeja').click();
+  await expect.poll(async () => (await piezas(page)).length).toBe(3);
+  expect((await piezas(page)).every(p => p.aprobacion === 'pendiente')).toBe(true);
+  await expect(page.locator('body')).toContainText('3 ideas enviadas a tu Bandeja');
+  await chip(page, 'porhacer').click();
+  await expect.poll(async () => (await piezas(page)).filter(p => p.aprobacion === 'aprobado').length).toBe(3);
+  expect((await piezas(page)).length).toBe(3);
+});
