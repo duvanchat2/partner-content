@@ -8,6 +8,16 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.27 · Aviso de actualización y «Recargar»
+
+- La campana muestra «Hay una versión nueva de Creator OS (x.y.z)» con el comando `/creator-os:actualizar` cuando la ronda la detecta (`vivo/resumen.actualizacion` distinto de `plantilla_version`). Antes la ronda lo guardaba pero la plataforma no lo mostraba.
+- Si la plataforma está abierta mientras se actualiza (cambia `plantilla_version`), aparece «Tu plataforma se actualizó» con el botón «Recargar».
+- Ayuda: dos preguntas frecuentes nuevas (cómo actualizar y si la app del escritorio se actualiza sola).
+- `/creator-os:actualizar` y el paso 10b de `/creator-os:instalar` dicen que, tras actualizar, basta cerrar y abrir la plataforma (o Ctrl+R).
+- Arreglo: la actividad de la oficina y el aviso de versión podían perderse si los datos llegaban antes que la campana.
+- Mis redes: al tocar Conectar ya no manda a la extensión de Chrome; dice que lo más rápido es `/creator-os:conectar` (se abre en el navegador de Claude) y que si no, la ronda la revisa.
+- Pruebas: `tests/e2e/actualizacion.spec.js` (6).
+
 ## 0.3.26 · Conectar redes sin esperar
 
 - Nuevo `/creator-os:conectar`: abre cada red en el navegador de la app de Claude, el cliente entra él mismo y confirma su cuenta (`confirmada: true`). Sus números llegan en la próxima ronda.
