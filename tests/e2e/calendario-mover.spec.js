@@ -76,8 +76,8 @@ test('M03-arrastrar-en-escritorio-mueve-de-dia-y-conserva-la-hora', async ({ pag
   await page.mouse.up();
   await expect.poll(async () => { const r = await row(page, 'p1'); return `${r.fecha} ${r.hora}`; }).toBe(`${ymd(miercoles)} 19:15`);
   // Optimista y luego confirmado: la tarjeta queda en la columna del miércoles
-  const b2 = await card.boundingBox();
-  expect(Math.abs(b2.x - (b.x + paso))).toBeLessThan(6);
+  // la tarjeta se desliza a su columna nueva con una animación: se espera a que llegue
+  await expect.poll(async () => Math.abs((await card.boundingBox()).x - (b.x + paso)), { timeout: 5000 }).toBeLessThan(6);
   await expect(card).toHaveAttribute('aria-label', /miércoles/);
 });
 
