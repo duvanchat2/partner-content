@@ -108,3 +108,40 @@ Límites:
 - El ducking sigue a la transcripción: si una palabra no está transcrita, la música no baja ahí.
 - El limitador sobremuestreado aproxima el medidor de pico real. Por eso se mide de nuevo y se avisa si no
   cumple.
+
+## M5 · Portada del Reel
+
+Código: `app/render/portada.py` (adaptado de `make_cover.py`, sin Pillow: solo ffmpeg y numpy).
+
+```
+python -m app.cli portada --video CLIP.mp4 --salida PORTADA.jpg [--grid GRID.jpg] [--transcripcion T.json]
+```
+
+- **Ventana.** Con `--transcripcion` (el JSON con `words`, en tiempos del clip entregado) se busca mientras
+  el gancho está en pantalla: desde 0,2 s después de la primera palabra hasta 0,3 s después de la última
+  que empieza antes de 3 s. Sin transcripción, se buscan los primeros 3 s.
+- **Elección.** Dentro de la ventana se miran 10 fotogramas por segundo, ya encuadrados en 9:16. Se saltan
+  los casi negros y se elige el más nítido (varianza del laplaciano) en la zona que también se ve en la
+  cuadrícula.
+- **Salida.** `--salida` es un JPG de 1080×1920 con el fotograma tal cual: no se dibuja nada encima. Un
+  video que no es 9:16 se encuadra al centro.
+- **Cuadrícula.** `--grid` es el recorte 3:4 de Instagram (centro 1080×1440, y de 240 a 1680) en 360×480.
+  Por defecto se guarda como `<salida>_grid.jpg`.
+- **Aviso.** Si la franja de arriba o de abajo que recorta la cuadrícula tiene más detalle que el centro,
+  y a la vez un mínimo de detalle (texto o una cara), sale
+  `aviso: hay algo importante (texto o cara) en la franja de abajo que la cuadrícula del perfil recorta…`.
+- **Errores claros, sin traza (sale con 1):** video inexistente o primeros 3 s casi negros.
+
+Pruebas (`tests/test_portada.py`):
+- Con un video sintético 9:16 escribe la portada de 1080×1920 y la cuadrícula de 360×480; un video
+  horizontal también.
+- Elige el tramo nítido cuando el primero está desenfocado.
+- Con transcripción elige un segundo entre 2,2 y 2,9 cuando la primera palabra empieza en 2,0 s.
+- Avisa cuando hay detalle en los 200 px de abajo, y no avisa con detalle solo al centro ni con un fondo
+  cargado parejo.
+
+Límites:
+- No hay detector de caras (no se agregan dependencias pesadas): «con la cara» se aproxima con la nitidez
+  de la zona central.
+- El aviso de recorte es una heurística de detalle: un fondo con mucho detalle solo arriba o abajo
+  también avisa.
