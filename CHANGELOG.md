@@ -8,6 +8,12 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.32 · Acciones también cuando el equipo entrega ideas en el chat
+
+- Arreglo: si la cadena termina con contenido en el chat pero sin piezas en la Bandeja (por ejemplo, el agente Ideas: «Idea 1… Idea 5»), ahora salen las acciones rápidas (Enviar a Bandeja, Aprobar → Por hacer, Pedir cambios, Más sugerencias, Regenerar). Antes no salía ningún chip.
+- «Enviar a Bandeja» y «Aprobar → Por hacer» guardan **una pieza por idea** cuando la respuesta trae varias numeradas. No guardan avisos como «Falta: …».
+- Pruebas: nuevo caso en `acciones.spec.js`.
+
 ## 0.3.31 · Redes que sí leen, notificaciones, tarjetas por formato y acciones del Director
 
 **A · Arreglo de redes**
