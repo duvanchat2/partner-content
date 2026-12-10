@@ -2,7 +2,8 @@
 
     python -m app.cli huella       --video V
     python -m app.cli transcribir  --video V --salida T.json [--texto T.txt]
-    python -m app.cli editar       --video V --receta R.json --plantilla demo --salida OUT.mp4 [--transcripcion T.json]
+    python -m app.cli editar       --video V --receta R.json (--plantilla demo | --plantilla-archivo P.yaml)
+                                   --salida OUT.mp4 [--transcripcion T.json]
                                    [--cambios C.json [--guardar-receta R2.json]]
     python -m app.cli vista-previa --video OUT.mp4 --salida PREV.mp4
     python -m app.cli portada      --video OUT.mp4 --salida PORTADA.jpg [--grid GRID.jpg] [--transcripcion T.json]
@@ -34,7 +35,7 @@ from app.render import cambios as cambios_mod  # noqa: E402
 from app.render import portada, vista_previa  # noqa: E402
 from app.render.service import Renderer, RenderError  # noqa: E402
 from app.render.validar import lineas_reporte, resumen, validar_recetas  # noqa: E402
-from app.templates.loader import TemplateError  # noqa: E402
+from app.templates.loader import TemplateError, load_template_file  # noqa: E402
 from app.transcribe.assemblyai import TranscriberConfigError, TranscriberUpstreamError  # noqa: E402
 from app.transcribe.service import AudioExtractionError, crear_transcriber  # noqa: E402
 from app.transcribe.texto import formatear  # noqa: E402
@@ -134,7 +135,19 @@ def _elegir(resultados, clave: str | None, salida: Path) -> list[tuple[str, obje
     return [(k, r, salida / f"{k}.mp4") for k, r in por_clave.items()]
 
 
+def _plantilla(a) -> "str | Path":
+    """Nombre en templates/ (--plantilla) o ruta a un YAML (--plantilla-archivo), ya validada."""
+    if a.plantilla_archivo is None:
+        return a.plantilla
+    ruta = a.plantilla_archivo
+    if not ruta.is_file():
+        raise Falla(f"No encontre el archivo de plantilla: {ruta}")
+    load_template_file(ruta)  # error claro antes de leer el video o la receta
+    return ruta.resolve()
+
+
 def cmd_editar(a, s: Settings) -> int:
+    plantilla = _plantilla(a)
     video = _archivo(a.video, "Video")
     datos = _leer_json(a.receta, "Receta")
     palabras = None
@@ -152,7 +165,7 @@ def cmd_editar(a, s: Settings) -> int:
         raise Falla("--guardar-receta solo se usa con --cambios")
     renderer = Renderer(s, lambda v: _transcriber(s).transcribe(v))
     try:
-        resultados = validar_recetas(datos, lambda r: renderer.validar(r, a.plantilla))
+        resultados = validar_recetas(datos, lambda r: renderer.validar(r, plantilla))
     except ValueError as e:
         raise Falla(f"Receta invalida: {e}") from e
     out = resumen(resultados)
@@ -175,7 +188,7 @@ def cmd_editar(a, s: Settings) -> int:
     for clave, receta, destino in elegidos:
         job = Path(tempfile.mkdtemp(prefix="cli-", dir=s.work_dir))
         try:
-            res = renderer.render(video, receta, a.plantilla, palabras, job=job, cambios=cambios)
+            res = renderer.render(video, receta, plantilla, palabras, job=job, cambios=cambios)
             destino.parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(res.mp4), destino)
         finally:
@@ -251,7 +264,10 @@ def _parser() -> argparse.ArgumentParser:
     e = sub.add_parser("editar", help="video + receta + plantilla -> MP4 cortado y subtitulado")
     e.add_argument("--video", type=Path, required=True)
     e.add_argument("--receta", type=Path, required=True, help="JSON con una receta o varias por clave")
-    e.add_argument("--plantilla", required=True, help="nombre en templates/ (por ejemplo demo)")
+    pl = e.add_mutually_exclusive_group(required=True)
+    pl.add_argument("--plantilla", help="nombre en templates/ (por ejemplo demo)")
+    pl.add_argument("--plantilla-archivo", type=Path,
+                    help="ruta a un YAML de plantilla (la del cliente: <carpeta>/estilo/plantilla.yaml)")
     e.add_argument("--salida", type=Path, required=True, help="MP4; con varias recetas y sin --clave, una carpeta")
     e.add_argument("--clave", help="con varias recetas: cual editar")
     e.add_argument("--transcripcion", type=Path, help="JSON de 'transcribir' (evita transcribir otra vez)")

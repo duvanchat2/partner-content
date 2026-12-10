@@ -20,7 +20,7 @@ from app.render.cambios import CambioError
 from app.render.cambios import aplicar as aplicar_cambios
 from app.render.cuts import Cortador, calcular_db
 from app.render.receta import TOLERANCIA_PAUSA_S, Receta
-from app.templates.loader import load_template, missing_assets
+from app.templates.loader import cargar as cargar_plantilla, missing_assets
 from app.transcribe.service import extract_audio
 
 log = logging.getLogger("partner.render")
@@ -142,11 +142,11 @@ class Renderer:
         self._s = settings
         self._transcribir = transcribir
 
-    def validar(self, receta: Receta, plantilla: str) -> list[str]:
+    def validar(self, receta: Receta, plantilla: "str | Path") -> list[str]:
         """Revisa lo que se puede revisar sin renderizar (plantilla, regla, musica, pausas).
         Devuelve las advertencias; lanza TemplateNotFound / TemplateError / RenderError si no se puede cumplir."""
         s = self._s
-        tpl = load_template(plantilla, s.templates_dir)
+        tpl = cargar_plantilla(plantilla, s.templates_dir)
         faltan = [x for x in missing_assets(tpl, s.templates_dir) if x not in tpl.color.lut]  # el LUT solo avisa
         if faltan:
             raise RenderError("A la plantilla le faltan archivos: " + ", ".join(faltan))
@@ -163,7 +163,7 @@ class Renderer:
                 raise RenderError(f"pausa [{fin}, {seg}]: el tiempo {fin} no cae dentro de ningun tramo de la receta")
         return _luts(tpl, s.templates_dir, receta.slog)[1]
 
-    def render(self, video: Path, receta: Receta, plantilla: str, palabras=None, job: Path | None = None,
+    def render(self, video: Path, receta: Receta, plantilla: "str | Path", palabras=None, job: Path | None = None,
                cambios: list | None = None) -> Resultado:
         """`job`: carpeta de trabajo (la crea y la borra al fallar el propio Renderer solo si no se pasa)."""
         with _ocupado:
@@ -178,12 +178,12 @@ class Renderer:
                     shutil.rmtree(job, ignore_errors=True)
                 raise
 
-    def _render(self, job: Path, video: Path, receta: Receta, plantilla: str, palabras,
+    def _render(self, job: Path, video: Path, receta: Receta, plantilla: "str | Path", palabras,
                 cambios: list | None = None) -> Resultado:
         t_total = time.perf_counter()
         tiempos: dict[str, float] = {}
         s = self._s
-        tpl = load_template(plantilla, s.templates_dir)
+        tpl = cargar_plantilla(plantilla, s.templates_dir)
         faltan = [x for x in missing_assets(tpl, s.templates_dir) if x not in tpl.color.lut]
         if faltan:
             raise RenderError("A la plantilla le faltan archivos: " + ", ".join(faltan))
