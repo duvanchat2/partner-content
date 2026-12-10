@@ -42,3 +42,21 @@ test('tocar-conectar-tiktok-avisa-el-comando-y-no-la-extension', async ({ page, 
   expect(t).toContain('TikTok se abre en el navegador de Claude');
   expect(t).not.toContain('extensión');
 });
+
+test('conectada-sin-numeros-tras-un-intento-ofrece-leerlos-ya', async ({ page, qa, context, baseURL }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write'], { origin: baseURL });
+  await qa.boot({ docs: { [CP]: { ...client(), redes: { instagram: { estado: 'conectada', cuenta: '@prueba', fuente: 'navegador', metricasIntentoAt: Date.now() - 3600000 } } } } });
+  await qa.go('redes');
+  const host = page.locator('[data-sc-name="Mis redes"]').first();
+  await expect(host).toContainText('Todavía no pude leer tus números');
+  await host.locator('[data-copiar="instagram"]').click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('/creator-os:conectar instagram');
+});
+
+test('conectada-sin-intento-dice-leyendo', async ({ page, qa }) => {
+  await qa.boot({ docs: { [CP]: { ...client(), redes: { instagram: { estado: 'conectada', cuenta: '@prueba', fuente: 'navegador' } } } } });
+  await qa.go('redes');
+  const host = page.locator('[data-sc-name="Mis redes"]').first();
+  await expect(host).toContainText('Leyendo tus números');
+  await expect(host.locator('[data-copiar]')).toHaveCount(0);
+});

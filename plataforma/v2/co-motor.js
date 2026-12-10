@@ -36,6 +36,7 @@
       nets[r] = Object.assign({}, nets[r] || {}, {
         estado: est, st: LEGACY[est] || 'off', handle: x.cuenta || (est === 'conectada' ? (c.handle || null) : null),
         metricasAt: x.metricasAt || (c.metricas_al && c.metricas_al[r]) || null, fuente: x.fuente || FUENTE[r],
+        metricasIntentoAt: x.metricasIntentoAt || null,
         // La ronda conecta la cuenta que encuentra abierta en el navegador: el cliente confirma que es la suya
         confirmada: x.confirmada !== false
       });
@@ -577,6 +578,28 @@
   // Versión: la ronda deja en vivo/resumen.actualizacion la versión nueva que encontró; /creator-os:actualizar
   // sube clientes/{cid}.plantilla_version. Distintas → aviso en la campana. Si plantilla_version cambia con la
   // plataforma abierta, esta página es la versión anterior: se pide recargar.
+  // Acción que ofrece una notificación de la oficina, según su texto (los textos de la ronda son fijos: ver SKILL «Avisos tal cual»)
+  var REDES_N = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube' };
+  function accionDe(t) {
+    t = String(t || ''); var m = t.match(/\/creator-os:(conectar|actualizar|ronda|frecuencia|respaldo)(?:\s+(instagram|facebook|tiktok|youtube))?/i);
+    if (m) return { tipo: 'copiar', cmd: '/creator-os:' + m[1].toLowerCase() + (m[2] ? ' ' + m[2].toLowerCase() : ''), label: 'Copiar comando' };
+    if (/no pude leer tus n[uú]meros|se desconect/i.test(t)) { var r = (t.match(/instagram|facebook|tiktok|youtube/i) || [''])[0].toLowerCase(); return { tipo: 'copiar', cmd: '/creator-os:conectar' + (r ? ' ' + r : ''), label: 'Reintentar' }; }
+    if (/confirma en mis redes|es tu cuenta/i.test(t)) return { tipo: 'ir', screen: 'redes', label: 'Revisar' };
+    return null;
+  }
+  // Cuentas que la ronda conectó y el cliente todavía no confirmó: notificación con «Aprobar cuenta»
+  function revisarCuentas() {
+    var A = window.__coAvisos, R = (M.c && M.c.redes) || {};
+    if (!A) { if (!M.esperaCuentas) { M.esperaCuentas = true; window.addEventListener('co-avisos', function una() { window.removeEventListener('co-avisos', una); M.esperaCuentas = false; revisarCuentas(); }); } return; }
+    Object.keys(REDES_N).forEach(function (r) {
+      var x = R[r] || {}, id = 'cuenta-' + r + '-' + String(x.cuenta || '').replace(/[^a-z0-9_.]/gi, '');
+      var pendiente = x.estado === 'conectada' && x.confirmada === false;
+      var esta = (A.items || []).some(function (y) { return y.id === id; });
+      if (pendiente && !esta) A.add({ id: id, type: 'info', icon: 'person_check', color: '#F5A524', title: '¿' + (x.cuenta || 'Esta cuenta') + ' es tu cuenta de ' + REDES_N[r] + '?', detail: 'La encontramos abierta en tu navegador y la conectamos. Confírmalo para que tu oficina lea sus números.', who: 'Gerente de redes', accion: { tipo: 'cuenta', red: r, label: 'Aprobar cuenta', segundo: { tipo: 'ir', screen: 'redes', label: 'Revisar' } }, vivo: !!M.vivoListo });
+      if (!pendiente && esta) A.drop(id);
+    });
+  }
+  M.revisarCuentas = revisarCuentas;
   function revisarVersion() {
     if (!M.c) return;
     var inst = M.c.plantilla_version != null ? String(M.c.plantilla_version) : '';
@@ -588,7 +611,7 @@
     if (!A) { if (!M.esperaAvisos) { M.esperaAvisos = true; window.addEventListener('co-avisos', function una() { window.removeEventListener('co-avisos', una); M.esperaAvisos = false; revisarVersion(); }); } return; }
     var id = 'upd-' + nueva;
     if (inst && String(nueva) !== inst) {
-      if (!(A.items || []).some(function (x) { return x.id === id; })) A.add({ id: id, type: 'info', icon: 'system_update', color: '#5EB8FF', title: 'Hay una versión nueva de Creator OS (' + nueva + ')', who: 'Tu oficina', detail: 'Para ponerla, escribe /creator-os:actualizar en Claude Code, en tu carpeta de Creator OS. Tus datos no se tocan. Después cierra y abre tu plataforma (o Ctrl+R).' });
+      if (!(A.items || []).some(function (x) { return x.id === id; })) A.add({ id: id, type: 'info', icon: 'system_update', color: '#5EB8FF', title: 'Hay una versión nueva de Creator OS (' + nueva + ')', who: 'Tu oficina', detail: 'Para ponerla, escribe /creator-os:actualizar en Claude Code, en tu carpeta de Creator OS. Tus datos no se tocan. Después cierra y abre tu plataforma (o Ctrl+R).', accion: { tipo: 'copiar', cmd: '/creator-os:actualizar', label: 'Copiar comando' }, vivo: !!M.vivoListo });
     } else if ((A.items || []).some(function (x) { return x.id === id; })) A.drop(id);
   }
   M.recargarAhora = function () { try { location.reload(); } catch (e) {} };
@@ -607,6 +630,7 @@
       M.marca = M.c.nombre || null; M.ok = true;
       syncNets(M.c);
       revisarVersion();
+      revisarCuentas();
       M.comps.forEach(pintar);
       try { window.dispatchEvent(new CustomEvent('co-cliente')); } catch (e) {}
     }, function () {});
@@ -645,10 +669,11 @@
         var vistos = {}; (window.__coAvisos.items || []).forEach(function (x) { vistos[x.id] = 1; });
         act.slice(-15).reverse().forEach(function (it, i) {
           var id = 'act-' + (it.id || it.at || i);
-          if (!vistos[id]) window.__coAvisos.add({ id: id, type: 'info', icon: 'info', color: '#5EB8FF', title: String(it.texto || '').slice(0, 140), who: it.agente || 'Tu oficina', time: it.at ? new Date(it.at).toLocaleString('es-CO', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '' });
+          if (!vistos[id]) window.__coAvisos.add({ id: id, type: 'info', icon: 'info', color: '#5EB8FF', title: String(it.texto || '').slice(0, 140), detail: String(it.texto || '').slice(0, 600), who: it.agente || 'Tu oficina', time: it.at ? new Date(it.at).toLocaleString('es-CO', { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }) : '', accion: accionDe(it.texto), vivo: !!M.vivoListo });
         });
       }
       cargarActividad();
+      setTimeout(function () { M.vivoListo = true; }, 1500);
     }, function () {});
   }
   init();
