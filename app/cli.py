@@ -7,6 +7,7 @@
                                    [--cambios C.json [--guardar-receta R2.json]]
     python -m app.cli vista-previa --video OUT.mp4 --salida PREV.mp4
     python -m app.cli portada      --video OUT.mp4 --salida PORTADA.jpg [--grid GRID.jpg] [--transcripcion T.json]
+    python -m app.cli analizar-estilo --video REF.mp4 --salida DIR   (DIR/informe.json y DIR/frames/*.jpg)
 
 Reutiliza app/render/* y app/transcribe/*: aqui solo se leen argumentos, se arman rutas y se informa.
 Las rutas son locales (es el PC del cliente): no se limita a MEDIA_DIR como la API.
@@ -32,7 +33,7 @@ if __package__ in (None, ""):
 
 from app.config import Settings, get_settings  # noqa: E402
 from app.render import cambios as cambios_mod  # noqa: E402
-from app.render import portada, vista_previa  # noqa: E402
+from app.render import estilo, portada, vista_previa  # noqa: E402
 from app.render.service import Renderer, RenderError  # noqa: E402
 from app.render.validar import lineas_reporte, resumen, validar_recetas  # noqa: E402
 from app.templates.loader import TemplateError, load_template_file  # noqa: E402
@@ -42,7 +43,7 @@ from app.transcribe.texto import formatear  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 FALLAS = (TemplateError, RenderError, AudioExtractionError, TranscriberConfigError, TranscriberUpstreamError,
-          vista_previa.VistaPreviaError, portada.PortadaError)
+          vista_previa.VistaPreviaError, portada.PortadaError, estilo.EstiloError)
 
 
 class Falla(Exception):
@@ -235,6 +236,20 @@ def cmd_portada(a, s: Settings) -> int:
     return 0
 
 
+def cmd_analizar_estilo(a, s: Settings) -> int:
+    inf = estilo.analizar(_archivo(a.video, "Video"), a.salida)
+    d = inf.datos
+    r, au, m = d["ritmo"], d["audio"], d["musica"]
+    vol = f"{au['lufs_integrado']:g} LUFS" if au["lufs_integrado"] is not None else "volumen sin medir"
+    print(f"Estilo: {d['ancho']}x{d['alto']} ({d['proporcion']}), {d['fps']:g} fps, {d['duracion_s']:g} s; "
+          f"{r['cortes']} cortes ({r['cortes_por_minuto']:g} por minuto, plano medio {r['plano_medio_s']:g} s); "
+          f"{vol}; musica de fondo: {'probable' if m['probable'] else 'no'} (confianza {m['confianza']}).")
+    for w in inf.avisos:
+        print(f"      aviso: {w}")
+    print(f"Guardado en {a.salida / 'informe.json'} y {len(d['frames'])} fotogramas en {a.salida / 'frames'}")
+    return 0
+
+
 def cmd_huella(a, s: Settings | None = None) -> int:
     """SHA-256 del contenido, con memoria acotada y sin configuracion del cliente."""
     huella = hashlib.sha256()
@@ -288,6 +303,11 @@ def _parser() -> argparse.ArgumentParser:
     po.add_argument("--grid", type=Path, help="JPG de la cuadricula (por defecto <salida>_grid.jpg)")
     po.add_argument("--transcripcion", type=Path, help="JSON con 'words' del clip: elige cuando el gancho esta en pantalla")
     po.set_defaults(fn=cmd_portada)
+
+    ae = sub.add_parser("analizar-estilo", help="video de referencia -> informe.json (formato, ritmo, audio) y 8 fotogramas")
+    ae.add_argument("--video", type=Path, required=True)
+    ae.add_argument("--salida", type=Path, required=True, help="carpeta: informe.json y frames/")
+    ae.set_defaults(fn=cmd_analizar_estilo)
 
     h = sub.add_parser("huella", help="SHA-256 del video por bloques, sin leer configuracion")
     h.add_argument("--video", type=Path, required=True)
