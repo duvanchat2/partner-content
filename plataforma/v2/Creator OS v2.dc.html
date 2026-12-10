@@ -578,13 +578,20 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
             <div ref="{{ chatRef }}" style="max-height:{{ L.chatMax }}; overflow:auto; display:flex; flex-direction:column; gap:8px; padding:0 4px">
               <sc-for list="{{ chat }}" as="msg">
                 <div style="align-self:{{ msg.align }}; max-width:85%; display:flex; flex-direction:column; gap:8px; animation:co-pop 220ms cubic-bezier(.2,.8,.2,1)">
-                  <div style="padding:10px 14px; border-radius:16px; background:{{ msg.bg }}; color:{{ msg.fg }}; font-size:16px; line-height:1.5; white-space:pre-line; overflow-wrap:anywhere">{{ msg.text }}</div>
+                  <div style="padding:10px 14px; border-radius:16px; background:{{ msg.bg }}; color:{{ msg.fg }}; font-size:16px; line-height:1.5; white-space:pre-line; overflow-wrap:anywhere"><sc-for list="{{ msg.segs }}" as="sgm" hint-placeholder-count="1"><span style="font-weight:{{ sgm.w }}">{{ sgm.t }}</span></sc-for></div>
                   <sc-if value="{{ msg.hasCard }}">
                     <button onClick="{{ msg.onCard }}" style="display:flex; align-items:center; gap:12px; padding:8px 14px 8px 8px; border:0; box-shadow:inset 0 0 0 1px rgba(255,255,255,.12); border-radius:16px; background:#000000; cursor:pointer; text-align:left; transition:transform 150ms cubic-bezier(.2,.8,.2,1), background-color 160ms cubic-bezier(.2,.8,.2,1), box-shadow 160ms cubic-bezier(.2,.8,.2,1), border-color 160ms cubic-bezier(.2,.8,.2,1), color 160ms cubic-bezier(.2,.8,.2,1), opacity 160ms cubic-bezier(.2,.8,.2,1)" style-hover="background:rgba(255,255,255,.05)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff" style-active="transform:scale(.97)">
                       <span style="width:44px; height:44px; flex:none; border-radius:12px; background:color-mix(in oklch, var(--acc,#FFFFFF) 18%, transparent); color:var(--acc,#FFFFFF); display:flex; align-items:center; justify-content:center"><span style="font-family:'Material Symbols Rounded'; font-size:24px; width:24px; height:24px; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24">{{ msg.cardIcon }}</span></span>
                       <span style="font-weight:700; font-size:14px">{{ msg.cardText }}</span>
                       <span style="font-family:'Material Symbols Rounded'; font-size:20px; width:20px; height:20px; overflow:hidden; line-height:1; color:#8a8a8a; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 20">chevron_right</span>
                     </button>
+                  </sc-if>
+                  <sc-if value="{{ msg.hasAcc }}">
+                    <div role="group" aria-label="Acciones rápidas" data-acciones="1" style="display:flex; flex-wrap:wrap; gap:6px">
+                      <sc-for list="{{ msg.acc }}" as="ac" hint-placeholder-count="5">
+                        <button type="button" onClick="{{ ac.onClick }}" aria-disabled="{{ ac.dis }}" aria-busy="{{ ac.busy }}" data-accion-chat="{{ ac.k }}" style="opacity:{{ ac.op }}; cursor:{{ ac.cursor }}; min-height:36px; padding:0 12px; border:0; border-radius:999px; background:{{ ac.bg }}; box-shadow:inset 0 0 0 1px {{ ac.ring }}; color:{{ ac.fg }}; font-size:13px; font-weight:600; display:flex; align-items:center; gap:6px; transition:transform 150ms cubic-bezier(.23,1,.32,1), background-color 160ms cubic-bezier(.23,1,.32,1)" style-hover="background:rgba(255,255,255,.08)" style-active="transform:scale(.97)" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24; font-size:16px; width:16px; height:16px; animation:{{ ac.anim }}">{{ ac.icon }}</span>{{ ac.label }}</button>
+                      </sc-for>
+                    </div>
                   </sc-if>
                   <sc-if value="{{ msg.hasSug }}">
                     <div role="group" aria-label="Sugerencias para continuar" data-sugerencias="1" style="display:flex; flex-wrap:wrap; gap:8px">
@@ -671,6 +678,9 @@ a{color:var(--acc,#FFFFFF)}a:hover{color:#FFFFFF}
               </div>
             <span style="font-size:12px; color:#8a8a8a">Se guarda en este navegador y vale para tus próximos mensajes.</span>
           </div>
+        </sc-if>
+        <sc-if value="{{ hayCambio }}">
+          <div data-cambio="1" style="align-self:flex-start; max-width:100%; display:flex; align-items:center; gap:8px; padding:6px 6px 6px 12px; border-radius:999px; background:rgba(20,20,20,.9); box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); font-size:13px; color:#c1c1c1"><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24; font-size:16px; width:16px; height:16px">edit</span><span style="min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis">Cambios a «{{ cambioTitulo }}»</span><button type="button" onClick="{{ quitarCambio }}" aria-label="Cancelar pedir cambios" style="width:28px; height:28px; flex:none; border:0; border-radius:50%; background:transparent; color:#a6a6a6; cursor:pointer; display:flex; align-items:center; justify-content:center" style-focus-visible="outline:none; box-shadow:0 0 0 2px #000, 0 0 0 4px #fff"><span aria-hidden="true" style="font-family:'Material Symbols Rounded'; overflow:hidden; line-height:1; font-variation-settings:'FILL' 0,'wght' 400,'GRAD' -25,'opsz' 24; font-size:16px; width:16px; height:16px">close</span></button></div>
         </sc-if>
         <div style="outline:{{ ringBar }}; outline-offset:4px; position:relative; overflow:hidden; isolation:isolate; display:flex; align-items:center; gap:6px; padding:10px; background:rgba(20,20,20,.6); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); border:1px solid {{ barBorder }}; transition:border-color 220ms cubic-bezier(.2,.8,.2,1); border-radius:18px; box-shadow:rgba(255,255,255,.2) 0 0 20px 0 inset, rgba(255,255,255,.2) 1px 1px 1px 0 inset, rgba(255,255,255,.1) -1px -1px 1px 0 inset">
           <span aria-hidden="true" style="position:absolute; inset:0; z-index:-1; opacity:{{ beamOp }}; transition:opacity 220ms cubic-bezier(.2,.8,.2,1); pointer-events:none"><span style="position:absolute; inset:-150%; background:conic-gradient(from 0deg, transparent 0 290deg, #00bfff 340deg, transparent 360deg); animation:co-beam 2.8s linear infinite"></span><span style="position:absolute; inset:1px; border-radius:17px; background:#141414"></span></span>
@@ -1150,14 +1160,33 @@ class Component extends DCLogic {
       });
     } catch (e) {}
   }
-  send(textArg, prompt) {
+  accionGuardar(i, a, aprobado) {
+    const MM = window.__coMotor, k = aprobado ? 'porhacer' : 'bandeja', st = (this.state.acc || {})[i] || {};
+    const marca = (v) => this.setState(x => ({ acc: { ...(x.acc || {}), [i]: { ...((x.acc || {})[i] || {}), ...v } } }));
+    marca({ [k]: 'cargando' });
+    const hecho = (pid) => { marca({ [k]: 'hecho', pid }); this.toast('check_circle', '#3DD9A8', aprobado ? 'Aprobado: ya está en Por hacer' : 'Enviado a tu Bandeja para aprobar'); };
+    const falla = () => { marca({ [k]: null }); this.toast('info', '#F5A524', 'No se pudo guardar ahora. Inténtalo otra vez.'); };
+    if (aprobado && st.pid && MM && MM.marcarPieza) { MM.marcarPieza(st.pid, { aprobacion: 'aprobado' }).then(() => hecho(st.pid), falla); return; }
+    if (!MM || !MM.guardarPieza) return falla();
+    MM.guardarPieza(a.res, a.q, aprobado).then(hecho, falla);
+  }
+  pedirCambios(a) {
+    const t = String(a.res || '').split('\n').map(l => l.replace(/[*#_`]/g, '').trim()).filter(Boolean)[0] || 'tu propuesta';
+    this.setState({ draft: 'Cambia de este guion: ', ctxCambio: { res: a.res, q: a.q, titulo: t.slice(0, 60) }, chatOpen: true });
+    setTimeout(() => { const el = this.inputRef.current; if (el) { el.focus(); try { const n = el.value.length; el.setSelectionRange(n, n); } catch (e) {} } }, 50);
+  }
+  send(textArg, prompt, opts) {
     const text = (textArg ?? this.state.draft).trim(); if (!text) return;
+    // «Pedir cambios»: lo que escribe el cliente viaja con la propuesta como contexto (el Director no la recuerda)
+    const cc = textArg == null && !prompt ? this.state.ctxCambio : null;
+    if (cc) { prompt = text + '\n\nSobre esta propuesta tuya:\n<<<PROPUESTA\n' + String(cc.res || '').slice(0, 1500) + '\nPROPUESTA>>>'; opts = { q: cc.q }; }
+    if (this.state.ctxCambio) this.setState({ ctxCambio: null });
     // Cliente real: un pedido a la vez y directo al motor (sin el temporizador de la demo, que perdía mensajes)
     if (this.state.dictOn && this.dict) this.dict.stop().catch(() => {});
     if (window.__coReal && window.__coMotor && window.__coMotor.ok) {
       if (this.state.dirTyping) { this.toast('info', '#5EB8FF', 'Espera a que termine el pedido anterior'); return; }
       this.setState(s => ({ chat: [...s.chat, { me: true, text }], draft: '', prevDraft: null, mejorado: null, dictPartial: '', chatOpen: true })); this.lastText = text;
-      window.__coMotor.reply(this, prompt || text, prompt ? { chip: true } : undefined); return;
+      window.__coMotor.reply(this, prompt || text, prompt ? Object.assign({ chip: true }, opts || {}) : undefined); return;
     }
     this.setState(s => ({ chat: [...s.chat, { me: true, text }], draft: '', prevDraft: null, mejorado: null, dictPartial: '', chatOpen: true }));
     this.lastText = text;
@@ -1315,8 +1344,30 @@ class Component extends DCLogic {
     const FAQ = [['¿Cómo apruebo un video?', 'En Bandeja toca el video y luego «Aprobar». Sale a la hora que ves en la tarjeta.'], ['¿Cómo cambio algo que no me gusta?', 'Toca «Pedir cambios», escribe qué quieres que cambiemos y tu equipo lo hace.'], ['¿Qué es Mi cerebro?', 'Es todo lo que tu equipo sabe de ti. Lo puedes corregir o enseñarle algo nuevo cuando quieras.'], ['¿Cómo actualizo Creator OS?', 'Cuando la campana diga «Hay una versión nueva», escribe /creator-os:actualizar en Claude Code, en tu carpeta de Creator OS. Tus datos no se tocan.'], ['¿La app de mi escritorio se actualiza sola?', 'Sí: abre siempre tu plataforma. Después de actualizar, ciérrala y ábrela otra vez (o pulsa Ctrl+R). Si la tienes abierta, verás un aviso con el botón «Recargar».'], ['¿Es seguro conectar mis redes?', 'Sí. Publicamos desde tu navegador, como lo harías tú, y solo lo que tú apruebas. Si una red te pide verificar tu cuenta, te avisamos y tú lo confirmas.']]; // A23: la 4.ª pregunta está confirmada por el dueño; su respuesta sigue como PROPUESTA
     const faqs = FAQ.map(([q, a], i) => ({ q, a, open: s.faq === i, rot: s.faq === i ? '180deg' : '0deg', onToggle: () => this.setState(x => ({ faq: x.faq === i ? null : i })) }));
 
+    // Negrita (**…**) y viñetas, sin HTML: el texto del modelo nunca se pinta como marcado
+    const segmentos = (t, md) => { t = String(t || ''); if (!md) return [{ t, w: 'inherit' }];
+      t = t.split('\n').map(l => l.replace(/^\s*#{1,6}\s+/, '').replace(/^\s*[*-]\s+/, '• ')).join('\n').replace(/__/g, '').replace(/`/g, '');
+      const out = []; t.split(/(\*\*[^*\n][^*]*?\*\*)/).forEach(p => { if (!p) return; if (/^\*\*[\s\S]+\*\*$/.test(p)) out.push({ t: p.slice(2, -2), w: 700 }); else out.push({ t: p.replace(/\*\*/g, ''), w: 'inherit' }); });
+      return out.length ? out : [{ t: '', w: 'inherit' }]; };
+    // Acciones rápidas bajo una respuesta del Director con contenido (solo el último mensaje)
+    const accionesDe = (x, i, last, busy) => {
+      if (!last || !x.dir || !x.acciones) return { hasAcc: false, acc: [] };
+      const a = x.acciones, st = (s.acc || {})[i] || {};
+      const ctx = '\n\n<<<PROPUESTA\n' + String(a.res || '').slice(0, 1500) + '\nPROPUESTA>>>';
+      const B = (k, icon, label, fn, o = {}) => { const cargando = st[k] === 'cargando', hecho = o.hecho; const dis = busy || cargando || hecho || o.dis;
+        return { k, icon: cargando ? 'progress_activity' : hecho ? 'check' : icon, label: hecho ? o.hechoLabel : label, anim: cargando ? 'co-spin 1s linear infinite' : 'none', busy: cargando ? 'true' : 'false', dis: dis ? 'true' : 'false', op: busy && !hecho ? .5 : 1, cursor: dis ? 'default' : 'pointer',
+          bg: o.verde ? (hecho ? 'rgba(61,217,168,.16)' : 'rgba(61,217,168,.12)') : 'transparent', fg: o.verde ? '#3DD9A8' : '#FFFFFF', ring: o.verde ? 'rgba(61,217,168,.45)' : 'rgba(255,255,255,.18)', onClick: () => { if (!dis) fn(); } }; };
+      const enPH = st.porhacer === 'hecho', enB = st.bandeja === 'hecho' || enPH;
+      return { hasAcc: true, acc: [
+        B('bandeja', 'inbox', 'Enviar a Bandeja', () => this.accionGuardar(i, a, false), { hecho: enB, hechoLabel: enPH ? 'En Bandeja' : '✓ En Bandeja' }),
+        B('porhacer', 'check', 'Aprobar → Por hacer', () => this.accionGuardar(i, a, true), { verde: true, hecho: enPH, hechoLabel: '✓ En Por hacer' }),
+        B('cambios', 'edit', 'Pedir cambios', () => this.pedirCambios(a)),
+        B('mas', 'auto_awesome', 'Más sugerencias', () => this.send('Más sugerencias', 'Dame 3 alternativas distintas a esta propuesta tuya, con otros ángulos y sin repetir su gancho:' + ctx, { q: a.q })),
+        B('regenerar', 'refresh', 'Regenerar', () => this.send('Regenerar', String(a.q || '') + '\n\nHazlo otra vez desde cero, con un enfoque distinto al de esta versión anterior (no repitas su gancho ni su estructura):' + ctx.replace(/PROPUESTA/g, 'ANTERIOR'), { q: a.q }))
+      ] };
+    };
     const bubble = (x) => x.me ? { align: 'flex-end', bg: accent, fg: '#000000' } : { align: 'flex-start', bg: '#1F1F1F', fg: '#FFFFFF' };
-    const chat = s.chat.map((x, i) => { const last = i === s.chat.length - 1, busy = !!s.dirTyping; return { ...x, ...bubble(x), hasCard: !!x.card, cardIcon: x.card && x.card.icon, cardText: x.card && x.card.text, onCard: x.card ? () => this.go(x.card.go) : null,
+    const chat = s.chat.map((x, i) => { const last = i === s.chat.length - 1, busy = !!s.dirTyping; return { ...x, ...bubble(x), segs: segmentos(x.text, !x.me), ...accionesDe(x, i, last, busy), hasCard: !!x.card, cardIcon: x.card && x.card.icon, cardText: x.card && x.card.text, onCard: x.card ? () => this.go(x.card.go) : null,
       hasSug: last && !!x.dir && Array.isArray(x.sug) && x.sug.length > 0, sug: (last && Array.isArray(x.sug) ? x.sug.slice(0, 3) : []).map(o => ({ label: o.label, isGo: !!o.go, dis: busy ? 'true' : 'false', op: busy ? .5 : 1, cursor: busy ? 'default' : 'pointer', onClick: () => { if (this.state.dirTyping) return; if (o.go) { this.setState({ chatOpen: false }); this.go(o.go); } else this.send(o.label, o.prompt); } })) }; });
     const chips = [['lightbulb', 'Quiero ideas'], ['movie', 'Edita mi video'], ['monitoring', '¿Mi mejor video?']].map(([icon, text]) => ({ icon, text, onClick: () => this.send(text) }));
 
@@ -1470,6 +1521,7 @@ class Component extends DCLogic {
       })(),
       recTime: `${Math.floor((s.recSec || 0) / 60)}:${String((s.recSec || 0) % 60).padStart(2, '0')}`, recHint: s.recText || (s.recFake ? 'Sin micrófono · demo' : 'Habla, te escucho…'),
       micBg: s.listening || (s.dictOn && s.dictSt === 'listening') ? '#F2545B' : s.dictOn ? 'rgba(255,255,255,.12)' : 'transparent', micFg: s.listening || s.dictOn ? '#fff' : '#8a8a8a',
+      hayCambio: !!s.ctxCambio, cambioTitulo: s.ctxCambio ? s.ctxCambio.titulo : '', quitarCambio: () => this.setState({ ctxCambio: null, draft: '' }),
       draftShown: s.draft + (s.dictPartial ? (s.draft && !/\s$/.test(s.draft) ? ' ' : '') + s.dictPartial : ''),
       ...(() => {
         const MM = window.__coMotor, real = !!window.__coReal && !!MM, undo = s.prevDraft != null && s.draft === s.mejorado;

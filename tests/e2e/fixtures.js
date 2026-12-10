@@ -11,7 +11,7 @@ function mockClaude({ docs, delay, sampleMode }) {
   localStorage.setItem('co-guia-v2', '1'); localStorage.setItem('co-guia-v3', '1');
   const clone = x => JSON.parse(JSON.stringify(x));
   const data = clone(docs), subscriptions = new Map(), writes = [], samples = [], attempts = [];
-  let reverse = false, failure = null, mode = sampleMode || 'normal', shape = 'id', planOverride = null;
+  let reverse = false, failure = null, mode = sampleMode || 'normal', shape = 'id', planOverride = null, respOverride = null;
   const operationModes = {};
   async function operation(op, p) {
     attempts.push({ op, path: p });
@@ -36,14 +36,14 @@ function mockClaude({ docs, delay, sampleMode }) {
     if (mode === 'hang') return new Promise(() => {});
     if (mode === 'reject') throw new Error('SIMULATED_SAMPLE_FAILURE');
     if (prompt.includes('agente de aprendizaje')) return { text: mode === 'already' ? 'YA: No usar emojis.' : 'No usar emojis.' };
-    if (prompt.includes('Responde SOLO JSON')) return { text: JSON.stringify(/<pedido>\s*no uses emojis\s*<\/pedido>/.test(prompt) ? { plan: [], respuesta: 'Entendido' } : { plan: planOverride || [{ agente: 'guion', instruccion: 'Escribe tres ideas' }], aviso: 'Preparando las ideas 😄' }) };
+    if (prompt.includes('Responde SOLO JSON')) return { text: JSON.stringify(/<pedido>\s*no uses emojis\s*<\/pedido>/.test(prompt) ? { plan: [], respuesta: 'Entendido' } : { plan: planOverride || [{ agente: 'guion', instruccion: 'Escribe tres ideas' }], aviso: 'Preparando las ideas 😄', ...(respOverride || {}) }) };
     if (window.__qa && typeof window.__qa.custom === 'function') { const t = window.__qa.custom(prompt); if (t != null) return { text: t }; }
     if (prompt.includes('Rehaz esta pieza')) return { text: 'Idea revisada para formación\nGancho revisado.\nDesarrollo claro.\nCierre revisado.' };
     if (prompt.startsWith('Eres Director') || prompt.startsWith('Eres el Director de operaciones')) return { text: 'Las ideas están en tu Bandeja para revisar. 😄' };
     return { text: '1. Formación práctica\nGancho para aprender una habilidad.\nDesarrollo y cierre propios.\n\n2. Taller creativo\nGancho para crear un proyecto.\nDesarrollo y cierre propios.\n\n3. Aprendizaje compartido\nGancho para estudiar en equipo.\nDesarrollo y cierre propios.' };
   }
   window.claude = { use: async name => name === 'db' ? db : name === 'sample' ? sample : null };
-  window.__qa = { data, writes, samples, attempts, put(p, v) { data[p] = clone(v); notify(p); }, reorder() { reverse = !reverse; for (const p of subscriptions.keys()) emit(p); }, fail(p) { failure = p; }, sampleMode(v) { mode = v; }, operationMode(op, value) { operationModes[op] = value; }, setPlan(value) { planOverride = value; }, snapshotShape(value) { shape = value; for (const p of subscriptions.keys()) emit(p); }, subscriptions };
+  window.__qa = { data, writes, samples, attempts, put(p, v) { data[p] = clone(v); notify(p); }, reorder() { reverse = !reverse; for (const p of subscriptions.keys()) emit(p); }, fail(p) { failure = p; }, sampleMode(v) { mode = v; }, operationMode(op, value) { operationModes[op] = value; }, setPlan(value) { planOverride = value; }, setResp(value) { respOverride = value; }, snapshotShape(value) { shape = value; for (const p of subscriptions.keys()) emit(p); }, subscriptions };
 }
 function measureBabel() {
   window.__qaPerf = { babel: [] };

@@ -179,7 +179,7 @@
     var pr = 'Eres el Director del equipo de contenido de ' + esc((M.c || {}).nombre) + '. El cliente solo habla contigo; tú decides qué agentes trabajan y en qué orden.\n\nAgentes:\n' + cat + ctxRedes() +
       '\n\nRecetas:\n' + RECETAS + '\n\nReglas: usa una receta si encaja; si no, la cadena más corta (máx. 5). Si es un saludo o una duda simple, plan vacío y contesta tú en "respuesta". Cada instrucción es una frase concreta. Solo puedes elegir agentes de la lista; nunca publicas ni borras nada desde aquí. En «aviso» nunca prometas revisar o analizar una red que no esté conectada y leída: si el cliente pide eso, deja el plan vacío y contesta tú en «respuesta» (corto, con líneas en blanco entre ideas): todavía no está conectada, cómo conectarla (Mis redes → Conectar) y qué sí puedes hacer ahora con su marca. ' + REGLA_DATOS + '\n\n<pedido>\n' + limpia(q) + '\n</pedido>' +
       estiloTexto('director') +
-      '\n\nResponde SOLO JSON: {"plan":[{"agente":"id","instruccion":"..."}],"aviso":"frase corta y cercana con un emoji","respuesta":"solo si el plan está vacío","sugerencias":[{"t":"etiqueta de 3 a 5 palabras con verbo concreto","p":"la instrucción completa que el cliente te mandaría"}]} (sugerencias: solo si el plan está vacío; 2 o 3 siguientes pasos lógicos según tu respuesta, uno para avanzar y uno para ajustar; nunca «Más info» ni «Continuar»)';
+      '\n\nResponde SOLO JSON: {"plan":[{"agente":"id","instruccion":"..."}],"aviso":"frase corta y cercana con un emoji","respuesta":"solo si el plan está vacío","tipo":"contenido si tu respuesta trae un guion, ideas, un carrusel o una propuesta lista para usar; charla si no","sugerencias":[{"t":"etiqueta de 3 a 5 palabras con verbo concreto","p":"la instrucción completa que el cliente te mandaría"}]} (sugerencias: solo si el plan está vacío; 2 o 3 siguientes pasos lógicos según tu respuesta, uno para avanzar y uno para ajustar; nunca «Más info» ni «Continuar»)';
     var nombrado = agenteNombrado(q, A), r = null;
     try {
       r = await ia(pr);
@@ -304,6 +304,17 @@
     return L.length >= 2 ? L : [sug('Dame 3 ideas de reels', 'Dame 3 ideas de reels para esta semana.'), sug('¿Qué publico esta semana?', '¿Qué me recomiendas publicar esta semana?')];
   }
   M.sugerenciasCadena = sugerenciasCadena; M.sugerenciasRespuesta = sugerenciasRespuesta;
+  // ¿La respuesta directa del Director trae contenido usable (guion, ideas, carrusel)? Respaldo si el plan no dice «tipo»
+  function esContenido(t) { t = String(t || ''); return t.length > 120 && /\b(gancho|cuerpo|cierre|cta)\b[^:\n]{0,30}:|l[aá]mina\s*\d|\bidea\s*\d*\s*:|^\s*\d+[.)]\s+\S/im.test(t); }
+  M.esContenido = esContenido;
+  // «Enviar a Bandeja» / «Aprobar → Por hacer»: la propuesta del chat se guarda como pieza, igual que las de la cadena
+  M.guardarPieza = async function (res, q, aprobado) {
+    if (!M.db) throw new Error('sin_db');
+    var limpio = String(res || '').replace(/[*#_`]+/g, '').trim(), id = nid();
+    var formato = /l[aá]mina\s*\d|slide\s*\d/i.test(limpio) ? 'carrusel' : 'reel', tit = titulo(limpio, q);
+    await setDoc(cp() + '/piezas/' + id, { id: id, titulo: tit, formato: formato, etapa: 'guion', texto: sinTitulo(limpio, tit), aprobacion: aprobado ? 'aprobado' : 'pendiente', version: 1, origen: 'director', creado: new Date().toISOString() });
+    return id;
+  };
 
   async function correr(comp, q, P) {
     var piezaRef = null, titulos = [];
@@ -407,7 +418,8 @@
         comp.setState({ dirTyping: false });
         // Si era una preferencia, el Director confirma lo que anotó en vez de pedir más detalles
         if (regla) { say({ dir: true, text: regla.ya ? 'Eso ya lo tengo anotado: «' + reglaTxt(regla.t) + '». Tu equipo lo sigue cumpliendo.' : 'Anotado: «' + reglaTxt(regla.t) + '». Así lo hará tu equipo desde ahora.' }); return; }
-        say({ dir: true, text: P.respuesta || (P.error ? 'Se me cruzaron los cables 😅 Inténtalo otra vez.' : '¿Me cuentas un poco más?'), sug: P.error ? [] : sugerenciasRespuesta(P) }); return;
+        var contenido = !P.error && !!P.respuesta && (P.tipo === 'contenido' || (P.tipo !== 'charla' && esContenido(P.respuesta)));
+        say({ dir: true, text: P.respuesta || (P.error ? 'Se me cruzaron los cables 😅 Inténtalo otra vez.' : '¿Me cuentas un poco más?'), sug: P.error || contenido ? [] : sugerenciasRespuesta(P), acciones: contenido ? { q: (opts && opts.q) || texto, res: P.respuesta } : null }); return;
       }
       if (regla && !regla.ya) say({ dir: true, text: 'Anotado: «' + reglaTxt(regla.t) + '».' });
       say({ dir: true, text: P.aviso || 'Ya estoy en eso 👍' });

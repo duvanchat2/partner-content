@@ -8,6 +8,32 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.31 · Redes que sí leen, notificaciones, tarjetas por formato y acciones del Director
+
+**A · Arreglo de redes**
+- Los subagentes `analizador`, `referenciador` y `community` ahora tienen las herramientas del navegador de la app y de la extensión. Antes no las tenían: la lectura de métricas fallaba con «no hay navegador» y la red se quedaba en «Leyendo tus números…».
+- La ronda lee las métricas ella misma si el subagente responde «SIN NAVEGADOR». Los avisos de red sin sesión mandan a `/creator-os:conectar <red>`.
+- `/creator-os:conectar` hace la primera lectura de números en el momento. También sirve para una red conectada que se quedó sin números.
+- Mis redes: si una red conectada no tiene números tras un intento, lo dice y ofrece «Copiar comando».
+
+**B · Notificaciones en Bandeja**
+- La campana lleva a Bandeja › Notificaciones (nueva pestaña). Hay acciones según el aviso: «Copiar comando» (versión nueva, conectar), «Aprobar cuenta» + «Revisar» (cuenta por confirmar), «Reintentar» (números sin leer) y eliminar.
+- «Marcar todas como leídas» y «Limpiar todo» (con deshacer). Lo leído y lo eliminado se recuerda por cliente; la campana queda en 0.
+- Sonido opcional (interruptor «Con sonido»): campanilla corta generada en la página, solo para avisos que llegan en vivo.
+
+**C · Tarjetas de Bandeja por formato**
+- Guion (también historias y estáticas): bloques Gancho / Cuerpo / Cierre, duración estimada y palabras.
+- Video: vista previa con ▶, duración y proporción.
+- Carrusel: láminas con puntos, «Lámina n/N» y miniaturas.
+- Filtros Todo · Guion · Video · Carrusel con contadores. La ronda guarda `duracion_s` y `proporcion` de los videos del Editor.
+
+**D · Acciones rápidas del Director**
+- Cuando el Director responde con contenido en el chat: Enviar a Bandeja, Aprobar → Por hacer, Pedir cambios, Más sugerencias y Regenerar (una fila, máximo 5).
+- «Pedir cambios» y «Regenerar» llevan la propuesta como contexto.
+- El chat muestra **negritas** y viñetas sin asteriscos.
+
+**Pruebas:** `notificaciones.spec.js` (5), `tarjetas.spec.js` (4), `acciones.spec.js` (6) y 2 nuevas en `conectar-redes.spec.js`.
+
 ## 0.3.30 · Sugerencias para continuar
 
 - Bajo la última respuesta del Director aparecen 2 o 3 chips con el siguiente paso, según lo que acaba de pasar: ideas entregadas («Desarrollar la idea 1», «Dame 3 ideas más disruptivas»), un guion («Dame 2 opciones de gancho», «Hacerlo un 30% más breve»), carrusel, historia, diseño, cambios de Calidad o rechazo, y análisis («Convertir esto en 3 ideas»). Siempre uno para avanzar («Ver en mi Bandeja») y otro para ajustar.
