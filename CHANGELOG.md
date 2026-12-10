@@ -8,6 +8,13 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.29 · Dictado más claro
+
+- El micrófono queda junto a la varita (orden: estilo, varita, micrófono, enviar).
+- Estados del micrófono: reposo, dictando (rojo con pulso y «Detener dictado»), procesando (spinner mientras abre el micrófono o termina de escribir), bloqueado (sin permiso: se ve atenuado con un tooltip que explica cómo activarlo) y no disponible (navegador sin dictado: tooltip con la alternativa).
+- Dictar después de escribir a mano ya no pega las palabras («listo Cambia el tono»).
+- Pruebas: `director-ux.spec.js` cubre los estados nuevos.
+
 ## 0.3.28 · El Director: voz, varita, estilo y recorrido nuevo
 
 - Recorrido de bienvenida de 6 pasos para clientes reales (oficina, hablar con el Director, varita, estilo de respuesta, secciones, Ayuda y Claude Code), cada uno con una tarjeta de ejemplo, puntos de avance y botón Atrás. Flota sobre la escena (no la aplasta). Quien ya vio la guía de 4 pasos ve la nueva una vez (`co-guia-v3`). Ayuda: «Ver el recorrido otra vez».
