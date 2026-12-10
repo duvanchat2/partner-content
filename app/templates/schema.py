@@ -37,6 +37,18 @@ class Color(_Estricto):
         return [_ruta_segura(x) for x in v]
 
 
+MAX_PALABRAS_BLOQUE = 3   # nunca mas de 3 palabras por pantalla
+ALTO_LINEA = 1.2          # alto de una linea de subtitulo = tamano x esto (px del lienzo)
+
+
+class ZonaSegura(_Estricto):
+    """Margenes (px del lienzo) donde el subtitulo no entra: la cara (arriba) y lo que tapa el telefono."""
+    arriba: int = Field(ge=0)
+    abajo: int = Field(ge=0)
+    izquierda: int = Field(ge=0)
+    derecha: int = Field(ge=0)
+
+
 class Subtitulos(_Estricto):
     activo: bool
     fuente: str
@@ -53,6 +65,9 @@ class Subtitulos(_Estricto):
     margen_vertical: int = Field(ge=0)
     max_caracteres_bloque: int = Field(gt=0)
     animacion: Literal["ninguna"]
+    # Opcionales (0.3.34): si no estan, el resultado es el de siempre. Unica excepcion a "sin valor por defecto".
+    palabras_por_bloque: int | None = Field(default=None, ge=1, le=MAX_PALABRAS_BLOQUE)  # manda sobre max_caracteres
+    zona_segura: ZonaSegura | None = None
 
     @field_validator("color_texto", "color_borde", "color_sombra")
     @classmethod
@@ -132,3 +147,26 @@ class Template(_Estricto):
     audio: Audio
     cortes: Cortes
     salida: Salida
+
+    @model_validator(mode="after")
+    def _zona_segura(self):
+        s, f = self.subtitulos, self.formato
+        z = s.zona_segura
+        if z is None:
+            return self
+        if z.izquierda + z.derecha >= f.ancho:
+            raise ValueError(f"subtitulos.zona_segura: izquierda + derecha ({z.izquierda + z.derecha}) no deja ancho "
+                             f"libre en un lienzo de {f.ancho} px")
+        linea = s.tamano * ALTO_LINEA
+        if z.arriba + z.abajo + linea > f.alto:
+            raise ValueError(f"subtitulos.zona_segura: arriba + abajo ({z.arriba + z.abajo}) no deja lugar para una "
+                             f"linea de {linea:g} px en un lienzo de {f.alto} px")
+        if s.alineacion <= 3 and max(s.margen_vertical, z.abajo) + linea > f.alto - z.arriba:
+            raise ValueError(f"subtitulos.margen_vertical ({s.margen_vertical}) sube el subtitulo hasta la zona de "
+                             f"arriba ({z.arriba} px): achica margen_vertical o zona_segura.arriba")
+        if s.alineacion >= 7 and max(s.margen_vertical, z.arriba) + linea > f.alto - z.abajo:
+            raise ValueError(f"subtitulos.margen_vertical ({s.margen_vertical}) baja el subtitulo hasta la zona de "
+                             f"abajo ({z.abajo} px): achica margen_vertical o zona_segura.abajo")
+        if 4 <= s.alineacion <= 6 and not z.arriba <= (f.alto - linea) / 2 <= f.alto - z.abajo - linea:
+            raise ValueError("subtitulos.zona_segura: el subtitulo centrado queda dentro de la zona de arriba o de abajo")
+        return self

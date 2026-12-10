@@ -33,6 +33,9 @@ subtitulos:
   margen_vertical: 460      # por encima de la barra de botones y el texto de Reels/TikTok
   max_caracteres_bloque: 22
   animacion: ninguna
+  # Opcionales (0.3.34); sin ellas el resultado es el de siempre:
+  # palabras_por_bloque: 3   # 1 a 3 palabras por pantalla; manda sobre max_caracteres_bloque
+  # zona_segura: {arriba: 700, abajo: 380, izquierda: 60, derecha: 60}  # px donde no entra el subtitulo (cara, botones)
 
 audio:
   objetivo_lufs: -15        # volumen final del clip
