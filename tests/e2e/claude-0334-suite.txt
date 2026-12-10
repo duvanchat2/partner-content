@@ -1,0 +1,849 @@
+
+Running 188 tests using 1 worker
+
+  ok   1 acciones.spec.js:15:1 › contenido-trae-5-acciones-y-negritas-sin-asteriscos (14.2s)
+  ok   2 acciones.spec.js:25:1 › enviar-a-bandeja-y-luego-aprobar-es-la-misma-pieza (24.9s)
+  ok   3 acciones.spec.js:37:1 › aprobar-directo-crea-la-pieza-aprobada (22.4s)
+  ok   4 acciones.spec.js:46:1 › pedir-cambios-manda-la-propuesta-como-contexto (24.0s)
+  ok   5 acciones.spec.js:63:1 › regenerar-y-mas-sugerencias-piden-otro-enfoque (22.0s)
+  ok   6 acciones.spec.js:80:1 › charla-no-trae-acciones-sino-sugerencias-y-sin-tipo-se-detecta (19.3s)
+  x    7 acciones.spec.js:91:1 › cadena-con-ideas-sin-piezas-trae-acciones-y-guarda-una-por-idea (1.8m)
+  ok   8 actualizacion.spec.js:5:1 › version-nueva-avisa-en-la-campana-con-el-comando (27.3s)
+  ok   9 actualizacion.spec.js:12:1 › misma-version-no-avisa (17.3s)
+  ok  10 actualizacion.spec.js:18:1 › plataforma-abierta-al-actualizar-pide-recargar (26.7s)
+  ok  11 actualizacion.spec.js:32:1 › ayuda-explica-como-actualizar-y-la-app (18.6s)
+  ok  12 actualizacion.spec.js:39:1 › demo-no-pide-recargar (21.7s)
+  ok  13 actualizacion.spec.js:44:1 › actividad-de-la-oficina-al-abrir-llega-a-la-campana (22.7s)
+  ok  14 calendar.spec.js:7:1 › C01-calendar-contract-statuses (25.4s)
+  ok  15 calendar.spec.js:13:1 › C02-calendar-blocks-unsafe-permalink (6.0s)
+  ok  16 calendar.spec.js:20:1 › C03-calendar-opens-https-permalink (7.5s)
+  ok  17 calendar.spec.js:29:1 › C04-real-calendar-detail-has-no-demo-or-invented-metrics (12.4s)
+  ok  18 calendario-mover.spec.js:24:1 › M01-cambiar-fecha-guarda-y-se-ve-en-el-nuevo-dia (15.2s)
+  ok  19 calendario-mover.spec.js:43:1 › M02-lo-publicado-no-ofrece-mover (12.5s)
+  x   20 calendario-mover.spec.js:62:1 › M03-arrastrar-en-escritorio-mueve-de-dia-y-conserva-la-hora (13.5s)
+  ok  21 calendario-mover.spec.js:84:1 › M04-si-falla-vuelve-a-su-lugar-y-muestra-el-error (27.6s)
+  ok  22 calendario-mover.spec.js:100:1 › M05-movil-390-cambiar-fecha-sin-desbordar (6.4s)
+  ok  23 calendario-mover.spec.js:118:1 › M06-demo-mueve-en-local-sin-escribir (17.6s)
+  ok  24 claude-136-138.spec.js:26:1 › T12-nuevo-se-prepara-y-muestra-primeros-pasos (16.1s)
+  ok  25 claude-136-138.spec.js:35:1 › T12-a-medias-el-siguiente-es-aprobar (21.1s)
+  ok  26 claude-136-138.spec.js:43:1 › T12-completo-sin-tira (24.2s)
+  ok  27 claude-136-138.spec.js:49:1 › T12-instalado-hace-30h-sin-senal-no-dice-preparando (18.9s)
+  ok  28 claude-136-138.spec.js:56:1 › T12-ocultar-se-recuerda-al-recargar (30.8s)
+  ok  29 claude-136-138.spec.js:65:1 › T12-guia-de-6-pasos-y-el-chat-no-tapa-el-edificio (35.8s)
+  ok  30 claude-136-138.spec.js:83:1 › T12-demo-igual-sin-tira-y-guia-de-siempre (21.8s)
+  ok  31 claude-136-138.spec.js:96:1 › T13-activa-con-contador (20.6s)
+  ok  32 claude-136-138.spec.js:107:3 › T13-falta (18.0s)
+  ok  33 claude-136-138.spec.js:107:3 › T13-inactiva (23.6s)
+  ok  34 claude-136-138.spec.js:113:1 › T13-en-pausa (25.2s)
+  ok  35 claude-136-138.spec.js:120:3 › T13-intervalo-10-min-a-los-14-min (21.9s)
+  ok  36 claude-136-138.spec.js:120:3 › T13-intervalo-10-min-a-los-25-min (24.7s)
+  ok  37 claude-136-138.spec.js:125:1 › T13-sin-ronda-usa-30-min (20.4s)
+  ok  38 claude-136-138.spec.js:131:1 › T13-rondas-de-ayer-no-cuentan-como-hoy (22.8s)
+  ok  39 claude-136-138.spec.js:142:1 › T13-icono-de-la-app-kenny-k (28.6s)
+  ok  40 claude-136-138.spec.js:155:1 › T13-sin-app-de-escritorio-no-pasa-nada (25.1s)
+  ok  41 claude-136-138.spec.js:162:1 › T13-la-demo-no-pide-icono (23.7s)
+  ok  42 claude-136-138.spec.js:180:1 › T14-reel-con-clip-propio-sin-poster-de-demo (16.8s)
+  ok  43 claude-136-138.spec.js:190:1 › T14-reel-sin-clip-muestra-el-guion-y-ningun-video (13.0s)
+  ok  44 claude-136-138.spec.js:200:1 › T14-carrusel-real-muestra-su-texto (12.4s)
+  ok  45 claude-136-138.spec.js:209:1 › T14-metricas-abre-la-publicacion-real-no-un-video-de-ejemplo (10.0s)
+  ok  46 claude-136-138.spec.js:221:1 › T14-el-chat-respeta-saltos-de-linea (14.5s)
+  ok  47 claude-136-138.spec.js:229:1 › T14-el-director-sabe-que-instagram-no-esta-conectada (18.6s)
+  ok  48 claude-136-138.spec.js:242:1 › T14-red-conectada-y-leida-se-informa-como-tal (17.4s)
+  ok  49 conectar-redes.spec.js:5:1 › conectar-red-real-explica-ronda-y-copia-comando (13.7s)
+  ok  50 conectar-redes.spec.js:20:1 › conectar-red-sin-intervalo-usa-30-y-red-sin-conectar-no-muestra-comando (10.1s)
+  ok  51 conectar-redes.spec.js:28:1 › demo-sigue-diciendo-abriendo (18.3s)
+  ok  52 conectar-redes.spec.js:35:1 › tocar-conectar-tiktok-avisa-el-comando-y-no-la-extension (13.4s)
+  ok  53 conectar-redes.spec.js:46:1 › conectada-sin-numeros-tras-un-intento-ofrece-leerlos-ya (5.0s)
+  ok  54 conectar-redes.spec.js:56:1 › conectada-sin-intento-dice-leyendo (11.4s)
+  ok  55 contracts.spec.js:3:1 › V05-template-poster-does-not-request-literal-expression (25.0s)
+  ok  56 contracts.spec.js:11:1 › V01-reject-only-selected-card-persists (10.5s)
+  ok  57 contracts.spec.js:23:1 › V02-api-and-browser-network-transitions (13.6s)
+  ok  58 contracts.spec.js:37:1 › V03-agent-sheet-late-real-steps (15.1s)
+  ok  59 contracts.spec.js:45:1 › V04-piece-content-is-text-not-html (12.3s)
+  ok  60 director-ux.spec.js:19:1 › recorrido-de-6-pasos-con-ejemplos-atras-y-resaltes (29.9s)
+  ok  61 director-ux.spec.js:43:1 › version-visible-y-recorrido-desde-ayuda (29.9s)
+  ok  62 director-ux.spec.js:52:1 › estilo-de-respuesta-llega-al-director (31.2s)
+  ok  63 director-ux.spec.js:81:1 › varita-mejora-el-borrador-y-se-puede-deshacer (29.2s)
+  ok  64 director-ux.spec.js:99:1 › varita-si-falla-avisa-y-no-toca-el-texto (27.9s)
+  ok  65 director-ux.spec.js:108:1 › dictado-escribe-en-el-input-y-se-detiene (24.2s)
+  ok  66 director-ux.spec.js:132:1 › dictado-sin-permiso-avisa-y-se-puede-escribir (23.4s)
+  ok  67 director-ux.spec.js:144:1 › sin-dictado-el-microfono-explica-por-que (18.0s)
+  ok  68 director-ux.spec.js:153:1 › la-demo-no-cambia (16.4s)
+  ok  69 estudio-134.spec.js:18:1 › T7-idle-editor-hides-46h-old-unlinked-steps (5.2s)
+  ok  70 estudio-134.spec.js:24:1 › T7-current-editor-keeps-each-orders-steps-separate (779ms)
+  ok  71 estudio-134.spec.js:33:85 › T7-working-editor-stale-timestamp-is-idle (693ms)
+  ok  72 estudio-134.spec.js:33:85 › T7-working-editor-missing-timestamp-is-idle (622ms)
+  ok  73 estudio-134.spec.js:41:1 › T7-errors-completed-without-preview-and-piece-linking (2.6s)
+  ok  74 estudio-134.spec.js:51:1 › T7-upload-controls-status-and-alert-have-accessible-names (1.2s)
+  ok  75 estudio-final.spec.js:11:1 › T2-upload-waits-for-storage-before-queueing-editor (9.2s)
+  ok  76 estudio-final.spec.js:24:1 › T2-upload-failure-does-not-create-pedido (9.3s)
+  ok  77 estudio-final.spec.js:29:1 › T2-large-file-is-not-uploaded-and-explains-the-folder (10.6s)
+  ok  78 estudio-final.spec.js:39:1 › T2-late-preview-progress-approve-and-changes (12.1s)
+  ok  79 estudio-final.spec.js:61:1 › T2-database-failure-does-not-confirm-approval (10.2s)
+  ok  80 estudio-final.spec.js:70:1 › T2-demo-keeps-video-studio (18.8s)
+  ok  81 estudio-final.spec.js:77:1 › T9-editar-el-ultimo-video-de-crudos-sin-subir-nada (19.0s)
+  ok  82 estudio-manual.spec.js:18:1 › A-linea-de-tiempo-usa-duracion-y-teclado (10.3s)
+  ok  83 estudio-manual.spec.js:33:1 › A-arma-cambios-quita-uno-y-envia-al-editor (11.4s)
+  ok  84 estudio-manual.spec.js:88:1 › A-error-al-enviar-se-explica-y-no-pierde-los-cambios (10.8s)
+  ok  85 estudio-manual.spec.js:101:1 › A-quitar-pide-desde-antes-de-hasta (10.8s)
+  ok  86 estudio-manual.spec.js:111:1 › A-movil-390-sin-desbordar (5.0s)
+  ok  87 estudio-manual.spec.js:127:1 › A-la-demo-no-tiene-editor-manual-real (17.9s)
+  ok  88 fixtures-final.spec.js:2:1 › T5-demo-video-fixture-and-other-404-still-visible (8.7s)
+  ok  89 huella-final.spec.js:3:1 › T6-cli-huella-is-content-based-and-works-outside-repo (6.3s)
+  ok  90 ideas-chain.spec.js:4:1 › ideas-chain-finishes-in-browser-and-delivers-to-inbox (14.9s)
+  ok  91 inicio-final.spec.js:2:1 › T1-precompiled-real-imports-and-hidden-renderer (13.3s)
+  ok  92 inicio-final.spec.js:21:1 › T1-demo-keeps-original-template-and-navigation (14.1s)
+  ok  93 inicio-final.spec.js:27:1 › T1-template-edit-falls-back-instead-of-stale-build (16.8s)
+  ok  94 metricas-134.spec.js:21:1 › T8-followers-only-uses-reading-dates-and-explains-unknowns (5.0s)
+  ok  95 metricas-134.spec.js:32:1 › T8-youtube-complete-keeps-measured-zero-and-period (1.7s)
+  ok  96 metricas-134.spec.js:41:1 › T8-all-null-falls-back-to-today-without-invented-zeros (1.7s)
+  ok  97 metricas-134.spec.js:49:1 › T8-demo-keeps-original-dates-and-values (2.1s)
+  ok  98 metricas-134.spec.js:56:1 › T8-sparse-series-respects-dates-across-new-year (1.6s)
+  ok  99 metricas-final.spec.js:9:25 › T3-youtube-complete (10.2s)
+  ok 100 metricas-final.spec.js:9:25 › T3-instagram-followers-only (10.3s)
+  ok 101 metricas-final.spec.js:9:25 › T3-null-api-values (11.6s)
+  ok 102 metricas-final.spec.js:9:25 › T3-older-than-24h (9.8s)
+  ok 103 metricas-final.spec.js:9:25 › T3-no-reading (11.7s)
+  ok 104 metricas-final.spec.js:22:1 › T3-reading-arrives-while-screen-open (8.5s)
+  ok 105 motor.spec.js:6:40 › M01-set-succeeds-when-update-reject (433ms)
+  ok 106 motor.spec.js:6:40 › M01-set-succeeds-when-update-hang (518ms)
+  ok 107 motor.spec.js:16:1 › M02-update-fallback-after-set-error (411ms)
+  ok 108 motor.spec.js:23:1 › M03-both-write-errors-are-visible (381ms)
+  ok 109 motor.spec.js:30:1 › M04-hung-update-times-out-after-set-error (414ms)
+  ok 110 motor.spec.js:43:1 › M05-two-hung-attempts-have-a-24-second-bound (416ms)
+  ok 111 motor.spec.js:56:38 › M06-snapshot-without-id-uses-ref (437ms)
+  ok 112 motor.spec.js:56:38 › M06-snapshot-without-id-uses-path (423ms)
+  ok 113 motor.spec.js:65:45 › M07-office-flag-keeps-analista-in-browser (432ms)
+  ok 114 motor.spec.js:65:45 › M07-office-flag-keeps-comunidad-in-browser (437ms)
+  ok 115 motor.spec.js:76:1 › M08-designer-produces-pieces-and-rewrites-with-the-same-agent (526ms)
+  ok 116 motor.spec.js:89:1 › M09-colliding-card-ids-stay-stable-after-snapshot-reorder (488ms)
+  ok 117 motor.spec.js:99:1 › M10-already-learned-and-no-emojis (465ms)
+  ok 118 motor.spec.js:111:1 › M11-piece-text-does-not-repeat-its-title (457ms)
+  ok 119 notificaciones.spec.js:7:1 › la-campana-lleva-a-bandeja-notificaciones-y-copia-el-comando (8.6s)
+  ok 120 notificaciones.spec.js:22:1 › version-nueva-y-cuenta-por-confirmar-traen-su-accion (8.9s)
+  ok 121 notificaciones.spec.js:34:1 › eliminar-limpiar-deshacer-y-recordar-al-recargar (16.6s)
+  ok 122 notificaciones.spec.js:53:1 › suena-con-avisos-nuevos-en-vivo-y-se-puede-silenciar (9.9s)
+  ok 123 notificaciones.spec.js:69:1 › en-movil-la-campana-tambien-lleva-a-notificaciones (4.8s)
+  ok 124 oficina-final.spec.js:8:4 › T4-online (12.8s)
+  ok 125 oficina-final.spec.js:8:4 › T4-missed-round (17.9s)
+  ok 126 oficina-final.spec.js:8:4 › T4-offline (15.4s)
+  ok 127 oficina-final.spec.js:8:4 › T4-unknown-reason (16.4s)
+  ok 128 oficina-final.spec.js:15:1 › T4-late-heartbeat-updates (16.5s)
+  ok 129 oficina-final.spec.js:19:1 › T4-demo-unchanged (18.6s)
+  ok 130 porhacer-cupo.spec.js:12:1 › ya-lo-grabe-pide-al-editor-el-video-de-crudos (10.1s)
+  ok 131 porhacer-cupo.spec.js:27:1 › ya-lo-grabe-si-falla-el-pedido-no-pierde-lo-marcado (11.1s)
+  ok 132 porhacer-cupo.spec.js:38:1 › franja-sin-cupo-y-se-quita-con-una-ronda-nueva (15.3s)
+  ok 133 porhacer-cupo.spec.js:50:1 › chat-avisa-el-limite-de-uso (33.8s)
+  ok 134 porhacer-cupo.spec.js:63:1 › chat-con-otro-fallo-sigue-igual (21.4s)
+  ok 135 porhacer-cupo.spec.js:71:1 › demo-sin-cambios (14.3s)
+  ok 136 prueba9.spec.js:9:1 › P01-reel-n-pieces-and-leading-notice (1.7s)
+  ok 137 prueba9.spec.js:26:1 › P02-named-agent-is-used-even-with-empty-plan (638ms)
+  ok 138 prueba9.spec.js:32:1 › P03-quality-rejection-creates-no-piece (702ms)
+  ok 139 prueba9.spec.js:44:1 › P04-quality-corrections-travel-with-the-piece (721ms)
+  ok 140 prueba9.spec.js:57:1 › P05-social-manager-goes-to-the-office (637ms)
+  ok 141 prueba9.spec.js:64:1 › P06-project-manager-sees-the-inbox (708ms)
+  ok 142 prueba9.spec.js:74:1 › P07-same-agent-twice-in-a-row-runs-once (595ms)
+  ok 143 reality.spec.js:3:1 › R01-real-studio-does-not-simulate-upload (9.0s)
+  x  144 reality.spec.js:10:1 › R02-real-agent-chat-does-not-invent-progress (1.0m)
+  ok 145 reality.spec.js:23:1 › R03-demo-agent-keeps-its-scripted-progress (10.5s)
+  ok 146 reality.spec.js:30:1 › R04-real-agent-chat-refreshes-late-steps (31.2s)
+  ok 147 revision.spec.js:3:1 › 01-demo-all-screens (1.4m)
+  ok 148 revision.spec.js:17:1 › 02-real-empty-all-screens (39.6s)
+  ok 149 revision.spec.js:30:1 › 03-piece-lifecycle-and-stable-identity (19.8s)
+  ok 150 revision.spec.js:56:1 › 04-chat-learning-double-send-and-timeout (25.8s)
+  ok 151 revision.spec.js:71:1 › 05-late-data-all-projections (55.1s)
+  ok 152 revision.spec.js:92:1 › 06-calendar-count-updates-on-piece-snapshot (16.8s)
+  ok 153 revision.spec.js:98:1 › 07-winners-real-null-and-permalink (9.4s)
+  ok 154 revision.spec.js:111:1 › 08-brain-forget-undo-and-edit (31.3s)
+  ok 155 revision.spec.js:130:1 › 09-meta-invalid-links (11.2s)
+  ok 156 revision.spec.js:145:1 › 10-floors-expire (13.4s)
+  ok 157 revision.spec.js:153:1 › 11-webgl-recovery-and-navigation (26.9s)
+  ok 158 revision.spec.js:163:1 › 12-speed-and-renderer-budget (19.8s)
+  ok 159 revision.spec.js:180:1 › 13-mobile-all-screens (16.8s)
+  ok 160 revision.spec.js:189:1 › 15-real-approved-piece-has-no-demo-poster (7.9s)
+  ok 161 revision.spec.js:196:1 › 16-recording-write-failure-does-not-mark-done (3.9s)
+  ok 162 revision.spec.js:205:1 › 17-winners-invalid-permalink-does-not-open (9.2s)
+  ok 163 revision.spec.js:215:1 › 18-real-missing-client-does-not-show-demo (8.1s)
+  ok 164 revision.spec.js:221:1 › 19-three-materials-are-disposed-on-navigation (8.6s)
+  ok 165 revision.spec.js:234:1 › 20-rewrite-sample-failure-is-visible (9.0s)
+  ok 166 revision.spec.js:243:1 › 21-real-reference-does-not-load-demo-video (14.0s)
+  ok 167 revision.spec.js:250:1 › 14-approval-failure-is-visible-and-not-success (3.8s)
+  ok 168 sugerencias.spec.js:6:1 › ideas-entregadas-traen-3-chips-y-el-chip-manda-la-pieza (16.0s)
+  ok 169 sugerencias.spec.js:26:1 › ver-en-mi-bandeja-navega (14.4s)
+  ok 170 sugerencias.spec.js:34:1 › respuesta-directa-trae-chips-de-arranque-y-se-bloquean-mientras-responde (12.8s)
+  ok 171 sugerencias.spec.js:44:1 › reglas-de-las-sugerencias (16.3s)
+  ok 172 sugerencias.spec.js:65:1 › en-movil-los-chips-no-desbordan (10.2s)
+  ok 173 tarjetas.spec.js:14:1 › cada-formato-tiene-su-tarjeta (5.4s)
+  ok 174 tarjetas.spec.js:38:1 › filtros-por-formato-con-contadores (9.8s)
+  ok 175 tarjetas.spec.js:53:1 › aprobar-desde-la-tarjeta-nueva-sigue-funcionando (8.8s)
+  ok 176 tarjetas.spec.js:61:1 › en-movil-las-tarjetas-no-desbordan (3.8s)
+  -  177 velocidad-t9.spec.js:12:70 › T9-precompilado › T9-con-1
+  -  178 velocidad-t9.spec.js:12:70 › T9-precompilado › T9-sin-1
+  -  179 velocidad-t9.spec.js:12:70 › T9-precompilado › T9-con-2
+  -  180 velocidad-t9.spec.js:12:70 › T9-precompilado › T9-sin-2
+  -  181 velocidad-t9.spec.js:12:70 › T9-precompilado › T9-con-3
+  -  182 velocidad-t9.spec.js:12:70 › T9-precompilado › T9-sin-3
+  -  183 velocidad-t9.spec.js:12:70 › T9-precompilado › T9-con-4
+  -  184 velocidad-t9.spec.js:12:70 › T9-precompilado › T9-sin-4
+  -  185 velocidad-t9.spec.js:12:70 › T9-precompilado › T9-con-5
+  -  186 velocidad-t9.spec.js:12:70 › T9-precompilado › T9-sin-5
+  -  187 velocidad-t9.spec.js:40:3 › T9-precompilado › T9-resumen
+  ok 188 velocidad.spec.js:3:1 › T1-fast4g-cpu4-before-after (16.6s)
+
+
+  1) acciones.spec.js:91:1 › cadena-con-ideas-sin-piezas-trae-acciones-y-guarda-una-por-idea ───────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('body')
+    Timeout: 10000ms
+    - Expected substring  -   1
+    + Received string     + 272
+
+    - 3 ideas enviadas a tu Bandeja
+    +
+    +
+    +   
+    +   Saltar al contenido
+    +
+    +   
+    +     
+    +       
+    +         
+    +         K&Co
+    +       
+    +       
+    +         
+    +           apartment
+    +           Edificio
+    +           
+    +         
+    +       
+    +         
+    +           inbox
+    +           Bandeja
+    +           
+    +             3
+    +           
+    +         
+    +       
+    +         
+    +           checklist
+    +           Por hacer
+    +           
+    +         
+    +       
+    +         
+    +           calendar_month
+    +           Calendario
+    +           
+    +         
+    +       
+    +         
+    +           monitoring
+    +           Métricas
+    +           
+    +         
+    +       
+    +       
+    +       
+    +         more_horiz
+    +         Más
+    +       
+    +       
+    +     
+    +   
+    +
+    +   
+    +     
+    +       
+    +         Mi edificio
+    +         
+    +           
+    +             M
+    +             Marca de prueba
+    +           
+    +           
+    +             
+    +               pending_actions
+    +               3
+    +               Por aprobarAprobar
+    +             
+    +           
+    +             
+    +               videocam
+    +               0
+    +               Por grabarGrabar
+    +             
+    +           
+    +             
+    +               autorenew
+    +               0
+    +               En procesoProceso
+    +             
+    +           
+    +             
+    +               calendar_month
+    +               3
+    +               En marchaEn marcha
+    +             
+    +           
+    +         
+    +         
+    +           
+    +             notifications
+    +             
+    +           
+    +         
+    +       
+    +     
+    +
+    +     
+    +
+    +     
+    +
+    +       
+    +       Sin señalTodavía no llega una señal de tu oficina. Revisa que la app de Claude esté abierta en tu computador.
+    +       
+    +         
+    +           
+    +             Tus primeros pasos
+    +             
+    +               
+    +                 power_settings_newOficina preparándose
+    +               
+    +             
+    +               
+    +                 shareConecta tus redes
+    +               
+    +             
+    +               
+    +                 check_circlePide tus primeras ideas
+    +               
+    +             
+    +               
+    +                 inboxAprueba tu primera pieza
+    +               
+    +             
+    +             Ocultar
+    +           
+    +         
+    +         
+    +           
+    +           
+    +           
+    +           
+    +           
+    +           CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+    +           
+    +           
+    +           
+    +           
+    +             
+    +               wb_twilightMañana
+    +             
+    +               wb_sunnyTarde
+    +             
+    +               dark_modeNoche
+    +             
+    +           
+    +           
+    +             
+    +               keyboard_arrow_up
+    +               keyboard_arrow_left
+    +               keyboard_arrow_right
+    +               keyboard_arrow_down
+    +             
+    +             
+    +               add
+    +               remove
+    +             
+    +           
+    +           360Arrastra para girar · toca a alguien del equipo
+    +           
+    +           
+    +         
+    +       
+    +
+    +       
+    +
+    +       
+    +
+    +       
+    +       
+    +       
+    +       
+    +       
+    +       
+    +       
+    +     
+    +
+    +     
+    +     
+    +       
+    +         
+    +           
+    +             
+    +               D
+    +               Tu Director
+    +               
+    +               expand_more
+    +             
+    +             
+    +               
+    +                 
+    +                   Hola, Marca 👋 ¿Qué hacemos hoy?
+    +                   
+    +                   
+    +                   
+    +                 
+    +               
+    +                 
+    +                   Temas para grabar esta semana
+    +                   
+    +                   
+    +                   
+    +                 
+    +               
+    +                 
+    +                   Preparando las ideas 😄
+    +                   
+    +                   
+    +                   
+    +                 
+    +               
+    +                 
+    +                   Las ideas están en tu Bandeja para revisar. 😄
+    +                   
+    +                   
+    +                     
+    +                       
+    +                         check✓ En Bandeja
+    +                       
+    +                         checkAprobar → Por hacer
+    +                       
+    +                         editPedir cambios
+    +                       
+    +                         auto_awesomeMás sugerencias
+    +                       
+    +                         refreshRegenerar
+    +                       
+    +                     
+    +                   
+    +                   
+    +                 
+    +               
+    +               
+    +             
+    +           
+    +         
+    +         
+    +         
+    +         
+    +         
+    +         
+    +           
+    +           
+    +           attach_file
+    +           
+    +           
+    +           tune
+    +           
+    +           mic_off
+    +           
+    +             Enviarsend
+    +           
+    +           
+    +         
+    +       
+    +     
+    +
+    +     
+    +     
+    +   
+    +
+    +   
+    +
+    +   
+    +
+    +   
+    +   
+    +   
+    +
+    +
+    +
+    +
+
+    Call log:
+      - Expect "toContainText" with timeout 10000ms
+      - waiting for locator('body')
+        9 × locator resolved to <body>…</body>
+          - unexpected value "
+    
+      
+      Saltar al contenido
+    
+      
+        
+          
+            
+            K&Co
+          
+          
+            
+              apartment
+              Edificio
+              
+            
+          
+            
+              inbox
+              Bandeja
+              
+                3
+              
+            
+          
+            
+              checklist
+              Por hacer
+              
+            
+          
+            
+              calendar_month
+              Calendario
+              
+            
+          
+            
+              monitoring
+              Métricas
+              
+            
+          
+          
+          
+            more_horiz
+            Más
+          
+          
+        
+      
+    
+      
+        
+          
+            Mi edificio
+            
+              
+                M
+                Marca de prueba
+              
+              
+                
+                  pending_actions
+                  3
+                  Por aprobarAprobar
+                
+              
+                
+                  videocam
+                  0
+                  Por grabarGrabar
+                
+              
+                
+                  autorenew
+                  0
+                  En procesoProceso
+                
+              
+                
+                  calendar_month
+                  3
+                  En marchaEn marcha
+                
+              
+            
+            
+              
+                notifications
+                
+              
+            
+          
+        
+    
+        
+    
+        
+    
+          
+          Sin señalTodavía no llega una señal de tu oficina. Revisa que la app de Claude esté abierta en tu computador.
+          
+            
+              
+                Tus primeros pasos
+                
+                  
+                    power_settings_newOficina preparándose
+                  
+                
+                  
+                    shareConecta tus redes
+                  
+                
+                  
+                    check_circlePide tus primeras ideas
+                  
+                
+                  
+                    inboxAprueba tu primera pieza
+                  
+                
+                Ocultar
+              
+            
+            
+              
+              
+              
+              
+              
+              CalidadEsperando encargoProducciónEsperando encargoIdeas y guionesEsperando encargoEstrategiaEsperando encargoDirecciónListo para tiRedesConecta tus redes
+              
+              
+              
+              
+                
+                  wb_twilightMañana
+                
+                  wb_sunnyTarde
+                
+                  dark_modeNoche
+                
+              
+              
+                
+                  keyboard_arrow_up
+                  keyboard_arrow_left
+                  keyboard_arrow_right
+                  keyboard_arrow_down
+                
+                
+                  add
+                  remove
+                
+              
+              360Arrastra para girar · toca a alguien del equipo
+              
+              
+            
+          
+    
+          
+    
+          
+    
+          
+          
+          
+          
+          
+          
+          
+        
+    
+        
+        
+          
+            
+              
+                
+                  D
+                  Tu Director
+                  
+                  expand_more
+                
+                
+                  
+                    
+                      Hola, Marca 👋 ¿Qué hacemos hoy?
+                      
+                      
+                      
+                    
+                  
+                    
+                      Temas para grabar esta semana
+                      
+                      
+                      
+                    
+                  
+                    
+                      Preparando las ideas 😄
+                      
+                      
+                      
+                    
+                  
+                    
+                      Las ideas están en tu Bandeja para revisar. 😄
+                      
+                      
+                        
+                          
+                            check✓ En Bandeja
+                          
+                            checkAprobar → Por hacer
+                          
+                            editPedir cambios
+                          
+                            auto_awesomeMás sugerencias
+                          
+                            refreshRegenerar
+                          
+                        
+                      
+                      
+                    
+                  
+                  
+                
+              
+            
+            
+            
+            
+            
+            
+              
+              
+              attach_file
+              
+              
+              tune
+              
+              mic_off
+              
+                Enviarsend
+              
+              
+            
+          
+        
+    
+        
+        
+      
+    
+      
+    
+      
+    
+      
+      
+      
+    
+    
+    
+    "
+
+
+      100 |   await expect.poll(async () => (await piezas(page)).length).toBe(3);
+      101 |   expect((await piezas(page)).every(p => p.aprobacion === 'pendiente')).toBe(true);
+    > 102 |   await expect(page.locator('body')).toContainText('3 ideas enviadas a tu Bandeja');
+          |                                      ^
+      103 |   await chip(page, 'porhacer').click();
+      104 |   await expect.poll(async () => (await piezas(page)).filter(p => p.aprobacion === 'aprobado').length).toBe(3);
+      105 |   expect((await piezas(page)).length).toBe(3);
+        at D:\Temp\claude\d67a8cc54858b018\9f9594fc-5b05-4dcf-830e-f16c121cd4eb\scratchpad\pc-int\tests\e2e\acciones.spec.js:102:38
+
+    Error Context: test-results\acciones-cadena-con-ideas--29b38-iones-y-guarda-una-por-idea\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\acciones-cadena-con-ideas--29b38-iones-y-guarda-una-por-idea\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\acciones-cadena-con-ideas--29b38-iones-y-guarda-una-por-idea\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) calendario-mover.spec.js:62:1 › M03-arrastrar-en-escritorio-mueve-de-dia-y-conserva-la-hora ───
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 6
+    Received:   37.390625
+
+      78 |   // Optimista y luego confirmado: la tarjeta queda en la columna del miércoles
+      79 |   const b2 = await card.boundingBox();
+    > 80 |   expect(Math.abs(b2.x - (b.x + paso))).toBeLessThan(6);
+         |                                         ^
+      81 |   await expect(card).toHaveAttribute('aria-label', /miércoles/);
+      82 | });
+      83 |
+        at D:\Temp\claude\d67a8cc54858b018\9f9594fc-5b05-4dcf-830e-f16c121cd4eb\scratchpad\pc-int\tests\e2e\calendario-mover.spec.js:80:41
+
+    attachment #1: screenshot (image/png) ──────────────────────────────────────────────────────────
+    test-results\calendario-mover-M03-arras-46407-e-de-dia-y-conserva-la-hora\test-failed-1.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\calendario-mover-M03-arras-46407-e-de-dia-y-conserva-la-hora\error-context.md
+
+    attachment #4: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\calendario-mover-M03-arras-46407-e-de-dia-y-conserva-la-hora\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\calendario-mover-M03-arras-46407-e-de-dia-y-conserva-la-hora\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) reality.spec.js:10:1 › R02-real-agent-chat-does-not-invent-progress ───────────────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-sc-name="Chat Agente"] .sc-placeholder')
+    Expected: 0
+    Received: 1
+    Timeout:  10000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 10000ms
+      - waiting for locator('[data-sc-name="Chat Agente"] .sc-placeholder')
+        3 × locator resolved to 1 element
+          - unexpected value "1"
+
+
+      12 |   await page.evaluate(() => window.__coMotor.comps[0].opts3d().onDept('ideas', { id: 'guion', name: 'Guionista', group: 'ideas' }));
+      13 |   await expect(page.locator('[data-sc-name="Chat Agente"]').first()).toBeVisible();
+    > 14 |   await expect(page.locator('[data-sc-name="Chat Agente"] .sc-placeholder')).toHaveCount(0);
+         |                                                                              ^
+      15 |   await page.waitForTimeout(1500);
+      16 |   await expect.soft(page.locator('body')).not.toContainText('Leer los temas que pegaron');
+      17 |   await expect(page.locator('body')).toContainText('Todavía no he trabajado para ti');
+        at D:\Temp\claude\d67a8cc54858b018\9f9594fc-5b05-4dcf-830e-f16c121cd4eb\scratchpad\pc-int\tests\e2e\reality.spec.js:14:78
+
+    Error Context: test-results\reality-R02-real-agent-chat-does-not-invent-progress\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\reality-R02-real-agent-chat-does-not-invent-progress\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\reality-R02-real-agent-chat-does-not-invent-progress\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: claude-136-138.spec.js (8.8m)
+  Slow test file: revision.spec.js (7.2m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  3 failed
+    acciones.spec.js:91:1 › cadena-con-ideas-sin-piezas-trae-acciones-y-guarda-una-por-idea ────────
+    calendario-mover.spec.js:62:1 › M03-arrastrar-en-escritorio-mueve-de-dia-y-conserva-la-hora ────
+    reality.spec.js:10:1 › R02-real-agent-chat-does-not-invent-progress ────────────────────────────
+  11 skipped
+  174 passed (45.7m)
+
+--- Repetidas solas tras la suite: acciones cadena-con-ideas ok, R02 ok (fallos por carga: pytest corría a la vez); M03 calendario: la prueba medía la tarjeta mientras se animaba; ahora espera (2/2 ok). Motor: pytest 166 ok + 1 skip (test_medir excluido: falta psutil en el entorno de prueba). ---
