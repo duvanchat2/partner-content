@@ -8,6 +8,12 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.38 · Métricas de Instagram y Facebook desde Meta Business Suite
+
+- El Analizador lee Instagram y Facebook en **Meta Business Suite** (Estadísticas, últimos 28 días): visualizaciones, alcance, seguidores, seguimientos y bajas, el gráfico diario de seguidores y, por publicación, visualizaciones, alcance, me gusta, comentarios, compartidos, guardados y seguimientos. Si Business Suite no abre, usa el perfil como respaldo y lo dice.
+- `/creator-os:conectar` guarda la página de estadísticas de Business Suite de cada red (`insights_url`) y avisa si Instagram no está vinculado a la página.
+- Métricas muestra «Leído desde Meta Business Suite». Se quitó el mensaje «Instagram por navegador solo deja ver tus seguidores».
+
 ## 0.3.37 · Estudio: estados claros y ocultar videos
 
 - Cada tarjeta de «Tus videos» muestra su estado con ícono propio: en cola (reloj que late), editando (animación), con error (rojo) y «sin video nuevo» (cuando el video ya estaba editado). Si el video tiene vista previa, la tarjeta la muestra.
