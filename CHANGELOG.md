@@ -8,6 +8,13 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.37 · Estudio: estados claros y ocultar videos
+
+- Cada tarjeta de «Tus videos» muestra su estado con ícono propio: en cola (reloj que late), editando (animación), con error (rojo) y «sin video nuevo» (cuando el video ya estaba editado). Si el video tiene vista previa, la tarjeta la muestra.
+- Filtros corregidos: los errores van en su pestaña «Con error» (aparece solo si hay) y los pedidos sin video nuevo ya no cuentan como «En proceso».
+- Una ✕ en cada tarjeta y «Quitar de la lista» en errores y repetidos, con «Deshacer». Solo se oculta en ese navegador; la oficina no se toca.
+- Se quitó la tarjeta de ejemplo de «Tus videos». La guía «Cómo funciona, paso a paso» y «Probar el editor con un ejemplo» siguen abajo.
+
 ## 0.3.36 · Estudio de video rediseñado
 
 **Estudio de video (plataforma)**
