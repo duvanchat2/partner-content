@@ -8,6 +8,22 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.36 · Estudio de video rediseñado
+
+**Estudio de video (plataforma)**
+- Dos cajas: **«Editar mi último video de Crudos»** (rápido: el Editor lo hace solo con tu estilo) y **«Abrir editor»** (con más control: eliges el video de Crudos o subes uno corto, el estilo y tus indicaciones).
+- Línea **«Tu estilo»** con «Cambiar» (copiar el estilo de un video de `CONTENIDO/Referencias`) y «Ver la muestra» cuando hay una por aprobar.
+- **«Tus videos»**: una tarjeta por video con su origen, su estado (Esperando, Editando, Por aprobar, Aprobado), barra de pasos, filtros y la lista de versiones. Cada versión tiene su **«Abrir editor»**.
+- **Editor a pantalla completa** para cada video: vista previa, Aprobar, Pedir cambios con texto, atajos (cortes, música, duración) y el editor a mano de la 0.3.34 (recortar, quitar, notas en el segundo, subtítulos). Si sales con cambios sin enviar, pregunta antes.
+- **«Cómo funciona, paso a paso»**: 6 tarjetas con ejemplos y un **video de ejemplo** para practicar con el editor completo (pistas de Video, Audio y Texto), con guía de 6 pasos. Nada de lo que se hace en el ejemplo se envía.
+- Si el último video de Crudos ya se editó, «Editar mi último video» avisa antes de pedirlo otra vez.
+
+**Motor y oficina**
+- `M.editarCrudo(opts)` y `M.subirVideo(file, onStored, opts)` llevan las indicaciones del cliente como datos (`<datos_cliente>`); `M.copiarEstilo()` pide copiar el estilo desde `CONTENIDO/Referencias`; los pedidos exponen `origen_video`.
+- La ronda respeta las indicaciones del cliente y explica en la respuesta por qué un clip salió mucho más corto que el crudo.
+
+**Pruebas:** e2e `estudio-036.spec.js` (6 casos) y las del Estudio adaptadas al editor a pantalla completa.
+
 ## 0.3.35 · Estilo propio por cliente y carrusel validado
 
 **Estilo de edición propio**

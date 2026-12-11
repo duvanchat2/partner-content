@@ -4,7 +4,9 @@ const pieza = () => ({ id: 'v1', titulo: 'Clip de prueba', formato: 'reel', apro
 async function abrir(page, qa) {
   await qa.boot({ docs: { [CP]: client(), [CP + '/piezas/v1']: pieza() } });
   await qa.go('estudio');
-  const card = page.getByRole('article').filter({ hasText: 'Clip de prueba' });
+  // 0.3.36: el editor se abre a pantalla completa desde la tarjeta del video
+  await page.locator('[data-abrir-editor="v1"]').click();
+  const card = page.getByRole('dialog', { name: 'Clip de prueba' });
   const ed = card.getByRole('region', { name: 'Editar a mano Clip de prueba' });
   await expect(ed).toBeVisible();
   return { card, ed, slider: ed.getByRole('slider', { name: 'Línea de tiempo de Clip de prueba' }), cursor: ed.locator('[data-cursor]') };
