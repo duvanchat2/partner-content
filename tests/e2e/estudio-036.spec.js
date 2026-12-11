@@ -126,3 +126,39 @@ test('E36-filtros-y-movil-sin-desbordar', async ({ page, qa }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
   expect(qa.pageErrors).toEqual([]);
 });
+
+// 0.3.37 · estados con su propio ícono, pestaña «Con error», ocultar con Deshacer y sin tarjeta de ejemplo en la galería
+test('E37-estados-error-ocultar-y-deshacer', async ({ page, qa }) => {
+  await page.route('**/_blob/preview-test', r => r.fulfill({ contentType: 'video/mp4', path: path.join(__dirname, 'vendor/preview-test.mp4') }));
+  await qa.boot({ docs: { [CP]: client(),
+    [CP + '/pedidos/e1']: { agente: 'editor', estado: 'error', texto: 'Edita <datos_archivo>demo.mp4</datos_archivo>', respuesta: 'No pude bajar demo.mp4 a tu computador.', creado: ahora() },
+    [CP + '/pedidos/s1']: { agente: 'editor', estado: 'hecho', origen_video: 'crudos', texto: 'x', respuesta: 'Tu último video de Crudos ya estaba editado.', creado: ahora() },
+    [CP + '/pedidos/c1']: { agente: 'editor', estado: 'nuevo', origen_video: 'crudos', texto: 'x', creado: ahora() },
+    [CP + '/pedidos/r1']: { agente: 'editor', estado: 'hecho', origen_video: 'crudos', texto: 'x', creado: ahora() },
+    [CP + '/piezas/v1']: { pedido: 'r1', titulo: 'Clip listo', formato: 'reel', preview: '/_blob/preview-test', aprobacion: 'pendiente', creado: ahora() } } });
+  await qa.go('estudio');
+  const v = vista(page), tabs = v.getByRole('tablist', { name: 'Filtrar videos' });
+  await expect(v.getByRole('region', { name: 'Video r1' }).locator('video')).toHaveCount(1); // vista previa en la tarjeta
+  await expect(v).not.toContainText('EJEMPLO');
+  await expect(v.locator('[data-probar-ejemplo]')).toBeVisible();
+  await expect(tabs.getByRole('tab', { name: /^En proceso/ })).toContainText('1');
+  await tabs.getByRole('tab', { name: /^Con error/ }).click();
+  const err = v.getByRole('region', { name: 'Video demo.mp4' });
+  await expect(err).toContainText('No se pudo editar');
+  await expect(v.getByRole('region', { name: 'Video r1' })).toHaveCount(0);
+  await err.getByRole('button', { name: 'Quitar de la lista' }).click();
+  await expect(v.getByRole('region', { name: 'Video demo.mp4' })).toHaveCount(0);
+  await expect(v.getByRole('status', { name: 'Video oculto' })).toContainText('Ocultaste');
+  await v.getByRole('status', { name: 'Video oculto' }).getByRole('button', { name: 'Deshacer' }).click();
+  await expect(v.getByRole('region', { name: 'Video demo.mp4' })).toBeVisible();
+  // La ✕ oculta y se recuerda al recargar
+  await tabs.getByRole('tab', { name: /^Todos/ }).click();
+  await v.getByRole('region', { name: 'Video s1' }).locator('[data-ocultar="s1"]').click();
+  await expect(v.getByRole('region', { name: 'Video s1' })).toHaveCount(0);
+  await page.reload(); await qa.go('estudio');
+  await expect(vista(page).getByRole('region', { name: 'Video r1' })).toBeVisible();
+  await expect(vista(page).getByRole('region', { name: 'Video s1' })).toHaveCount(0);
+  expect((await pedidos(page)).length).toBe(4);
+  await page.screenshot({ path: 'capturas/E37-estados.png', fullPage: true });
+  expect(qa.pageErrors).toEqual([]);
+});
