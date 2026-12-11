@@ -51,14 +51,12 @@ test('T7-errors-completed-without-preview-and-piece-linking',async({page,qa})=>{
 test('T7-upload-controls-status-and-alert-have-accessible-names',async({page,qa})=>{
  const view=await studio(page);
  await page.evaluate(()=>{window.__coMotor.subirVideo=async()=>new Promise(resolve=>window.__finishUpload=resolve);});
- const choose=view.getByRole('button',{name:'Subir video corto',exact:true});
- const chooserEvent=page.waitForEvent('filechooser');await choose.click();
- await (await chooserEvent).setFiles({name:'clip.mp4',mimeType:'video/mp4',buffer:Buffer.from('synthetic')});
- await expect(view.getByRole('button',{name:'Subiendo…',exact:true})).toBeDisabled();
+ // 0.3.36: la subida directa usa el mismo selector de archivo («Elegir video»)
+ await view.getByLabel('Elegir video',{exact:true}).setInputFiles({name:'clip.mp4',mimeType:'video/mp4',buffer:Buffer.from('synthetic')});
  await expect(view.getByRole('status',{name:'Estado de subida',exact:true})).toContainText('Subiendo');
  await page.evaluate(()=>window.__finishUpload());
  await expect(view.getByRole('status',{name:'Estado de subida',exact:true})).toContainText('Pedido enviado');
- await expect(choose).toBeEnabled();
+ await expect(view.getByLabel('Elegir video',{exact:true})).toBeEnabled();
  await page.evaluate(()=>{window.__coMotor.subirVideo=async()=>{throw Error('Máximo 20 MB');};});
  await view.getByLabel('Elegir video',{exact:true}).setInputFiles({name:'grande.mp4',mimeType:'video/mp4',buffer:Buffer.from('synthetic')});
  await expect(view.getByRole('alert',{name:'Error de subida',exact:true})).toContainText('20 MB');
