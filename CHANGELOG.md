@@ -8,6 +8,15 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.39 · Los videos van por la carpeta Crudos
+
+- **Estudio:** se quitó «Subir video corto». Un video de 13 MB se subía pero la oficina no podía bajarlo; la carpeta acepta cualquier tamaño.
+- **Elegir entre varios videos:** en cada ronda la oficina revisa `CONTENIDO/Crudos` y deja la lista (nombre, fecha, duración, peso y estado: Nuevo, En edición, Editado). En «Abrir editor» se toca el video que se quiere; «Uno que acabo de poner» sirve para el que todavía no aparece. El botón rápido toma el más nuevo sin editar.
+- **Llegar a la carpeta:** «Copiar la ruta» en el Estudio y acceso directo «Crudos de Creator OS» en el Escritorio (lo ofrecen la instalación y la actualización, con el «sí» del cliente). Desde el celular, con la app de OneDrive o Google Drive.
+- **Chat:** el clip 📎 sube de verdad imágenes, audio, PDF y videos cortos (hasta 5 MB, provisional). Si el video pesa más, responde al momento: «Ponlo en tu carpeta Crudos y dime el nombre: lo busco y lo edito». Si el video elegido ya está en Crudos, se lo pasa al Editor sin subirlo.
+- **Director y Editor:** «edita grabacion-12-dic» o «el que se llama caso real» busca el video en Crudos sin importar mayúsculas, tildes ni extensión. Si hay varios parecidos, pregunta cuál.
+- **Motor:** `cli.py crudos --carpeta <Crudos>` lista los videos en JSON, el más nuevo primero.
+
 ## 0.3.38 · Métricas de Instagram y Facebook desde Meta Business Suite
 
 - El Analizador lee Instagram y Facebook en **Meta Business Suite** (Estadísticas, últimos 28 días): visualizaciones, alcance, seguidores, seguimientos y bajas, el gráfico diario de seguidores y, por publicación, visualizaciones, alcance, me gusta, comentarios, compartidos, guardados y seguimientos. Si Business Suite no abre, usa el perfil como respaldo y lo dice.

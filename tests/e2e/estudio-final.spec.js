@@ -8,33 +8,7 @@ async function assets(page,mode='hold') {
  }}:use(name);},mode);
 }
 const file={name:'clip.mp4',mimeType:'video/mp4',buffer:Buffer.from('synthetic-video')};
-test('T2-upload-waits-for-storage-before-queueing-editor',async({page,qa})=>{
- await qa.boot();await qa.go('estudio');await assets(page);
- await page.getByLabel('Elegir video').setInputFiles(file);
- await expect(page.getByRole('status',{name:'Estado de subida'})).toContainText('Subiendo');
- expect(await page.evaluate(cp=>Object.keys(window.__qa.data).filter(k=>k.startsWith(cp+'/pedidos/')).length,CP)).toBe(0);
- await page.evaluate(()=>window.__finishUpload());
- await expect(page.getByRole('status',{name:'Estado de subida'})).toContainText('Pedido enviado');
- await expect(page.getByRole('region',{name:'Video clip.mp4',exact:true})).toContainText('Esperando al Editor');
- const pedidos=await page.evaluate(cp=>Object.entries(window.__qa.data).filter(([k])=>k.startsWith(cp+'/pedidos/')).map(([,v])=>v),CP);
- expect(pedidos).toHaveLength(1);expect(pedidos[0]).toMatchObject({agente:'editor',destino:'oficina',estado:'nuevo',cadena:['director']});
- expect(pedidos[0].texto).toContain('Adjuntos:\n/_blob/preview-test');
-});
-test('T2-upload-failure-does-not-create-pedido',async({page,qa})=>{
- await qa.boot();await qa.go('estudio');await assets(page,'fail');await page.getByLabel('Elegir video').setInputFiles(file);
- await expect(page.getByRole('alert',{name:'Error de subida'})).toContainText('No se pudo subir');
- expect(await page.evaluate(cp=>Object.keys(window.__qa.data).filter(k=>k.startsWith(cp+'/pedidos/')).length,CP)).toBe(0);
-});
-test('T2-large-file-is-not-uploaded-and-explains-the-folder',async({page,qa})=>{
- await qa.boot();await qa.go('estudio');await assets(page,'ok');
- await page.getByLabel('Elegir video').evaluate(el=>{const f=new File(['x'],'big.mp4',{type:'video/mp4'});Object.defineProperty(f,'size',{value:21*1024*1024});const dt=new DataTransfer();dt.items.add(f);el.files=dt.files;el.dispatchEvent(new Event('change',{bubbles:true}));});
- const g=page.getByRole('status',{name:'Video grande'});
- await expect(g).toContainText('pesa 21 MB');
- await expect(g).toContainText('CONTENIDO/Crudos');
- await expect(g).toContainText('Editar mi último video de Crudos');
- await expect(page.getByRole('alert',{name:'Error de subida'})).toHaveCount(0);
- expect(await page.evaluate(()=>window.__uploadCalls)).toBe(0);
-});
+// 0.3.39: la subida directa del Estudio se quitó; los adjuntos del chat se prueban en crudos-0339.spec.js
 test('T2-late-preview-progress-approve-and-changes',async({page,qa})=>{
  await page.route('**/_blob/preview-test',r=>r.fulfill({contentType:'video/mp4',path:path.join(__dirname,'vendor/preview-test.mp4')}));
  await qa.boot({docs:{[CP]:client(),[CP+'/piezas/script']:{titulo:'Solo guion',formato:'reel',aprobacion:'pendiente'}}});await qa.go('estudio');

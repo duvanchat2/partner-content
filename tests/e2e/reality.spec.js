@@ -1,10 +1,9 @@
 const { test, expect } = require('./fixtures');
 
-test('R01-real-studio-does-not-simulate-upload', async ({ page, qa }) => {
+test('R01-real-studio-has-no-direct-upload', async ({ page, qa }) => {
   await qa.boot(); await qa.go('estudio');
-  await page.getByLabel('Elegir video').setInputFiles({ name: 'video-sintetico.mp4', mimeType: 'video/mp4', buffer: Buffer.from('synthetic-test-not-a-real-video') });
+  await expect(page.getByLabel('Elegir video')).toHaveCount(0);
   await expect(page.locator('body')).not.toContainText('Subiendo tu video');
-  await expect(page.getByRole('alert')).toContainText('No se pudo subir el video');
 });
 
 test('R02-real-agent-chat-does-not-invent-progress', async ({ page, qa }) => {
