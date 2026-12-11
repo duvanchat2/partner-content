@@ -6,7 +6,7 @@ carrusel validado» en `CONTRATO-DATOS.md`.
 Pruebas (desde la raíz del motor, con ffmpeg y ffprobe en el PATH; videos sintéticos generados en la prueba):
 
 ```
-python -m pytest -q tests/test_plantilla_archivo.py tests/test_estilo.py tests/test_plantilla_estilo.py
+python -m pytest -q tests/test_plantilla_archivo.py tests/test_estilo.py tests/test_plantilla_estilo.py tests/test_gancho.py
 ```
 
 Flujo completo:
@@ -154,3 +154,50 @@ al cambiar de lienzo; CLI de punta a punta; mayúsculas en el `.ass`.
   Por eso trae `confianza`.
 - El motor no hace zooms ni resalta palabras dentro de los subtítulos: esas observaciones quedan como aviso.
 - `fps` se lleva al valor común más cercano; una referencia a 29,97 da plantillas a 30.
+
+## E1.4 · Gancho
+
+Sección opcional `gancho` en la plantilla. `demo.yaml` y `kenny.yaml` la traen **apagada**: sin la sección o con
+`activo: false` el `.ass` y el MP4 son los de siempre (la prueba lo compara byte a byte).
+
+```yaml
+gancho:
+  activo: true
+  palabras_max: 4           # 3 a 5
+  duracion_s: 3             # 1 a 6
+  color_acento: "#FFD400"   # la palabra resaltada
+  tamano: 110               # px del lienzo (activo: dos líneas no pueden pasar de la mitad del alto)
+  posicion: centro          # arriba, centro o abajo
+```
+
+En la receta (opcional): `"gancho": {"texto": "Nadie te cuenta esto", "resaltar": "cuenta"}` (`texto` hasta 120
+caracteres; `resaltar` opcional; campos extra = error de receta).
+
+- **Texto.** El de la receta; si tiene más de `palabras_max` palabras se usan las primeras y se avisa. Sin
+  `gancho` en la receta, se toman las primeras palabras dichas dentro del clip (hasta `palabras_max`, o hasta el fin
+  de la primera frase si ya hay 3) y se resalta la más larga que no sea artículo ni preposición.
+- **Resaltado.** `resaltar` se busca sin mayúsculas ni signos («esto» encuentra «ESTO!»). Si no está:
+  `aviso: la palabra a resaltar «x» no esta en el gancho: va sin resaltar.`
+- **Dibujo.** Estilo ASS propio `Gancho` (fuente, color, borde y sombra de `subtitulos`; tamaño y posición del
+  gancho; márgenes de los subtítulos). Cada palabra pasa por `subs.literal_ass` (es dato, nunca formato); el único
+  formato lo pone el motor: `{\c&HBBGGRR&}palabra{\r}` y, si el texto estimado no cabe a lo ancho, un `\N` que lo
+  parte en dos líneas parejas. Si ni así cabe: `aviso: el gancho «…» puede no caber a lo ancho: baja gancho.tamano.`
+  Con `subtitulos.mayusculas: true` también va en mayúsculas.
+- **Subtítulos.** De 0 a `duracion_s` (o el largo del clip, si es más corto) solo se ve el gancho: los bloques que
+  terminan antes se quitan y los que lo cruzan empiezan cuando termina (si les quedan menos de 0,3 s, se quitan).
+  Con `subtitulos.activo: false` el gancho se dibuja igual.
+- Receta con `gancho` y plantilla con el gancho apagado:
+  `aviso: la receta trae gancho, pero la plantilla lo tiene apagado (gancho.activo): no se dibuja.`
+
+**Pruebas** (`tests/test_gancho.py`, 8): gancho activo demasiado grande rechazado (apagado no se mira); primeras palabras y la más larga resaltada (solo las que quedan en el
+clip); texto de la receta, recorte a `palabras_max`, `resaltar` que no está y campos malos; llaves y barras del
+texto quedan como texto; partido en dos líneas y aviso de ancho; subtítulos que empiezan al terminar el gancho; `.ass`
+sin gancho idéntico; de punta a punta con `--plantilla-archivo`: con el gancho, en el segundo 1 hay píxeles del
+color de acento y el primer bloque de subtítulo no está; apagado, ningún píxel de ese color, el aviso de la receta y
+el mismo `.ass` que una plantilla sin la sección.
+
+**Límites:**
+- El ancho del texto es estimado (letras × tamaño × 0,55): una fuente muy ancha puede salirse sin aviso.
+- Las palabras dichas durante el gancho no salen en subtítulos (el gancho las reemplaza).
+- Un cambio `subtitulo` del Estudio de video en un segundo tapado por el gancho no encuentra el bloque.
+- Sin animación de entrada: el gancho aparece y desaparece de golpe.

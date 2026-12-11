@@ -251,13 +251,28 @@ class Renderer:
 
         # subtitulos
         ass_path = None
-        if tpl.subtitulos.activo:
-            items = subs.bloques(words, tramos, pieces, receta, tpl.subtitulos.max_caracteres_bloque, pausas,
-                                 tpl.subtitulos.palabras_por_bloque)
-            advertencias += subs.avisos_zona(items, tpl.subtitulos, tpl.formato.ancho)
+        gancho = None  # (seccion de la plantilla, texto ASS, segundo en que termina)
+        g = tpl.gancho
+        if g is not None and g.activo:
+            palabras_g, idx, avisos = subs.texto_gancho(receta, words, pieces, g.palabras_max)
+            advertencias += avisos
+            if palabras_g:
+                texto_g, avisos = subs.texto_ass_gancho(palabras_g, idx, g, tpl.subtitulos, tpl.formato.ancho)
+                advertencias += avisos
+                gancho = (g, texto_g, round(min(g.duracion_s, dur), 2))
+        elif receta.gancho is not None:
+            advertencias.append("la receta trae gancho, pero la plantilla lo tiene apagado (gancho.activo): no se dibuja.")
+        if tpl.subtitulos.activo or gancho:
+            items = []
+            if tpl.subtitulos.activo:
+                items = subs.bloques(words, tramos, pieces, receta, tpl.subtitulos.max_caracteres_bloque, pausas,
+                                     tpl.subtitulos.palabras_por_bloque)
+                if gancho:  # mientras dura el gancho no hay subtitulos
+                    items = subs.despues_del_gancho(items, gancho[2])
+                advertencias += subs.avisos_zona(items, tpl.subtitulos, tpl.formato.ancho)
             ass_path = job / "subs.ass"
             ass_path.write_text(
-                subs.generar_ass(items, tpl.subtitulos, tpl.formato.ancho, tpl.formato.alto, receta.margen_v),
+                subs.generar_ass(items, tpl.subtitulos, tpl.formato.ancho, tpl.formato.alto, receta.margen_v, gancho),
                 encoding="utf-8",
             )
         fontsdir = None

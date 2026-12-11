@@ -184,7 +184,8 @@ class Template(_Estricto):
     @model_validator(mode="after")
     def _gancho_cabe(self):
         g = self.gancho
-        if g is not None and g.tamano * ALTO_LINEA * 2 > self.formato.alto / 2:
+        # solo si se dibuja: un gancho apagado no cambia nada (y un lienzo chico de prueba debe seguir valiendo)
+        if g is not None and g.activo and g.tamano * ALTO_LINEA * 2 > self.formato.alto / 2:
             raise ValueError(f"gancho.tamano ({g.tamano}) es demasiado grande para un lienzo de {self.formato.alto} px "
                              "de alto (dos lineas no pueden pasar de la mitad)")
         return self
