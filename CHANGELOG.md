@@ -8,6 +8,23 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.35 · Estilo propio por cliente y carrusel validado
+
+**Estilo de edición propio**
+- El cliente deja un video de referencia en `CONTENIDO/Referencias` y pide «copia este estilo».
+- El motor lo analiza (`analizar-estilo`: formato, ritmo de cortes, volumen, música y 8 fotogramas). El Editor mira los fotogramas y describe los subtítulos.
+- `plantilla-desde-estilo` crea la plantilla del cliente (`estilo/propuesta-<n>.yaml`) y el Editor hace un video de muestra.
+- La muestra llega a la Bandeja como «Estilo • Por aprobar». Al aprobarla pasa a `estilo/plantilla.yaml` y todos los videos siguientes la usan (`editar --plantilla-archivo`).
+- **Texto del gancho** (opcional por plantilla): palabras grandes en los primeros segundos con una palabra en color de acento; los subtítulos empiezan después. Opción `subtitulos.mayusculas`.
+- Sin estilo aprobado, todo sigue con la plantilla de siempre. `demo` y `kenny` dan el mismo resultado.
+
+**Carrusel con idea validada**
+- Receta nueva del Director (`referentes → carruseles → disenador → calidad`) y chip de arranque «Carrusel con idea validada».
+- El referenciador busca en Instagram un carrusel del nicho con muchos guardados o compartidos y devuelve su estructura, el enlace y las métricas. Carruseles lo adapta a la voz y los pilares de la marca, sin copiar texto ni imágenes.
+- La tarjeta muestra «Inspirado en un carrusel validado» con las métricas y «Ver original». Solo se aceptan enlaces https de redes conocidas.
+
+**Pruebas:** motor con 28 nuevas (`test_plantilla_archivo`, `test_estilo`, `test_plantilla_estilo`, `test_gancho`); e2e con `estilo.spec.js` y `carrusel-validado.spec.js`.
+
 ## 0.3.34 · Editor manual real, Editor con acabado pro, Calendario y más
 
 **Plataforma**
