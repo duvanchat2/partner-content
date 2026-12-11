@@ -36,7 +36,7 @@ test('respuesta-directa-trae-chips-de-arranque-y-se-bloquean-mientras-responde',
   await page.evaluate(() => window.__qa.setPlan([]));
   await qa.send('Hola');
   await expect(grupo(page)).toBeVisible({ timeout: 30000 });
-  expect(await chips(page)).toEqual(['Dame 3 ideas de reels', '¿Qué publico esta semana?']);
+  expect(await chips(page)).toEqual(['Dame 3 ideas de reels', '¿Qué publico esta semana?', 'Carrusel con idea validada']);
   await page.evaluate(() => window.__coMotor.comps[0].setState({ dirTyping: true }));
   await expect(grupo(page).getByRole('button').first()).toHaveAttribute('aria-disabled', 'true');
 });
