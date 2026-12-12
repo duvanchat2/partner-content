@@ -22,9 +22,10 @@ test('T2-late-preview-progress-approve-and-changes',async({page,qa})=>{
  const card=page.getByRole('dialog',{name:'Vista propia'});
  await expect(card.locator('video')).toHaveAttribute('src','/_blob/preview-test');
  await card.locator('video').evaluate(async v=>{v.muted=true;await v.play();});
- await card.getByRole('button',{name:'Aprobar',exact:true}).click();
+ await card.getByRole('button',{name:'Aprobar y programar',exact:true}).click();
  await expect.poll(()=>page.evaluate(cp=>window.__qa.data[cp+'/piezas/video'].aprobacion,CP)).toBe('aprobado');
  await qa.put(CP+'/piezas/video',piece);
+ await card.getByText('O escríbele al Editor').click();
  await card.getByLabel('Cambios para Vista propia').fill('Corta el comienzo');
  await card.getByRole('button',{name:'Pedir cambios'}).click();
  await expect.poll(()=>page.evaluate(cp=>window.__qa.data[cp+'/piezas/video'].aprobacion,CP)).toBe('cambios');
@@ -37,7 +38,7 @@ test('T2-database-failure-does-not-confirm-approval',async({page,qa})=>{
  await qa.boot({docs:{[CP]:client(),[CP+'/piezas/video']:piece}});await qa.go('estudio');
  await page.evaluate(cp=>window.__qa.fail(cp+'/piezas/video'),CP);
  await page.locator('[data-abrir-editor="video"]').click();
- await page.getByRole('dialog',{name:'Vista protegida'}).getByRole('button',{name:'Aprobar',exact:true}).click();
+ await page.getByRole('dialog',{name:'Vista protegida'}).getByRole('button',{name:'Aprobar y programar',exact:true}).click();
  await expect(page.getByRole('alert',{name:'Error al guardar decisión'})).toContainText('No se pudo guardar');
  expect(await page.evaluate(cp=>window.__qa.data[cp+'/piezas/video'].aprobacion,CP)).toBe('pendiente');
 });

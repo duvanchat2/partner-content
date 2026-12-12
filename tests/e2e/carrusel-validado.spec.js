@@ -47,3 +47,11 @@ test('chip-carrusel-con-idea-validada-en-el-arranque', async ({ page, qa }) => {
   await expect(g).toBeVisible({ timeout: 30000 });
   await expect(g.getByRole('button', { name: /Carrusel con idea validada/ })).toBeVisible();
 });
+
+test('boton-de-la-bandeja-pide-el-carrusel-con-idea-validada', async ({ page, qa }) => {
+  await qa.boot(); await qa.go('bandeja');
+  await page.locator('[data-carrusel-validado]').click();
+  await expect(page.locator('body')).toContainText('El equipo busca una idea que ya funcionó');
+  await expect.poll(() => page.evaluate(() => (window.__qa.samples || []).some(s => /carrusel con una idea validada/.test(JSON.stringify(s))) || Object.values(window.__qa.data).some(v => v && /carrusel con una idea validada/.test(String(v.texto || ''))))).toBe(true);
+  expect(qa.pageErrors).toEqual([]);
+});

@@ -11,7 +11,7 @@ test('E36-abrir-editor-crudos-con-indicaciones-envia-un-pedido-y-confirma', asyn
   const dlg = page.getByRole('dialog', { name: 'Editor · video nuevo' });
   const enviar = dlg.locator('[data-enviar-nuevo]');
   await expect(enviar).toBeDisabled();
-  await dlg.getByRole('button', { name: /^Mi último video de Crudos/ }).click();
+  await dlg.locator('[data-recien]').click(); // 0.3.39: «Uno que acabo de poner»
   await dlg.getByRole('textbox', { name: 'Indicaciones para el Editor' }).fill('Clip de 30 s con la mejor parte <script>');
   await expect(enviar).toBeEnabled();
   await enviar.click();
@@ -30,7 +30,7 @@ test('E36-copiar-estilo-desde-abrir-editor-y-desde-cambiar', async ({ page, qa }
   await qa.boot(); await qa.go('estudio');
   await vista(page).locator('[data-abrir-nuevo]').click();
   let dlg = page.getByRole('dialog', { name: 'Editor · video nuevo' });
-  await dlg.getByRole('button', { name: /^Mi último video de Crudos/ }).click();
+  await dlg.locator('[data-recien]').click(); // 0.3.39: «Uno que acabo de poner»
   await dlg.getByRole('button', { name: /^Copiar el estilo de otro video/ }).click();
   await dlg.locator('[data-enviar-nuevo]').click();
   await expect(dlg).toContainText('También te dejamos la muestra del estilo nuevo');
@@ -70,7 +70,7 @@ test('E36-cambios-sin-enviar-preguntan-antes-de-salir', async ({ page, qa }) => 
   await vista(page).locator('[data-abrir-editor="v1"]').click();
   const dlg = page.getByRole('dialog', { name: 'Clip uno' });
   await dlg.getByRole('button', { name: 'Más rápido', exact: true }).click();
-  await expect(dlg.getByRole('button', { name: 'Aprobar', exact: true })).toBeDisabled();
+  await expect(dlg.getByRole('button', { name: 'Aprobar y programar', exact: true })).toBeDisabled();
   await dlg.getByRole('button', { name: 'Volver a tus videos' }).click();
   const ask = page.getByRole('alertdialog', { name: 'Cambios sin enviar' });
   await expect(ask).toBeVisible();
