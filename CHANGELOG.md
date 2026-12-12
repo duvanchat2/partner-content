@@ -16,6 +16,7 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 - **«Quedarme aquí»** después de enviar un video: vista de espera que avisa «¡Listo! · Revisarlo ahora» sin cambiar la pantalla de golpe. Cada video abierto tiene su link (`#video-<id>`).
 - **«Abrir mi carpeta»** (Windows): la instalación registra `creatoros://crudos`; si no abre, copia la ruta. La ruta y la lista de Crudos se escriben al instalar y actualizar, sin esperar la ronda.
 - **El Editor siempre entrega un clip** si el video tiene voz: si no hay una idea completa, deja el mejor tramo y lo explica. «Edítalo igual» o «es una prueba» mandan.
+- **Bandeja:** botón «Nuevo carrusel con idea validada» (estaba aprobado y no se había construido). Hace el mismo pedido que el chip del chat.
 
 ## 0.3.39 · Los videos van por la carpeta Crudos
 
