@@ -8,6 +8,15 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.40 · El editor completo con tus videos reales
+
+- **Editor de video (el de la maqueta aprobada), ahora con videos reales:** versiones (ver la anterior y qué se aplicó), etapas del Editor, herramientas en pestañas (Comentar aquí, Recortar, Quitar parte, Subtítulos, Música, Duración), línea de tiempo con pistas de Video, Audio y Texto, notas clavadas en el segundo y panel «Cambios pedidos» con «Pedir N cambios» y «Aprobar y programar».
+- **Música y Duración** son cambios propios: la música la aplica el motor; la duración la convierte el Editor en recortes (deja gancho, idea y cierre).
+- **La oficina guarda en cada video** sus pistas (tramos del corte, subtítulos con tiempos, música, etapas) y sus versiones. `cli.py editar --pistas`.
+- **«Quedarme aquí»** después de enviar un video: vista de espera que avisa «¡Listo! · Revisarlo ahora» sin cambiar la pantalla de golpe. Cada video abierto tiene su link (`#video-<id>`).
+- **«Abrir mi carpeta»** (Windows): la instalación registra `creatoros://crudos`; si no abre, copia la ruta. La ruta y la lista de Crudos se escriben al instalar y actualizar, sin esperar la ronda.
+- **El Editor siempre entrega un clip** si el video tiene voz: si no hay una idea completa, deja el mejor tramo y lo explica. «Edítalo igual» o «es una prueba» mandan.
+
 ## 0.3.39 · Los videos van por la carpeta Crudos
 
 - **Estudio:** se quitó «Subir video corto». Un video de 13 MB se subía pero la oficina no podía bajarlo; la carpeta acepta cualquier tamaño.
