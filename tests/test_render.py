@@ -397,3 +397,75 @@ def test_un_inicio_tardio_dentro_de_la_primera_palabra_no_la_salta(tmp_path):
     c = Cortador(db, [("hola", 1.0, 2.5)], TPL.cortes, TPL.cortes.reglas["v1"])
     (ini, _), = c.calcular([(1.1, 2.5)])
     assert ini <= 1.1, ini
+
+
+# ---------- 0.3.41 · bloques del Editor por capas ----------
+def _bloques_en_plantilla(entorno, **secciones):
+    d0 = yaml.safe_load((entorno.templates_dir / "kenny.yaml").read_text(encoding="utf-8"))
+    d0.update(secciones)
+    (entorno.templates_dir / "kenny.yaml").write_text(yaml.safe_dump(d0, allow_unicode=True), encoding="utf-8")
+
+
+ROTULOS = {"activo": True, "tamano": 40, "tamano_sub": 28, "color_texto": "#FFFFFF", "color_sub": "#F2C6D0",
+           "posicion": "centro", "margen_v": 0}
+
+
+def test_rotulos_y_entrada_suave_en_el_ass():
+    from app.render.receta import RotuloReceta
+    from app.templates.schema import Rotulos
+    sub = TPL.subtitulos.model_copy(update={"animacion": "suave"})
+    ass = subs.generar_ass([("Hola", 0.0, 1.0)], sub, 1080, 1920,
+                           rotulos=(Rotulos(**ROTULOS), [RotuloReceta(desde=0.5, hasta=2.0, texto="7:22 am", sub="Cabello")]))
+    assert "Style: Rotulo," in ass
+    assert r"{\fad(120,80)}Hola" in ass
+    assert r"Rotulo,,0,0,0,,{\fad(250,200)}7:22 am\N{\fs28\1c&H" in ass and "&}Cabello" in ass
+
+
+def test_sin_bloques_en_la_plantilla_el_video_no_cambia():
+    r = Receta(piezas=[(0.0, 3.0)], rotulos=[{"desde": 0, "hasta": 1, "texto": "x"}], filtros=[{"desde": 0, "hasta": 1, "tipo": "bn"}],
+               graficos=[{"archivo": "x.png", "desde": 0, "hasta": 1}])
+    sin = graph.construir_video([(0.0, 3.0)], Receta(piezas=[(0.0, 3.0)]), TPL, 3.0, [], None, None)
+    con = graph.construir_video([(0.0, 3.0)], r, TPL, 3.0, [], None, None)
+    assert sin == con  # kenny no activa filtros ni graficos
+
+
+def test_receta_rechaza_tramos_al_reves_en_bloques():
+    with pytest.raises(ValueError, match="rotulos, graficos o filtros"):
+        Receta(piezas=[(0.0, 3.0)], filtros=[{"desde": 2, "hasta": 1, "tipo": "bn"}])
+
+
+@needs_ffmpeg
+def test_render_con_rotulos_grafico_y_filtro(entorno, tmp_path):
+    _bloques_en_plantilla(entorno, rotulos=ROTULOS, graficos={"activo": True, "ancho_max": 0.5, "max_por_clip": 4},
+                          filtros={"activo": True})
+    png = tmp_path / "sello.png"
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i", "color=c=red:s=200x200", "-frames:v", "1", str(png)], check=True)
+    _video(entorno.media_dir / "v.mp4", [(4, .3)], 4)
+    c = TestClient(app)
+    _, d = _correr(c, palabras=PALABRAS_E2E, receta={
+        "nombre": "bloques", "piezas": [[0.5, 3.5]],
+        "rotulos": [{"desde": 0.2, "hasta": 2.5, "texto": "7:22 am", "sub": "Cabello"}],
+        "graficos": [{"archivo": str(png), "desde": 0.5, "hasta": 2.5, "x": 0.5, "y": 0.5, "ancho": 0.3}],
+        "filtros": [{"desde": 0.0, "hasta": 3.0, "tipo": "bn"}]})
+    assert d["estado"] == "listo", d
+    assert not any("no se dibujan" in a or "no se aplican" in a for a in d.get("advertencias", []))
+    out = tmp_path / "o.mp4"
+    out.write_bytes(c.get(d["descarga"]).content)
+    def pixel(x, y):  # (r, g, b) del cuadro en 1,5 s
+        raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", "1.5", "-i", str(out), "-frames:v", "1",
+                              "-vf", f"crop=2:2:{x}:{y}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+        return raw[0], raw[1], raw[2]
+    r, g, b = pixel(720, 540)
+    assert r > 180 and g < 80 and b < 80, (r, g, b)          # el grafico rojo esta encima, sin el filtro B/N
+    r2, g2, b2 = pixel(20, 20)
+    assert max(r2, g2, b2) - min(r2, g2, b2) < 20, (r2, g2, b2)  # el video de fondo quedo en blanco y negro
+
+
+@needs_ffmpeg
+def test_grafico_que_no_existe_falla_claro(entorno):
+    _bloques_en_plantilla(entorno, graficos={"activo": True, "ancho_max": 0.5, "max_por_clip": 4})
+    _video(entorno.media_dir / "v.mp4", [(4, .3)], 4)
+    c = TestClient(app)
+    _, d = _correr(c, palabras=PALABRAS_E2E, receta={"piezas": [[0.5, 3.0]],
+                   "graficos": [{"archivo": "C:/no/existe.png", "desde": 0.5, "hasta": 2.0}]})
+    assert d["estado"] == "error" and "No encontre el grafico" in json.dumps(d, ensure_ascii=False), d
