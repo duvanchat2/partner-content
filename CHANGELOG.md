@@ -8,6 +8,19 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.42 · Clips sin nada privado, mejor tramo y estilo revisado de verdad
+
+Arreglos que salieron de probar el editor y el Director de edición con un cliente real. **Si un cliente no cambia nada, sus videos salen igual o mejor:** no cambia ninguna plantilla ni ningún estilo.
+
+- **Nada privado en un clip.** Antes de dejar un clip en Listos, el Editor mira sus fotogramas (`cli.py fotogramas`: hojas de 12 imágenes, una por segundo). Si ve un documento, notas, un chat, una pantalla con texto que no es de la marca o datos privados, quita ese tramo; si no se puede sin perder la idea, no entrega y le avisa al cliente (qué tramo y qué tipo de cosa, sin copiar el texto). El clip sale primero a `trabajo/borrador/` y solo pasa a Listos después de la revisión. También se revisan las muestras del Director de edición y los cambios del Estudio. Está escrito en la ficha `clips.md`, en el Editor y en la ronda.
+- **Mejor tramo.** El clip empieza al inicio de una frase y termina al final de una, sin saltos de imagen entre tramos, y trae completo el llamado («Comenta [PALABRA]») si el guion o el MD lo tienen; si el video no tiene llamado, el reporte lo dice. Comando nuevo `cli.py revisar-tramo` (frases completas, palabras sin partir y llamado) que el Editor corre antes de editar.
+- **Un pedido, una sola ronda.** Un pedido en `curso` con `tomado` de hace menos de 45 minutos no se vuelve a tomar (antes eran 30 y solo se miraba para retomarlo). Si el `batch` que lo toma choca, se vuelve a leer y se salta. Campo nuevo `tomado_por`; documentado en `CONTRATO-DATOS.md`.
+- **Lista de Crudos siempre al día.** Antes la ronda sin trabajo no la actualizaba. Ahora, en cada ronda, se vuelve a leer la carpeta y se reemplaza la lista (nombres nuevos, borrados y renombrados), con la hora de revisión. `cli.py crudos --guardar` compara con la vuelta anterior y dice qué cambió.
+- **Revisión del estilo que sí avisa.** `validar-estilo` marca como error: texto, rótulo, gancho o logo dentro de la zona de la interfaz de Instagram (arriba, abajo y la columna derecha), contraste bajo entre el color del texto y el fondo (por ejemplo «Cabello» en azul sobre un fondo oscuro) y letra por debajo del tamaño mínimo. Con `--receta` revisa también la posición de los gráficos (logo arriba a la derecha). El Director de edición corrige la posición o el color antes de mostrar la muestra.
+- **Instalación con la carpeta correcta.** `instalar` y `actualizar` comprueban (`cli.py revisar-tarea`) que la tarea programada de la ronda apunte a `clientes/<cid>` del cliente que se instala; si apunta a otro, lo dicen y proponen corregirlo con el «sí» del equipo.
+- **Notas para el equipo.** Cuando un agente dice «lo anoto para el equipo», la nota queda siempre en `vivo/actividad` y en la lista nueva `vivo/pedidos_equipo`.
+- **Reporte honesto de la muestra.** El texto que acompaña una muestra sale de la plantilla y la receta que se usaron (`cli.py describir-estilo`), no de lo que se pidió; lo que falta se dice como «Esta muestra todavía no tiene…».
+
 ## 0.3.41 · Editor por capas: bloques nuevos y Director de edición
 
 - **Bloques nuevos del Editor** (sirven para cualquier marca, con sus colores y su kit; cada cliente los enciende en su estilo):
