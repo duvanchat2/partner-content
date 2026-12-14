@@ -8,6 +8,21 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.41 · Editor por capas: bloques nuevos y Director de edición
+
+- **Bloques nuevos del Editor** (sirven para cualquier marca, con sus colores y su kit; cada cliente los enciende en su estilo):
+  - **Rótulos por tramo:** texto pequeño fijo en un tramo, por ejemplo la hora y el paso debajo, un precio o el nombre de un producto.
+  - **Gráficos de la marca:** PNG del kit (logo, sello, estrella) encima del video en un momento clave, con fundido.
+  - **Filtros por tramo:** blanco y negro, cálido o frío.
+  - **Entrada suave de los subtítulos.**
+- **Director de edición** (agente nuevo, `estilo`): convierte lo que pide el cliente («que se vea como este video», un prompt largo, «más rápido y con mis colores») en una versión nueva de su estilo.
+  - Trabaja por capas: nunca toca el motor ni las plantillas base, solo usa bloques que existen y lo que no se puede lo anota para el equipo.
+  - Valida cada versión con `cli.py validar-estilo` (legibilidad, zona segura de Instagram, volumen, archivos), deja una muestra y la activa solo con el «sí» del cliente.
+  - Guarda el historial de versiones y las correcciones del cliente en `estilo/reglas.md`, que el Editor lee en cada edición.
+- **Estudio:** la línea «Tu estilo» muestra el nombre y la versión, con el botón «Volver al anterior».
+- El agente nuevo se agrega a un cliente al actualizar solo si el equipo dice que sí (paso 7 de actualizar).
+- **Pendiente para la etapa 2:** montaje al ritmo de la música, pantalla partida y zoom suave.
+
 ## 0.3.40 · El editor completo con tus videos reales
 
 - **Editor de video (el de la maqueta aprobada), ahora con videos reales:** versiones (ver la anterior y qué se aplicó), etapas del Editor, herramientas en pestañas (Comentar aquí, Recortar, Quitar parte, Subtítulos, Música, Duración), línea de tiempo con pistas de Video, Audio y Texto, notas clavadas en el segundo y panel «Cambios pedidos» con «Pedir N cambios» y «Aprobar y programar».
