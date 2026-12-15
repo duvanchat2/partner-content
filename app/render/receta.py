@@ -95,6 +95,48 @@ class MarcoReceta(BaseModel):
         return self
 
 
+class ZoomReceta(BaseModel):
+    """0.3.46 · Zoom de camara: la imagen se acerca poco a poco, se queda y vuelve. desde / hasta en segundos DEL CLIP.
+    escala = cuanto se acerca (1,2 = 20 %). foco_x / foco_y = hacia que punto del cuadro (0 a 1; 0,5 / 0,4 = el centro,
+    un poco arriba, donde suele estar la cara). entrada_s = lo que tarda en acercarse y en volver."""
+    model_config = ConfigDict(extra="forbid")
+    desde: float = Field(ge=0)
+    hasta: float = Field(gt=0)
+    escala: float = Field(default=1.2, ge=1.05, le=2.0)
+    foco_x: float = Field(default=0.5, ge=0, le=1)
+    foco_y: float = Field(default=0.4, ge=0, le=1)
+    entrada_s: float = Field(default=0.5, ge=0.1, le=2.0)
+
+
+class PanelReceta(BaseModel):
+    """0.3.46 · Un panel de la pantalla partida: una zona del video original (todo el cuadro si no se dice)."""
+    model_config = ConfigDict(extra="forbid")
+    region: RegionReceta = RegionReceta()
+    cx: float = Field(default=0.5, ge=0, le=1)   # centro horizontal del recorte cuando el ajuste es `llenar`
+
+
+class PartidaReceta(BaseModel):
+    """0.3.46 · Pantalla partida: dos paneles, cada uno con una zona del video original. `vertical` = uno arriba y otro
+    abajo; `horizontal` = uno a cada lado. proporcion = lo que ocupa el primer panel (0,25 a 0,75). Sin desde / hasta
+    dura todo el clip; con ellos, el resto del clip sigue normal."""
+    model_config = ConfigDict(extra="forbid")
+    paneles: list[PanelReceta] = Field(min_length=2, max_length=2)
+    direccion: Literal["vertical", "horizontal"] = "vertical"
+    proporcion: float = Field(default=0.5, ge=0.25, le=0.75)
+    separador: bool = True   # una linea fina entre los dos paneles
+    desde: float = Field(default=0.0, ge=0)
+    hasta: float | None = Field(default=None, gt=0)
+
+    @model_validator(mode="after")
+    def _tramo(self):
+        if self.hasta is not None and self.hasta <= self.desde:
+            raise ValueError(f"partida invalida [{self.desde}, {self.hasta}]: el final debe ser mayor que el inicio")
+        return self
+
+
+MIN_ZOOM_S = 0.6  # un zoom mas corto que esto no alcanza a notarse
+
+
 class Receta(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -125,6 +167,8 @@ class Receta(BaseModel):
     graficos: list[GraficoReceta] = Field(default=[], max_length=12)  # 0.3.41 (plantilla: graficos)
     filtros: list[FiltroReceta] = Field(default=[], max_length=30)    # 0.3.41 (plantilla: filtros)
     marco: MarcoReceta | None = None     # 0.3.46: marco de camara REC sobre el video
+    zooms: list[ZoomReceta] = Field(default=[], max_length=8)   # 0.3.46: zoom de camara por tramo
+    partida: PartidaReceta | None = None  # 0.3.46: pantalla partida (dos zonas del video)
     region: RegionReceta | None = None   # 0.3.46: zona del bruto que se usa (pantalla dividida); vacio = todo el video
 
     @model_validator(mode="after")
@@ -137,6 +181,13 @@ class Receta(BaseModel):
         for x in [*self.rotulos, *self.graficos, *self.filtros]:
             if x.hasta <= x.desde:
                 raise ValueError(f"tramo invalido [{x.desde}, {x.hasta}] en rotulos, graficos o filtros")
+        orden = sorted(self.zooms, key=lambda z: z.desde)
+        for z in orden:
+            if z.hasta - z.desde < MIN_ZOOM_S:
+                raise ValueError(f"zoom invalido [{z.desde}, {z.hasta}]: tiene que durar al menos {MIN_ZOOM_S:g} s")
+        for a, b in zip(orden, orden[1:]):
+            if b.desde < a.hasta:
+                raise ValueError(f"los zooms [{a.desde}, {a.hasta}] y [{b.desde}, {b.hasta}] se pisan: uno solo a la vez")
         for fin, seg in self.pausa:
             if fin < 0 or not 0 < seg <= MAX_PAUSA_S:
                 raise ValueError(f"pausa invalida [{fin}, {seg}]: usa [fin, segundos] con 0 < segundos <= {MAX_PAUSA_S:g}")

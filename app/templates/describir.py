@@ -97,6 +97,12 @@ def describir(plantilla: Path, receta=None) -> dict:
     n_esc = sum(1 for x in recs for t in [x.get("gancho"), *(x.get("rotulos") or [])] if isinstance(t, dict) and t.get("escribir"))
     if n_esc:
         lineas.append(f"{n_esc} texto{'s' if n_esc != 1 else ''} que se escribe{'n' if n_esc != 1 else ''} letra por letra.")
+    n_zoom = sum(len(x.get("zooms") or []) for x in recs)
+    if n_zoom:
+        lineas.append(f"{n_zoom} zoom{'s' if n_zoom != 1 else ''} de camara (la imagen se acerca y vuelve suave; los subtitulos no se acercan).")
+    n_part = sum(1 for x in recs if x.get("partida"))
+    if n_part:
+        lineas.append(f"{n_part} clip{'s' if n_part != 1 else ''} con pantalla partida (dos zonas del mismo video).")
     n_marco = sum(1 for x in recs if x.get("marco"))
     if n_marco:
         lineas.append("Marco de camara REC (esquinas, punto rojo que parpadea y la palabra REC) dentro de las zonas seguras de Instagram.")
@@ -108,6 +114,10 @@ def describir(plantilla: Path, receta=None) -> dict:
                       f"(pantalla dividida), {'centrada sobre una copia borrosa' if any(r.get('ajuste') == 'centrar' for r in n_reg) else 'recortada para llenar el formato'}.")
     if tpl.color.lut:
         lineas.append("Correccion de color de la plantilla.")
-    # Nunca existe en el motor (capa 0): para que no se prometa por error
-    no_tiene += ["zoom", "pantalla partida", "cortes al ritmo de la musica"]
+    # Lo que no esta en la receta no se promete (los cortes al ritmo de la musica no existen en el motor)
+    if not n_zoom:
+        no_tiene.append("zoom")
+    if not n_part:
+        no_tiene.append("pantalla partida")
+    no_tiene.append("cortes al ritmo de la musica")
     return {"lineas": lineas, "no_tiene": no_tiene, "texto": " ".join(lineas)}

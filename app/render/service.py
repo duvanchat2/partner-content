@@ -149,6 +149,23 @@ def _revisar(job: Path, video: Path, receta: Receta, tpl, pieces, pausas, hay_me
                               "se ve menos nitida." + (" Con ajuste «centrar» no se agranda tanto." if receta.region.ajuste == "llenar" else ""))
         except Exception as e:  # noqa: BLE001
             log.warning("aviso de ampliacion omitido: %s", e)
+    if receta.zooms or receta.partida is not None:  # 0.3.46: el zoom y los paneles tambien agrandan la imagen
+        try:
+            from app.render import vista_previa
+            info = vista_previa.sondear(video)
+            if receta.zooms:
+                kz = graph.ampliacion(receta, tpl.formato, info["ancho"], info["alto"]) * max(z.escala for z in receta.zooms)
+                if kz > AMPLIACION_AVISO:
+                    avisos.append(f"Con el zoom, la imagen llega a agrandarse {kz:.1f} veces respecto del video original: "
+                                  "se ve menos nitida. Baja la escala del zoom.")
+            if receta.partida is not None:
+                for n, ((w, h), pan) in enumerate(zip(graph.tamanos_partida(receta, tpl.formato), receta.partida.paneles), 1):
+                    k = graph.ampliacion_zona(pan.region, w, h, info["ancho"], info["alto"])
+                    if k > AMPLIACION_AVISO:
+                        avisos.append(f"En la pantalla partida, el panel {n} agranda la imagen {k:.1f} veces: se ve menos nitida. "
+                                      "Elige una zona mas grande o el ajuste «centrar».")
+        except Exception as e:  # noqa: BLE001
+            log.warning("aviso de ampliacion (zoom y pantalla partida) omitido: %s", e)
     return avisos, reparado
 
 
@@ -321,6 +338,11 @@ class Renderer:
                 advertencias.append(f"el marco REC empieza en el segundo {receta.marco.desde:g}, despues del final del clip: no se dibuja.")
             else:
                 marco = (receta.marco, dur)
+        for z in receta.zooms:  # 0.3.46: lo que empieza despues del final del clip no se ve
+            if z.desde >= dur:
+                advertencias.append(f"el zoom que empieza en el segundo {z.desde:g} queda despues del final del clip: no se aplica.")
+        if receta.partida is not None and receta.partida.desde >= dur:
+            advertencias.append(f"la pantalla partida empieza en el segundo {receta.partida.desde:g}, despues del final del clip: no se ve.")
         capa = None  # 0.3.43 · (patron de la secuencia de PNG, fps) de los subtitulos animados
         if tpl.subtitulos.activo or gancho or rot or marco:
             items = []
