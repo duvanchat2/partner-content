@@ -130,3 +130,13 @@ def test_las_plantillas_reales_traen_el_gancho_apagado():
     for n in ("demo", "kenny"):
         tpl = load_template(n, TDIR)
         assert tpl.gancho is not None and tpl.gancho.activo is False
+
+
+def test_altura_con_subtitulos_al_centro_se_avisa(tmp_path):
+    """posicion centro + altura: el motor ignora la altura, y el Editor tiene que saberlo."""
+    _, _, avisos = estilo.generar({"proporcion": "9:16", "fps": 30},
+                                  {"subtitulos": {"posicion": "centro", "altura": 0.38}}, "demo", TDIR)
+    assert any("subtitulos.altura" in a and "al centro" in a for a in avisos), avisos
+    _, _, avisos = estilo.generar({"proporcion": "9:16", "fps": 30},
+                                  {"subtitulos": {"posicion": "abajo", "altura": 0.38}}, "demo", TDIR)
+    assert not any("al centro" in a for a in avisos), avisos
