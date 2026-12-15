@@ -8,6 +8,15 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.43 · Subtítulos animados (opcional, con Remotion)
+
+- **Subtítulos con la palabra que se dice resaltada y entrada con rebote**, al estilo TikTok, hechos con [Remotion](https://www.remotion.dev). El motor dibuja una capa transparente y la pega sobre el clip con FFmpeg; el audio, los cortes, el gancho, los rótulos y los gráficos no cambian.
+- **Es opcional y no cambia nada por sí solo.** Se activa solo si el estilo del cliente trae `subtitulos.motor: remotion` (con `color_resaltado` y `animacion: rebote` si los quiere). Sin eso, todos los videos salen igual que en la 0.3.42. Si Remotion no está instalado o falla, el clip sale con los subtítulos de siempre y la respuesta lo dice.
+- **Cada cliente lo instala en su computador** (`/creator-os:instalar` paso 10d o `/creator-os:actualizar`, con su «sí»): Node.js, `npm install` en `app/remotion` (unos 350 MB, con un navegador interno) y listo. **Licencia:** Remotion es gratis para una persona o un equipo de hasta 3 personas; una empresa más grande necesita su propia licencia de Remotion. KENNY&CO no instala ni paga Remotion por el cliente.
+- **Más lento:** un clip de 10 s tarda unos 35 s en vez de 12 s (cada fotograma de la capa se dibuja aparte).
+- `validar-estilo` revisa el contraste de la palabra resaltada y avisa si Remotion no está instalado; `describir-estilo` cuenta lo que la muestra tiene de verdad (subtítulos animados, color de la palabra, rebote). El Director de edición los usa solo si `cli.py remotion-estado` dice que está listo.
+- Comando nuevo `cli.py remotion-estado`.
+
 ## 0.3.42 · Clips sin nada privado, mejor tramo y estilo revisado de verdad
 
 Arreglos que salieron de probar el editor y el Director de edición con un cliente real. **Si un cliente no cambia nada, sus videos salen igual o mejor:** no cambia ninguna plantilla ni ningún estilo.
