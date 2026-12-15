@@ -8,6 +8,14 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.44 · Aviso cuando los subtítulos van al centro
+
+Un arreglo chico que salió de la re-prueba de la 0.3.43. **Si un cliente no cambia nada, sus videos salen igual.**
+
+- **`validar-estilo` avisa cuando los subtítulos van al centro** (alineación 4 a 6). En el centro el motor pone el texto a la mitad de la pantalla e **ignora la altura** (`subtitulos.margen_vertical`): con margen 40 o con 730 el texto queda en el mismo lugar. Antes lo aceptaba sin decir nada. Es un aviso y no un error, porque el centro puede ser lo que se quiere. Para una altura concreta se usa la alineación 2 (abajo) con `margen_vertical` = distancia desde abajo.
+- **`plantilla-desde-estilo` avisa cuando recibe una altura con subtítulos al centro.** Antes escribía la pareja «centro + altura 730» en la plantilla y la altura se perdía sin decirlo. Los estilos que ya existen no cambian; el aviso aparece al revisarlos.
+- El Director de edición ve el aviso en el resultado de `validar-estilo` y puede proponer la alineación 2 si el cliente quería los subtítulos a una altura concreta.
+
 ## 0.3.43 · Subtítulos animados (opcional, con Remotion)
 
 - **Subtítulos con la palabra que se dice resaltada y entrada con rebote**, al estilo TikTok, hechos con [Remotion](https://www.remotion.dev). El motor dibuja una capa transparente y la pega sobre el clip con FFmpeg; el audio, los cortes, el gancho, los rótulos y los gráficos no cambian.
