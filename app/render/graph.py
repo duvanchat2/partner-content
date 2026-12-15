@@ -104,6 +104,52 @@ def graficos_usados(receta: Receta, tpl: Template) -> list:
     return list(receta.graficos[: tpl.graficos.max_por_clip])
 
 
+def _fr(x: float) -> str:
+    return f"{x:.6f}".rstrip("0").rstrip(".") or "0"
+
+
+def region_filtros(receta: Receta, f, cx: float) -> tuple[str, str]:
+    """0.3.46 · (cadena de filtros, etiqueta) que dejan SOLO la zona elegida del bruto en el formato final (f.ancho x f.alto).
+    La cadena parte de la etiqueta de entrada `[vc]` y termina en `[vr]`.
+    - llenar: recorta la zona y, de ella, la franja del formato (a lo ancho, centrada en `cx`; si la zona es mas
+      angosta que el formato, a lo alto).
+    - centrar: la zona a lo ancho del formato, sobre una copia borrosa de si misma que llena el resto."""
+    r = receta.region
+    corte = (f"crop=iw*{_fr(r.x1 - r.x0)}:ih*{_fr(r.y1 - r.y0)}:iw*{_fr(r.x0)}:ih*{_fr(r.y0)}")
+    W, H = f.ancho, f.alto
+    if r.ajuste == "centrar":
+        return (f"[vc]{corte},split=2[ra][rb];"
+                f"[ra]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},boxblur=40:6[rfondo];"
+                f"[rb]scale={W}:-2:flags=lanczos[rfrente];"
+                f"[rfondo][rfrente]overlay=(W-w)/2:(H-h)/2[vr];"), "vr"
+    R = f"({W}/{H})"
+    # `ow`/`oh` son el ancho y el alto de la salida del crop: la franja nunca se sale de la zona
+    llenar = (f"crop=min(iw\\,ih*{R}):min(ih\\,iw/{R}):max(0\\,min(iw-ow\\,iw*{cx}-ow/2)):(ih-oh)/2")
+    return f"[vc]{corte},{llenar}[vr];", "vr"
+
+
+def region_para_analisis(receta: Receta, f, cx: float) -> str:
+    """El mismo recorte que `region_filtros`, como cadena simple (para medir solo lo que se ve)."""
+    r = receta.region
+    corte = f"crop=iw*{_fr(r.x1 - r.x0)}:ih*{_fr(r.y1 - r.y0)}:iw*{_fr(r.x0)}:ih*{_fr(r.y0)},"
+    if r.ajuste == "centrar":
+        return corte
+    R = f"({f.ancho}/{f.alto})"
+    return (corte + f"crop=min(iw\\,ih*{R}):min(ih\\,iw/{R}):max(0\\,min(iw-ow\\,iw*{cx}-ow/2)):(ih-oh)/2,")
+
+
+def ampliacion(receta: Receta, f, ancho_bruto: int, alto_bruto: int) -> float:
+    """0.3.46 · Cuantas veces se agranda la imagen del bruto al llegar al formato final (1 = nada; 2 = el doble)."""
+    r = receta.region
+    if r is None:
+        return max(1.0, f.alto / alto_bruto if alto_bruto else 1.0)
+    zw, zh = ancho_bruto * (r.x1 - r.x0), alto_bruto * (r.y1 - r.y0)
+    if r.ajuste == "centrar":
+        return f.ancho / zw if zw else 1.0
+    cw = min(zw, zh * f.ancho / f.alto)   # ancho de la franja que se usa
+    return f.ancho / cw if cw else 1.0
+
+
 def construir_video(pieces, receta: Receta, tpl: Template, dur: float, luts: list[str],
                     ass: str | None, fontsdir: str | None, pausas: dict[int, float] | None = None,
                     capa: bool = False) -> str:
@@ -129,6 +175,11 @@ def construir_video(pieces, receta: Receta, tpl: Template, dur: float, luts: lis
     cx = 0.5 if f.recorte == "centro" else receta.cx
     ratio = f"{f.ancho}/{f.alto}"
     crop = f"crop=ih*{ratio}:ih:max(0\\,min(iw-ih*{ratio}\\,iw*{cx}-ih*{ratio}/2)):0"
+    entrada, recorte_txt = "vc", f"{crop},"
+    if receta.region is not None:  # 0.3.46: la zona elegida ya sale en el formato final: no hay otro recorte
+        etapa, entrada = region_filtros(receta, f, cx)
+        L.append(etapa)
+        recorte_txt = ""
     lut_cadena = luts if receta.slog else luts[-1:]
     lut = "".join(f"lut3d=file='{_esc(p)}'," for p in lut_cadena)
     sub = ""
@@ -144,12 +195,12 @@ def construir_video(pieces, receta: Receta, tpl: Template, dur: float, luts: lis
                   f"fps={fps_out},format={tpl.salida.formato_pixel}[v]")
     if not graficos:
         L.append(
-            f"[vc]trim=duration={dur:.3f},{crop},scale={f.ancho}:{f.alto}:flags=lanczos,{lut}{filtros_tramo(receta, tpl)}{sub}"
+            f"[{entrada}]trim=duration={dur:.3f},{recorte_txt}scale={f.ancho}:{f.alto}:flags=lanczos,{lut}{filtros_tramo(receta, tpl)}{sub}"
             f"{cierre}"
         )
         return "\n".join(L)
     # Con graficos: base -> cada PNG encima en su tramo (con fundido) -> subtitulos encima de todo
-    L.append(f"[vc]trim=duration={dur:.3f},{crop},scale={f.ancho}:{f.alto}:flags=lanczos,{lut}{filtros_tramo(receta, tpl)}"
+    L.append(f"[{entrada}]trim=duration={dur:.3f},{recorte_txt}scale={f.ancho}:{f.alto}:flags=lanczos,{lut}{filtros_tramo(receta, tpl)}"
              f"format=yuv420p[g0];")
     ancho_max = tpl.graficos.ancho_max
     for i, g in enumerate(graficos):

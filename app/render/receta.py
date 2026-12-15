@@ -49,6 +49,29 @@ class FiltroReceta(BaseModel):
     tipo: Literal["bn", "calido", "frio"]
 
 
+MIN_REGION = 0.2  # una region mas chica que esto (del ancho o del alto) deja una imagen que no sirve
+
+
+class RegionReceta(BaseModel):
+    """0.3.46 · Zona del video ORIGINAL que se usa, para grabaciones con pantalla dividida (guion arriba y la persona abajo,
+    la persona a un lado...). x0, y0, x1, y1 = fracciones de 0 a 1 del ancho y del alto del bruto.
+    ajuste: `llenar` recorta la zona al formato del clip (puede agrandar la imagen); `centrar` la deja a lo ancho
+    sobre una copia borrosa de si misma (no agranda nada)."""
+    model_config = ConfigDict(extra="forbid")
+    x0: float = Field(default=0.0, ge=0, le=1)
+    y0: float = Field(default=0.0, ge=0, le=1)
+    x1: float = Field(default=1.0, ge=0, le=1)
+    y1: float = Field(default=1.0, ge=0, le=1)
+    ajuste: Literal["llenar", "centrar"] = "llenar"
+
+    @model_validator(mode="after")
+    def _zona(self):
+        if self.x1 - self.x0 < MIN_REGION or self.y1 - self.y0 < MIN_REGION:
+            raise ValueError(f"region invalida [{self.x0:g}, {self.y0:g}, {self.x1:g}, {self.y1:g}]: tiene que medir al "
+                             f"menos {MIN_REGION:.0%} del ancho y del alto (x1 > x0, y1 > y0)")
+        return self
+
+
 class Receta(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -78,6 +101,7 @@ class Receta(BaseModel):
     rotulos: list[RotuloReceta] = Field(default=[], max_length=30)   # 0.3.41 (plantilla: rotulos)
     graficos: list[GraficoReceta] = Field(default=[], max_length=12)  # 0.3.41 (plantilla: graficos)
     filtros: list[FiltroReceta] = Field(default=[], max_length=30)    # 0.3.41 (plantilla: filtros)
+    region: RegionReceta | None = None   # 0.3.46: zona del bruto que se usa (pantalla dividida); vacio = todo el video
 
     @model_validator(mode="after")
     def _hay_tramos(self):

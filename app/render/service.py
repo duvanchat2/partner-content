@@ -131,15 +131,29 @@ def _revisar(job: Path, video: Path, receta: Receta, tpl, pieces, pausas, hay_me
     if rev.saltos_imagen and len(pieces) > 1:
         try:
             f = tpl.formato
-            recorte = revision.filtro_recorte(f.ancho, f.alto, 0.5 if f.recorte == "centro" else receta.cx)
+            cxr = 0.5 if f.recorte == "centro" else receta.cx
+            recorte = (graph.region_para_analisis(receta, f, cxr) if receta.region is not None
+                       else revision.filtro_recorte(f.ancho, f.alto, cxr))
             saltos = revision.medir_saltos(video, pieces, recorte)
             avisos += revision.texto_saltos(saltos, pieces, rev.salto_umbral, a_clip)
         except Exception as e:  # noqa: BLE001
             log.warning("revision de saltos de imagen omitida: %s", e)
+    if receta.region is not None:  # 0.3.46: avisar si usar solo una zona obliga a agrandar la imagen
+        try:
+            from app.render import vista_previa
+            info = vista_previa.sondear(video)
+            k = graph.ampliacion(receta, tpl.formato, info["ancho"], info["alto"])
+            if k > AMPLIACION_AVISO:
+                avisos.append(f"Se usa solo una zona del video ({round((receta.region.x1 - receta.region.x0) * 100)} % del ancho, "
+                              f"{round((receta.region.y1 - receta.region.y0) * 100)} % del alto) y la imagen se agranda {k:.1f} veces: "
+                              "se ve menos nitida." + (" Con ajuste «centrar» no se agranda tanto." if receta.region.ajuste == "llenar" else ""))
+        except Exception as e:  # noqa: BLE001
+            log.warning("aviso de ampliacion omitido: %s", e)
     return avisos, reparado
 
 
 MUSICA_EXT = {".mp3", ".m4a", ".wav", ".aac", ".ogg", ".flac"}
+AMPLIACION_AVISO = 1.4  # 0.3.46: desde cuantas veces de zoom se avisa de que la imagen pierde nitidez
 
 
 def _pistas(pieces, pausas, dur, items, receta: Receta, carpeta_musica: Path, gancho) -> dict:
