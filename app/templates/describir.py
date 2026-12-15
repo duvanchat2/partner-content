@@ -94,6 +94,18 @@ def describir(plantilla: Path, receta=None) -> dict:
         lineas.append(f"{n_fl} tramo{'s' if n_fl != 1 else ''} con filtro de color.")
     else:
         no_tiene.append("filtros de color")
+    n_esc = sum(1 for x in recs for t in [x.get("gancho"), *(x.get("rotulos") or [])] if isinstance(t, dict) and t.get("escribir"))
+    if n_esc:
+        lineas.append(f"{n_esc} texto{'s' if n_esc != 1 else ''} que se escribe{'n' if n_esc != 1 else ''} letra por letra.")
+    n_marco = sum(1 for x in recs if x.get("marco"))
+    if n_marco:
+        lineas.append("Marco de camara REC (esquinas, punto rojo que parpadea y la palabra REC) dentro de las zonas seguras de Instagram.")
+    else:
+        no_tiene.append("marco REC")
+    n_reg = [x["region"] for x in recs if isinstance(x.get("region"), dict)]
+    if n_reg:
+        lineas.append(f"{len(n_reg)} clip{'s' if len(n_reg) != 1 else ''} usa{'n' if len(n_reg) != 1 else ''} solo una zona del video original "
+                      f"(pantalla dividida), {'centrada sobre una copia borrosa' if any(r.get('ajuste') == 'centrar' for r in n_reg) else 'recortada para llenar el formato'}.")
     if tpl.color.lut:
         lineas.append("Correccion de color de la plantilla.")
     # Nunca existe en el motor (capa 0): para que no se prometa por error

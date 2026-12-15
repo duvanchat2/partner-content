@@ -76,6 +76,9 @@ Reglas del JSON:
 - `keep`: los tramos que se quedan, en **segundos** del video original, `[inicio, fin]`, con el fin siempre mayor que el inicio. Empieza un poco antes de la primera palabra y termina después de la última.
 - `nombre`: número de dos cifras y el título en mayúsculas.
 - `cx`: centro del recorte horizontal; deja `0.5` salvo que la persona esté corrida en el cuadro.
+- `region` (opcional, 0.3.46): solo si el video original está grabado en pantalla dividida (la persona ocupa una parte y el resto es un guion, notas o un documento). `{"x0": 0, "y0": 0.5, "x1": 1, "y1": 1, "ajuste": "llenar"}` = la mitad de abajo; las cuatro cifras son fracciones del ancho y del alto del video original. `ajuste`: `"llenar"` (recorta al cuadro vertical) o `"centrar"` (a lo ancho sobre una copia borrosa, sin agrandar). Debe medir al menos 20 % del ancho y del alto.
+- `marco` (opcional, 0.3.46): `{}` pone el marco de cámara REC; solo si el cliente lo pidió.
+- `escribir: true` (opcional, dentro de `gancho` o de un rótulo): el texto aparece letra por letra.
 - `reglas`: deja `"respiro"` salvo que el equipo diga otra.
 - `fix` (opcional): correcciones de palabras mal transcritas, `{"mal oído": "correcto"}`.
 - `sin_huecos: true` (opcional): solo si el audio tiene ruido fuerte de fondo.

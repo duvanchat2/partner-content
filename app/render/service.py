@@ -315,8 +315,14 @@ class Renderer:
             advertencias.append("la receta trae graficos, pero la plantilla no los tiene activos: no se dibujan.")
         if receta.filtros and not (tpl.filtros and tpl.filtros.activo):
             advertencias.append("la receta trae filtros, pero la plantilla no los tiene activos: no se aplican.")
+        marco = None  # 0.3.46 · marco de camara REC (lo pide la receta; se dibuja siempre dentro de las zonas seguras)
+        if receta.marco is not None:
+            if receta.marco.desde >= dur:
+                advertencias.append(f"el marco REC empieza en el segundo {receta.marco.desde:g}, despues del final del clip: no se dibuja.")
+            else:
+                marco = (receta.marco, dur)
         capa = None  # 0.3.43 · (patron de la secuencia de PNG, fps) de los subtitulos animados
-        if tpl.subtitulos.activo or gancho or rot:
+        if tpl.subtitulos.activo or gancho or rot or marco:
             items = []
             if tpl.subtitulos.activo:
                 bw = subs.bloques_palabras(words, tramos, pieces, receta, tpl.subtitulos.max_caracteres_bloque, pausas,
@@ -343,10 +349,11 @@ class Renderer:
                         items = []  # la capa ya trae los subtitulos: el ASS solo lleva el gancho y los rotulos
                     except capa_remotion.RemotionNoDisponible as e:
                         advertencias.append(f"No pude usar los subtitulos animados ({e}): usé los subtitulos de siempre.")
-            if capa is None or gancho or rot:  # sin capa animada: igual que siempre (el ASS lleva los subtitulos)
+            if capa is None or gancho or rot or marco:  # sin capa animada: igual que siempre (el ASS lleva los subtitulos)
                 ass_path = job / "subs.ass"
                 ass_path.write_text(
-                    subs.generar_ass(items, tpl.subtitulos, tpl.formato.ancho, tpl.formato.alto, receta.margen_v, gancho, rot),
+                    subs.generar_ass(items, tpl.subtitulos, tpl.formato.ancho, tpl.formato.alto, receta.margen_v, gancho, rot,
+                                   bool(receta.gancho and receta.gancho.escribir), marco),
                     encoding="utf-8",
                 )
         fontsdir = None

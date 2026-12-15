@@ -4,6 +4,7 @@ Solo se aceptan los campos que el taller sabe ejecutar. Un campo desconocido o t
 soportado (guion, seek, rt, cy, cy_kf, noautorotate, grade, subs_aparte...) falla con un
 mensaje claro en vez de ignorarse, para no entregar un clip distinto al pedido.
 """
+import re
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
@@ -19,6 +20,7 @@ class GanchoReceta(BaseModel):
 
     texto: str = Field(min_length=1, max_length=120)
     resaltar: str | None = Field(default=None, max_length=60)  # la palabra que va en el color de acento
+    escribir: bool = False  # 0.3.46: el texto aparece letra por letra, como escrito a maquina
 
 
 class RotuloReceta(BaseModel):
@@ -28,6 +30,7 @@ class RotuloReceta(BaseModel):
     hasta: float = Field(gt=0)
     texto: str = Field(min_length=1, max_length=60)
     sub: str | None = Field(default=None, max_length=60)
+    escribir: bool = False  # 0.3.46: el texto aparece letra por letra, como escrito a maquina
 
 
 class GraficoReceta(BaseModel):
@@ -72,6 +75,26 @@ class RegionReceta(BaseModel):
         return self
 
 
+class MarcoReceta(BaseModel):
+    """0.3.46 · Marco de camara «REC»: cuatro esquinas, un punto que parpadea y la palabra REC. Se dibuja siempre
+    dentro de las zonas seguras de Instagram (no toca la barra de arriba, la descripcion ni los botones).
+    desde / hasta = segundos DEL CLIP; sin `hasta` dura todo el clip."""
+    model_config = ConfigDict(extra="forbid")
+    tipo: Literal["rec"] = "rec"
+    desde: float = Field(default=0.0, ge=0)
+    hasta: float | None = Field(default=None, gt=0)
+    texto: str = Field(default="REC", min_length=1, max_length=12)
+    color: str = "#FF2D2D"  # color del punto
+
+    @model_validator(mode="after")
+    def _ok(self):
+        if not re.match(r"^#[0-9a-fA-F]{6}$", self.color):
+            raise ValueError(f"color invalido «{self.color}»: usa #RRGGBB")
+        if self.hasta is not None and self.hasta <= self.desde:
+            raise ValueError(f"marco invalido [{self.desde}, {self.hasta}]: el final debe ser mayor que el inicio")
+        return self
+
+
 class Receta(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -101,6 +124,7 @@ class Receta(BaseModel):
     rotulos: list[RotuloReceta] = Field(default=[], max_length=30)   # 0.3.41 (plantilla: rotulos)
     graficos: list[GraficoReceta] = Field(default=[], max_length=12)  # 0.3.41 (plantilla: graficos)
     filtros: list[FiltroReceta] = Field(default=[], max_length=30)    # 0.3.41 (plantilla: filtros)
+    marco: MarcoReceta | None = None     # 0.3.46: marco de camara REC sobre el video
     region: RegionReceta | None = None   # 0.3.46: zona del bruto que se usa (pantalla dividida); vacio = todo el video
 
     @model_validator(mode="after")
