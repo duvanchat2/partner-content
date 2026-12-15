@@ -204,3 +204,17 @@ def test_nombres_de_color():
 def test_comando_describir_estilo(tmp_path, capsys):
     assert cli.main(["describir-estilo", "--plantilla-archivo", str(_estilo(tmp_path))]) == 0
     assert "Subtitulos" in json.JSONDecoder().raw_decode(capsys.readouterr().out)[0]["texto"]
+
+
+def test_subtitulos_al_centro_avisan_que_el_margen_no_se_usa(tmp_path):
+    """Con alineacion 5 el margen_vertical no mueve el texto (queda en el centro): se avisa, no se acepta en silencio."""
+    p = _estilo(tmp_path, subtitulos__alineacion=5, subtitulos__margen_vertical=40)
+    r = validar_estilo.validar(p, TPL_DIR, "demo")
+    assert any("Subtitulos al centro" in a and "no se usa" in a for a in r["avisos"]), r["avisos"]
+
+
+def test_subtitulos_abajo_con_margen_chico_siguen_siendo_error_y_sin_aviso_de_centro(tmp_path):
+    p = _estilo(tmp_path, subtitulos__alineacion=2, subtitulos__margen_vertical=40)
+    r = validar_estilo.validar(p, TPL_DIR, "demo")
+    assert any("Subtitulos abajo con margen 40" in e for e in r["errores"]), r["errores"]
+    assert not any("al centro" in a for a in r["avisos"])
