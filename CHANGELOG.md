@@ -10,10 +10,12 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 
 ## 0.3.47 · El Director de edición ya usa zoom, pantalla partida, marco REC y títulos que se escriben
 
-Un arreglo de instrucciones, sin cambios en el motor. **Si un cliente no cambia nada, sus videos salen igual.**
+Un arreglo de instrucciones y dos arreglos chicos del motor (salieron de la prueba de la 0.3.46). **Si un cliente no cambia nada, sus videos salen igual.**
 
 - **El Director de edición dejó de decir que no puede.** La 0.3.46 le dio al motor zoom de cámara, pantalla partida (dos zonas del mismo video), marco REC y títulos que se escriben solos, pero el Director seguía anotándolos como «todavía no lo hace tu Editor». Ahora los hace y los muestra en la muestra de estilo.
 - **Si el cliente los quiere en todos sus videos,** los deja como regla de su estilo; se activan solo cuando él aprueba la muestra y el Editor los usa desde entonces sin que los pida otra vez.
+- **`fotogramas` ya no falla con `--cada` largo.** Con `--cada 30` en un video más corto que eso daba un error de FFmpeg y no sacaba ningún cuadro; ahora saca el primero. Esa revisión es la que mira que no se vea nada privado en un clip.
+- **Los avisos de nitidez dicen la verdad sobre «centrar».** «Centrar» agranda menos que «llenar», pero no deja de agrandar cuando la zona es angosta (por ejemplo, la mitad derecha de un video: 2 veces). Antes la ficha decía «sin agrandar»; ahora lo explica bien y el aviso dice que ya está en «centrar».
 - **Sigue anotando como pendiente lo que no existe:** collage de franjas, pantalla partida con otro video o con una imagen, un zoom que sigue a la persona y cortes al ritmo de la música.
 
 ## 0.3.46 · Pantalla dividida, marco REC, zoom y pantalla partida
