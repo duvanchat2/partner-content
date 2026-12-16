@@ -8,6 +8,13 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.50 · El Editor mira todo el video antes de decidir el encuadre
+
+Un arreglo chico que salió de la segunda prueba de la 0.3.46. **Si un cliente no cambia nada, sus videos salen igual.**
+
+- **El Editor ve el video cada 5 segundos, no cada 30.** Para decidir cómo está grabado (pantalla dividida, dos personas, cámara pequeña) miraba un fotograma cada 30 s; en un video corto eso es solo el primer cuadro, y un documento que aparecía a mitad del video no se veía. Ahora mira todas las hojas, cada 5 s. La revisión de «nada privado» del clip final sigue siendo un fotograma por segundo y no cambia.
+- **El aviso del zoom explica de dónde sale el número.** Con un video grabado en horizontal, la imagen ya se agranda para llenar el formato vertical; el zoom se suma a eso. Antes decía solo «se agranda 2,1 veces» con un zoom de 1,2 y confundía. Ahora dice cuánto se agranda sin zoom y cuánto con zoom.
+
 ## 0.3.49 · El Director de edición ya usa zoom, pantalla partida, marco REC y títulos que se escriben
 
 Un arreglo de instrucciones y dos arreglos chicos del motor (salieron de la prueba de la 0.3.46). **Si un cliente no cambia nada, sus videos salen igual.**

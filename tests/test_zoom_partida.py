@@ -183,6 +183,7 @@ def test_render_completo_avisa_si_el_zoom_o_un_panel_agrandan_mucho(tmp_path, mo
     res = Renderer(cli.ajustes(), None).render(v, receta, RAIZ / "templates" / "demo.yaml", palabras, job=tmp_path / "j")
     texto = " ".join(res.advertencias)
     assert "con el zoom" in texto.lower() and "panel 1" in texto           # agranda: avisa
+    assert "sin zoom, la imagen ya se agranda 1.5 veces" in texto.lower()   # y explica de donde sale (el original es mas chico)
     assert "zoom que empieza en el segundo 9" in texto                      # un zoom fuera del clip no se aplica
     assert "pantalla partida empieza en el segundo 10" in texto            # ni una partida fuera del clip
     assert res.mp4.exists()
