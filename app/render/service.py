@@ -146,7 +146,8 @@ def _revisar(job: Path, video: Path, receta: Receta, tpl, pieces, pausas, hay_me
             if k > AMPLIACION_AVISO:
                 avisos.append(f"Se usa solo una zona del video ({round((receta.region.x1 - receta.region.x0) * 100)} % del ancho, "
                               f"{round((receta.region.y1 - receta.region.y0) * 100)} % del alto) y la imagen se agranda {k:.1f} veces: "
-                              "se ve menos nitida." + (" Con ajuste «centrar» no se agranda tanto." if receta.region.ajuste == "llenar" else ""))
+                              "se ve menos nitida. " + ("Con el ajuste «centrar» se agranda menos." if receta.region.ajuste == "llenar"
+                                         else "Ya esta en «centrar» (agranda lo minimo para llenar el ancho): una zona mas ancha se veria mas nitida."))
         except Exception as e:  # noqa: BLE001
             log.warning("aviso de ampliacion omitido: %s", e)
     if receta.zooms or receta.partida is not None:  # 0.3.46: el zoom y los paneles tambien agrandan la imagen
