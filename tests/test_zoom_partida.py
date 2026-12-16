@@ -186,3 +186,26 @@ def test_render_completo_avisa_si_el_zoom_o_un_panel_agrandan_mucho(tmp_path, mo
     assert "zoom que empieza en el segundo 9" in texto                      # un zoom fuera del clip no se aplica
     assert "pantalla partida empieza en el segundo 10" in texto            # ni una partida fuera del clip
     assert res.mp4.exists()
+
+
+def test_los_subtitulos_no_se_acercan_con_el_zoom(tmp_path, monkeypatch):
+    """Prueba de la 0.3.46 que quedo sin hacer: el zoom acerca la imagen, no el texto."""
+    from app import cli
+    from app.render.service import Renderer
+    monkeypatch.delenv("TEMPLATES_DIR", raising=False)
+    monkeypatch.setenv("WORK_DIR", str(tmp_path / "work"))
+    v = tmp_path / "v.mp4"
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=black:s={W}x{H}:r=30:d=6",
+                    "-f", "lavfi", "-i", "sine=f=220:d=6", "-shortest", "-c:v", "libx264", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", str(v)], check=True)
+    palabras = [{"word": w, "start": 0.5 + i * 0.4, "end": 0.9 + i * 0.4} for i, w in
+                enumerate("Esto es lo importante de todo hoy".split())]
+    cajas = []
+    for nombre, zooms in (("sin", []), ("con", [{"desde": 0.5, "hasta": 5.5, "escala": 1.6, "entrada_s": 0.5}])):
+        receta = Receta(piezas=[[0, 6]], zooms=zooms)
+        res = Renderer(cli.ajustes(), None).render(v, receta, RAIZ / "templates" / "demo.yaml", palabras, job=tmp_path / nombre)
+        f = _cuadro(res.mp4, 2.0)   # en lo alto del zoom, con un subtitulo en pantalla
+        ys, xs = np.nonzero(f.min(axis=2) > 200)
+        assert len(xs) > 200, "no se ve el subtitulo"
+        cajas.append((xs.min(), xs.max(), ys.min(), ys.max()))
+    assert all(abs(a - b) <= 6 for a, b in zip(*cajas)), cajas   # mismo lugar y mismo tamano con y sin zoom

@@ -142,3 +142,16 @@ def test_el_llamado_se_encuentra_aunque_haya_palabras_en_medio():
     assert any("no lo trae completo" in e for e in r["errores"]), r
     r = tramo.revisar([(60.0, 73.0)], PALABRAS, "Comenta prompt")
     assert r["errores"] == [] and r["llamado"]["incluido"] is True, r
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg"), reason="falta ffmpeg")
+@pytest.mark.parametrize("cada", ["12", "30", "600"])
+def test_fotogramas_con_cada_mayor_que_el_video_saca_el_primero(tmp_path, cada):
+    """Prueba de la 0.3.46: `--cada 30` en un video de 12 s daba error de FFmpeg (-22) y no salia ningun cuadro."""
+    clip = tmp_path / "corto.mp4"
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=320x568:d=12:r=10",
+                    "-pix_fmt", "yuv420p", str(clip)], check=True)
+    sal = tmp_path / "fotos"
+    assert cli.main(["fotogramas", "--video", str(clip), "--salida", str(sal), "--cada", cada]) == 0
+    d = json.loads((sal / "indice.json").read_text(encoding="utf-8"))
+    assert [h["segundos"] for h in d["hojas"]] == [[0.0]] and (sal / "hoja-01.jpg").stat().st_size > 1000

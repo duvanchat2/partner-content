@@ -8,6 +8,16 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.49 · El Director de edición ya usa zoom, pantalla partida, marco REC y títulos que se escriben
+
+Un arreglo de instrucciones y dos arreglos chicos del motor (salieron de la prueba de la 0.3.46). **Si un cliente no cambia nada, sus videos salen igual.**
+
+- **El Director de edición dejó de decir que no puede.** La 0.3.46 le dio al motor zoom de cámara, pantalla partida (dos zonas del mismo video), marco REC y títulos que se escriben solos, pero el Director seguía anotándolos como «todavía no lo hace tu Editor». Ahora los hace y los muestra en la muestra de estilo.
+- **Si el cliente los quiere en todos sus videos,** los deja como regla de su estilo; se activan solo cuando él aprueba la muestra y el Editor los usa desde entonces sin que los pida otra vez.
+- **`fotogramas` ya no falla con `--cada` largo.** Con `--cada 30` en un video más corto que eso daba un error de FFmpeg y no sacaba ningún cuadro; ahora saca el primero. Esa revisión es la que mira que no se vea nada privado en un clip.
+- **Los avisos de nitidez dicen la verdad sobre «centrar».** «Centrar» agranda menos que «llenar», pero no deja de agrandar cuando la zona es angosta (por ejemplo, la mitad derecha de un video: 2 veces). Antes la ficha decía «sin agrandar»; ahora lo explica bien y el aviso dice que ya está en «centrar».
+- **Sigue anotando como pendiente lo que no existe:** collage de franjas, pantalla partida con otro video o con una imagen, un zoom que sigue a la persona y cortes al ritmo de la música.
+
 ## 0.3.48 · Subtítulos animados también con HyperFrames (opcional, licencia libre)
 
 - **Segunda forma de hacer los subtítulos animados: [HyperFrames](https://github.com/heygen-com/hyperframes)**, con licencia Apache 2.0 (sin cobro para ninguna empresa, a diferencia de Remotion, que pide licencia a las empresas de más de 3 personas). Dibuja la misma capa transparente (palabra que se dice resaltada y entrada con rebote) y el motor la pega sobre el clip con FFmpeg; el audio, los cortes, el gancho, los rótulos y los gráficos no cambian.

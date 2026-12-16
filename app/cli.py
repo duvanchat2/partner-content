@@ -444,7 +444,10 @@ def cmd_fotogramas(a, s: Settings | None = None) -> int:
     for viejo in sal.glob("hoja-*.jpg"):
         viejo.unlink()
     por_hoja = FOTOS_COLUMNAS * FOTOS_FILAS
-    vf = (f"fps=1/{a.cada:g},scale={FOTOS_ANCHO}:-2,"
+    # Con `--cada` igual o mayor que lo que dura el video, `fps=1/cada` no entrega ningun cuadro (FFmpeg -22): se toma
+    # el primero y listo.
+    muestreo = "select=eq(n\\,0)" if a.cada >= dur else f"fps=1/{a.cada:g}"
+    vf = (f"{muestreo},scale={FOTOS_ANCHO}:-2,"
           f"tile={FOTOS_COLUMNAS}x{FOTOS_FILAS}:padding=6:margin=6:color=white")
     r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(video), "-vf", vf, "-q:v", "4",
                         str(sal / "hoja-%02d.jpg")], capture_output=True, text=True, timeout=600)
