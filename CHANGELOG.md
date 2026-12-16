@@ -8,6 +8,14 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.47 · El Director de edición ya usa zoom, pantalla partida, marco REC y títulos que se escriben
+
+Un arreglo de instrucciones, sin cambios en el motor. **Si un cliente no cambia nada, sus videos salen igual.**
+
+- **El Director de edición dejó de decir que no puede.** La 0.3.46 le dio al motor zoom de cámara, pantalla partida (dos zonas del mismo video), marco REC y títulos que se escriben solos, pero el Director seguía anotándolos como «todavía no lo hace tu Editor». Ahora los hace y los muestra en la muestra de estilo.
+- **Si el cliente los quiere en todos sus videos,** los deja como regla de su estilo; se activan solo cuando él aprueba la muestra y el Editor los usa desde entonces sin que los pida otra vez.
+- **Sigue anotando como pendiente lo que no existe:** collage de franjas, pantalla partida con otro video o con una imagen, un zoom que sigue a la persona y cortes al ritmo de la música.
+
 ## 0.3.46 · Pantalla dividida, marco REC, zoom y pantalla partida
 
 El motor de edición aprende cinco cosas nuevas. **Si un cliente no cambia nada, sus videos salen igual:** todo es opcional y el Editor solo lo usa si el cliente lo pidió o su estilo lo trae.
