@@ -8,6 +8,15 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.51 · Arreglos de la tercera ronda de pruebas
+
+Cuatro arreglos chicos del motor y del Editor. **Si un cliente no cambia nada, sus videos salen igual.**
+
+- **El Editor no entrega en silencio un clip que quedó corto.** Si al quitar una pantalla privada el clip queda de menos de 15 segundos, lo devuelve con la duda para el cliente («¿lo entrego así o lo grabas de nuevo sin ella?»), salvo que el cliente haya dicho «edítalo igual» o «es una prueba».
+- **`fotogramas` avisa si se mira muy de vez en cuando.** Con más de 5 segundos entre cuadros, un documento que aparezca en medio del video no se ve; el motor ahora lo advierte, y las instrucciones dicen que la revisión de «nada privado» va siempre un cuadro por segundo.
+- **`describir-estilo` ya cuenta el marco REC** aunque la receta lo pida vacío (`"marco": {}`); antes decía que el clip no lo tenía.
+- **El punto y la palabra REC ya no se encima con el título de arriba.** Pasan solos abajo si el gancho o los rótulos van arriba, y el Editor puede pedirlo (`"etiqueta": "abajo"`) si el video ya trae texto arriba a la izquierda.
+
 ## 0.3.50 · El Editor mira todo el video antes de decidir el encuadre
 
 Un arreglo chico que salió de la segunda prueba de la 0.3.46. **Si un cliente no cambia nada, sus videos salen igual.**

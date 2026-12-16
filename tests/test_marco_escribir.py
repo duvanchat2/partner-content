@@ -162,3 +162,44 @@ def test_render_completo_pantalla_dividida_con_marco_y_texto(tmp_path, monkeypat
     for t in (0.2, 0.8, 1.2, 3.0, 5.0):
         assert rojo(px(t)) == 0, f"se ve el documento (rojo) en el segundo {t}"  # la zona de arriba nunca sale
     assert azul(px(0.2)) > 5 and azul(px(0.8)) == 0 and azul(px(1.2)) > 5  # el punto del marco parpadea
+
+
+# ---------- ajustes tras la ronda 3 de pruebas (0.3.51) ----------
+def test_el_texto_rec_se_pasa_abajo_si_el_gancho_va_arriba_o_se_pide(tmp_path):
+    def ys(f):  # filas de lo que brilla en el cuarto de la izquierda
+        r = np.nonzero(f[:, : W // 4].max(axis=2) > 40)[0]
+        return r.min(), r.max()
+    alto_gancho = G.model_copy(update={"posicion": "arriba"})
+    asses = {
+        "arriba": subs.generar_ass([], TPL.subtitulos, W, H, None, None, None, False, (MarcoReceta(), 6.0)),
+        "pedido": subs.generar_ass([], TPL.subtitulos, W, H, None, None, None, False, (MarcoReceta(etiqueta="abajo"), 6.0)),
+        "auto": subs.generar_ass([], TPL.subtitulos, W, H, None, (alto_gancho, "HOLA", 0.1), None, False, (MarcoReceta(), 6.0)),
+    }
+    f_arriba = _fotograma(tmp_path, asses["arriba"], 0.2)
+    punto_arriba = np.nonzero(((f_arriba[..., 0] > 200) & (f_arriba[..., 1] < 90))[:, : W // 4].any(axis=1))[0]
+    assert punto_arriba.max() < H * 0.3                                  # arriba a la izquierda
+    for nombre in ("pedido", "auto"):
+        f = _fotograma(tmp_path, asses[nombre], 0.5)                     # con el gancho ya apagado (dura 0,1 s)
+        punto = np.nonzero(((f[..., 0] > 200) & (f[..., 1] < 90))[:, : W // 4].any(axis=1))[0]
+        assert punto.min() > H * 0.5, nombre                              # abajo a la izquierda, dentro de la zona segura
+        assert punto.max() <= round(H * 0.69), nombre
+
+
+def test_describir_ve_el_marco_aunque_la_receta_lo_traiga_vacio():
+    from app.templates import describir
+    rec = {"keep": [[0, 5]], "marco": {}, "partida": {"paneles": [{}, {}]}}
+    d = describir.describir(RAIZ / "templates" / "demo.yaml", rec)
+    assert "Marco de camara REC" in d["texto"] and "marco REC" not in d["no_tiene"]
+    assert "pantalla partida" not in d["no_tiene"]
+
+
+def test_fotogramas_avisa_si_se_mira_muy_de_vez_en_cuando(tmp_path, capsys):
+    from app import cli
+    clip = tmp_path / "c.mp4"
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-f", "lavfi", "-i", "testsrc=s=320x568:d=20:r=10",
+                    "-pix_fmt", "yuv420p", str(clip)], check=True)
+    assert cli.main(["fotogramas", "--video", str(clip), "--salida", str(tmp_path / "a"), "--cada", "10"]) == 0
+    cap = capsys.readouterr()
+    assert "aviso:" in cap.err and "--cada 1" in cap.err and '"aviso"' in cap.out
+    assert cli.main(["fotogramas", "--video", str(clip), "--salida", str(tmp_path / "b"), "--cada", "1"]) == 0
+    assert "aviso:" not in capsys.readouterr().err
