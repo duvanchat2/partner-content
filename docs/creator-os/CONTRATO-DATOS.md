@@ -265,7 +265,7 @@ El motor aplica `recortar`, `quitar` y `subtitulo` con `cli.py editar ... --camb
   - `observaciones` es lo que el Editor lee en los fotogramas: subtítulos (posición, tamaño, color, mayúsculas, palabras por bloque, resaltado), zooms y gancho.
   - `editar` acepta `--plantilla-archivo <ruta.yaml>` en lugar de `--plantilla <nombre>`.
 - **Plantilla del cliente:** vive en `<carpeta>/estilo/plantilla.yaml`, nunca dentro del repo.
-- **Propuesta:** una pieza `{tipo: "estilo", formato: "reel", titulo: "Tu estilo nuevo: …", preview, portada?, plantilla_propuesta: "estilo/propuesta-<n>.yaml", aprobacion: "pendiente", origen: "oficina"}`. Se ve como tarjeta de Video en la Bandeja.
+- **Propuesta:** una pieza `{tipo: "estilo", formato: "reel", titulo: "Tu estilo nuevo: …", preview, portada?, plantilla_propuesta: "estilo/propuesta-<n>.yaml", aprobacion: "pendiente", origen: "oficina"}`. Se ve como tarjeta de Video en la Bandeja. **0.3.46:** puede traer `reglas_nuevas: ["Marco REC en todos los videos", …]` (texto libre, una línea por recurso de la receta: marco, zoom, pantalla partida, títulos que se escriben); al aprobarse, la ronda las agrega a `estilo/reglas.md` del cliente.
 - **Al aprobarla:** la ronda copia la propuesta a `estilo/plantilla.yaml` y escribe `clientes/{cid}.estilo = {plantilla: "estilo/plantilla.yaml", version, aprobado_at, origen}`.
 - **Uso:** desde ahí, el Editor usa `--plantilla-archivo <carpeta>/estilo/plantilla.yaml`. Si no hay estilo aprobado, usa `--plantilla demo`.
 - **Gancho:** sección opcional `gancho` en la plantilla (texto grande de 3 a 5 palabras en los primeros 3 s, una palabra en color de acento). Lo dibuja el motor; reemplaza los subtítulos mientras dura.
