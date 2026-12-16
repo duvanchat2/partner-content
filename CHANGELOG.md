@@ -8,7 +8,7 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
-## 0.3.47 · El Director de edición ya usa zoom, pantalla partida, marco REC y títulos que se escriben
+## 0.3.49 · El Director de edición ya usa zoom, pantalla partida, marco REC y títulos que se escriben
 
 Un arreglo de instrucciones y dos arreglos chicos del motor (salieron de la prueba de la 0.3.46). **Si un cliente no cambia nada, sus videos salen igual.**
 
@@ -17,6 +17,15 @@ Un arreglo de instrucciones y dos arreglos chicos del motor (salieron de la prue
 - **`fotogramas` ya no falla con `--cada` largo.** Con `--cada 30` en un video más corto que eso daba un error de FFmpeg y no sacaba ningún cuadro; ahora saca el primero. Esa revisión es la que mira que no se vea nada privado en un clip.
 - **Los avisos de nitidez dicen la verdad sobre «centrar».** «Centrar» agranda menos que «llenar», pero no deja de agrandar cuando la zona es angosta (por ejemplo, la mitad derecha de un video: 2 veces). Antes la ficha decía «sin agrandar»; ahora lo explica bien y el aviso dice que ya está en «centrar».
 - **Sigue anotando como pendiente lo que no existe:** collage de franjas, pantalla partida con otro video o con una imagen, un zoom que sigue a la persona y cortes al ritmo de la música.
+
+## 0.3.48 · Subtítulos animados también con HyperFrames (opcional, licencia libre)
+
+- **Segunda forma de hacer los subtítulos animados: [HyperFrames](https://github.com/heygen-com/hyperframes)**, con licencia Apache 2.0 (sin cobro para ninguna empresa, a diferencia de Remotion, que pide licencia a las empresas de más de 3 personas). Dibuja la misma capa transparente (palabra que se dice resaltada y entrada con rebote) y el motor la pega sobre el clip con FFmpeg; el audio, los cortes, el gancho, los rótulos y los gráficos no cambian.
+- **Se ve igual que con Remotion:** se comparó fotograma a fotograma (60 fotogramas) y la diferencia es mínima (PSNR de 35 dB o más en todos). El rebote usa el mismo resorte.
+- **Es opcional y no cambia nada por sí solo.** Se activa solo si el estilo del cliente trae `subtitulos.motor: hyperframes` (con `color_resaltado` y `animacion: rebote` si los quiere). Quien ya eligió `motor: remotion` sigue exactamente igual. Sin `motor`, todos los videos salen igual que en la 0.3.46. Si HyperFrames no está instalado o falla, el clip sale con los subtítulos de siempre y la respuesta lo dice.
+- **Cada cliente lo instala en su computador** (`/creator-os:instalar` paso 10d o `/creator-os:actualizar`, con su «sí»): Node.js 22.19 o más, `npm install` en `app/hyperframes` y el navegador interno (unos 450 MB en total). No pide cuenta ni iniciar sesión, y la telemetría de HyperFrames va apagada.
+- **Velocidad (capa transparente en un computador de pruebas):** 60 s de capa tardan 112 s con HyperFrames y 96 s con Remotion (1,17 veces); en clips cortos la diferencia es mayor por un arranque fijo de unos 6 s.
+- Comando nuevo `cli.py hyperframes-estado`. `validar-estilo` y `describir-estilo` entienden `motor: hyperframes`. **En una instalación nueva, `/instalar` pregunta siempre si quiere instalar las herramientas** (Node.js y HyperFrames o Remotion) y las instala en segundo plano con su «sí»; `INSTALAR.md` y el resumen final lo dicen. Probado en un perfil de usuario vacío (sin caché ni navegador previo): `npm install` 45 s, navegador 12 s (126 MB + 289 MB), `hyperframes-estado` pasa de «falta instalar» a «listo» y el clip sale byte por byte igual al de la prueba anterior; con Node 20 el estado dice «Node.js es muy viejo» y el clip sale con los subtítulos de siempre. Quedan sin probar: Mac, un PC nuevo de verdad y sin conexión.
 
 ## 0.3.46 · Pantalla dividida, marco REC, zoom y pantalla partida
 
