@@ -8,6 +8,17 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.46 · Pantalla dividida, marco REC, zoom y pantalla partida
+
+El motor de edición aprende cinco cosas nuevas. **Si un cliente no cambia nada, sus videos salen igual:** todo es opcional y el Editor solo lo usa si el cliente lo pidió o su estilo lo trae.
+
+- **Videos grabados en pantalla dividida** (el guion o los apuntes en una parte y la persona en otra). El Editor mira cómo está grabado el video y usa solo la zona de la persona, sea arriba, abajo o al lado. Dos ajustes: llenar el cuadro o dejar la zona a lo ancho sobre un fondo borroso, sin agrandarla. Avisa si la imagen queda poco nítida. Si no reconoce el diseño, pregunta al cliente en vez de adivinar.
+- **Marco de cámara REC:** esquinas, un punto rojo que parpadea y la palabra REC, siempre dentro de las zonas seguras de Instagram.
+- **Títulos que se escriben solos:** el gancho y los rótulos pueden aparecer letra por letra.
+- **Zoom de cámara:** la imagen se acerca suave en la frase de énfasis y vuelve. Los subtítulos no se acercan.
+- **Pantalla partida:** dos zonas del mismo video, una arriba y otra abajo o una a cada lado. Todavía no admite meter otro video ni una imagen.
+- **Lo que no cambia:** la revisión de que no se vea nada privado, la negativa a entregar documentos a la vista y la validación de las zonas de Instagram siguen igual. Los cortes al ritmo de la música siguen sin existir y la descripción del estilo lo dice.
+
 ## 0.3.44 · Aviso cuando los subtítulos van al centro
 
 Un arreglo chico que salió de la re-prueba de la 0.3.43. **Si un cliente no cambia nada, sus videos salen igual.**
