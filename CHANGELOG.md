@@ -8,6 +8,14 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.52 · Arreglos de la cuarta ronda de pruebas (Director de edición)
+
+Tres arreglos chicos. **Si un cliente no cambia nada, sus videos salen igual.**
+
+- **La revisión de «nada privado» deja constancia.** El Editor y el Director escriben un archivo `revision.json` con cuántas hojas de fotogramas había y cuántas abrieron, y no suben un clip o una muestra sin él ni con hojas sin abrir. El motor no puede reconocer un documento por sí solo (lo hace el Editor mirando los fotogramas), así que esto hace visible cuando alguien se salta la revisión.
+- **«Volver al anterior» explica qué pasa con las reglas.** La plantilla vuelve a la versión elegida, pero las reglas del cliente (`estilo/reglas.md`) no se borran: el Director se las lista en la respuesta y avisa si alguna pide algo que el estilo anterior no tenía, para que él decida cuáles quiere.
+- **El aviso de la pantalla partida ya no manda a «centrar» a un panel que ya está en «centrar».**
+
 ## 0.3.51 · Arreglos de la tercera ronda de pruebas
 
 Cuatro arreglos chicos del motor y del Editor. **Si un cliente no cambia nada, sus videos salen igual.**
