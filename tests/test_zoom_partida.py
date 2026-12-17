@@ -187,6 +187,11 @@ def test_render_completo_avisa_si_el_zoom_o_un_panel_agrandan_mucho(tmp_path, mo
     assert "zoom que empieza en el segundo 9" in texto                      # un zoom fuera del clip no se aplica
     assert "pantalla partida empieza en el segundo 10" in texto            # ni una partida fuera del clip
     assert res.mp4.exists()
+    # un panel que ya esta en «centrar» no se manda a «centrar»
+    receta2 = Receta(piezas=[[0, 6]], partida={"paneles": [{"region": {"x1": 0.5, "y1": 0.5, "ajuste": "centrar"}}, {}]})
+    res2 = Renderer(cli.ajustes(), None).render(v, receta2, RAIZ / "templates" / "demo.yaml", palabras, job=tmp_path / "j2")
+    t2 = " ".join(res2.advertencias)
+    assert "panel 1" in t2 and "Elige una zona mas grande." in t2 and "ajuste «centrar»" not in t2.split("panel 1")[1].split("panel 2")[0]
 
 
 def test_los_subtitulos_no_se_acercan_con_el_zoom(tmp_path, monkeypatch):
