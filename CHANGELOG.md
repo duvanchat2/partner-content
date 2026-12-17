@@ -8,6 +8,16 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## Sin versión · Limpieza antes de la Fase 1 del Editor maestro
+
+Orden interno. **Si un cliente no cambia nada, sus videos salen igual.**
+
+- **La ronda ya no ejecuta Python suelto.** La hora, copiar un archivo, borrar una propuesta de estilo y entregar un clip tienen comando propio del motor (`hora`, `copiar`, `borrar-propuesta`, `entregar`), con pruebas. Las reglas `Bash(python -c:*)` y `Bash(py -c:*)` salen de la plantilla de permisos; `/creator-os:actualizar` propone quitarlas de las instalaciones existentes (solo con el «sí» del cliente).
+- **La entrega pasa por código.** `entregar` solo copia a `CONTENIDO/Listos` si `revision.json` está completo (hojas abiertas ≥ hojas con fotogramas, resultado «limpio» o «quite el tramo …»). Antes dependía de que el agente cumpliera la regla.
+- **El procedimiento de edición vive solo en `plugin/agents/editor.md`.** Estaba escrito dos veces (Editor y ronda) y se desincronizaba. La ronda conserva lo del Director: lanzar al Editor, subir la vista previa y escribir el resultado.
+- **`ronda-oficina/SKILL.md` queda como núcleo corto** (68 KB → 28 KB). Lo que solo hace falta a veces (editor, estilo, redes) está en `ronda-oficina/referencias/` y la ronda lo lee cuando hay ese tipo de trabajo. Una ronda sin trabajo no lo abre.
+- Se quitaron las etiquetas de versión («0.3.xx») del texto de las instrucciones; el historial queda aquí.
+
 ## 0.3.52 · Arreglos de la cuarta ronda de pruebas (Director de edición)
 
 Tres arreglos chicos. **Si un cliente no cambia nada, sus videos salen igual.**
