@@ -239,3 +239,31 @@ def test_cli_buscar_autorizar_y_traer(tmp_path, capsys):
     r = json.loads(capsys.readouterr().out)
     assert _nombres(r["videos"]) == ["mi-ultimo.mp4"]                 # el original y su copia en Crudos salen una sola vez
     assert r["videos"][0]["autorizada"] is True and r["videos"][0]["en_crudos"] is True and r["videos"][0]["copias"] == 2
+
+
+def test_carpeta_escrita_en_el_chat_con_espacios_y_otros_archivos(tmp_path, capsys):
+    """0.3.56 · El cliente escribe en el chat la ruta de una carpeta suya («EDIFICIO GORENT»): se listan solo sus
+    videos (los documentos no se tocan), salen como no autorizados y, con su sí, pasan a autorizados."""
+    c = _cliente(tmp_path)
+    d = tmp_path / "Escritorio" / "EDIFICIO GORENT"
+    for nombre in ("recorrido lobby.mp4", "fachada.MOV"):
+        _archivo(d / nombre)
+        os.utime(d / nombre, (time.time() - 3600, time.time() - 3600))
+    _archivo(d / "guion.docx", b"texto privado")
+    _archivo(d / "precios.pdf", b"x")
+    antes = {p.name: p.read_bytes() for p in d.iterdir()}
+    assert cli.main(["buscar-videos", "--carpeta", str(c), "--extra", str(d)]) == 0
+    r = json.loads(capsys.readouterr().out)
+    assert sorted(_nombres(r["videos"])) == ["fachada.MOV", "recorrido lobby.mp4"]
+    assert all(v["autorizada"] is False for v in r["videos"])
+    assert cli.main(["autorizar-carpeta", "--carpeta", str(c), "--ruta", str(d)]) == 0
+    capsys.readouterr()
+    assert cli.main(["buscar-videos", "--carpeta", str(c)]) == 0      # ya sin --extra: viene de carpetas_videos
+    assert all(v["autorizada"] for v in json.loads(capsys.readouterr().out)["videos"])
+    assert {p.name: p.read_bytes() for p in d.iterdir()} == antes   # nada se movio ni cambio
+
+
+def test_una_ruta_que_no_existe_no_rompe_la_busqueda(tmp_path, capsys):
+    c = _cliente(tmp_path)
+    assert cli.main(["buscar-videos", "--carpeta", str(c), "--extra", str(tmp_path / "no" / "existe")]) == 0
+    assert json.loads(capsys.readouterr().out)["videos"] == []
