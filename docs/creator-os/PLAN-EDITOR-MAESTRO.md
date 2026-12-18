@@ -81,7 +81,7 @@ Por cliente y por semana: % de piezas aprobadas a la primera, cambios pedidos po
 | Fase | Estado | PR |
 |---|---|---|
 | 1 · Carga fácil | Hecha y publicada (0.3.54, 18-12-2026). Falta la prueba de punta a punta con un cliente real | partner-content#178, creator-os#40 |
-| 2 · Memoria, evaluación y ciclo | Por hacer | — |
+| 2 · Memoria, evaluación y ciclo | Hecha y publicada (0.3.55, 18-12-2026). Falta la prueba de punta a punta; el prompt está en `pruebas/PROMPT-PRUEBA-RONDA-6-MEMORIA-Y-REVISOR.md`. La zona «Edición» de Mi cerebro queda para una fase de la plataforma | partner-content#180, creator-os#41 |
 | 3 · B-roll | Por hacer | — |
 | 4 · Transiciones, música, efectos | Por hacer | — |
 | 5 · Especialistas y reel completo | Por hacer | — |
