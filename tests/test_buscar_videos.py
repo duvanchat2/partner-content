@@ -242,10 +242,10 @@ def test_cli_buscar_autorizar_y_traer(tmp_path, capsys):
 
 
 def test_carpeta_escrita_en_el_chat_con_espacios_y_otros_archivos(tmp_path, capsys):
-    """0.3.56 · El cliente escribe en el chat la ruta de una carpeta suya («EDIFICIO GORENT»): se listan solo sus
+    """0.3.56 · El cliente escribe en el chat la ruta de una carpeta suya («VIDEOS DEL LOCAL»): se listan solo sus
     videos (los documentos no se tocan), salen como no autorizados y, con su sí, pasan a autorizados."""
     c = _cliente(tmp_path)
-    d = tmp_path / "Escritorio" / "EDIFICIO GORENT"
+    d = tmp_path / "Escritorio" / "VIDEOS DEL LOCAL"
     for nombre in ("recorrido lobby.mp4", "fachada.MOV"):
         _archivo(d / nombre)
         os.utime(d / nombre, (time.time() - 3600, time.time() - 3600))
