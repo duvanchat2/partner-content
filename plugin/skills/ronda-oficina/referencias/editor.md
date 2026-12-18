@@ -3,7 +3,7 @@
 **Cómo se edita está en `plugin/agents/editor.md` y solo ahí:** elegir el video, transcribir, mirar el diseño, elegir el clip, validar, editar, la revisión de fotogramas, `entregar`, la vista previa y la portada. Aquí está lo que haces tú, el Director: pasarle el pedido al Editor, subir la vista previa y escribir el resultado en la plataforma. El subagente `editor` no tiene `Artifact` ni `ArtifactData`.
 
 ## 0. Una carpeta que el cliente indica en el pedido
-Si el texto del pedido trae la ruta de una carpeta de su computador (por ejemplo `C:\Users\…\Escritorio\EDIFICIO GORENT` o `/Users/…/Videos/…`) para que se editen sus videos de ahí, **antes** de lanzar al Editor:
+Si el texto del pedido trae la ruta de una carpeta de su computador (por ejemplo `C:\Users\…\Escritorio\VIDEOS DEL LOCAL` o `/Users/…/Videos/…`) para que se editen sus videos de ahí, **antes** de lanzar al Editor:
 1. Mírala sin tocar nada: `<python> "<motor>/app/cli.py" buscar-videos --carpeta "<carpeta>" --extra "<la ruta>" --max 10`. Solo lista videos; nunca abras ni leas los otros archivos de esa carpeta.
 2. **No hay videos o la carpeta no existe:** el pedido pasa a `error` con este texto: «No encontré videos en la carpeta «<nombre de la carpeta>». Revisa que la ruta esté bien y que los videos ya terminaron de copiarse».
 3. **La carpeta ya está autorizada** (sus videos salen con `autorizada: true`): sigue al paso 1 con `archivo` = el video que nombró, o el más nuevo que todavía no esté editado.
