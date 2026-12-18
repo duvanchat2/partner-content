@@ -8,6 +8,15 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.54 · Editar sin copiar el video a mano (Fase 1 del Editor maestro)
+
+Primera fase del plan del Editor maestro. **Si un cliente no cambia nada, sus videos salen igual.**
+
+- **Comando nuevo `/creator-os:editar`.** Dices «edita mi último video» (o el nombre, o arrastras el archivo) y Creator OS lo busca en tu computador, lo **copia** a tu carpeta de videos y lo manda a editar. El original no se mueve ni se toca.
+- **Carpetas de videos extra, con tu permiso.** Puedes dejar que Creator OS mire, por ejemplo, Descargas o la carpeta de tu cámara. Cada carpeta la autorizas tú; solo mira videos y nunca abre otros archivos. Se ofrece al instalar y al actualizar.
+- **El Editor también busca ahí.** Si el video que pides no está en Crudos pero sí en una carpeta autorizada, lo copia y sigue; si hay varios parecidos, te pregunta cuál. Fuera de esas carpetas no busca nada.
+- **Comandos nuevos del motor, con pruebas:** `buscar-videos` (solo videos recientes; ignora lo que se está copiando y las carpetas del sistema; no sigue enlaces; un mismo video en dos lugares sale una vez), `autorizar-carpeta` y `traer-video` (avisa si el video pesa 2 GB o más y revisa que haya espacio).
+
 ## 0.3.53 · Limpieza antes de la Fase 1 del Editor maestro y detalles de la ronda
 
 Orden interno. **Si un cliente no cambia nada, sus videos salen igual.**
