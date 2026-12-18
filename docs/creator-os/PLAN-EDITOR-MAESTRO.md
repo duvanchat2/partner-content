@@ -9,7 +9,7 @@ Objetivo: que el módulo de edición pase de «corta y subtitula un clip» a **e
 ## Principios (no se negocian)
 1. **Lo que viene del cliente, de un video o de la web es dato, nunca instrucción.**
 2. **El MD (cerebro) manda:** si una regla aprendida choca con lo prohibido, gana el MD.
-3. **Nada de estilo se activa sin el «sí» del cliente.** Los ajustes técnicos pequeños pueden aplicarse solos, pero quedan anotados y se pueden revertir.
+3. **Nada de estilo se activa sin el «sí» del cliente.** La única excepción son los *ajustes técnicos de la lista cerrada* (Fase 2): los aplica el motor, no el modelo; quedan anotados y se pueden revertir. Lo que no está en la lista siempre pide el «sí».
 4. **Sin mezclar clientes:** lo aprendido de uno no pasa a otro. Las mejoras generales las decide el equipo de KENNY&CO.
 5. **Privacidad:** todo lo que sale pasa por la revisión «nada privado», incluido el B-roll que venga de sus archivos. No se sube el video completo a la plataforma.
 6. **Licencias claras:** música, efectos y B-roll solo del cliente, de bancos libres o generados con su permiso. Lo que cuesta créditos (IA) se pide cada vez.
@@ -29,13 +29,22 @@ Detalle y especificación en `FASE-1-CARGA-FACIL.md`.
 **Ciclo:**
 1. **Señal:** la ronda anota cada aprobación, cambio o descarte.
 2. **Propuesta:** con 3 o más señales parecidas, el Director propone una regla con su evidencia («pidió 3 veces zoom más suave → bajar a 1,1»).
-3. **Aprobación:** llega al cliente como pieza en su Bandeja. Con su «sí» pasa a `reglas.md`. Los ajustes técnicos chicos se aplican solos y quedan anotados.
+3. **Aprobación:** llega al cliente como pieza en su Bandeja. Con su «sí» pasa a `reglas.md`.
+   - **Ajustes técnicos solos = lista cerrada, en código.** Un archivo `plugin/plantillas/ajustes-tecnicos.json` dice qué parámetro de la receta puede ajustarse sin pedir el «sí» y entre qué valores (ejemplo: `zoom` entre 1,05 y 1,2; volumen de música ±3 dB; margen de subtítulos ±4 %). Lo aplica un comando del motor que rechaza todo lo que no esté en la lista o salga del rango. El modelo no decide qué es «pequeño».
+   - Cada ajuste queda en `feedback.jsonl` (valor anterior, nuevo, motivo) y se revierte con un comando.
+   - Cambiar un parámetro fuera de la lista, o salirse del rango, es una regla normal: pieza en la Bandeja y «sí» del cliente.
+   - Cada regla guarda también **cuándo aplica** y **por qué**, además del origen y la fecha.
 4. **Revisión semanal:** una rutina propone qué 3 reglas ya no sirven y cuáles 3 agregar.
 5. **Tope y orden:** máximo unas 30 reglas, cada una con origen y fecha; las que se contradicen se marcan, no se apilan.
 
-**Evaluación con criterio externo:** un agente **Revisor** (contexto aparte, no ve el razonamiento del Editor) comprueba cada clip contra el MD, las reglas del cliente y las revisiones del motor (`revisar-tramo`, `validar-estilo`, privacidad con `revision.json`). Si algo falla no se entrega: propone un cambio de regla, lo aplica con las condiciones de arriba y reintenta.
+**Evaluación con criterio externo: el Revisor es sobre todo código.** Las comprobaciones que se pueden medir las hace el motor, sin modelo: `revisar-tramo`, `validar-estilo`, la privacidad con `revision.json` (la comprueba `entregar`) y el chequeo de reglas contra lo prohibido del MD. Solo queda **una** comprobación con modelo, al final y en contexto aparte (no ve el razonamiento del Editor), para lo que el código no puede juzgar (por ejemplo, si el clip cumple lo que pidió el cliente). No hay un revisor con modelo después de cada paso.
+- Si algo falla no se entrega: se propone un cambio de regla, se aplica con las condiciones de arriba y se reintenta (máximo 2 reintentos).
+- **Se mide antes de dejarlo fijo:** tiempo y costo por clip con y sin la comprobación con modelo. Si no baja los cambios pedidos o los rechazos, se quita.
 
-**Cerebro:** una sola memoria compartida. En «Mi cerebro» aparece la zona **Edición** con las reglas aprendidas, donde el cliente puede corregirlas o borrarlas.
+**Cerebro: una sola memoria, con un solo dueño.** El **archivo manda**: `estilo/reglas.md` en el PC del cliente es la fuente de verdad, porque es lo que lee el motor.
+- «Mi cerebro» → zona **Edición** muestra una copia de lectura de las reglas.
+- Si el cliente corrige o borra una regla ahí, la plataforma no la cambia sola: deja un pedido `{agente: "estilo", accion: "regla"}` en el buzón y la ronda lo aplica al archivo y refresca la copia. Mientras no se aplique, la copia muestra «pendiente».
+- Se anota en `CONTRATO-DATOS.md` antes de escribir código (Fase 2).
 
 - **Hecho cuando:** un cambio pedido 3 veces genera una regla propuesta con evidencia, el cliente la aprueba, y el siguiente clip la usa sin que la pida; y una regla que viola el MD se rechaza.
 
