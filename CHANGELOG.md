@@ -8,13 +8,7 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
-## Sin versión · Detalles de la primera ronda con el texto nuevo
-- La ronda ya no dice que no hay trabajo cuando el respaldo diario está vencido: el respaldo cuenta como trabajo y se hace en esa ronda (`<carpeta>/RESPALDOS`, que es del cliente).
-- El paso 1 aclara que los documentos sueltos se leen con `get`, uno por documento, en el mismo mensaje.
-- La primera ronda cuenta desde cero si faltan `rondas_total`, `rondas_hoy` o `rondas_dia`.
-- Corregido el nombre de la sección «Límites de la ronda».
-
-## Sin versión · Limpieza antes de la Fase 1 del Editor maestro
+## 0.3.53 · Limpieza antes de la Fase 1 del Editor maestro y detalles de la ronda
 
 Orden interno. **Si un cliente no cambia nada, sus videos salen igual.**
 
@@ -23,6 +17,15 @@ Orden interno. **Si un cliente no cambia nada, sus videos salen igual.**
 - **El procedimiento de edición vive solo en `plugin/agents/editor.md`.** Estaba escrito dos veces (Editor y ronda) y se desincronizaba. La ronda conserva lo del Director: lanzar al Editor, subir la vista previa y escribir el resultado.
 - **`ronda-oficina/SKILL.md` queda como núcleo corto** (68 KB → 28 KB). Lo que solo hace falta a veces (editor, estilo, redes) está en `ronda-oficina/referencias/` y la ronda lo lee cuando hay ese tipo de trabajo. Una ronda sin trabajo no lo abre.
 - Se quitaron las etiquetas de versión («0.3.xx») del texto de las instrucciones; el historial queda aquí.
+
+**Detalles de la primera ronda con el texto nuevo:**
+
+- La ronda ya no dice que no hay trabajo cuando el respaldo diario está vencido: el respaldo cuenta como trabajo y se hace en esa ronda (`<carpeta>/RESPALDOS`, que es del cliente).
+- El paso 1 aclara que los documentos sueltos se leen con `get`, uno por documento, en el mismo mensaje.
+- La primera ronda cuenta desde cero si faltan `rondas_total`, `rondas_hoy` o `rondas_dia`.
+- Corregido el nombre de la sección «Límites de la ronda».
+
+**Importante al actualizar:** `/creator-os:actualizar` quita de los permisos de la ronda las reglas que dejaban correr Python suelto; el cliente ve el cambio y lo aprueba como siempre.
 
 ## 0.3.52 · Arreglos de la cuarta ronda de pruebas (Director de edición)
 
