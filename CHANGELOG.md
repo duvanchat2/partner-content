@@ -8,6 +8,16 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.55 · Memoria de edición y Revisor (Fase 2 del Editor maestro)
+
+Segunda fase del plan del Editor maestro. **Si un cliente no cambia nada, sus videos salen igual.**
+
+- **Cada cliente tiene una memoria de cómo edita.** Creator OS anota qué pasó con cada video (aprobado, con cambios, descartado, cambios hechos a mano en el Estudio) y guarda las reglas aprendidas con su origen y fecha. Máximo 30 reglas, sin duplicados, sin correos ni teléfonos, y lo retirado queda anotado.
+- **Aprende con tu permiso.** Cuando pides cambios sobre lo mismo 3 veces, te aparece una tarjeta en la Bandeja: «Una regla para tus videos… ¿Sí, aplícala / No?». Nada se aplica sin tu sí, y si dices que no, no vuelve a insistir en ese tema por 30 días. Cada semana se revisan las reglas: propone como máximo 3 y nunca más de 3 abiertas a la vez.
+- **Revisor.** Un agente nuevo mira cada clip con ojos nuevos, sin ver cómo lo pensó el Editor, y lo compara con tu MD, tus reglas y las revisiones del motor. Si ve algo privado, el clip no sale (se guarda aparte, no se borra); si ve otro fallo, el Editor lo corrige una vez, y si no se puede te lo dice al principio con «Ojo: …».
+- **Comandos nuevos del motor, con pruebas:** `feedback-anotar`, `feedback-resumen`, `reglas-listar`, `reglas-agregar`, `reglas-retirar` y `retirar-clip`.
+- **Todavía no:** ver las reglas aprendidas en «Mi cerebro» (se hace en una fase aparte).
+
 ## 0.3.54 · Editar sin copiar el video a mano (Fase 1 del Editor maestro)
 
 Primera fase del plan del Editor maestro. **Si un cliente no cambia nada, sus videos salen igual.**
