@@ -8,6 +8,12 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## Sin versión · Detalles de la primera ronda con el texto nuevo
+- La ronda ya no dice que no hay trabajo cuando el respaldo diario está vencido: el respaldo cuenta como trabajo y se hace en esa ronda (`<carpeta>/RESPALDOS`, que es del cliente).
+- El paso 1 aclara que los documentos sueltos se leen con `get`, uno por documento, en el mismo mensaje.
+- La primera ronda cuenta desde cero si faltan `rondas_total`, `rondas_hoy` o `rondas_dia`.
+- Corregido el nombre de la sección «Límites de la ronda».
+
 ## Sin versión · Limpieza antes de la Fase 1 del Editor maestro
 
 Orden interno. **Si un cliente no cambia nada, sus videos salen igual.**
