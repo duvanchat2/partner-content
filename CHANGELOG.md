@@ -8,6 +8,14 @@ Cada versión de la plantilla (plataforma, agentes, plugin y motor). La versión
 4) se crea la *release* en GitHub con el mismo número; 5) se actualiza a los clientes y se anota en `docs/creator-os/CLIENTES.md`.
 
 
+## 0.3.56 · Editar los videos de una carpeta que escribes en el chat, y las preguntas de la oficina en la plataforma
+
+**Si un cliente no cambia nada, sus videos salen igual.**
+
+- **«Aquí está la carpeta con mis videos» ya funciona desde el chat.** Si le escribes al Director la ruta de una carpeta de tu computador, la oficina mira qué videos hay ahí y te pregunta en tu Bandeja › «Te preguntan»: «¿Puedo buscar tus videos en esa carpeta?». Con tu sí, la autoriza, copia el video a tu carpeta Crudos (el original no se toca) y lo edita. Solo mira videos: los guiones, documentos o fotos de esa carpeta no se abren. Si escribes «mis videos», edita el más nuevo y te dice cuáles más hay.
+- **Las preguntas de la oficina ya se ven en la plataforma nueva.** Antes, las preguntas que dejaba la oficina (por ejemplo, las reglas propuestas de la 0.3.55) no aparecían en la plataforma nueva, así que no se podían responder. Ahora salen en Bandeja › «Te preguntan», tu respuesta llega a la oficina y una pregunta ya respondida no vuelve a salir.
+- **Arreglado un texto engañoso del Editor:** cuando no encontraba un video, decía que podía autorizar otra carpeta, y no podía. Ahora te dice que le escribas la ruta y te pide permiso.
+
 ## 0.3.55 · Memoria de edición y Revisor (Fase 2 del Editor maestro)
 
 Segunda fase del plan del Editor maestro. **Si un cliente no cambia nada, sus videos salen igual.**
