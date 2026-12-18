@@ -50,3 +50,6 @@ Pedidos en este orden, cada uno en su PR:
 | Fase A | ≈ 70 % |
 | Fase B | ≈ 90 % |
 | Fase C | 100 % |
+
+## Fase D · Editor maestro (pedido el 17-12-2026)
+Un módulo de edición que saca clips, crea B-roll, edita un reel completo y aprende el estilo de cada cliente. El plan completo, por fases y con su criterio de «hecho», está en `PLAN-EDITOR-MAESTRO.md`; la primera fase (carga fácil del video) está especificada en `FASE-1-CARGA-FACIL.md`. Corre en paralelo a las Fases B y C y no las bloquea.
