@@ -80,7 +80,7 @@ Por cliente y por semana: % de piezas aprobadas a la primera, cambios pedidos po
 ## Orden y registro de avance
 | Fase | Estado | PR |
 |---|---|---|
-| 1 · Carga fácil | Por hacer | — |
+| 1 · Carga fácil | Hecha y publicada (0.3.54, 18-12-2026). Falta la prueba de punta a punta con un cliente real | partner-content#178, creator-os#40 |
 | 2 · Memoria, evaluación y ciclo | Por hacer | — |
 | 3 · B-roll | Por hacer | — |
 | 4 · Transiciones, música, efectos | Por hacer | — |
